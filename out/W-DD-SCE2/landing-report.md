@@ -12,3 +12,22 @@
 - push attempts: 1
 - pushed: 71066c66aeb1975eb33943505b5770b33335c144
 
+## land W-DD-SCE2 · 2026-11-29T19:44:45+00:00
+
+- start: 439d520ff (.git/land/started/W-DD-SCE2.json)
+- upstream commits absorbed: 3
+  - 71066c6 land W-DD-SCE2: verify record
+  - 1c6babf land W-DD-SCE2: baseline re-recorded for expected differences
+  - b404180 W-DD-SCE2: DD-SCE2, Deep dive: peak and exceptions, written and filed; SCE course complete; closing corrections row C-SCE
+- lines preserved: 652 upstream-added lines in 11 files, all present
+- accepted drops (--expected): 1
+  - docs/CHANGELOG.md: | 29 Nov 2026 | W-DD-SCE2 (write, fresh check, quality review, file DD-SCE2) | main chat Sonnet 5.5 (thin); writer, fresh checker, quality reviewer, two applier
+- saved row prompts: no merge, not checked
+- files auto-merged: none
+- baseline: not needed (no build-relevant change of ours)
+- index_check: ok
+- verify: ALL CHECKS PASSED (first line: scoped: no page changed + home; 10 of 348 pages checked (home, new, changelog, backlog, track-history, track-marketing, track-technology, track-ux, track-sports)
+- lock: released; moved onto 1 of our own lock heartbeats before the push
+- push attempts: 1
+- pushed: a08c1bd7ab17d84785a0ff3eeee9e4d37930e4a7
+
