@@ -51,3 +51,24 @@
 - push attempts: 1
 - pushed: 4f17bb67129fc0e4b932725ff09b1c93d2ac78c2
 
+## land W-DD-SCE2 · 2026-11-29T20:55:37+00:00
+
+- start: 439d520ff (.git/land/started/W-DD-SCE2.json)
+- upstream commits absorbed: 5
+  - 4f17bb6 W-DD-SCE2: Pages deployed; record it
+  - a08c1bd W-DD-SCE2: record publish identifiers; Pages deploy owed
+  - 71066c6 land W-DD-SCE2: verify record
+  - 1c6babf land W-DD-SCE2: baseline re-recorded for expected differences
+  - b404180 W-DD-SCE2: DD-SCE2, Deep dive: peak and exceptions, written and filed; SCE course complete; closing corrections row C-SCE
+- lines preserved: 681 upstream-added lines in 12 files, all present
+- accepted drops (--expected): 1
+  - docs/BACKLOG.md: | C-SCE | The closing corrections prompt of Supply Chain Execution for Product Teams (point 7 of the carry-forward rule, `docs/method.md` §9), filed by W-DD-SCE
+- saved row prompts: no merge, not checked
+- files auto-merged: none
+- baseline: not needed (no build-relevant change of ours)
+- index_check: ok
+- verify: ALL CHECKS PASSED (first line: scoped: no page changed + home; 10 of 348 pages checked (home, new, changelog, backlog, track-history, track-marketing, track-technology, track-ux, track-sports)
+- lock: released; moved onto 1 of our own lock heartbeats before the push
+- push attempts: 1
+- pushed: 0b931ee620ef7d1f41b55a9ec08d7183ce2551ee
+
