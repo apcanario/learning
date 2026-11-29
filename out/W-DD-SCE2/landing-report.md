@@ -72,3 +72,23 @@
 - push attempts: 1
 - pushed: 0b931ee620ef7d1f41b55a9ec08d7183ce2551ee
 
+## land W-DD-SCE2 · 2026-11-29T21:38:51+00:00
+
+- start: 439d520ff (.git/land/started/W-DD-SCE2.json)
+- upstream commits absorbed: 6
+  - 0b931ee C-SCE: record Pedro's decisions of 29 Nov 2026 in the closing prompt
+  - 4f17bb6 W-DD-SCE2: Pages deployed; record it
+  - a08c1bd W-DD-SCE2: record publish identifiers; Pages deploy owed
+  - 71066c6 land W-DD-SCE2: verify record
+  - 1c6babf land W-DD-SCE2: baseline re-recorded for expected differences
+  - b404180 W-DD-SCE2: DD-SCE2, Deep dive: peak and exceptions, written and filed; SCE course complete; closing corrections row C-SCE
+- lines preserved: 699 upstream-added lines in 12 files, all present
+- saved row prompts: no merge, not checked
+- files auto-merged: none
+- baseline: not needed (no build-relevant change of ours)
+- index_check: ok
+- verify: ALL CHECKS PASSED (first line: scoped: no page changed + home; 10 of 348 pages checked (home, new, changelog, backlog, track-history, track-marketing, track-technology, track-ux, track-sports)
+- lock: released; moved onto 1 of our own lock heartbeats before the push
+- push attempts: 1
+- pushed: 6369048a2b7b0c605aefa03635fd82c6b71bc293
+
