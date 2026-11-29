@@ -14,140 +14,139 @@ Rules for an entry (`docs/method.md` §8):
 
 | # | Code | Area | What it is |
 |---|---|---|---|
-| 1 | SCE15 | Supply Chain | Write SCE15, Demo versus shift, for Supply Chain Execution for Product Teams. |
-| 2 | SCE16 | Supply Chain | Write SCE16, Money, for Supply Chain Execution for Product Teams. |
-| 3 | SCE17 | Supply Chain | Write SCE17, Reading the field, for Supply Chain Execution for Product Teams. |
-| 4 | SCE18 | Supply Chain | Write SCE18, Capstone: one strategy memo, for Supply Chain Execution for Product Teams. |
-| 5 | DD-SCE1 | Supply Chain | Write DD-SCE1, Deep dive: the logistics provider's business, for Supply Chain Execution for Product Teams. |
-| 6 | DD-SCE2 | Supply Chain | Write DD-SCE2, Deep dive: peak and exceptions, for Supply Chain Execution for Product Teams. |
-| 7 | SCP1 | Supply Chain | Write SCP1, The planning map, the words and the evidence, for Supply Chain Planning for Product Teams. |
-| 8 | SCP2 | Supply Chain | Write SCP2, Demand and its data, for Supply Chain Planning for Product Teams. |
-| 9 | SCP3 | Supply Chain | Write SCP3, Forecasting methods, for Supply Chain Planning for Product Teams. |
-| 10 | SCP4 | Supply Chain | Write SCP4, Forecast error and what it is used for, for Supply Chain Planning for Product Teams. |
-| 11 | SCP5 | Supply Chain | Write SCP5, Judgment, overrides and the demand planner, for Supply Chain Planning for Product Teams. |
-| 12 | SCP6 | Supply Chain | Write SCP6, Why inventory exists and how much, for Supply Chain Planning for Product Teams. |
-| 13 | SCP7 | Supply Chain | Write SCP7, Replenishment, for Supply Chain Planning for Product Teams. |
-| 14 | SCP8 | Supply Chain | Write SCP8, The network: stock in more than one place, for Supply Chain Planning for Product Teams. |
-| 15 | SCP9 | Supply Chain | Write SCP9, Supply planning for makers, for Supply Chain Planning for Product Teams. |
-| 16 | SCP10 | Supply Chain | Write SCP10, Retail and distribution planning, for Supply Chain Planning for Product Teams. |
-| 17 | SCP11 | Supply Chain | Write SCP11, Sales and operations planning, for Supply Chain Planning for Product Teams. |
-| 18 | SCP12 | Supply Chain | Write SCP12, Where the plan meets execution, for Supply Chain Planning for Product Teams. |
-| 19 | SCP13 | Supply Chain | Write SCP13, The planning system as a product, for Supply Chain Planning for Product Teams. |
-| 20 | SCP14 | Supply Chain | Write SCP14, Planners as users, for Supply Chain Planning for Product Teams. |
-| 21 | SCP15 | Supply Chain | Write SCP15, Buying planning software: what differs, for Supply Chain Planning for Product Teams. |
-| 22 | SCP16 | Supply Chain | Write SCP16, Capstone: one planning product memo, for Supply Chain Planning for Product Teams. |
-| 23 | DD-SCP1 | Supply Chain | Write DD-SCP1, Deep dive: planning as companies have published it, for Supply Chain Planning for Product Teams. |
-| 24 | DD-SCP2 | Supply Chain | Write DD-SCP2, Deep dive: the hard numbers, for Supply Chain Planning for Product Teams. |
-| 25 | AIE1 | Supply Chain | Write AIE1, What counts as AI here, for AI in Supply Chain Execution. |
-| 26 | AIE2 | Supply Chain | Write AIE2, Optimisation and rules: the AI that was already there, for AI in Supply Chain Execution. |
-| 27 | AIE3 | Supply Chain | Write AIE3, Prediction: what machine learning adds, for AI in Supply Chain Execution. |
-| 28 | AIE4 | Supply Chain | Write AIE4, Generative models and agents, for AI in Supply Chain Execution. |
-| 29 | AIE5 | Supply Chain | Write AIE5, The field evidence, read in full, for AI in Supply Chain Execution. |
-| 30 | AIE6 | Supply Chain | Write AIE6, In the warehouse, for AI in Supply Chain Execution. |
-| 31 | AIE7 | Supply Chain | Write AIE7, In transport, for AI in Supply Chain Execution. |
-| 32 | AIE8 | Supply Chain | Write AIE8, In order management, for AI in Supply Chain Execution. |
-| 33 | AIE9 | Supply Chain | Write AIE9, The person in the loop, for AI in Supply Chain Execution. |
-| 34 | AIE10 | Supply Chain | Write AIE10, Risk, rules and accountability, for AI in Supply Chain Execution. |
-| 35 | AIE11 | Supply Chain | Write AIE11, Reading an AI claim, for AI in Supply Chain Execution. |
-| 36 | AIE12 | Supply Chain | Write AIE12, Money and the pilot, for AI in Supply Chain Execution. |
-| 37 | AIE13 | Supply Chain | Write AIE13, Capstone: one feature, argued, for AI in Supply Chain Execution. |
-| 38 | DD-AIE1 | Supply Chain | Write DD-AIE1, Deep dive: algorithmic management on the floor, for AI in Supply Chain Execution. |
-| 39 | AC1 | Sports | Write AC1, The job, the map and the evidence, for Managing an Athlete's Career. |
-| 40 | AC2 | Sports | Write AC2, Three hats: coach, sponsor, representative, for Managing an Athlete's Career. |
-| 41 | AC3 | Sports | Write AC3, The rules that bind what an athlete may sell, for Managing an Athlete's Career. |
-| 42 | AC4 | Sports | Write AC4, The minor first, for Managing an Athlete's Career. |
-| 43 | AC5 | Sports | Write AC5, Funding and the season's money, for Managing an Athlete's Career. |
-| 44 | AC6 | Sports | Write AC6, What the athlete has to sell, for Managing an Athlete's Career. |
-| 45 | AC7 | Sports | Write AC7, Building marketability without building a persona, for Managing an Athlete's Career. |
-| 46 | AC8 | Sports | Write AC8, What a sponsor buys, for Managing an Athlete's Career. |
-| 47 | AC9 | Sports | Write AC9, Being the sponsor: a small brand's athlete programme, for Managing an Athlete's Career. |
-| 48 | AC10 | Sports | Write AC10, Finding other sponsors for the athlete, for Managing an Athlete's Career. |
-| 49 | AC11 | Sports | Write AC11, Closing and keeping a sponsor, for Managing an Athlete's Career. |
-| 50 | AC12 | Sports | Write AC12, Contracts and image rights as questions, for Managing an Athlete's Career. |
-| 51 | AC13 | Sports | Write AC13, Agents: the profession, the handover, and where your help stops, for Managing an Athlete's Career. |
-| 52 | AC14 | Sports | Write AC14, The career alongside and after sport, for Managing an Athlete's Career. |
-| 53 | AC15 | Sports | Write AC15, Capstone: the one-year career plan, for Managing an Athlete's Career. |
-| 54 | DD-AC2 | Sports | Write DD-AC2, Deep dive: hard numbers, what the money is, for Managing an Athlete's Career. |
-| 55 | DD-AC1 | Sports | Write DD-AC1, Deep dive: comparables, documented careers below the agency level, for Managing an Athlete's Career. |
-| 56 | DD-AC3 | Sports | Write DD-AC3, Deep dive: Portugal, end to end, for Managing an Athlete's Career. |
-| 57 | EG1 | Mythology | Write EG1, How we know anything: the sources and the evidence key, for Egyptian history and mythology. |
-| 58 | EG2 | Mythology | Write EG2, The land: river, flood, desert and neighbours, for Egyptian history and mythology. |
-| 59 | EG3 | Mythology | Write EG3, The timeline spine and how the dates are made, for Egyptian history and mythology. |
-| 60 | EG4 | Mythology | Write EG4, Predynastic Egypt, for Egyptian history and mythology. |
-| 61 | EG5 | Mythology | Write EG5, Unification and Narmer, for Egyptian history and mythology. |
-| 62 | EG6 | Mythology | Write EG6, The first two dynasties, for Egyptian history and mythology. |
-| 63 | EG7 | Mythology | Write EG7, Kingship: the idea that held three thousand years, for Egyptian history and mythology. |
-| 64 | EG8 | Mythology | Write EG8, Djoser and the Third Dynasty, for Egyptian history and mythology. |
-| 65 | EG9 | Mythology | Write EG9, The Fourth Dynasty: Sneferu to Menkaure, for Egyptian history and mythology. |
-| 66 | EG10 | Mythology | Write EG10, The Fifth and Sixth Dynasties, for Egyptian history and mythology. |
-| 67 | EG11 | Mythology | Write EG11, How the Old Kingdom worked, for Egyptian history and mythology. |
-| 68 | EG12 | Mythology | Write EG12, The end of the Old Kingdom and the First Intermediate Period, for Egyptian history and mythology. |
-| 69 | EG13 | Mythology | Write EG13, Reunification and the Twelfth Dynasty, for Egyptian history and mythology. |
-| 70 | EG14 | Mythology | Write EG14, The Middle Kingdom state: forts, towns and foreigners, for Egyptian history and mythology. |
-| 71 | EG15 | Mythology | Write EG15, The classical literature, for Egyptian history and mythology. |
-| 72 | EG16 | Mythology | Write EG16, The Second Intermediate Period, for Egyptian history and mythology. |
-| 73 | EG17 | Mythology | Write EG17, Ahmose and the making of the New Kingdom, for Egyptian history and mythology. |
-| 74 | EG18 | Mythology | Write EG18, Hatshepsut, for Egyptian history and mythology. |
-| 75 | EG19 | Mythology | Write EG19, Thutmose III and the empire, for Egyptian history and mythology. |
-| 76 | EG20 | Mythology | Write EG20, Amenhotep III: Egypt at its height, for Egyptian history and mythology. |
-| 77 | EG21 | Mythology | Write EG21, Akhenaten to Horemheb: the core account, for Egyptian history and mythology. |
-| 78 | EG22 | Mythology | Write EG22, Seti I and Ramesses II, for Egyptian history and mythology. |
-| 79 | EG23 | Mythology | Write EG23, Merneptah, the Libyans and the Exodus question, for Egyptian history and mythology. |
-| 80 | EG24 | Mythology | Write EG24, Ramesses III and the Sea Peoples, for Egyptian history and mythology. |
-| 81 | EG25 | Mythology | Write EG25, Deir el-Medina, for Egyptian history and mythology. |
-| 82 | EG26 | Mythology | Write EG26, The end of the New Kingdom, for Egyptian history and mythology. |
-| 83 | EG27 | Mythology | Write EG27, The Third Intermediate Period, for Egyptian history and mythology. |
-| 84 | EG28 | Mythology | Write EG28, Kush and the Twenty-fifth Dynasty, for Egyptian history and mythology. |
-| 85 | EG29 | Mythology | Write EG29, The Saite renaissance, for Egyptian history and mythology. |
-| 86 | EG30 | Mythology | Write EG30, Persian Egypt and the last native kings, for Egyptian history and mythology. |
-| 87 | EG31 | Mythology | Write EG31, Herodotus in Egypt: Book 2 as a source, for Egyptian history and mythology. |
-| 88 | EG32 | Mythology | Write EG32, The Ptolemies from the Egyptian side, for Egyptian history and mythology. |
-| 89 | EG33 | Mythology | Write EG33, Two cultures in one country, for Egyptian history and mythology. |
-| 90 | EG34 | Mythology | Write EG34, Cleopatra VII and the Roman conquest, for Egyptian history and mythology. |
-| 91 | EG35 | Mythology | Write EG35, Roman Egypt and the end of the old religion, for Egyptian history and mythology. |
-| 92 | EG36 | Mythology | Write EG36, What Egyptian religion was, for Egyptian history and mythology. |
-| 93 | EG37 | Mythology | Write EG37, The cosmogonies, for Egyptian history and mythology. |
-| 94 | EG38 | Mythology | Write EG38, The gods: a field guide, for Egyptian history and mythology. |
-| 95 | EG39 | Mythology | Write EG39, Osiris, Isis, Seth and Horus, for Egyptian history and mythology. |
-| 96 | EG40 | Mythology | Write EG40, The sun's journey and the myths of Re, for Egyptian history and mythology. |
-| 97 | EG41 | Mythology | Write EG41, Ma'at, for Egyptian history and mythology. |
-| 98 | EG42 | Mythology | Write EG42, The person and the dead, for Egyptian history and mythology. |
-| 99 | EG43 | Mythology | Write EG43, Mummification, for Egyptian history and mythology. |
-| 100 | EG44 | Mythology | Write EG44, The afterlife: judgement and the Field of Reeds, for Egyptian history and mythology. |
-| 101 | EG45 | Mythology | Write EG45, Tombs, for Egyptian history and mythology. |
-| 102 | EG46 | Mythology | Write EG46, Tutankhamun's tomb, for Egyptian history and mythology. |
-| 103 | EG47 | Mythology | Write EG47, The temple: the house of the god, for Egyptian history and mythology. |
-| 104 | EG48 | Mythology | Write EG48, Priests and the god's estate, for Egyptian history and mythology. |
-| 105 | EG49 | Mythology | Write EG49, Personal religion and magic, for Egyptian history and mythology. |
-| 106 | EG50 | Mythology | Write EG50, Family, women, law and work, for Egyptian history and mythology. |
-| 107 | EG51 | Mythology | Write EG51, Grain, beer and the economy, for Egyptian history and mythology. |
-| 108 | EG52 | Mythology | Write EG52, Number, sky and body: Egyptian knowledge, for Egyptian history and mythology. |
-| 109 | EG53 | Mythology | Write EG53, The scripts and the decipherment, for Egyptian history and mythology. |
-| 110 | EG54 | Mythology | Write EG54, Reading a cartouche, for Egyptian history and mythology. |
-| 111 | EG55 | Mythology | Write EG55, Reading Egyptian art, a site and a museum, for Egyptian history and mythology. |
-| 112 | EG56 | Mythology | Write EG56, Reception: how Egypt reached you, for Egyptian history and mythology. |
-| 113 | EG57 | Mythology | Write EG57, Capstone: the whole thing in one sitting, for Egyptian history and mythology. |
-| 114 | DD-EG1 | Mythology | Write DD-EG1, From mastaba to true pyramid, for Egyptian history and mythology. |
-| 115 | DD-EG2 | Mythology | Write DD-EG2, Quarry, river and harbour, for Egyptian history and mythology. |
-| 116 | DD-EG3 | Mythology | Write DD-EG3, Raising the stone: ramps and their rivals, for Egyptian history and mythology. |
-| 117 | DD-EG4 | Mythology | Write DD-EG4, Who built them: the workers' town, for Egyptian history and mythology. |
-| 118 | DD-EG5 | Mythology | Write DD-EG5, Inside the Great Pyramid, for Egyptian history and mythology. |
-| 119 | DD-EG6 | Mythology | Write DD-EG6, The complex and its meaning, for Egyptian history and mythology. |
-| 120 | DD-EG7 | Mythology | Write DD-EG7, After Giza, and what is still unknown, for Egyptian history and mythology. |
-| 121 | DD-EG8 | Mythology | Write DD-EG8, Before the break: Amenhotep III and the sun, for Egyptian history and mythology. |
-| 122 | DD-EG9 | Mythology | Write DD-EG9, The revolution year by year, for Egyptian history and mythology. |
-| 123 | DD-EG10 | Mythology | Write DD-EG10, The theology of the Aten, for Egyptian history and mythology. |
-| 124 | DD-EG11 | Mythology | Write DD-EG11, Akhetaten: the city, for Egyptian history and mythology. |
-| 125 | DD-EG12 | Mythology | Write DD-EG12, The Amarna letters, for Egyptian history and mythology. |
-| 126 | DD-EG13 | Mythology | Write DD-EG13, Art, Nefertiti and the succession puzzle, for Egyptian history and mythology. |
-| 127 | DD-EG14 | Mythology | Write DD-EG14, Aftermath and afterlives, for Egyptian history and mythology. |
-| 128 | DD-EG15 | Mythology | Write DD-EG15, The Pyramid Texts, for Egyptian history and mythology. |
-| 129 | DD-EG16 | Mythology | Write DD-EG16, The Coffin Texts, for Egyptian history and mythology. |
-| 130 | DD-EG17 | Mythology | Write DD-EG17, The Book of the Dead: how it was made, for Egyptian history and mythology. |
-| 131 | DD-EG18 | Mythology | Write DD-EG18, The Book of the Dead: reading it, for Egyptian history and mythology. |
-| 132 | DD-EG19 | Mythology | Write DD-EG19, The books of the netherworld, for Egyptian history and mythology. |
-| 133 | DD-EG20 | Mythology | Write DD-EG20, The last afterlife texts, for Egyptian history and mythology. |
-| 134 | DD-EG21 | Mythology | Write DD-EG21, What the Egyptians expected of death: the synthesis, for Egyptian history and mythology. |
+| 1 | SCE16 | Supply Chain | Write SCE16, Money, for Supply Chain Execution for Product Teams. |
+| 2 | SCE17 | Supply Chain | Write SCE17, Reading the field, for Supply Chain Execution for Product Teams. |
+| 3 | SCE18 | Supply Chain | Write SCE18, Capstone: one strategy memo, for Supply Chain Execution for Product Teams. |
+| 4 | DD-SCE1 | Supply Chain | Write DD-SCE1, Deep dive: the logistics provider's business, for Supply Chain Execution for Product Teams. |
+| 5 | DD-SCE2 | Supply Chain | Write DD-SCE2, Deep dive: peak and exceptions, for Supply Chain Execution for Product Teams. |
+| 6 | SCP1 | Supply Chain | Write SCP1, The planning map, the words and the evidence, for Supply Chain Planning for Product Teams. |
+| 7 | SCP2 | Supply Chain | Write SCP2, Demand and its data, for Supply Chain Planning for Product Teams. |
+| 8 | SCP3 | Supply Chain | Write SCP3, Forecasting methods, for Supply Chain Planning for Product Teams. |
+| 9 | SCP4 | Supply Chain | Write SCP4, Forecast error and what it is used for, for Supply Chain Planning for Product Teams. |
+| 10 | SCP5 | Supply Chain | Write SCP5, Judgment, overrides and the demand planner, for Supply Chain Planning for Product Teams. |
+| 11 | SCP6 | Supply Chain | Write SCP6, Why inventory exists and how much, for Supply Chain Planning for Product Teams. |
+| 12 | SCP7 | Supply Chain | Write SCP7, Replenishment, for Supply Chain Planning for Product Teams. |
+| 13 | SCP8 | Supply Chain | Write SCP8, The network: stock in more than one place, for Supply Chain Planning for Product Teams. |
+| 14 | SCP9 | Supply Chain | Write SCP9, Supply planning for makers, for Supply Chain Planning for Product Teams. |
+| 15 | SCP10 | Supply Chain | Write SCP10, Retail and distribution planning, for Supply Chain Planning for Product Teams. |
+| 16 | SCP11 | Supply Chain | Write SCP11, Sales and operations planning, for Supply Chain Planning for Product Teams. |
+| 17 | SCP12 | Supply Chain | Write SCP12, Where the plan meets execution, for Supply Chain Planning for Product Teams. |
+| 18 | SCP13 | Supply Chain | Write SCP13, The planning system as a product, for Supply Chain Planning for Product Teams. |
+| 19 | SCP14 | Supply Chain | Write SCP14, Planners as users, for Supply Chain Planning for Product Teams. |
+| 20 | SCP15 | Supply Chain | Write SCP15, Buying planning software: what differs, for Supply Chain Planning for Product Teams. |
+| 21 | SCP16 | Supply Chain | Write SCP16, Capstone: one planning product memo, for Supply Chain Planning for Product Teams. |
+| 22 | DD-SCP1 | Supply Chain | Write DD-SCP1, Deep dive: planning as companies have published it, for Supply Chain Planning for Product Teams. |
+| 23 | DD-SCP2 | Supply Chain | Write DD-SCP2, Deep dive: the hard numbers, for Supply Chain Planning for Product Teams. |
+| 24 | AIE1 | Supply Chain | Write AIE1, What counts as AI here, for AI in Supply Chain Execution. |
+| 25 | AIE2 | Supply Chain | Write AIE2, Optimisation and rules: the AI that was already there, for AI in Supply Chain Execution. |
+| 26 | AIE3 | Supply Chain | Write AIE3, Prediction: what machine learning adds, for AI in Supply Chain Execution. |
+| 27 | AIE4 | Supply Chain | Write AIE4, Generative models and agents, for AI in Supply Chain Execution. |
+| 28 | AIE5 | Supply Chain | Write AIE5, The field evidence, read in full, for AI in Supply Chain Execution. |
+| 29 | AIE6 | Supply Chain | Write AIE6, In the warehouse, for AI in Supply Chain Execution. |
+| 30 | AIE7 | Supply Chain | Write AIE7, In transport, for AI in Supply Chain Execution. |
+| 31 | AIE8 | Supply Chain | Write AIE8, In order management, for AI in Supply Chain Execution. |
+| 32 | AIE9 | Supply Chain | Write AIE9, The person in the loop, for AI in Supply Chain Execution. |
+| 33 | AIE10 | Supply Chain | Write AIE10, Risk, rules and accountability, for AI in Supply Chain Execution. |
+| 34 | AIE11 | Supply Chain | Write AIE11, Reading an AI claim, for AI in Supply Chain Execution. |
+| 35 | AIE12 | Supply Chain | Write AIE12, Money and the pilot, for AI in Supply Chain Execution. |
+| 36 | AIE13 | Supply Chain | Write AIE13, Capstone: one feature, argued, for AI in Supply Chain Execution. |
+| 37 | DD-AIE1 | Supply Chain | Write DD-AIE1, Deep dive: algorithmic management on the floor, for AI in Supply Chain Execution. |
+| 38 | AC1 | Sports | Write AC1, The job, the map and the evidence, for Managing an Athlete's Career. |
+| 39 | AC2 | Sports | Write AC2, Three hats: coach, sponsor, representative, for Managing an Athlete's Career. |
+| 40 | AC3 | Sports | Write AC3, The rules that bind what an athlete may sell, for Managing an Athlete's Career. |
+| 41 | AC4 | Sports | Write AC4, The minor first, for Managing an Athlete's Career. |
+| 42 | AC5 | Sports | Write AC5, Funding and the season's money, for Managing an Athlete's Career. |
+| 43 | AC6 | Sports | Write AC6, What the athlete has to sell, for Managing an Athlete's Career. |
+| 44 | AC7 | Sports | Write AC7, Building marketability without building a persona, for Managing an Athlete's Career. |
+| 45 | AC8 | Sports | Write AC8, What a sponsor buys, for Managing an Athlete's Career. |
+| 46 | AC9 | Sports | Write AC9, Being the sponsor: a small brand's athlete programme, for Managing an Athlete's Career. |
+| 47 | AC10 | Sports | Write AC10, Finding other sponsors for the athlete, for Managing an Athlete's Career. |
+| 48 | AC11 | Sports | Write AC11, Closing and keeping a sponsor, for Managing an Athlete's Career. |
+| 49 | AC12 | Sports | Write AC12, Contracts and image rights as questions, for Managing an Athlete's Career. |
+| 50 | AC13 | Sports | Write AC13, Agents: the profession, the handover, and where your help stops, for Managing an Athlete's Career. |
+| 51 | AC14 | Sports | Write AC14, The career alongside and after sport, for Managing an Athlete's Career. |
+| 52 | AC15 | Sports | Write AC15, Capstone: the one-year career plan, for Managing an Athlete's Career. |
+| 53 | DD-AC2 | Sports | Write DD-AC2, Deep dive: hard numbers, what the money is, for Managing an Athlete's Career. |
+| 54 | DD-AC1 | Sports | Write DD-AC1, Deep dive: comparables, documented careers below the agency level, for Managing an Athlete's Career. |
+| 55 | DD-AC3 | Sports | Write DD-AC3, Deep dive: Portugal, end to end, for Managing an Athlete's Career. |
+| 56 | EG1 | Mythology | Write EG1, How we know anything: the sources and the evidence key, for Egyptian history and mythology. |
+| 57 | EG2 | Mythology | Write EG2, The land: river, flood, desert and neighbours, for Egyptian history and mythology. |
+| 58 | EG3 | Mythology | Write EG3, The timeline spine and how the dates are made, for Egyptian history and mythology. |
+| 59 | EG4 | Mythology | Write EG4, Predynastic Egypt, for Egyptian history and mythology. |
+| 60 | EG5 | Mythology | Write EG5, Unification and Narmer, for Egyptian history and mythology. |
+| 61 | EG6 | Mythology | Write EG6, The first two dynasties, for Egyptian history and mythology. |
+| 62 | EG7 | Mythology | Write EG7, Kingship: the idea that held three thousand years, for Egyptian history and mythology. |
+| 63 | EG8 | Mythology | Write EG8, Djoser and the Third Dynasty, for Egyptian history and mythology. |
+| 64 | EG9 | Mythology | Write EG9, The Fourth Dynasty: Sneferu to Menkaure, for Egyptian history and mythology. |
+| 65 | EG10 | Mythology | Write EG10, The Fifth and Sixth Dynasties, for Egyptian history and mythology. |
+| 66 | EG11 | Mythology | Write EG11, How the Old Kingdom worked, for Egyptian history and mythology. |
+| 67 | EG12 | Mythology | Write EG12, The end of the Old Kingdom and the First Intermediate Period, for Egyptian history and mythology. |
+| 68 | EG13 | Mythology | Write EG13, Reunification and the Twelfth Dynasty, for Egyptian history and mythology. |
+| 69 | EG14 | Mythology | Write EG14, The Middle Kingdom state: forts, towns and foreigners, for Egyptian history and mythology. |
+| 70 | EG15 | Mythology | Write EG15, The classical literature, for Egyptian history and mythology. |
+| 71 | EG16 | Mythology | Write EG16, The Second Intermediate Period, for Egyptian history and mythology. |
+| 72 | EG17 | Mythology | Write EG17, Ahmose and the making of the New Kingdom, for Egyptian history and mythology. |
+| 73 | EG18 | Mythology | Write EG18, Hatshepsut, for Egyptian history and mythology. |
+| 74 | EG19 | Mythology | Write EG19, Thutmose III and the empire, for Egyptian history and mythology. |
+| 75 | EG20 | Mythology | Write EG20, Amenhotep III: Egypt at its height, for Egyptian history and mythology. |
+| 76 | EG21 | Mythology | Write EG21, Akhenaten to Horemheb: the core account, for Egyptian history and mythology. |
+| 77 | EG22 | Mythology | Write EG22, Seti I and Ramesses II, for Egyptian history and mythology. |
+| 78 | EG23 | Mythology | Write EG23, Merneptah, the Libyans and the Exodus question, for Egyptian history and mythology. |
+| 79 | EG24 | Mythology | Write EG24, Ramesses III and the Sea Peoples, for Egyptian history and mythology. |
+| 80 | EG25 | Mythology | Write EG25, Deir el-Medina, for Egyptian history and mythology. |
+| 81 | EG26 | Mythology | Write EG26, The end of the New Kingdom, for Egyptian history and mythology. |
+| 82 | EG27 | Mythology | Write EG27, The Third Intermediate Period, for Egyptian history and mythology. |
+| 83 | EG28 | Mythology | Write EG28, Kush and the Twenty-fifth Dynasty, for Egyptian history and mythology. |
+| 84 | EG29 | Mythology | Write EG29, The Saite renaissance, for Egyptian history and mythology. |
+| 85 | EG30 | Mythology | Write EG30, Persian Egypt and the last native kings, for Egyptian history and mythology. |
+| 86 | EG31 | Mythology | Write EG31, Herodotus in Egypt: Book 2 as a source, for Egyptian history and mythology. |
+| 87 | EG32 | Mythology | Write EG32, The Ptolemies from the Egyptian side, for Egyptian history and mythology. |
+| 88 | EG33 | Mythology | Write EG33, Two cultures in one country, for Egyptian history and mythology. |
+| 89 | EG34 | Mythology | Write EG34, Cleopatra VII and the Roman conquest, for Egyptian history and mythology. |
+| 90 | EG35 | Mythology | Write EG35, Roman Egypt and the end of the old religion, for Egyptian history and mythology. |
+| 91 | EG36 | Mythology | Write EG36, What Egyptian religion was, for Egyptian history and mythology. |
+| 92 | EG37 | Mythology | Write EG37, The cosmogonies, for Egyptian history and mythology. |
+| 93 | EG38 | Mythology | Write EG38, The gods: a field guide, for Egyptian history and mythology. |
+| 94 | EG39 | Mythology | Write EG39, Osiris, Isis, Seth and Horus, for Egyptian history and mythology. |
+| 95 | EG40 | Mythology | Write EG40, The sun's journey and the myths of Re, for Egyptian history and mythology. |
+| 96 | EG41 | Mythology | Write EG41, Ma'at, for Egyptian history and mythology. |
+| 97 | EG42 | Mythology | Write EG42, The person and the dead, for Egyptian history and mythology. |
+| 98 | EG43 | Mythology | Write EG43, Mummification, for Egyptian history and mythology. |
+| 99 | EG44 | Mythology | Write EG44, The afterlife: judgement and the Field of Reeds, for Egyptian history and mythology. |
+| 100 | EG45 | Mythology | Write EG45, Tombs, for Egyptian history and mythology. |
+| 101 | EG46 | Mythology | Write EG46, Tutankhamun's tomb, for Egyptian history and mythology. |
+| 102 | EG47 | Mythology | Write EG47, The temple: the house of the god, for Egyptian history and mythology. |
+| 103 | EG48 | Mythology | Write EG48, Priests and the god's estate, for Egyptian history and mythology. |
+| 104 | EG49 | Mythology | Write EG49, Personal religion and magic, for Egyptian history and mythology. |
+| 105 | EG50 | Mythology | Write EG50, Family, women, law and work, for Egyptian history and mythology. |
+| 106 | EG51 | Mythology | Write EG51, Grain, beer and the economy, for Egyptian history and mythology. |
+| 107 | EG52 | Mythology | Write EG52, Number, sky and body: Egyptian knowledge, for Egyptian history and mythology. |
+| 108 | EG53 | Mythology | Write EG53, The scripts and the decipherment, for Egyptian history and mythology. |
+| 109 | EG54 | Mythology | Write EG54, Reading a cartouche, for Egyptian history and mythology. |
+| 110 | EG55 | Mythology | Write EG55, Reading Egyptian art, a site and a museum, for Egyptian history and mythology. |
+| 111 | EG56 | Mythology | Write EG56, Reception: how Egypt reached you, for Egyptian history and mythology. |
+| 112 | EG57 | Mythology | Write EG57, Capstone: the whole thing in one sitting, for Egyptian history and mythology. |
+| 113 | DD-EG1 | Mythology | Write DD-EG1, From mastaba to true pyramid, for Egyptian history and mythology. |
+| 114 | DD-EG2 | Mythology | Write DD-EG2, Quarry, river and harbour, for Egyptian history and mythology. |
+| 115 | DD-EG3 | Mythology | Write DD-EG3, Raising the stone: ramps and their rivals, for Egyptian history and mythology. |
+| 116 | DD-EG4 | Mythology | Write DD-EG4, Who built them: the workers' town, for Egyptian history and mythology. |
+| 117 | DD-EG5 | Mythology | Write DD-EG5, Inside the Great Pyramid, for Egyptian history and mythology. |
+| 118 | DD-EG6 | Mythology | Write DD-EG6, The complex and its meaning, for Egyptian history and mythology. |
+| 119 | DD-EG7 | Mythology | Write DD-EG7, After Giza, and what is still unknown, for Egyptian history and mythology. |
+| 120 | DD-EG8 | Mythology | Write DD-EG8, Before the break: Amenhotep III and the sun, for Egyptian history and mythology. |
+| 121 | DD-EG9 | Mythology | Write DD-EG9, The revolution year by year, for Egyptian history and mythology. |
+| 122 | DD-EG10 | Mythology | Write DD-EG10, The theology of the Aten, for Egyptian history and mythology. |
+| 123 | DD-EG11 | Mythology | Write DD-EG11, Akhetaten: the city, for Egyptian history and mythology. |
+| 124 | DD-EG12 | Mythology | Write DD-EG12, The Amarna letters, for Egyptian history and mythology. |
+| 125 | DD-EG13 | Mythology | Write DD-EG13, Art, Nefertiti and the succession puzzle, for Egyptian history and mythology. |
+| 126 | DD-EG14 | Mythology | Write DD-EG14, Aftermath and afterlives, for Egyptian history and mythology. |
+| 127 | DD-EG15 | Mythology | Write DD-EG15, The Pyramid Texts, for Egyptian history and mythology. |
+| 128 | DD-EG16 | Mythology | Write DD-EG16, The Coffin Texts, for Egyptian history and mythology. |
+| 129 | DD-EG17 | Mythology | Write DD-EG17, The Book of the Dead: how it was made, for Egyptian history and mythology. |
+| 130 | DD-EG18 | Mythology | Write DD-EG18, The Book of the Dead: reading it, for Egyptian history and mythology. |
+| 131 | DD-EG19 | Mythology | Write DD-EG19, The books of the netherworld, for Egyptian history and mythology. |
+| 132 | DD-EG20 | Mythology | Write DD-EG20, The last afterlife texts, for Egyptian history and mythology. |
+| 133 | DD-EG21 | Mythology | Write DD-EG21, What the Egyptians expected of death: the synthesis, for Egyptian history and mythology. |
 
 ## Done
 
@@ -317,3 +316,4 @@ Rules for an entry (`docs/method.md` §8):
 | 2026-11-15 | S-PAGES | Academy | The Backlog and Changelog pages redrawn as this plain overview by area. |
 | 2026-11-15 | S-BW1 | AI | The writing rules of the public AI course tightened before its first unit (honest source titles, quotations credited to the speaker, figures cited to the page that states them), the lesson carried back into course A, and the course's writing sessions made leaner. |
 | 2026-11-23 | S-NEXT1 | Academy | A Coming next page lists every course still to be written or planned, grouped by how far along it is. |
+| 2026-11-29 | SCE15 | Supply Chain | SCE15, Demo versus shift, written: the gap between the people who choose execution software and the people who use it, what the research found with its dates and settings, four kinds of feature and the demonstrations that show them, and a worked deliverable |
