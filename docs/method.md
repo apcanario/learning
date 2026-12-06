@@ -216,7 +216,7 @@ A chat that finds nothing new still hands the backlog over with the next row nam
 
 ## 9 · Standing rules for every new course
 
-Two rules hold for every course designed from 19 Nov 2026 on, whatever its syllabus says, so that no later course has to be told them (Pedro, standing; first written for Supply Chain Execution for Product Teams, row S-SCE0, `docs/supply-chain-execution-prompts.md` §4). The `new-course` skill makes both part of each new course's preamble, sourcing part, prompts document and writing rows. They add to the rules above and change no existing course's briefs or filed units.
+Two rules hold for every course designed from 19 Nov 2026 on (a third, the record rule, holds for every project from 6 Dec 2026), whatever its syllabus says, so that no later course has to be told them (Pedro, standing; first written for Supply Chain Execution for Product Teams, row S-SCE0, `docs/supply-chain-execution-prompts.md` §4). The `new-course` skill makes both part of each new course's preamble, sourcing part, prompts document and writing rows. They add to the rules above and change no existing course's briefs or filed units.
 
 ### The carry-forward rule
 
@@ -241,6 +241,10 @@ Nothing found goes unrecorded or waits for a later audit. It applies to every ro
 - **Unsourced is said.** A claim that cannot be sourced is said to be unsourced or left out.
 - **The fresh checker verifies both.** The fresh checker verifies every reference's record (authors, title, journal or publisher, year, volume, pages, DOI) and every cited claim against its source; a source it cannot open is "not opened", never a pass.
 
+
+### The record rule (every project, Pedro, 6 Dec 2026)
+
+Standing for every course and every project built in the Learning Project, design and review chats included, so that no chat has to be told it. Record everything: every session and every change to a repo gets a `docs/CHANGELOG.md` entry in the same commit (what was done, decided, rejected and why, models that ran), and every artifact a chat produces (spec pages, mockups, plans, reviews, prompts) is saved dated under `docs/archive/` as `YYYY-MM-DD-<what>.<ext>`, never edited or deleted. Nothing lives only in a chat. Every session prompt written for a repo carries the rule as a RULE line right after its clone line. In this repo the changelog is the table of §8 step 1 and the archive is `docs/archive/`; `kit/next_prompt.py` output is a prompt like any other and carries the line once the kit is next changed (proposal P-REC1). First applied to apcanario/ram, then to 4rk4d3, portfolio, wado-ryu and this repo on 6 Dec 2026.
 
 ## 10 · Parallel chats
 
