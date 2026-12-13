@@ -4,6 +4,7 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 
 ## Where things stand
 
+- **W-EG1 (13 Dec 2026): EG1 filed.** The first Egypt module, filed through `kit/thin.py insert` from records.json; no file under `kit/` changed.
 - **S-LAND1 (13 Dec 2026)**: `kit/land.py`: a landing whose commits touch only records the build does not read skips the build check and `verify.py` and runs `rot_check.py` and `private_terms.py`; four paths added to `NOBUILD` (`docs/project-instructions.md`, `docs/pm-status-2026-10-28.md`, `docs/p30-b4-fixes.md`, `docs/archive/`). No page changed.
 - **W-SCE14 (28 Nov 2026)**: SCE14 Implementers and administrators filed (fresh check fix, 16 applied, 2 held, 5 extra fixes); quality review of SCE14 (F151) run on the unit as corrected, keep, 15 of 16 findings applied, 1 held; 12 case facts, 19 flag rows (five corrections to filed units held for W-SCE-CORR); 0 edits outside the unit; no kit code changed.
 - **W-SCE13 (28 Nov 2026)**: SCE13 Users by role filed (fresh check fix, 16 applied, 2 held, 6 extra fixes); quality review of SCE13 (F150) run on the unit as corrected, fix, all 27 findings applied; 8 case facts, 16 flag rows (five corrections to filed units held for W-SCE-CORR); 0 edits outside the unit; no kit code changed.
@@ -191,6 +192,10 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 ## 
 
 
+
+## 13 Dec 2026 · Session W-EG1 · EG1 filed
+
+EG1 written, fresh-checked, corrected and filed by separate Opus 5.5 agents under a thin Sonnet 5.5 main chat. The filer wrote records.json and the bibliography rows for F2's closed books; nine flags raised. No kit change was made.
 
 ## 28 Nov 2026 · W-SCE14 · SCE14 Implementers and administrators
 

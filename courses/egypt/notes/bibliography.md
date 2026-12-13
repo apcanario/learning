@@ -124,3 +124,15 @@ Counts: **checked in full 30**; checked in part 40 (not counted as checked); not
 | S5 | Parkinson, R. *Cracking Codes: The Rosetta Stone and Decipherment*. British Museum Press, 1999. | Press | <https://glottolog.org/resource/reference/id/34472> | In part: listings only (a bibliography database, reviews, an Internet Archive copy); no publisher's page was returned | EG53 |
 | S6 | Cline, E. H. *1177 B.C.: The Year Civilization Collapsed*, revised and updated edition. Turning Points in Ancient History. Princeton University Press, 2021. ISBN 9780691208015. | Press | <https://press.princeton.edu/books/paperback/9780691208015/1177-bc> | In full: the publisher's page read (2 February 2021) | EG24 |
 | S7 | Dijkstra, J. H. F. *Philae and the End of Ancient Egyptian Religion: A Regional Study of Religious Transformation (298–642 CE)*. Orientalia Lovaniensia Analecta 173. Peeters, 2008 (ISBN 9789042920316 in a review's title). | Press | <https://www.cambridge.org/core/journals/journal-of-roman-archaeology/article/religious-change-on-the-southern-frontier-of-egypt-in-late-antiquity-dijkstra-jitse-h-f-philae-and-the-end-of-ancient-egyptian-religion-a-regional-study-of-religious-transformation-298642-ce-orientalia-lovaniensia-analecta-173-peeters-leuven2008-pp-xviii-466-figs-16-isbn-9789042920316-eur-85/B4348772F220496BBBA7C3829CF8199E> | In part: listings only (reviews in the Journal of Roman Archaeology and BMCR, library catalogues); no publisher's page was returned | EG35 |
+
+
+## Added by EG1 (13 Dec 2026, flag F2): references sought and not opened
+
+They carry no claim in EG1. (Stevenson 2015 is cited from the author's manuscript, and its Cambridge record was read by the applier.)
+
+- Moeller, N. 2016. *The Archaeology of Urbanism in Ancient Egypt*. Cambridge University Press. Status: not opened (chapter page showed contents only). Module: EG1.
+- Ryholt, K. 2004. "The Turin King-List." *Ägypten und Levante* 14: 135–155. Status: not opened (seen only in library listings and in the Museo Egizio's bibliography). Module: EG1.
+- Der Manuelian, P. 2022. *Walking Among Pharaohs*. Oxford University Press. Status: not opened (abstract only). Module: EG1.
+- Letters criticising Hawass et al. 2010 ("Ancestry and Pathology in King Tutankhamun's Family"), *JAMA*. Status: not opened (not found at the publisher). Module: EG1.
+- Wilkinson 2000, translation of the royal annals (title not read). Status: not opened (named only as Nuzzolo 2024 reports it). Module: EG1.
+- Redford, D. B. Work on the Egyptian king lists. Status: not opened (named only as Popko 2014 reports it; title and year not read). Module: EG1.
