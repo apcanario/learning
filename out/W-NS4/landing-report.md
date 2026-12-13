@@ -153,3 +153,31 @@
 
 
 - publish: artifact 1797204449-dbeb; apcanario/academy 344ad26
+## land W-NS4 · 2026-12-13T23:27:45+00:00
+
+- start: 8cf2a3f10 (.git/land/started/W-NS4.json)
+- upstream commits absorbed: 14
+  - 7f6faa5 land W-NS4: verify record
+  - 188b4c3 land W-NS4: baseline re-recorded for expected differences
+  - 23b5258 W-NS4: build records
+  - 502edf7 W-NS4: NS4 filed, NS1 Viksø correction, records
+  - 8846786 W-PE2: publish and deploy ids, landing report
+  - 2e2da22 W-EG3: publish record
+  - cb02473 land W-NS3: verify record
+  - cd246d8 land W-NS3: baseline re-recorded for expected differences
+  - a5170f0 W-NS3: NS3 filed, NS1 and NS2 convention corrections, records, build
+  - 2712c2a land W-EG3: verify record
+  - 25f31d8 land W-EG3: baseline re-recorded for expected differences
+  - f232fb4 W-EG3: EG3 written, checked, filed
+  - 64b9857 W-EG3: EG2 quality review applied
+  - f9b4456 W-EG3: EG1 quality review applied
+- lines preserved: 2425 upstream-added lines in 30 files, all present
+- saved row prompts: no merge, not checked
+- files auto-merged: none
+- baseline: not needed (no build-relevant change of ours)
+- index_check: ok
+- verify: not run (no build-relevant change of ours); rot_check.py and private_terms.py OK
+- lock: released
+- push attempts: 1
+- pushed: 7cff8f085c41e23c33e79d02edb98693d6327582
+
