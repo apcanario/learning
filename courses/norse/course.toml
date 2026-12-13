@@ -682,6 +682,10 @@ gives = "Self-test and Carry forward"
 
 # newest first
 [[pack.changelog]]
+date = '2026-12-13 22:50'
+text = "v5. NS4 written (row W-NS4): The Bronze and early Iron Age north, from the rock carvings and the bog finds to Tacitus's Germania, with a boat-length comparison and a timeline figure. Opus 5.5; the fresh check gave fix (1 error, 5 should-fix, 7 minor); 4 of 13 findings and 23 of 25 further fixes applied, the rest held with reasons. Twelve syllabus flags raised (F54 to F65), F55 resolved at filing; F2 and F3 carried; F23 stays open (the Viksø article reached at its abstract only). The same row corrected NS1's Viksø reference (audits/norse/corrections-2026-12-13-NS4-NS1.md): 1 change block passed and 1 applied. 4 of 67 written."
+
+[[pack.changelog]]
 date = '2026-12-13 20:07'
 text = "v4. NS3 written (row W-NS3): The timeline spine and how the dates are made, with the anchor-date table of 38 dates and a timeline figure, the king lists of Denmark, Norway and Sweden, and the course's date convention. Opus 5.5; the fresh check gave fix (3 errors, 11 should-fix, 11 minor); 35 of 39 fixes applied, 4 held with reasons. Eleven syllabus flags raised (F43 to F53), F43 and F44 resolved at filing; F15 and F29 resolved. The same row corrected NS1 and NS2 to NS3's convention (audits/norse/corrections-2026-12-13-NS3-NS1-NS2.md): 6 change blocks passed and all 6 applied (Sveinn Estridsson; Ari's 869/870 in four places; NS2's Lindisfarne row names the Anglo-Saxon Chronicle). 3 of 67 written."
 

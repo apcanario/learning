@@ -145,3 +145,5 @@
 - push attempts: 1
 - pushed: a680516171859b06ed38d86d46b55a5266b3a920
 
+
+- publish: artifact 1797197587-4744; apcanario/academy 200136e
