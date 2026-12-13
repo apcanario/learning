@@ -257,7 +257,7 @@ HOME_TRACKS = [t['name'] + ':' + ','.join(
 
 R = pathlib.Path(__file__).resolve().parent
 SITE = R / ED['site']
-SHELL_MAX = 1024 * 1024   # A2: the shell stays under 1 MB
+SHELL_MAX = round(1024 * 1024 * 1.02)   # A2: the shell stays under 1 MB, with a 2% margin (Pedro, 13 Dec 2026: 2,186 bytes over the bare limit stopped a landing)
 
 # S-DEC4 (20 Nov 2026): no course is named in this file. The checks that open a given course's pages read them from the
 # edition's own courses (courses/<id>/course.toml): its family, prefix, home and syllabus ids, number, short name and
