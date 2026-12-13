@@ -1,6 +1,20 @@
 import sys, importlib, pathlib, hashlib, textwrap
 OUT = pathlib.Path(sys.argv[1])
 TODAY = '13 Dec 2026'
+CELT_FRAME = ["- Third in the History track's planned order, after Persia and Norse.",
+  "- The open scholarly base is good for the texts (the CELT corpus, the dictionary of Irish, the corpus of Gaulish inscriptions) and for the recent genetic work (seen in searches, 13 Dec 2026); it is thinner for the archaeology, which is mostly in books.",
+  "- The size follows the subject: an Iron Age told by archaeology and by enemies, then two medieval literatures, with a unit of source criticism between them.", "",
+  "Override if: bundle 1's reply shows writers could not open enough sources to cover a brief; then the access rule is changed before bundle 2 is started (prompts §5).", "",
+  "**Where the evidence pushes back.**", "",
+  "- 'Celtic' means three things that do not coincide: a language family, an art style and an ancient ethnic name. No ancient writer called the peoples of Britain or Ireland Celts. The course says which sense it means every time (CE2).",
+  "- The three bodies of evidence do not overlap: Iron Age archaeology has no stories, the classical writers were outsiders and enemies, and the Irish and Welsh stories were written by Christians five to twelve centuries later. Joining them is the field's oldest habit and its oldest fault (CE1, CE27).",
+  "- Almost nothing is known of the druids. The second deep dive exists to show how little, and how the gap was filled (CE14, DD-CE7 to DD-CE12).",
+  "- More modern invention has gathered here than anywhere else in the series: druid orders, the eight-fold year, 'Celtic Christianity', forged Welsh triads, Ossian. Each is named as a claim or as a modern creation with its date, and living religions are described without judgement (CE34, CE47).",
+  "- Much of the archaeology is in books that do not open. A writer uses an opened reporter or leaves the name out (flag F2)."]
+CELT_OUT = ["| 1 | Place any find, people, writer or text within its region and century, and give a medieval text both its dates | LASTCORE's examination, sections 1 and 2; the anchor-date table of CE3 from memory | CE2 to CE26 |",
+  "| 2 | Give the main figures and stories of the Irish and Welsh traditions as the texts state them, naming the text, its date and any Iron Age evidence that stands beside it | LASTCORE, section 3; the field guide of CE31 and the table of CE43 | CE27 to CE45, DD-CE1 to DD-CE6 |",
+  "| 3 | Grade a claim about the Celts or the druids on the seven-grade key, say which of the three kinds of evidence it rests on, and name what would change the grade | LASTCORE, section 4; the dossier of DD-CE7 | CE1, CE10, CE14, CE34, CE47, DD-CE7 to DD-CE12 |", "",
+  "A fourth, smaller outcome: recognise La Tène ornament and name its style, and read an ogham name in transliteration (CE6, CE19, CE48)."]
 CLONE = 'Clone apcanario/learning (shallow, push access).'
 RULE = 'RULE: record everything (`docs/method.md` §9, the record rule): a `docs/CHANGELOG.md` entry in the same commit as every change, and every artifact the chat produces saved dated under `docs/archive/`.'
 GRADES = 'attested, later tradition, consensus, contested, scientific, announced, conjecture'
@@ -65,7 +79,9 @@ def build(modname):
          f"Designed {TODAY} in a design chat on Fable 5.2 in the Learning Project (row S-HIST0), from the repo at commit `373ecd7`. The chat filed the design under `inbox/{cid}/` and changed nothing else of the course: no course folder, no kit file, no build. Registration is row {C['setup']}.", "",
          "## 1 · Frame", "",
          f"**Pick: a Personal Mythology course of {ncore} core modules and {ndd} deep-dive modules, registered as a markdown course, written under the source-credibility floor, in {nb} chats of four modules after one setup chat.**", ""]
-    if cid == 'persia':
+    if cid == 'celts':
+        s += CELT_FRAME
+    elif cid == 'persia':
         s += ["- First in the History track's planned order, and the other side of Greek units 6 and 11 and of Rome's eastern wars, which are written.",
               "- The open scholarly base is strong: the Encyclopaedia Iranica, the Achaemenid Royal Inscriptions online and ISAC's Persepolis volumes are free to read (seen in searches, 13 Dec 2026).",
               "- The size follows the subject: twelve centuries of three empires, one religion and one epic; smaller than Egypt (78), larger than a public course.", "",
@@ -87,6 +103,7 @@ def build(modname):
               "- The sagas are thirteenth-century literature about the ninth to eleventh centuries. A saga statement stands only with support (NS34, deep dive II).",
               "- The subject carries more modern invention than any other in the series: horned helmets, rune 'meanings', Viking 'codes', and political misuse. Each is named as a claim under examination, graded, and not mocked (NS53).",
               "- New finds and scientific results change the picture every year. Nine modules owe a staleness check (section 5)."]
+    D1 = ("Third of the History track's planned order, designed after Persia and Norse on the owner's word (" + TODAY + ": \"also prep celtic history\") | the owner") if cid == 'celts' else ("Two history courses designed in one chat: Persia and Norse, the first two of the History track's planned order | design; the owner asked for two (" + TODAY + ") and vetoes")
     s += ["", "## 2 · Identity", "", "| | |", "|---|---|",
           f"| Name | {name} |", f"| Short name, label | {C['short']}, {C['label']} |", f"| Course id, folder | `{cid}`, `courses/{cid}/` |",
           "| Family | markdown (a pack: `course.toml` with `[pack]`, `briefs.md`, `pages/`, `notes/`), as `courses/egypt/` |",
@@ -99,7 +116,9 @@ def build(modname):
           "| Reading spine | as `catalog.toml` lists it, plus the seed bibliography |", "",
           "## 3 · Goal and outcomes", "", f"**Goal.** {C['goal']}", "",
           "| # | Outcome | Measured by | Modules |", "|---|---|---|---|"]
-    if cid == 'persia':
+    if cid == 'celts':
+        s += [x.replace('LASTCORE', lastcore) for x in CELT_OUT]
+    elif cid == 'persia':
         s += [f"| 1 | Place any king, monument or text within its dynasty and century, and say how firm the date is | {lastcore}'s examination, sections 1 and 2; the anchor-date table of PE3 from memory | PE2 to PE34 |",
               f"| 2 | Give the main beings, the creation, the afterlife and the end of the world of Zoroastrianism, and the main figures of the epic, naming the layer (Old Avesta, Young Avesta, Pahlavi books, Shahnameh) each element rests on | {lastcore}, section 3; the three-layer table of PE45 | PE35 to PE49, DD-PE7 to DD-PE12 |",
               f"| 3 | Grade a claim about ancient Persia on the seven-grade key, say whose side its source stood on, and name what would change the grade | {lastcore}, section 4; the evidence matrix of PE42 | PE1, PE8, PE18, PE42, PE52, DD-PE1 to DD-PE6 |", "",
@@ -129,7 +148,7 @@ def build(modname):
           "| This design chat | Fable 5.2 |", f"| {C['setup']}, registration: the chat | Sonnet 5.5, thin |", f"| {C['setup']}: the registrar and its checker | fresh Opus 5.5 agents |",
           f"| Bundles 1 to {nb}: the chat | Sonnet 5.5, thin |", "| Writer, fresh checker, applier, filer (one each per module), corrections checker | fresh Opus 5.5 agents |", "",
           "## 8 · Decisions taken in this chat", "", "| # | Decision | By |", "|---|---|---|",
-          f"| D1 | Two history courses designed in one chat: Persia and Norse, the first two of the History track's planned order | design; the owner asked for two ({TODAY}) and vetoes |",
+          "| D1 | " + D1 + " |",
           f"| D2 | Size from the subject: {ncore} core modules and two deep dives of 6 | design |",
           f"| D3 | Deep dives: {m.D[0][0].split(': ')[1]}; {m.D[1][0].split(': ')[1]} | design |",
           "| D4 | Sources reputable and verifiable: the floor of `method.md` §9 applies in full | the owner, standing |",
@@ -291,7 +310,7 @@ One reply. It says what was registered, the bibliography entries struck, the pro
 
 if __name__ == '__main__':
     import json
-    res = [build('persia'), build('norse')]
+    res = [build(x) for x in sys.argv[2:]]
     for r in res:
         print(r['cid'], r['total'], r['ncore'], r['ndd'], r['nb'], r['core_b'], r['on'], r['words'])
         pathlib.Path(f"/home/claude/gen/{r['cid']}-setup.txt").write_text(r['setup'] + '\n')

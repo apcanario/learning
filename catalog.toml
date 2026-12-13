@@ -43,7 +43,7 @@ edition_order = ["academy", "greece"]
 # the order of the per-area tables: [name, what it holds, the track whose tone it takes]. A new track or course in a
 # new area is a line here; the site's own area comes from the brand (`log_area`) and is always last.
 log_areas = [
-  ["Mythology", "Greece and Rome", "history"],
+  ["Mythology", "Greece, Rome, Egypt, Persia, Norse and Celts", "history"],
   ["Marketing", "Courses A and PB", "marketing"],
   ["AI", "Courses B and BW", "technology"],
   ["UX", "Course IA", "ux"],
