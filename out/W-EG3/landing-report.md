@@ -216,3 +216,41 @@
 - push attempts: 1
 - pushed: 2712c2aa7c398bf0ddb638237072000680242033
 
+## land W-EG3 · 2026-12-13T22:39:37+00:00
+
+- start: 0eabc886c (.git/land/started/W-EG3.json)
+- upstream commits absorbed: 22
+  - cb02473 land W-NS3: verify record
+  - cd246d8 land W-NS3: baseline re-recorded for expected differences
+  - a5170f0 W-NS3: NS3 filed, NS1 and NS2 convention corrections, records, build
+  - 2712c2a land W-EG3: verify record
+  - 25f31d8 land W-EG3: baseline re-recorded for expected differences
+  - f232fb4 W-EG3: EG3 written, checked, filed
+  - 64b9857 W-EG3: EG2 quality review applied
+  - f9b4456 W-EG3: EG1 quality review applied
+  - 302988c land W-PE2: verify record
+  - 13d653c land W-PE2: baseline re-recorded for expected differences
+  - d9d3fda W-PE2: unit PE2 filed, records, site-log, backlog
+  - e82b7f3 W-PE2: PE1 quality review, 14 corrections applied
+  - fa4e3aa W-PE1: landing report
+  - a680516 land W-NS2: verify record
+  - 0b06415 land W-NS2: baseline re-recorded for expected differences
+  - 7192005 W-NS2: NS2 filed, NS1 corrections, records, build
+  - 6dd166d W-NS2: NS1 quality review and corrections (checkpoint)
+  - 08e3150 W-PE1: record publish and deploy identifiers
+  - 3b83428 land W-PE1: verify record
+  - ef3fa96 land W-PE1: baseline re-recorded for expected differences
+  - 4845c33 W-PE1: PE1 filed (How we know anything), records, site log, P-VER1 proposed
+  - 900d21f W-PE1 checkpoint: fresh-check report saved
+- lines preserved: 3526 upstream-added lines in 39 files, all present
+- accepted drops (--expected): 1
+  - docs/CHANGELOG.md: | 13 Dec 2026 | W-EG3 | Opus 5.5 (claude-opus-5-5): writer, fresh checker, applier, quality reviewer and filer, each a fresh agent | EG3 written and filed: The 
+- saved row prompts: no merge, not checked
+- files auto-merged: none
+- baseline: not needed (no build-relevant change of ours)
+- index_check: ok
+- verify: not run (no build-relevant change of ours); rot_check.py and private_terms.py OK
+- lock: released
+- push attempts: 1
+- pushed: 2e2da22d7274b509f39d694bf036734c6b08b77c
+
