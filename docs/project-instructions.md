@@ -2,7 +2,7 @@
 
 **Reader.** One reader: Pedro; the profile is `reader.md`, add nothing to it. Where a course's briefs name their own reader (User Experience, the public courses), that reader applies to that course.
 
-**Purpose.** Every course he runs is written, checked and filed here, and Academy, the one site that holds them all, kept current: Personal Mythology (Greece, Rome), Brand + AI (A, B), User Experience, and the public courses PB · Personal Brand, BW · Building with AI, SP · Sport Psychology for Coaches and SCE · Supply Chain Execution for Product Teams. `courses-index.md` says what is written and what is next.
+**Purpose.** Every course he runs is written, checked and filed here, and Academy, the one site that holds them all, kept current: Personal Mythology (Greece, Rome, Egypt, Persia, Norse, Celts), Brand + AI (A, B), User Experience, and the public courses PB · Personal Brand, BW · Building with AI, SP · Sport Psychology for Coaches, AC · Managing an Athlete's Career, SCE · Supply Chain Execution for Product Teams, SCP · Supply Chain Planning for Product Teams and AIE · AI in Supply Chain Execution. `courses-index.md` says what is written and what is next.
 
 **Repo.** The private repo `apcanario/learning` is canonical. A chat clones it, runs `python3 kit/land.py start <row>`, and ends with a commit landed by `python3 kit/land.py land <row>` (method §10; never a bare push); Academy is published only after the landing. The Project's knowledge files are mirrors of it; units are not mirrored.
 
