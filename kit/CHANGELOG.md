@@ -4,6 +4,7 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 
 ## Where things stand
 
+- **W-NS2 (13 Dec 2026).** NS2 filed with the course's rule for name forms (titles keep þ and ð; elsewhere th and d); NS1 corrected by the row's quality review and corrections check (20 change blocks, New 1 applied by hand because `kit/thin.py correct` needs a non-empty replacement fence).
 - **W-NS1 (13 Dec 2026).** `kit/verify.py` `SHELL_MAX` now has a 2% margin on 1 MB (Pedro's instruction, 13 Dec 2026; P-SHELL1 stays proposed). Academy published: artifact version 1797186190-e449 (8 files patched, each read back by sha256; the shell reads 546 bytes larger live than built, the platform's wrapper), deploy.sh to https://apcanario.github.io/academy/ as apcanario/academy 7937fbe. Proposed kit row: the fresh checker's findings came in the form `[error | accuracy]`, but `kit/thin.py fixes` parses only `[error] [accuracy]`; make the parser take both forms, or fix the checker's template to one form.
 - **W-EG2 · EG2 filed (13 Dec 2026).** The land: river, flood, desert and neighbours: gazetteer, three figures, 53 sources; fresh check fix · 3 error, 23 should-fix, 25 minor (53 applied, 4 held); quality review under rule 13 fix · 1 error, 9 should-fix, 17 minor (38 applied, 12 held); flags F17 to F31; EG1's lost-towns passage to be corrected by the next row (F17). 2 of 78 written.
 - **W-EG1 (13 Dec 2026): EG1 filed.** The first Egypt module, filed through `kit/thin.py insert` from records.json; no file under `kit/` changed.
@@ -195,6 +196,10 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 ## 
 
 
+
+## 13 Dec 2026 · Session W-NS2 · NS2 filed; NS1 quality review and corrections
+
+Thin main chat on Sonnet 5.5; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent, isolated by packet folder (worktree not used). NS2's fresh check gave fix (2 errors, 11 should-fix, 13 minor; its verdict line says 12 minor, its findings list 13); 14 of 24 findings and 15 of 23 further fixes applied, the rest held with reasons. Flags F26 to F42 raised, F2 and F15 carried. The row also ran a quality review of NS1 (audits/norse/quality-review-NS1-2026-12-13.md) and a corrections check (audits/norse/corrections-2026-12-13-QR-NS1.md): 14 findings checked, 20 change blocks passed and applied (18 and New 2 by kit/thin.py correct, New 1 by hand), findings 9 and 11 held; NS1's note appended. Kit gap: thin.py correct cannot apply an empty replacement.
 
 ## 13 Dec 2026 · Session W-EG2 · EG2 filed (row W-EG2)
 

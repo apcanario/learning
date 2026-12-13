@@ -719,9 +719,9 @@ The fifth course of Personal Mythology, NS · Viking and Norse history and mytho
 
 | # | Spec | Model | Prompt to paste |
 |---|---|---|---|
-| W-NS2 | Write, fresh-check and file unit NS2, The lands, the sea, the peoples and the names, of Viking and Norse history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
 Viking and Norse history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course norse --bundle 4` and work what it prints in full, unattended. |
-| W-NS3 | Write, fresh-check and file unit NS3, The timeline spine and how the dates are made, of Viking and Norse history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-NS1 |
+| W-NS3 | Write, fresh-check and file unit NS3, The timeline spine and how the dates are made, of Viking and Norse history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
+Viking and Norse history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course norse --bundle 4` and work what it prints in full, unattended. |
 | W-NS4 | Write, fresh-check and file unit NS4, The Bronze and early Iron Age north, of Viking and Norse history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-NS1 |
 
 #### Bundle 2 · W-NS5, W-NS6, W-NS7, W-NS8

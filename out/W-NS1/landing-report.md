@@ -150,3 +150,31 @@
 - push attempts: 1
 - pushed: 2037cd2d0b40d815d5262acc54a47bd85729a4de
 
+## land W-NS1 · 2026-12-13T18:24:08+00:00
+
+- start: e46c1a33b (.git/land/started/W-NS1.json)
+- upstream commits absorbed: 14
+  - a4d6384 W-EG2: publish record
+  - 2037cd2 land W-NS1: verify record
+  - 0b52312 land W-NS1: baseline re-recorded for expected differences
+  - e712b51 norse NS1: SHELL_MAX gets a 2% margin (Pedro's instruction); P-SHELL1 noted
+  - 5e6fe95 norse NS1: written, fresh-checked, filed (squashed; kit/CHANGELOG.md entry follows after landing)
+  - cc73a02 land W-EG2: verify record
+  - 9b86643 land W-EG2: baseline re-recorded for expected differences
+  - b6af8ca W-EG2: range figure ticks widened for phone
+  - 86fcd38 W-EG2: EG2 The land filed (fresh check, quality review, applied, filed)
+  - ff4e66f egypt EG1: publish identifiers
+  - 7064080 land W-EG1: verify record
+  - 07a18f9 land W-EG1: baseline re-recorded for expected differences
+  - 9ee1ef4 verify: unit tiles of written units only (P-VER1)
+  - 348ce20 egypt EG1: filed
+- lines preserved: 1717 upstream-added lines in 21 files, all present
+- saved row prompts: no merge, not checked
+- files auto-merged: none
+- baseline: not needed (no build-relevant change of ours)
+- index_check: ok
+- verify: not run (no build-relevant change of ours); rot_check.py and private_terms.py OK
+- lock: released
+- push attempts: 1
+- pushed: 3da967b32b61a9480afbe939a94c080e894fa0e3
+

@@ -682,6 +682,10 @@ gives = "Self-test and Carry forward"
 
 # newest first
 [[pack.changelog]]
+date = '2026-12-13 19:07'
+text = "v3. NS2 written (row W-NS2): The lands, the sea, the peoples and the names, with a gazetteer of 28 places and the table of name forms, and the course's rule for name forms. Opus 5.5; the fresh check gave fix (2 errors, 11 should-fix, 13 minor); 14 of 24 findings and 15 of 23 further fixes applied, the rest held with reasons. Seventeen syllabus flags raised (F26 to F42); F2 and F15 carried. The same row ran a quality review of NS1 (audits/norse/quality-review-NS1-2026-12-13.md) and its corrections check (audits/norse/corrections-2026-12-13-QR-NS1.md): 14 findings checked, 20 change blocks passed and all 20 applied to NS1 (among them the medieval-source test of the grade key and the signum DR 42 from Runor), findings 9 and 11 held; NS1's note appended. 2 of 67 written."
+
+[[pack.changelog]]
 date = '2026-12-13 12:30'
 text = "v2. NS1 written (row W-NS1): How we know anything: the sources and the evidence key, with the seven-grade key as a one-page table and decision figure. Opus 5.5; the first draft got a rewrite verdict (4 errors), the second draft's fresh check gave fix (1 error, 9 should-fix, 14 minor), all applied but one coverage note carried to the syllabus flags. Eighteen syllabus flags raised (F8 to F25); F2 carried. 1 of 67 written."
 
