@@ -143,3 +143,37 @@
 - push attempts: 1
 - pushed: 302988c467999d8da887a126890e02cd589b8b0e
 
+## land W-PE2 · 2026-12-13T22:41:53+00:00
+
+- start: 7920bc3a6 (.git/land/started/W-PE2.json)
+- upstream commits absorbed: 18
+  - 2e2da22 W-EG3: publish record
+  - cb02473 land W-NS3: verify record
+  - cd246d8 land W-NS3: baseline re-recorded for expected differences
+  - a5170f0 W-NS3: NS3 filed, NS1 and NS2 convention corrections, records, build
+  - 2712c2a land W-EG3: verify record
+  - 25f31d8 land W-EG3: baseline re-recorded for expected differences
+  - f232fb4 W-EG3: EG3 written, checked, filed
+  - 64b9857 W-EG3: EG2 quality review applied
+  - f9b4456 W-EG3: EG1 quality review applied
+  - 302988c land W-PE2: verify record
+  - 13d653c land W-PE2: baseline re-recorded for expected differences
+  - d9d3fda W-PE2: unit PE2 filed, records, site-log, backlog
+  - e82b7f3 W-PE2: PE1 quality review, 14 corrections applied
+  - fa4e3aa W-PE1: landing report
+  - a680516 land W-NS2: verify record
+  - 0b06415 land W-NS2: baseline re-recorded for expected differences
+  - 7192005 W-NS2: NS2 filed, NS1 corrections, records, build
+  - 6dd166d W-NS2: NS1 quality review and corrections (checkpoint)
+- lines preserved: 3118 upstream-added lines in 39 files, all present
+- accepted drops (--expected): 1
+  - docs/CHANGELOG.md: | 13 Dec 2026 | W-PE2 · Persia PE2 written, checked and filed; quality review of PE1 worked | Opus 5.5 (writer, fresh checker, applier, corrections checker, fil
+- saved row prompts: no merge, not checked
+- files auto-merged: none
+- baseline: not needed (no build-relevant change of ours)
+- index_check: ok
+- verify: not run (no build-relevant change of ours); rot_check.py and private_terms.py OK
+- lock: released
+- push attempts: 1
+- pushed: 88467869904c53b7edcb4f939198a6848394a078
+
