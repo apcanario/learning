@@ -220,3 +220,38 @@
 - push attempts: 1
 - pushed: 3b8342822bfc9d339d719bee5667ea9a8f9abecb
 
+## land W-PE1 · 2026-12-13T19:52:14+00:00
+
+- start: e46c1a33b (.git/land/started/W-PE1.json)
+- upstream commits absorbed: 19
+  - 3b83428 land W-PE1: verify record
+  - ef3fa96 land W-PE1: baseline re-recorded for expected differences
+  - 4845c33 W-PE1: PE1 filed (How we know anything), records, site log, P-VER1 proposed
+  - 900d21f W-PE1 checkpoint: fresh-check report saved
+  - 3da967b W-NS1: close row (kit changelog, landing report, publish record)
+  - a4d6384 W-EG2: publish record
+  - 2037cd2 land W-NS1: verify record
+  - 0b52312 land W-NS1: baseline re-recorded for expected differences
+  - e712b51 norse NS1: SHELL_MAX gets a 2% margin (Pedro's instruction); P-SHELL1 noted
+  - 5e6fe95 norse NS1: written, fresh-checked, filed (squashed; kit/CHANGELOG.md entry follows after landing)
+  - cc73a02 land W-EG2: verify record
+  - 9b86643 land W-EG2: baseline re-recorded for expected differences
+  - b6af8ca W-EG2: range figure ticks widened for phone
+  - 86fcd38 W-EG2: EG2 The land filed (fresh check, quality review, applied, filed)
+  - ff4e66f egypt EG1: publish identifiers
+  - 7064080 land W-EG1: verify record
+  - 07a18f9 land W-EG1: baseline re-recorded for expected differences
+  - 9ee1ef4 verify: unit tiles of written units only (P-VER1)
+  - 348ce20 egypt EG1: filed
+- lines preserved: 2289 upstream-added lines in 27 files, all present
+- accepted drops (--expected): 1
+  - docs/CHANGELOG.md: | 13 Dec 2026 | this session | writer, fresh checker, applier and filer claude-opus-5-5 (Opus 5.5), each a fresh agent; main chat Sonnet 5.5 | W-PE1: PE1 writte
+- saved row prompts: no merge, not checked
+- files auto-merged: none
+- baseline: not needed (no build-relevant change of ours)
+- index_check: ok
+- verify: not run (no build-relevant change of ours); rot_check.py and private_terms.py OK
+- lock: released
+- push attempts: 1
+- pushed: 08e315071c1e5b54e8f82e889c0bda2857f8ac8e
+
