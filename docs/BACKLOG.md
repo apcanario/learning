@@ -349,8 +349,6 @@ The third course of Personal Mythology, EG · Egyptian history and mythology (78
 
 | # | Spec | Model | Prompt to paste |
 |---|---|---|---|
-| W-EG3 | Write, fresh-check and file unit EG3, The timeline spine and how the dates are made, of Egyptian history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
-Egyptian history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course egypt --bundle 4` and work what it prints in full, unattended. |
 | W-EG4 | Write, fresh-check and file unit EG4, Predynastic Egypt, of Egyptian history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-EG1 |
 
 #### Bundle 2 · W-EG5, W-EG6, W-EG7, W-EG8

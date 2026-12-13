@@ -257,3 +257,119 @@ The writer's log (`sources.md`) has no row for these; the filing records them (q
 | DAI Zenon record 000733905: Bard, K. A. and Fattovich, R. 2007. *Harbor of the Pharaohs to the Land of Punt: Archaeological Investigations at Mersa/Wadi Gawasis, Egypt, 2001–2005*. Naples: Università degli Studi di Napoli "L'Orientale". ISBN 978-88-95044-11-8, 285 pp. | https://zenon.dainst.org/Record/000733905/Description | fresh checker (f41) and quality reviewer (q23), 13 Dec 2026 | the Sources note on Bard and Fattovich 2026 (same ISBN as the 2007 book) |
 | Peer Review Process page of the *Journal of the Faculty of Tourism and Hotels, Alexandria University* | not in the filer's packet: the main chat adds it from the applier's record | applier or quality reviewer, 13 Dec 2026 (the Sources entry says "read 13 December 2026") | the Sources note on Osama et al. 2016: double-blind review by two reviewers, no start date |
 | Herodotus book 2 at LacusCurtius (log row 29) | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2A%2A.html | writer; confirmed by the quality review (2A, to about 2.98) | the row exists in the log; the filing adds it to the bibliography (Part 2), as F12 did for Strabo |
+# Bibliography additions from EG3 (row W-EG3, filed 13 Dec 2026)
+
+For `notes/bibliography.md` (vault/egypt). Part 1 follows flags F2, F9 and F20 (and F37): each closed or unreachable work as "not opened", with the module that needed it; it carries no claim. Part 2 follows flags F12, F27 and F38: each reference opened for EG3, with its open address, marked "opened in EG3". Part 3 lists the source-log rows that the applier added and the filing records. Part 4 follows flags F8 and F29 (and F34): date notes for two EG2 rows, set against EG3's convention. Source: the writer's source log (`sources.md`: 23 opened rows, 9 rows not opened or rejected), the applier's additions (`sources-additions.md`: 5 changed rows, 2 new opened rows, 1 not-opened row added, 1 deleted), the unit's Sources (21 entries), the fresh check and the quality review of 13 Dec 2026, and the applier's list of EG1 and EG2 dates.
+
+## 1. Not opened (F2, F9, F20)
+
+### Closed for EG3
+
+| Reference | Status | Module that needed it | Address tried, and why it failed |
+|---|---|---|---|
+| Hornung, E., Krauss, R. and Warburton, D. A. (eds) 2006. *Ancient Egyptian Chronology*. Handbook of Oriental Studies 1.83. Leiden: Brill | not opened (the text) | EG3; EG13, EG21 | https://www.degruyterbrill.com/document/isbn/9789047404002/html (the writer read the publisher's record and description only; the fresh check and the quality review could not open it again: the fetch was refused). Its dates are in EG3 only as Bussmann 2015 and Dee et al. 2013 report them; the record is in Part 2 |
+| Shaw, I. (ed.) 2000. *The Oxford History of Ancient Egypt*. Oxford: OUP | not opened | EG3 | not tried; seed bibliography H1 is a record. Cited only as Bussmann 2015 reports it |
+| Murnane, W. J. 1977. *Ancient Egyptian Coregencies*. Studies in Ancient Oriental Civilization 40. Chicago: The Oriental Institute | not opened (the text) | EG3; DD-EG8, DD-EG9 | https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/saoc40.pdf (the fetch returned the blurb and contents only). The ISAC record is in Part 2 |
+| Jansen-Winkeln, K. "Zu den Koregenzen der 12. Dynastie." Heidelberg, Propylaeum-DOK | not opened | EG3; EG13 | https://archiv.ub.uni-heidelberg.de/propylaeumdok/2295/1/Jansen_Winkeln_Zu_den_Koregenzen_der_12_Dynastie.pdf (bot-protection page; not retried) |
+| Edgerton, W. F. 1942. "Chronology of the Twelfth Dynasty." *Journal of Near Eastern Studies* 1 (3): 307–314 | not opened | EG3; EG13 | https://www.journals.uchicago.edu/doi/10.1086/370648 (paywall; record only, not cited) |
+| Thesaurus Linguae Aegyptiae, object record pBerlin 10012 | not opened | EG3; EG52 (F39) | https://thesaurus-linguae-aegyptiae.de/object/BEJMCUCSHVFBDE5HCAYMTGYTQQ (verification page; not retried) |
+| The 2014 radiocarbon study of the Ebers papyrus (author and title not found) | not opened | EG3 | not found. Leipzig University Library states the date (Part 2); a news report of 2015 names Bernd Kromer, Curt-Engelhorn-Zentrum Archäometrie, Mannheim, but gives no range (Part 3) |
+| Erdil et al. 2025 at PubMed Central | address not followed (the paper itself is opened: Part 2) | EG3 | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12119019/ (redirect; not followed, not retried; the fresh check did not follow it either) |
+
+The writer's row "Bronk Ramsey et al. 2010, full text: abstract only" is deleted: the fresh checker and the applier opened the full text (Part 2).
+
+### Named by F9 and F20, not opened for EG3 either
+
+F20 names EG3 only through Moeller 2016 (F9). EG3 neither opened nor needed any of these works; each keeps its EG1 or EG2 row as filed, and no module is added to it.
+
+| Reference | Status | Row it keeps |
+|---|---|---|
+| Moeller, N. 2016. *The Archaeology of Urbanism in Ancient Egypt*, ch. 3. Cambridge: CUP | not opened | F9 row (EG1, EG2) |
+| Butzer, K. W. 1976. *Early Hydraulic Civilization in Egypt* | not opened | EG2 row |
+| Dominy, N. J. et al. 2020. *eLife* | not opened | EG2 row (EG18 to open it) |
+| Näser, C. 2013. UCL Discovery | not opened | EG2 row |
+| Zaki et al. 2021. *Quaternary Science Reviews* 272 | not opened | EG2 row |
+| Schenkel, W. 2015. Heidelberg archive | not opened | EG2 row |
+| Thesaurus Linguae Aegyptiae, lemma 164430 (km.t) | not opened | EG2 row |
+| Heidelberg Propylaeum volume on Heliopolis | not opened | EG2 row |
+| Article on Wadi Gawasis, *Journal of Ancient Egyptian Interconnections* | not opened | EG2 row |
+| Strabo, *Geography* 17.1.11–24, LacusCurtius page 17A2 | not opened | EG2 row |
+
+Not opened by the checkers (their claims stay as the writer and the applier read them, not confirmed): the fresh check did not open the Brill record of Hornung et al. 2006 (fetch refused) or Erdil et al. 2025 at PMC (redirect), and opened 22 references; the quality review did not open the Brill record, the ISAC record of Murnane 1977, the Zenon record or the Aarhus University Press page.
+
+## 2. Opened in EG3 (F12, F27, F38)
+
+Every row: opened in EG3, 13 Dec 2026. "Summary only" or "record only" marks a reference whose claims in EG3 rest on that part alone. Where F12 (EG1) or F27 (EG2) already holds the reference, add EG3 to that row; do not add a new row.
+
+### Ancient author
+
+| Reference | Open address | Read |
+|---|---|---|
+| Censorinus, *De die natali* 18.10 and 21.6–11 (written AD 238). Latin text, Thayer's transcription at LacusCurtius (edition not named on the page) | https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Censorinus/text%2A.html | chapters 18 and 21, with the editor's note to 21.10 |
+
+### Museum, library, laboratory and publisher pages
+
+| Reference | Open address | Read |
+|---|---|---|
+| Leipzig University Library, "Ebers Papyrus" (permanent exhibition) | https://www.ub.uni-leipzig.de/en/about-us/exhibitions/permanent-exhibition/ebers-papyrus | holding library's page; its 2014 radiocarbon statement is cited as the library's |
+| Metropolitan Museum of Art, 08.200.10, "Relief block with the names and titles of Amenemhat I and Senwosret I" | https://www.metmuseum.org/art/collection/search/544138?pg=1 | object record |
+| Kamrin, J. 2017. "Telling Time in Ancient Egypt." Heilbrunn Timeline of Art History, Metropolitan Museum of Art | https://www.metmuseum.org/essays/telling-time-in-ancient-egypt | full essay. F27 has it (EG2): add EG3 |
+| Oxford Radiocarbon Accelerator Unit, "ORAU - Egyptian Chronology" | https://c14.arch.ox.ac.uk/egypt.html | project page |
+| ISAC, University of Chicago, record of Murnane, W. J. 1977, *Ancient Egyptian Coregencies*, SAOC 40 | https://isac.uchicago.edu/node/3086 | record only: carries the book's existence and scope, no argument |
+| Brill / De Gruyter Brill record of Hornung, Krauss and Warburton (eds) 2006 | https://www.degruyterbrill.com/document/isbn/9789047404002/html | record and description only: carries the handbook's existence and arrangement, no date |
+| DAI Zenon record 000870315 of Krauss and Warburton 2009 | https://zenon.dainst.org/Record/000870315/Details | catalogue record |
+| Aarhus University Press, page for Warburton, D. A. (ed.) 2009, *Time's Up! Dating the Minoan Eruption of Santorini* | https://en.unipress.dk/udgivelser/t/times-up-dating-the-minoan-eruption-of-santorini/ | publisher's record (applier): the host volume's editor and series |
+
+### UCLA Encyclopedia of Egyptology
+
+| Reference | Open address |
+|---|---|
+| Schneider, T. "Chronology." UEE chronology page (no date or version; read 13 Dec 2026). The course's date convention | https://www.uee.ucla.edu/chronology |
+| Bussmann, R. 2015. "Pyramid Age: Huni to Radjedef." F12 has it (EG1): add EG3 | https://escholarship.org/content/qt9wz0c837/qt9wz0c837.pdf |
+| Gautschy, R. 2024. "Lunar Calendar (Time Measurement)." doi 10.5070/G9.3898 | https://escholarship.org/content/qt4zq1z7q1/qt4zq1z7q1.pdf |
+| Grajetzki, W. 2013. "Late Middle Kingdom." | https://journalpub.escholarship.org/nelc_uee/article/4760/galley/2676/download |
+| Kockelmann, H. 2012. "Philae." F27 has it (EG2): add EG3 | https://escholarship.org/content/qt1456t8bn/qt1456t8bn.pdf |
+| Pope, J. 2019. "25th Dynasty." F27 has it (EG2): add EG3 | https://escholarship.org/content/qt69w5x557/qt69w5x557.pdf |
+
+### Other modern works
+
+| Reference | Open address | Read |
+|---|---|---|
+| Bronk Ramsey, C. et al. 2010. "Radiocarbon-Based Chronology for Dynastic Egypt." *Science* 328 (5985): 1554–1557. doi 10.1126/science.1189395 | https://ora.ox.ac.uk/objects/uuid:d976ae86-b002-4265-b775-790812f539db (record and abstract, writer); https://www.ltrr.arizona.edu/~tswetnam/CMATE/Ramsey%20et%20al%20Science%202010%20Egypt%20radiocarbon.pdf (full text, an open copy at the University of Arizona, Laboratory of Tree-Ring Research) | record and abstract (writer); full text opened by the fresh checker and the applier (two reads), used for table 1 |
+| Dee, M. et al. 2013. *Proceedings of the Royal Society A* 469 (2159): 20130395. doi 10.1098/rspa.2013.0395. F12 has it (EG1): add EG3 | https://pmc.ncbi.nlm.nih.gov/articles/PMC3780825/ | full text |
+| Devecchi, E. and Miller, J. L. 2011. "Hittite-Egyptian Synchronisms and their Consequences for Ancient Near Eastern Chronology." In J. Mynářová (ed.), *Egypt and the Near East – the Crossroads*, 139–176. Prague | https://www.assyriologie.uni-muenchen.de/personen/professoren/miller/publ_miller/synchronisms_2010.pdf | full text (article to p. 168, bibliography to p. 176) |
+| Dorman, P. F. "The Long Coregency Revisited: Architectural and Iconographic Conundra in the Tomb of Kheruef." Undated; posted by the Oriental Institute (ISAC) for the Murnane memorial volume, eds P. Brand and J. van Dijk; the published version was not found | https://isac.uchicago.edu/sites/oi.uchicago.edu/files/uploads/shared/docs/LongCoregency.pdf | full text |
+| El-Shaieb, M. Z., Abdel-Maksoud, G., Lightfoot, D. A. and El-Shemy, H. A. 2015. Letter. *Journal of Advanced Research* 6 (3): 535–537. doi 10.1016/j.jare.2015.01.009 | https://pmc.ncbi.nlm.nih.gov/articles/PMC4522578/ | full text |
+| Erdil, P. et al. 2025. "Resolution of the High versus Low debate for Old and Middle Kingdom Egypt." *PLOS ONE* 20 (5): e0314612. doi 10.1371/journal.pone.0314612 | https://www.africamuseum.be/publication_docs/Pinar Erdil et al 2025 - C14 dating resolution Old and Middle Kingdom Egypt - Plos One.pdf | full text (copy at the Royal Museum for Central Africa) |
+| Kennedy, H. 1998. "Egypt as a province in the Islamic caliphate, 641–868." In C. F. Petry (ed.), *The Cambridge History of Egypt*, 62–85. CUP. doi 10.1017/CHOL9780521471374.004 | https://www.cambridge.org/core/books/abs/cambridge-history-of-egypt/egypt-as-a-province-in-the-islamic-caliphate-641868/FF5C416D97BB2C72F30F2E435B6AD7F4 | summary only (the publisher's chapter summary) |
+| Krauss, R. and Warburton, D. A. 2009. "The Basis for the Egyptian Dates." In D. A. Warburton (ed.), *Time's Up! Dating the Minoan Eruption of Santorini*, 125–144. Monographs of the Danish Institute at Athens 10. Aarhus University Press | https://core.ac.uk/download/429562051.pdf | full text (CORE) |
+
+### Opened in EG3 but carrying nothing in it
+
+| Reference | Open address | Why it carries nothing |
+|---|---|---|
+| ORAEC corpus record oraec2349, "Brief des Nebkaure (2) / pBerlin 10012" | https://oraec.github.io/corpus/oraec2349.html | metadata record: it shows that pBerlin 10012 is a group of Illahun letters of Senusret III, not which holds the Sothis date (F39) |
+| L-IZ (Leipziger Internet Zeitung), February 2015, on the age of the Ebers papyrus | https://www.l-iz.de/tipp-bildung/2015/02/bibliotheca-albertina-der-papyrus-ebers-gibt-sein-alter-preis-76188 | news article: names the dating by Bernd Kromer but gives no range or probability |
+| Lappin, D. F. 2020. *Damqatum* 16 | https://repositorio.uca.edu.ar/bitstream/123456789/11438/1/observations-moon-sirius-eclipses.pdf | a newsletter article proposing a radically lowered chronology; not an acceptable source, not cited |
+| Troy, L. 2012. "Dating Ancient Egypt." *AnthroNotes* 33 (1): 23–25. Smithsonian | https://repository.si.edu/server/api/core/bitstreams/87a1cebb-b600-4579-ad65-2f0e58cef44a/content | a museum newsletter, not peer-reviewed; not cited |
+
+## 3. Source-log rows added at filing
+
+The writer's log (`sources.md`) has no row for these; the applier's additions (`sources-additions.md`) hold them, and the filing records them.
+
+| Reference | Address | Opened by | Carries |
+|---|---|---|---|
+| Bronk Ramsey et al. 2010, full text (log row 8, changed) | https://www.ltrr.arizona.edu/~tswetnam/CMATE/Ramsey%20et%20al%20Science%202010%20Egypt%20radiocarbon.pdf | fresh checker and applier, 13 Dec 2026 | table 1: New Kingdom start 1570–1544 and Djoser 2691–2625 BC at 95 per cent (68 per cent: 1566–1552 and 2676–2643) |
+| Aarhus University Press page for *Time's Up!* (log row 24, new) | https://en.unipress.dk/udgivelser/t/times-up-dating-the-minoan-eruption-of-santorini/ | applier, 13 Dec 2026 | the editor and series of Krauss and Warburton 2009's host volume |
+| L-IZ, February 2015 (log row 25, new) | https://www.l-iz.de/tipp-bildung/2015/02/bibliotheca-albertina-der-papyrus-ebers-gibt-sein-alter-preis-76188 | applier, 13 Dec 2026 | nothing in the unit |
+| Erdil et al. 2025 at PubMed Central (not-opened row, new) | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12119019/ | not opened (redirect) | nothing |
+
+## 4. Dates against EG3's convention (F8, F29, F34)
+
+Notes for two EG2 rows (EG2 filing, Part 2), from the applier's list of EG1 and EG2 dates. Add each note to the reference's existing row; do not add a new row.
+
+| Reference (EG2 row) | Date as EG2 gives it | EG3 / UEE | Verdict |
+|---|---|---|---|
+| Sowada, K. 2024. "Byblos and the Early Egyptian State." In *Byblos: A Legacy Unearthed*, 89–96. Sidestone | First Dynasty c. 3100–2870 BC | UEE Dynasty 1 c. 2950–2800 | differs by source: 150 years at the start, 70 at the end |
+| Sowada 2024 (same row) | end of Old Kingdom expeditions c. 2200 BC; "First Dynasty to c. 2200 BC" | UEE Dynasty 6 ends c. 2200; Old Kingdom ends c. 2168 | differs by source: equal to the end of Dynasty 6, 32 years before the end of the Old Kingdom (not "agrees", as the fresh check had it) |
+| Austrian Archaeological Institute, Cairo branch, "Tell el-Dabʿa" | Hyksos capital c. 1640–1530 BC | UEE Dynasty 15 c. 1640–1532 | agrees within two years (strictly, differs by source at the end) |

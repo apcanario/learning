@@ -64,271 +64,270 @@ Rules for an entry (`docs/method.md` §8):
 | 48 | DD-AC2 | Sports | Write DD-AC2, Deep dive: hard numbers, what the money is, for Managing an Athlete's Career. |
 | 49 | DD-AC1 | Sports | Write DD-AC1, Deep dive: comparables, documented careers below the agency level, for Managing an Athlete's Career. |
 | 50 | DD-AC3 | Sports | Write DD-AC3, Deep dive: Portugal, end to end, for Managing an Athlete's Career. |
-| 51 | EG3 | Mythology | Write EG3, The timeline spine and how the dates are made, for Egyptian history and mythology. |
-| 52 | EG4 | Mythology | Write EG4, Predynastic Egypt, for Egyptian history and mythology. |
-| 53 | EG5 | Mythology | Write EG5, Unification and Narmer, for Egyptian history and mythology. |
-| 54 | EG6 | Mythology | Write EG6, The first two dynasties, for Egyptian history and mythology. |
-| 55 | EG7 | Mythology | Write EG7, Kingship: the idea that held three thousand years, for Egyptian history and mythology. |
-| 56 | EG8 | Mythology | Write EG8, Djoser and the Third Dynasty, for Egyptian history and mythology. |
-| 57 | EG9 | Mythology | Write EG9, The Fourth Dynasty: Sneferu to Menkaure, for Egyptian history and mythology. |
-| 58 | EG10 | Mythology | Write EG10, The Fifth and Sixth Dynasties, for Egyptian history and mythology. |
-| 59 | EG11 | Mythology | Write EG11, How the Old Kingdom worked, for Egyptian history and mythology. |
-| 60 | EG12 | Mythology | Write EG12, The end of the Old Kingdom and the First Intermediate Period, for Egyptian history and mythology. |
-| 61 | EG13 | Mythology | Write EG13, Reunification and the Twelfth Dynasty, for Egyptian history and mythology. |
-| 62 | EG14 | Mythology | Write EG14, The Middle Kingdom state: forts, towns and foreigners, for Egyptian history and mythology. |
-| 63 | EG15 | Mythology | Write EG15, The classical literature, for Egyptian history and mythology. |
-| 64 | EG16 | Mythology | Write EG16, The Second Intermediate Period, for Egyptian history and mythology. |
-| 65 | EG17 | Mythology | Write EG17, Ahmose and the making of the New Kingdom, for Egyptian history and mythology. |
-| 66 | EG18 | Mythology | Write EG18, Hatshepsut, for Egyptian history and mythology. |
-| 67 | EG19 | Mythology | Write EG19, Thutmose III and the empire, for Egyptian history and mythology. |
-| 68 | EG20 | Mythology | Write EG20, Amenhotep III: Egypt at its height, for Egyptian history and mythology. |
-| 69 | EG21 | Mythology | Write EG21, Akhenaten to Horemheb: the core account, for Egyptian history and mythology. |
-| 70 | EG22 | Mythology | Write EG22, Seti I and Ramesses II, for Egyptian history and mythology. |
-| 71 | EG23 | Mythology | Write EG23, Merneptah, the Libyans and the Exodus question, for Egyptian history and mythology. |
-| 72 | EG24 | Mythology | Write EG24, Ramesses III and the Sea Peoples, for Egyptian history and mythology. |
-| 73 | EG25 | Mythology | Write EG25, Deir el-Medina, for Egyptian history and mythology. |
-| 74 | EG26 | Mythology | Write EG26, The end of the New Kingdom, for Egyptian history and mythology. |
-| 75 | EG27 | Mythology | Write EG27, The Third Intermediate Period, for Egyptian history and mythology. |
-| 76 | EG28 | Mythology | Write EG28, Kush and the Twenty-fifth Dynasty, for Egyptian history and mythology. |
-| 77 | EG29 | Mythology | Write EG29, The Saite renaissance, for Egyptian history and mythology. |
-| 78 | EG30 | Mythology | Write EG30, Persian Egypt and the last native kings, for Egyptian history and mythology. |
-| 79 | EG31 | Mythology | Write EG31, Herodotus in Egypt: Book 2 as a source, for Egyptian history and mythology. |
-| 80 | EG32 | Mythology | Write EG32, The Ptolemies from the Egyptian side, for Egyptian history and mythology. |
-| 81 | EG33 | Mythology | Write EG33, Two cultures in one country, for Egyptian history and mythology. |
-| 82 | EG34 | Mythology | Write EG34, Cleopatra VII and the Roman conquest, for Egyptian history and mythology. |
-| 83 | EG35 | Mythology | Write EG35, Roman Egypt and the end of the old religion, for Egyptian history and mythology. |
-| 84 | EG36 | Mythology | Write EG36, What Egyptian religion was, for Egyptian history and mythology. |
-| 85 | EG37 | Mythology | Write EG37, The cosmogonies, for Egyptian history and mythology. |
-| 86 | EG38 | Mythology | Write EG38, The gods: a field guide, for Egyptian history and mythology. |
-| 87 | EG39 | Mythology | Write EG39, Osiris, Isis, Seth and Horus, for Egyptian history and mythology. |
-| 88 | EG40 | Mythology | Write EG40, The sun's journey and the myths of Re, for Egyptian history and mythology. |
-| 89 | EG41 | Mythology | Write EG41, Ma'at, for Egyptian history and mythology. |
-| 90 | EG42 | Mythology | Write EG42, The person and the dead, for Egyptian history and mythology. |
-| 91 | EG43 | Mythology | Write EG43, Mummification, for Egyptian history and mythology. |
-| 92 | EG44 | Mythology | Write EG44, The afterlife: judgement and the Field of Reeds, for Egyptian history and mythology. |
-| 93 | EG45 | Mythology | Write EG45, Tombs, for Egyptian history and mythology. |
-| 94 | EG46 | Mythology | Write EG46, Tutankhamun's tomb, for Egyptian history and mythology. |
-| 95 | EG47 | Mythology | Write EG47, The temple: the house of the god, for Egyptian history and mythology. |
-| 96 | EG48 | Mythology | Write EG48, Priests and the god's estate, for Egyptian history and mythology. |
-| 97 | EG49 | Mythology | Write EG49, Personal religion and magic, for Egyptian history and mythology. |
-| 98 | EG50 | Mythology | Write EG50, Family, women, law and work, for Egyptian history and mythology. |
-| 99 | EG51 | Mythology | Write EG51, Grain, beer and the economy, for Egyptian history and mythology. |
-| 100 | EG52 | Mythology | Write EG52, Number, sky and body: Egyptian knowledge, for Egyptian history and mythology. |
-| 101 | EG53 | Mythology | Write EG53, The scripts and the decipherment, for Egyptian history and mythology. |
-| 102 | EG54 | Mythology | Write EG54, Reading a cartouche, for Egyptian history and mythology. |
-| 103 | EG55 | Mythology | Write EG55, Reading Egyptian art, a site and a museum, for Egyptian history and mythology. |
-| 104 | EG56 | Mythology | Write EG56, Reception: how Egypt reached you, for Egyptian history and mythology. |
-| 105 | EG57 | Mythology | Write EG57, Capstone: the whole thing in one sitting, for Egyptian history and mythology. |
-| 106 | DD-EG1 | Mythology | Write DD-EG1, From mastaba to true pyramid, for Egyptian history and mythology. |
-| 107 | DD-EG2 | Mythology | Write DD-EG2, Quarry, river and harbour, for Egyptian history and mythology. |
-| 108 | DD-EG3 | Mythology | Write DD-EG3, Raising the stone: ramps and their rivals, for Egyptian history and mythology. |
-| 109 | DD-EG4 | Mythology | Write DD-EG4, Who built them: the workers' town, for Egyptian history and mythology. |
-| 110 | DD-EG5 | Mythology | Write DD-EG5, Inside the Great Pyramid, for Egyptian history and mythology. |
-| 111 | DD-EG6 | Mythology | Write DD-EG6, The complex and its meaning, for Egyptian history and mythology. |
-| 112 | DD-EG7 | Mythology | Write DD-EG7, After Giza, and what is still unknown, for Egyptian history and mythology. |
-| 113 | DD-EG8 | Mythology | Write DD-EG8, Before the break: Amenhotep III and the sun, for Egyptian history and mythology. |
-| 114 | DD-EG9 | Mythology | Write DD-EG9, The revolution year by year, for Egyptian history and mythology. |
-| 115 | DD-EG10 | Mythology | Write DD-EG10, The theology of the Aten, for Egyptian history and mythology. |
-| 116 | DD-EG11 | Mythology | Write DD-EG11, Akhetaten: the city, for Egyptian history and mythology. |
-| 117 | DD-EG12 | Mythology | Write DD-EG12, The Amarna letters, for Egyptian history and mythology. |
-| 118 | DD-EG13 | Mythology | Write DD-EG13, Art, Nefertiti and the succession puzzle, for Egyptian history and mythology. |
-| 119 | DD-EG14 | Mythology | Write DD-EG14, Aftermath and afterlives, for Egyptian history and mythology. |
-| 120 | DD-EG15 | Mythology | Write DD-EG15, The Pyramid Texts, for Egyptian history and mythology. |
-| 121 | DD-EG16 | Mythology | Write DD-EG16, The Coffin Texts, for Egyptian history and mythology. |
-| 122 | DD-EG17 | Mythology | Write DD-EG17, The Book of the Dead: how it was made, for Egyptian history and mythology. |
-| 123 | DD-EG18 | Mythology | Write DD-EG18, The Book of the Dead: reading it, for Egyptian history and mythology. |
-| 124 | DD-EG19 | Mythology | Write DD-EG19, The books of the netherworld, for Egyptian history and mythology. |
-| 125 | DD-EG20 | Mythology | Write DD-EG20, The last afterlife texts, for Egyptian history and mythology. |
-| 126 | DD-EG21 | Mythology | Write DD-EG21, What the Egyptians expected of death: the synthesis, for Egyptian history and mythology. |
-| 127 | PE3 | Mythology | Write PE3, The timeline spine and how the dates are made, for Persian history and mythology. |
-| 128 | PE4 | Mythology | Write PE4, Elam, for Persian history and mythology. |
-| 129 | PE5 | Mythology | Write PE5, The Iranians arrive: Indo-Iranians and the Medes, for Persian history and mythology. |
-| 130 | PE6 | Mythology | Write PE6, Anshan, the Teispids and the young Cyrus, for Persian history and mythology. |
-| 131 | PE7 | Mythology | Write PE7, Cyrus: Media, Lydia and Babylon, for Persian history and mythology. |
-| 132 | PE8 | Mythology | Write PE8, The Cyrus Cylinder and the Cyrus of tradition, for Persian history and mythology. |
-| 133 | PE9 | Mythology | Write PE9, Cambyses and Egypt, for Persian history and mythology. |
-| 134 | PE10 | Mythology | Write PE10, Darius and Bisotun, for Persian history and mythology. |
-| 135 | PE11 | Mythology | Write PE11, Darius's empire in action, for Persian history and mythology. |
-| 136 | PE12 | Mythology | Write PE12, Kingship and royal ideology, for Persian history and mythology. |
-| 137 | PE13 | Mythology | Write PE13, The royal cities: Pasargadae, Susa, Persepolis, Ecbatana, Babylon, for Persian history and mythology. |
-| 138 | PE14 | Mythology | Write PE14, The Persepolis archives: an empire in rations, for Persian history and mythology. |
-| 139 | PE15 | Mythology | Write PE15, Satraps, roads, tribute and the army, for Persian history and mythology. |
-| 140 | PE16 | Mythology | Write PE16, The peoples of the empire, for Persian history and mythology. |
-| 141 | PE17 | Mythology | Write PE17, Court, women and household, for Persian history and mythology. |
-| 142 | PE18 | Mythology | Write PE18, The Greek writers on Persia, for Persian history and mythology. |
-| 143 | PE19 | Mythology | Write PE19, The Greek wars from the Persian side, for Persian history and mythology. |
-| 144 | PE20 | Mythology | Write PE20, Xerxes, for Persian history and mythology. |
-| 145 | PE21 | Mythology | Write PE21, Artaxerxes I to Artaxerxes II, for Persian history and mythology. |
-| 146 | PE22 | Mythology | Write PE22, The last Achaemenids and Alexander, for Persian history and mythology. |
-| 147 | PE23 | Mythology | Write PE23, Seleucid Iran and the kings of Persis, for Persian history and mythology. |
-| 148 | PE24 | Mythology | Write PE24, The rise of the Arsacids, for Persian history and mythology. |
-| 149 | PE25 | Mythology | Write PE25, Parthia and Rome, for Persian history and mythology. |
-| 150 | PE26 | Mythology | Write PE26, The Parthian state and its culture, for Persian history and mythology. |
-| 151 | PE27 | Mythology | Write PE27, Ardashir and the making of the Sasanian state, for Persian history and mythology. |
-| 152 | PE28 | Mythology | Write PE28, Shapur I: Rome, the captives and the great inscription, for Persian history and mythology. |
-| 153 | PE29 | Mythology | Write PE29, Kerdir, Mani and the religion of the state, for Persian history and mythology. |
-| 154 | PE30 | Mythology | Write PE30, The fourth and fifth centuries: Shapur II to Peroz, for Persian history and mythology. |
-| 155 | PE31 | Mythology | Write PE31, Kavad, Mazdak and Khosrow I, for Persian history and mythology. |
-| 156 | PE32 | Mythology | Write PE32, Khosrow II and the last great war, for Persian history and mythology. |
-| 157 | PE33 | Mythology | Write PE33, The Arab conquest and the end of the empire, for Persian history and mythology. |
-| 158 | PE34 | Mythology | Write PE34, Sasanian society and court culture, for Persian history and mythology. |
-| 159 | PE35 | Mythology | Write PE35, Zarathustra: the man and the problem of his date, for Persian history and mythology. |
-| 160 | PE36 | Mythology | Write PE36, The Avesta: what it is and how it reached us, for Persian history and mythology. |
-| 161 | PE37 | Mythology | Write PE37, The Gathas, for Persian history and mythology. |
-| 162 | PE38 | Mythology | Write PE38, The divine beings: Ahura Mazda, the Amesha Spentas and the yazatas, for Persian history and mythology. |
-| 163 | PE39 | Mythology | Write PE39, Cosmos: creation, the two spirits and the world-year, for Persian history and mythology. |
-| 164 | PE40 | Mythology | Write PE40, Death, judgement and the end of the world, for Persian history and mythology. |
-| 165 | PE41 | Mythology | Write PE41, Practice: fire, purity, priests and the dead, for Persian history and mythology. |
-| 166 | PE42 | Mythology | Write PE42, Were the Achaemenids Zoroastrians?, for Persian history and mythology. |
-| 167 | PE43 | Mythology | Write PE43, The rivals: Zurvan, Mani and Mazdak, for Persian history and mythology. |
-| 168 | PE44 | Mythology | Write PE44, The Pahlavi books and the survival of the religion, for Persian history and mythology. |
-| 169 | PE45 | Mythology | Write PE45, The first kings: Gayomart to Jamshid, Zahhak and Feridun, for Persian history and mythology. |
-| 170 | PE46 | Mythology | Write PE46, The Kayanians and the wars with Turan, for Persian history and mythology. |
-| 171 | PE47 | Mythology | Write PE47, Rostam and the Sistan cycle, for Persian history and mythology. |
-| 172 | PE48 | Mythology | Write PE48, From the Book of Lords to Ferdowsi, for Persian history and mythology. |
-| 173 | PE49 | Mythology | Write PE49, The Shahnameh as history, for Persian history and mythology. |
-| 174 | PE50 | Mythology | Write PE50, The scripts and the decipherment, for Persian history and mythology. |
-| 175 | PE51 | Mythology | Write PE51, Reading Persian art, a site and a museum, for Persian history and mythology. |
-| 176 | PE52 | Mythology | Write PE52, Reception: how Persia reached you, for Persian history and mythology. |
-| 177 | PE53 | Mythology | Write PE53, Capstone: the whole thing in one sitting, for Persian history and mythology. |
-| 178 | DD-PE1 | Mythology | Write DD-PE1, The terrace and how it was built, for Persian history and mythology. |
-| 179 | DD-PE2 | Mythology | Write DD-PE2, The Apadana and its reliefs, for Persian history and mythology. |
-| 180 | DD-PE3 | Mythology | Write DD-PE3, The palaces, the Treasury and the tombs, for Persian history and mythology. |
-| 181 | DD-PE4 | Mythology | Write DD-PE4, The archives in depth, for Persian history and mythology. |
-| 182 | DD-PE5 | Mythology | Write DD-PE5, The burning, for Persian history and mythology. |
-| 183 | DD-PE6 | Mythology | Write DD-PE6, Rediscovery, excavation and what is still unknown: the synthesis, for Persian history and mythology. |
-| 184 | DD-PE7 | Mythology | Write DD-PE7, The poem as a made thing, for Persian history and mythology. |
-| 185 | DD-PE8 | Mythology | Write DD-PE8, Zahhak, Kaveh and Feridun, read closely, for Persian history and mythology. |
-| 186 | DD-PE9 | Mythology | Write DD-PE9, Rostam and Sohrab, read closely, for Persian history and mythology. |
-| 187 | DD-PE10 | Mythology | Write DD-PE10, Siyavash, read closely, for Persian history and mythology. |
-| 188 | DD-PE11 | Mythology | Write DD-PE11, Rostam and Esfandiyar, read closely, for Persian history and mythology. |
-| 189 | DD-PE12 | Mythology | Write DD-PE12, The Shahnameh after Ferdowsi: the synthesis, for Persian history and mythology. |
-| 190 | NS3 | Mythology | Write NS3, The timeline spine and how the dates are made, for Viking and Norse history and mythology. |
-| 191 | NS4 | Mythology | Write NS4, The Bronze and early Iron Age north, for Viking and Norse history and mythology. |
-| 192 | NS5 | Mythology | Write NS5, The Migration and Vendel periods, for Viking and Norse history and mythology. |
-| 193 | NS6 | Mythology | Write NS6, Runes, for Viking and Norse history and mythology. |
-| 194 | NS7 | Mythology | Write NS7, Why the Viking Age happened, for Viking and Norse history and mythology. |
-| 195 | NS8 | Mythology | Write NS8, Ships and seafaring, for Viking and Norse history and mythology. |
-| 196 | NS9 | Mythology | Write NS9, The first raids: Britain and Ireland to 850, for Viking and Norse history and mythology. |
-| 197 | NS10 | Mythology | Write NS10, Francia and the Continent, for Viking and Norse history and mythology. |
-| 198 | NS11 | Mythology | Write NS11, The Great Army and the Danelaw, for Viking and Norse history and mythology. |
-| 199 | NS12 | Mythology | Write NS12, Ireland, Scotland and the Isles, for Viking and Norse history and mythology. |
-| 200 | NS13 | Mythology | Write NS13, The Rus and the eastern roads, for Viking and Norse history and mythology. |
-| 201 | NS14 | Mythology | Write NS14, Byzantium, the Caliphate and the silver, for Viking and Norse history and mythology. |
-| 202 | NS15 | Mythology | Write NS15, The North Atlantic: Faroe and Iceland, for Viking and Norse history and mythology. |
-| 203 | NS16 | Mythology | Write NS16, Greenland and Vinland, for Viking and Norse history and mythology. |
-| 204 | NS17 | Mythology | Write NS17, Kings, chieftains and the thing, for Viking and Norse history and mythology. |
-| 205 | NS18 | Mythology | Write NS18, Farm, household and slavery, for Viking and Norse history and mythology. |
-| 206 | NS19 | Mythology | Write NS19, Women and gender, for Viking and Norse history and mythology. |
-| 207 | NS20 | Mythology | Write NS20, Towns and trade, for Viking and Norse history and mythology. |
-| 208 | NS21 | Mythology | Write NS21, War: weapons, warriors and fortresses, for Viking and Norse history and mythology. |
-| 209 | NS22 | Mythology | Write NS22, Art and craft, for Viking and Norse history and mythology. |
-| 210 | NS23 | Mythology | Write NS23, Death and burial, for Viking and Norse history and mythology. |
-| 211 | NS24 | Mythology | Write NS24, Denmark: Jelling and Harald Bluetooth, for Viking and Norse history and mythology. |
-| 212 | NS25 | Mythology | Write NS25, Norway: from Harald Fairhair to Saint Olaf, for Viking and Norse history and mythology. |
-| 213 | NS26 | Mythology | Write NS26, Sweden: Svear, Götar and the rune stones, for Viking and Norse history and mythology. |
-| 214 | NS27 | Mythology | Write NS27, The conversion, for Viking and Norse history and mythology. |
-| 215 | NS28 | Mythology | Write NS28, Cnut and the North Sea empire, for Viking and Norse history and mythology. |
-| 216 | NS29 | Mythology | Write NS29, 1066 and the ends of the Viking Age, for Viking and Norse history and mythology. |
-| 217 | NS30 | Mythology | Write NS30, Iceland: the commonwealth that wrote it down, for Viking and Norse history and mythology. |
-| 218 | NS31 | Mythology | Write NS31, The Poetic Edda, for Viking and Norse history and mythology. |
-| 219 | NS32 | Mythology | Write NS32, Skaldic poetry and the kenning, for Viking and Norse history and mythology. |
-| 220 | NS33 | Mythology | Write NS33, Snorri Sturluson and the Prose Edda, for Viking and Norse history and mythology. |
-| 221 | NS34 | Mythology | Write NS34, The sagas as sources, for Viking and Norse history and mythology. |
-| 222 | NS35 | Mythology | Write NS35, The outside witnesses, for Viking and Norse history and mythology. |
-| 223 | NS36 | Mythology | Write NS36, What Norse religion was, for Viking and Norse history and mythology. |
-| 224 | NS37 | Mythology | Write NS37, Creation: Ginnungagap, Ymir and the first people, for Viking and Norse history and mythology. |
-| 225 | NS38 | Mythology | Write NS38, Yggdrasil and the shape of the world, for Viking and Norse history and mythology. |
-| 226 | NS39 | Mythology | Write NS39, Odin, for Viking and Norse history and mythology. |
-| 227 | NS40 | Mythology | Write NS40, Thor, for Viking and Norse history and mythology. |
-| 228 | NS41 | Mythology | Write NS41, Loki, for Viking and Norse history and mythology. |
-| 229 | NS42 | Mythology | Write NS42, Freyr, Freyja, Njord and the Vanir, for Viking and Norse history and mythology. |
-| 230 | NS43 | Mythology | Write NS43, The other gods and goddesses: a field guide, for Viking and Norse history and mythology. |
-| 231 | NS44 | Mythology | Write NS44, Giants, dwarfs, elves, dísir, norns and valkyries, for Viking and Norse history and mythology. |
-| 232 | NS45 | Mythology | Write NS45, The death of Baldr, for Viking and Norse history and mythology. |
-| 233 | NS46 | Mythology | Write NS46, Ragnarok, for Viking and Norse history and mythology. |
-| 234 | NS47 | Mythology | Write NS47, Cult: sacrifice, halls and sacred places, for Viking and Norse history and mythology. |
-| 235 | NS48 | Mythology | Write NS48, Seiðr, magic and the Sámi neighbours, for Viking and Norse history and mythology. |
-| 236 | NS49 | Mythology | Write NS49, Death and the afterlife, for Viking and Norse history and mythology. |
-| 237 | NS50 | Mythology | Write NS50, Fate, honour and wisdom: the Hávamál and the heroic ethic, for Viking and Norse history and mythology. |
-| 238 | NS51 | Mythology | Write NS51, Sigurd and the Volsungs, for Viking and Norse history and mythology. |
-| 239 | NS52 | Mythology | Write NS52, The other heroes: Helgi, Völund, Starkad and Ragnar, for Viking and Norse history and mythology. |
-| 240 | NS53 | Mythology | Write NS53, Reception: how the Vikings reached you, for Viking and Norse history and mythology. |
-| 241 | NS54 | Mythology | Write NS54, Reading a rune stone, a site and a museum, for Viking and Norse history and mythology. |
-| 242 | NS55 | Mythology | Write NS55, Capstone: the whole thing in one sitting, for Viking and Norse history and mythology. |
-| 243 | DD-NS1 | Mythology | Write DD-NS1, Building a Viking ship, for Viking and Norse history and mythology. |
-| 244 | DD-NS2 | Mythology | Write DD-NS2, Sailing and navigating, for Viking and Norse history and mythology. |
-| 245 | DD-NS3 | Mythology | Write DD-NS3, Oseberg, for Viking and Norse history and mythology. |
-| 246 | DD-NS4 | Mythology | Write DD-NS4, Gokstad, Tune, Ladby and the wider family, for Viking and Norse history and mythology. |
-| 247 | DD-NS5 | Mythology | Write DD-NS5, Skuldelev, Roskilde and the ships that worked, for Viking and Norse history and mythology. |
-| 248 | DD-NS6 | Mythology | Write DD-NS6, The ship in the mind: the synthesis, for Viking and Norse history and mythology. |
-| 249 | DD-NS7 | Mythology | Write DD-NS7, How a saga works, for Viking and Norse history and mythology. |
-| 250 | DD-NS8 | Mythology | Write DD-NS8, Egil's saga, read closely, for Viking and Norse history and mythology. |
-| 251 | DD-NS9 | Mythology | Write DD-NS9, Njál's saga, read closely, for Viking and Norse history and mythology. |
-| 252 | DD-NS10 | Mythology | Write DD-NS10, Laxdæla saga and Gísli's saga, read closely, for Viking and Norse history and mythology. |
-| 253 | DD-NS11 | Mythology | Write DD-NS11, The Vinland sagas and Heimskringla, read as history, for Viking and Norse history and mythology. |
-| 254 | DD-NS12 | Mythology | Write DD-NS12, What the sagas are evidence for: the synthesis, for Viking and Norse history and mythology. |
-| 255 | CE1 | Mythology | Write CE1, How we know anything: three kinds of evidence and the evidence key, for Celtic history and mythology. |
-| 256 | CE2 | Mythology | Write CE2, The word Celt, the languages, the lands and the names, for Celtic history and mythology. |
-| 257 | CE3 | Mythology | Write CE3, The timeline spine and how the dates are made, for Celtic history and mythology. |
-| 258 | CE4 | Mythology | Write CE4, Where the Celtic languages came from, for Celtic history and mythology. |
-| 259 | CE5 | Mythology | Write CE5, Hallstatt: salt, princes and the Mediterranean, for Celtic history and mythology. |
-| 260 | CE6 | Mythology | Write CE6, La Tène: the art and the warrior, for Celtic history and mythology. |
-| 261 | CE7 | Mythology | Write CE7, The migrations: Italy, Rome, Delphi and Galatia, for Celtic history and mythology. |
-| 262 | CE8 | Mythology | Write CE8, The Celts of Iberia, for Celtic history and mythology. |
-| 263 | CE9 | Mythology | Write CE9, Oppida, coins and the late Iron Age, for Celtic history and mythology. |
-| 264 | CE10 | Mythology | Write CE10, The Greek and Roman writers on the Celts, for Celtic history and mythology. |
-| 265 | CE11 | Mythology | Write CE11, Gaul before Caesar, for Celtic history and mythology. |
-| 266 | CE12 | Mythology | Write CE12, Caesar's war from the Gallic side, for Celtic history and mythology. |
-| 267 | CE13 | Mythology | Write CE13, Roman Gaul and the long life of Gaulish, for Celtic history and mythology. |
-| 268 | CE14 | Mythology | Write CE14, The druids: the core account, for Celtic history and mythology. |
-| 269 | CE15 | Mythology | Write CE15, The gods and cult of Gaul and Britain, for Celtic history and mythology. |
-| 270 | CE16 | Mythology | Write CE16, Iron Age Britain, for Celtic history and mythology. |
-| 271 | CE17 | Mythology | Write CE17, The Roman conquest from the British side, for Celtic history and mythology. |
-| 272 | CE18 | Mythology | Write CE18, Roman Britain and what stayed British, for Celtic history and mythology. |
-| 273 | CE19 | Mythology | Write CE19, Iron Age Ireland, for Celtic history and mythology. |
-| 274 | CE20 | Mythology | Write CE20, The Britons after Rome, for Celtic history and mythology. |
-| 275 | CE21 | Mythology | Write CE21, Patrick and the conversion of Ireland, for Celtic history and mythology. |
-| 276 | CE22 | Mythology | Write CE22, Early Irish society: kings, kin and law, for Celtic history and mythology. |
-| 277 | CE23 | Mythology | Write CE23, Monasteries, manuscripts and the travellers, for Celtic history and mythology. |
-| 278 | CE24 | Mythology | Write CE24, Wales to 1282, for Celtic history and mythology. |
-| 279 | CE25 | Mythology | Write CE25, Cornwall, Brittany, Man and the Gaelic north, for Celtic history and mythology. |
-| 280 | CE26 | Mythology | Write CE26, Vikings, Normans and the end of the old order, for Celtic history and mythology. |
-| 281 | CE27 | Mythology | Write CE27, The Irish texts: manuscripts, dates and the nativist quarrel, for Celtic history and mythology. |
-| 282 | CE28 | Mythology | Write CE28, The cycles and the kinds of tale, for Celtic history and mythology. |
-| 283 | CE29 | Mythology | Write CE29, The Book of Invasions, for Celtic history and mythology. |
-| 284 | CE30 | Mythology | Write CE30, The Tuatha Dé Danann and the battles of Mag Tuired, for Celtic history and mythology. |
-| 285 | CE31 | Mythology | Write CE31, The gods of Ireland: a field guide, and whether they are gods, for Celtic history and mythology. |
-| 286 | CE32 | Mythology | Write CE32, The síd and the Otherworld, for Celtic history and mythology. |
-| 287 | CE33 | Mythology | Write CE33, Sovereignty and the sacred king, for Celtic history and mythology. |
-| 288 | CE34 | Mythology | Write CE34, The year: Samain, Imbolc, Beltaine, Lugnasad, for Celtic history and mythology. |
-| 289 | CE35 | Mythology | Write CE35, The Ulster Cycle: the court of Conchobar, for Celtic history and mythology. |
-| 290 | CE36 | Mythology | Write CE36, Cú Chulainn, for Celtic history and mythology. |
-| 291 | CE37 | Mythology | Write CE37, The Táin Bó Cúailnge: the core account, for Celtic history and mythology. |
-| 292 | CE38 | Mythology | Write CE38, Kings, fate and madness: the Cycles of the Kings, for Celtic history and mythology. |
-| 293 | CE39 | Mythology | Write CE39, Finn and the fíana, for Celtic history and mythology. |
-| 294 | CE40 | Mythology | Write CE40, The Welsh texts: manuscripts and dates, for Celtic history and mythology. |
-| 295 | CE41 | Mythology | Write CE41, The Four Branches of the Mabinogi, for Celtic history and mythology. |
-| 296 | CE42 | Mythology | Write CE42, Culhwch, the dreams and the romances, for Celtic history and mythology. |
-| 297 | CE43 | Mythology | Write CE43, Are there Welsh gods? The children of Dôn and of Llŷr, for Celtic history and mythology. |
-| 298 | CE44 | Mythology | Write CE44, Taliesin, Aneirin and Myrddin: the early poetry, for Celtic history and mythology. |
-| 299 | CE45 | Mythology | Write CE45, Arthur in the Celtic sources, for Celtic history and mythology. |
-| 300 | CE46 | Mythology | Write CE46, Folklore and survival, for Celtic history and mythology. |
-| 301 | CE47 | Mythology | Write CE47, Reception: how the Celts were made, for Celtic history and mythology. |
-| 302 | CE48 | Mythology | Write CE48, Reading Celtic art, a site and a museum, for Celtic history and mythology. |
-| 303 | CE49 | Mythology | Write CE49, Capstone: the whole thing in one sitting, for Celtic history and mythology. |
-| 304 | DD-CE1 | Mythology | Write DD-CE1, The text and its makers, for Celtic history and mythology. |
-| 305 | DD-CE2 | Mythology | Write DD-CE2, The fore-tales and the reasons for the war, for Celtic history and mythology. |
-| 306 | DD-CE3 | Mythology | Write DD-CE3, The boyhood deeds and the fords, for Celtic history and mythology. |
-| 307 | DD-CE4 | Mythology | Write DD-CE4, Fer Diad, for Celtic history and mythology. |
-| 308 | DD-CE5 | Mythology | Write DD-CE5, Medb, Fergus and the women of the Táin, for Celtic history and mythology. |
-| 309 | DD-CE6 | Mythology | Write DD-CE6, What the Táin is evidence for: the synthesis, for Celtic history and mythology. |
-| 310 | DD-CE7 | Mythology | Write DD-CE7, Every ancient passage, in order, for Celtic history and mythology. |
-| 311 | DD-CE8 | Mythology | Write DD-CE8, Caesar's druids against Posidonius's, for Celtic history and mythology. |
-| 312 | DD-CE9 | Mythology | Write DD-CE9, The archaeology of ritual, for Celtic history and mythology. |
-| 313 | DD-CE10 | Mythology | Write DD-CE10, The druids of Ireland and Wales, for Celtic history and mythology. |
-| 314 | DD-CE11 | Mythology | Write DD-CE11, The druids since 1500, for Celtic history and mythology. |
-| 315 | DD-CE12 | Mythology | Write DD-CE12, What can be said about the druids: the synthesis, for Celtic history and mythology. |
+| 51 | EG4 | Mythology | Write EG4, Predynastic Egypt, for Egyptian history and mythology. |
+| 52 | EG5 | Mythology | Write EG5, Unification and Narmer, for Egyptian history and mythology. |
+| 53 | EG6 | Mythology | Write EG6, The first two dynasties, for Egyptian history and mythology. |
+| 54 | EG7 | Mythology | Write EG7, Kingship: the idea that held three thousand years, for Egyptian history and mythology. |
+| 55 | EG8 | Mythology | Write EG8, Djoser and the Third Dynasty, for Egyptian history and mythology. |
+| 56 | EG9 | Mythology | Write EG9, The Fourth Dynasty: Sneferu to Menkaure, for Egyptian history and mythology. |
+| 57 | EG10 | Mythology | Write EG10, The Fifth and Sixth Dynasties, for Egyptian history and mythology. |
+| 58 | EG11 | Mythology | Write EG11, How the Old Kingdom worked, for Egyptian history and mythology. |
+| 59 | EG12 | Mythology | Write EG12, The end of the Old Kingdom and the First Intermediate Period, for Egyptian history and mythology. |
+| 60 | EG13 | Mythology | Write EG13, Reunification and the Twelfth Dynasty, for Egyptian history and mythology. |
+| 61 | EG14 | Mythology | Write EG14, The Middle Kingdom state: forts, towns and foreigners, for Egyptian history and mythology. |
+| 62 | EG15 | Mythology | Write EG15, The classical literature, for Egyptian history and mythology. |
+| 63 | EG16 | Mythology | Write EG16, The Second Intermediate Period, for Egyptian history and mythology. |
+| 64 | EG17 | Mythology | Write EG17, Ahmose and the making of the New Kingdom, for Egyptian history and mythology. |
+| 65 | EG18 | Mythology | Write EG18, Hatshepsut, for Egyptian history and mythology. |
+| 66 | EG19 | Mythology | Write EG19, Thutmose III and the empire, for Egyptian history and mythology. |
+| 67 | EG20 | Mythology | Write EG20, Amenhotep III: Egypt at its height, for Egyptian history and mythology. |
+| 68 | EG21 | Mythology | Write EG21, Akhenaten to Horemheb: the core account, for Egyptian history and mythology. |
+| 69 | EG22 | Mythology | Write EG22, Seti I and Ramesses II, for Egyptian history and mythology. |
+| 70 | EG23 | Mythology | Write EG23, Merneptah, the Libyans and the Exodus question, for Egyptian history and mythology. |
+| 71 | EG24 | Mythology | Write EG24, Ramesses III and the Sea Peoples, for Egyptian history and mythology. |
+| 72 | EG25 | Mythology | Write EG25, Deir el-Medina, for Egyptian history and mythology. |
+| 73 | EG26 | Mythology | Write EG26, The end of the New Kingdom, for Egyptian history and mythology. |
+| 74 | EG27 | Mythology | Write EG27, The Third Intermediate Period, for Egyptian history and mythology. |
+| 75 | EG28 | Mythology | Write EG28, Kush and the Twenty-fifth Dynasty, for Egyptian history and mythology. |
+| 76 | EG29 | Mythology | Write EG29, The Saite renaissance, for Egyptian history and mythology. |
+| 77 | EG30 | Mythology | Write EG30, Persian Egypt and the last native kings, for Egyptian history and mythology. |
+| 78 | EG31 | Mythology | Write EG31, Herodotus in Egypt: Book 2 as a source, for Egyptian history and mythology. |
+| 79 | EG32 | Mythology | Write EG32, The Ptolemies from the Egyptian side, for Egyptian history and mythology. |
+| 80 | EG33 | Mythology | Write EG33, Two cultures in one country, for Egyptian history and mythology. |
+| 81 | EG34 | Mythology | Write EG34, Cleopatra VII and the Roman conquest, for Egyptian history and mythology. |
+| 82 | EG35 | Mythology | Write EG35, Roman Egypt and the end of the old religion, for Egyptian history and mythology. |
+| 83 | EG36 | Mythology | Write EG36, What Egyptian religion was, for Egyptian history and mythology. |
+| 84 | EG37 | Mythology | Write EG37, The cosmogonies, for Egyptian history and mythology. |
+| 85 | EG38 | Mythology | Write EG38, The gods: a field guide, for Egyptian history and mythology. |
+| 86 | EG39 | Mythology | Write EG39, Osiris, Isis, Seth and Horus, for Egyptian history and mythology. |
+| 87 | EG40 | Mythology | Write EG40, The sun's journey and the myths of Re, for Egyptian history and mythology. |
+| 88 | EG41 | Mythology | Write EG41, Ma'at, for Egyptian history and mythology. |
+| 89 | EG42 | Mythology | Write EG42, The person and the dead, for Egyptian history and mythology. |
+| 90 | EG43 | Mythology | Write EG43, Mummification, for Egyptian history and mythology. |
+| 91 | EG44 | Mythology | Write EG44, The afterlife: judgement and the Field of Reeds, for Egyptian history and mythology. |
+| 92 | EG45 | Mythology | Write EG45, Tombs, for Egyptian history and mythology. |
+| 93 | EG46 | Mythology | Write EG46, Tutankhamun's tomb, for Egyptian history and mythology. |
+| 94 | EG47 | Mythology | Write EG47, The temple: the house of the god, for Egyptian history and mythology. |
+| 95 | EG48 | Mythology | Write EG48, Priests and the god's estate, for Egyptian history and mythology. |
+| 96 | EG49 | Mythology | Write EG49, Personal religion and magic, for Egyptian history and mythology. |
+| 97 | EG50 | Mythology | Write EG50, Family, women, law and work, for Egyptian history and mythology. |
+| 98 | EG51 | Mythology | Write EG51, Grain, beer and the economy, for Egyptian history and mythology. |
+| 99 | EG52 | Mythology | Write EG52, Number, sky and body: Egyptian knowledge, for Egyptian history and mythology. |
+| 100 | EG53 | Mythology | Write EG53, The scripts and the decipherment, for Egyptian history and mythology. |
+| 101 | EG54 | Mythology | Write EG54, Reading a cartouche, for Egyptian history and mythology. |
+| 102 | EG55 | Mythology | Write EG55, Reading Egyptian art, a site and a museum, for Egyptian history and mythology. |
+| 103 | EG56 | Mythology | Write EG56, Reception: how Egypt reached you, for Egyptian history and mythology. |
+| 104 | EG57 | Mythology | Write EG57, Capstone: the whole thing in one sitting, for Egyptian history and mythology. |
+| 105 | DD-EG1 | Mythology | Write DD-EG1, From mastaba to true pyramid, for Egyptian history and mythology. |
+| 106 | DD-EG2 | Mythology | Write DD-EG2, Quarry, river and harbour, for Egyptian history and mythology. |
+| 107 | DD-EG3 | Mythology | Write DD-EG3, Raising the stone: ramps and their rivals, for Egyptian history and mythology. |
+| 108 | DD-EG4 | Mythology | Write DD-EG4, Who built them: the workers' town, for Egyptian history and mythology. |
+| 109 | DD-EG5 | Mythology | Write DD-EG5, Inside the Great Pyramid, for Egyptian history and mythology. |
+| 110 | DD-EG6 | Mythology | Write DD-EG6, The complex and its meaning, for Egyptian history and mythology. |
+| 111 | DD-EG7 | Mythology | Write DD-EG7, After Giza, and what is still unknown, for Egyptian history and mythology. |
+| 112 | DD-EG8 | Mythology | Write DD-EG8, Before the break: Amenhotep III and the sun, for Egyptian history and mythology. |
+| 113 | DD-EG9 | Mythology | Write DD-EG9, The revolution year by year, for Egyptian history and mythology. |
+| 114 | DD-EG10 | Mythology | Write DD-EG10, The theology of the Aten, for Egyptian history and mythology. |
+| 115 | DD-EG11 | Mythology | Write DD-EG11, Akhetaten: the city, for Egyptian history and mythology. |
+| 116 | DD-EG12 | Mythology | Write DD-EG12, The Amarna letters, for Egyptian history and mythology. |
+| 117 | DD-EG13 | Mythology | Write DD-EG13, Art, Nefertiti and the succession puzzle, for Egyptian history and mythology. |
+| 118 | DD-EG14 | Mythology | Write DD-EG14, Aftermath and afterlives, for Egyptian history and mythology. |
+| 119 | DD-EG15 | Mythology | Write DD-EG15, The Pyramid Texts, for Egyptian history and mythology. |
+| 120 | DD-EG16 | Mythology | Write DD-EG16, The Coffin Texts, for Egyptian history and mythology. |
+| 121 | DD-EG17 | Mythology | Write DD-EG17, The Book of the Dead: how it was made, for Egyptian history and mythology. |
+| 122 | DD-EG18 | Mythology | Write DD-EG18, The Book of the Dead: reading it, for Egyptian history and mythology. |
+| 123 | DD-EG19 | Mythology | Write DD-EG19, The books of the netherworld, for Egyptian history and mythology. |
+| 124 | DD-EG20 | Mythology | Write DD-EG20, The last afterlife texts, for Egyptian history and mythology. |
+| 125 | DD-EG21 | Mythology | Write DD-EG21, What the Egyptians expected of death: the synthesis, for Egyptian history and mythology. |
+| 126 | PE3 | Mythology | Write PE3, The timeline spine and how the dates are made, for Persian history and mythology. |
+| 127 | PE4 | Mythology | Write PE4, Elam, for Persian history and mythology. |
+| 128 | PE5 | Mythology | Write PE5, The Iranians arrive: Indo-Iranians and the Medes, for Persian history and mythology. |
+| 129 | PE6 | Mythology | Write PE6, Anshan, the Teispids and the young Cyrus, for Persian history and mythology. |
+| 130 | PE7 | Mythology | Write PE7, Cyrus: Media, Lydia and Babylon, for Persian history and mythology. |
+| 131 | PE8 | Mythology | Write PE8, The Cyrus Cylinder and the Cyrus of tradition, for Persian history and mythology. |
+| 132 | PE9 | Mythology | Write PE9, Cambyses and Egypt, for Persian history and mythology. |
+| 133 | PE10 | Mythology | Write PE10, Darius and Bisotun, for Persian history and mythology. |
+| 134 | PE11 | Mythology | Write PE11, Darius's empire in action, for Persian history and mythology. |
+| 135 | PE12 | Mythology | Write PE12, Kingship and royal ideology, for Persian history and mythology. |
+| 136 | PE13 | Mythology | Write PE13, The royal cities: Pasargadae, Susa, Persepolis, Ecbatana, Babylon, for Persian history and mythology. |
+| 137 | PE14 | Mythology | Write PE14, The Persepolis archives: an empire in rations, for Persian history and mythology. |
+| 138 | PE15 | Mythology | Write PE15, Satraps, roads, tribute and the army, for Persian history and mythology. |
+| 139 | PE16 | Mythology | Write PE16, The peoples of the empire, for Persian history and mythology. |
+| 140 | PE17 | Mythology | Write PE17, Court, women and household, for Persian history and mythology. |
+| 141 | PE18 | Mythology | Write PE18, The Greek writers on Persia, for Persian history and mythology. |
+| 142 | PE19 | Mythology | Write PE19, The Greek wars from the Persian side, for Persian history and mythology. |
+| 143 | PE20 | Mythology | Write PE20, Xerxes, for Persian history and mythology. |
+| 144 | PE21 | Mythology | Write PE21, Artaxerxes I to Artaxerxes II, for Persian history and mythology. |
+| 145 | PE22 | Mythology | Write PE22, The last Achaemenids and Alexander, for Persian history and mythology. |
+| 146 | PE23 | Mythology | Write PE23, Seleucid Iran and the kings of Persis, for Persian history and mythology. |
+| 147 | PE24 | Mythology | Write PE24, The rise of the Arsacids, for Persian history and mythology. |
+| 148 | PE25 | Mythology | Write PE25, Parthia and Rome, for Persian history and mythology. |
+| 149 | PE26 | Mythology | Write PE26, The Parthian state and its culture, for Persian history and mythology. |
+| 150 | PE27 | Mythology | Write PE27, Ardashir and the making of the Sasanian state, for Persian history and mythology. |
+| 151 | PE28 | Mythology | Write PE28, Shapur I: Rome, the captives and the great inscription, for Persian history and mythology. |
+| 152 | PE29 | Mythology | Write PE29, Kerdir, Mani and the religion of the state, for Persian history and mythology. |
+| 153 | PE30 | Mythology | Write PE30, The fourth and fifth centuries: Shapur II to Peroz, for Persian history and mythology. |
+| 154 | PE31 | Mythology | Write PE31, Kavad, Mazdak and Khosrow I, for Persian history and mythology. |
+| 155 | PE32 | Mythology | Write PE32, Khosrow II and the last great war, for Persian history and mythology. |
+| 156 | PE33 | Mythology | Write PE33, The Arab conquest and the end of the empire, for Persian history and mythology. |
+| 157 | PE34 | Mythology | Write PE34, Sasanian society and court culture, for Persian history and mythology. |
+| 158 | PE35 | Mythology | Write PE35, Zarathustra: the man and the problem of his date, for Persian history and mythology. |
+| 159 | PE36 | Mythology | Write PE36, The Avesta: what it is and how it reached us, for Persian history and mythology. |
+| 160 | PE37 | Mythology | Write PE37, The Gathas, for Persian history and mythology. |
+| 161 | PE38 | Mythology | Write PE38, The divine beings: Ahura Mazda, the Amesha Spentas and the yazatas, for Persian history and mythology. |
+| 162 | PE39 | Mythology | Write PE39, Cosmos: creation, the two spirits and the world-year, for Persian history and mythology. |
+| 163 | PE40 | Mythology | Write PE40, Death, judgement and the end of the world, for Persian history and mythology. |
+| 164 | PE41 | Mythology | Write PE41, Practice: fire, purity, priests and the dead, for Persian history and mythology. |
+| 165 | PE42 | Mythology | Write PE42, Were the Achaemenids Zoroastrians?, for Persian history and mythology. |
+| 166 | PE43 | Mythology | Write PE43, The rivals: Zurvan, Mani and Mazdak, for Persian history and mythology. |
+| 167 | PE44 | Mythology | Write PE44, The Pahlavi books and the survival of the religion, for Persian history and mythology. |
+| 168 | PE45 | Mythology | Write PE45, The first kings: Gayomart to Jamshid, Zahhak and Feridun, for Persian history and mythology. |
+| 169 | PE46 | Mythology | Write PE46, The Kayanians and the wars with Turan, for Persian history and mythology. |
+| 170 | PE47 | Mythology | Write PE47, Rostam and the Sistan cycle, for Persian history and mythology. |
+| 171 | PE48 | Mythology | Write PE48, From the Book of Lords to Ferdowsi, for Persian history and mythology. |
+| 172 | PE49 | Mythology | Write PE49, The Shahnameh as history, for Persian history and mythology. |
+| 173 | PE50 | Mythology | Write PE50, The scripts and the decipherment, for Persian history and mythology. |
+| 174 | PE51 | Mythology | Write PE51, Reading Persian art, a site and a museum, for Persian history and mythology. |
+| 175 | PE52 | Mythology | Write PE52, Reception: how Persia reached you, for Persian history and mythology. |
+| 176 | PE53 | Mythology | Write PE53, Capstone: the whole thing in one sitting, for Persian history and mythology. |
+| 177 | DD-PE1 | Mythology | Write DD-PE1, The terrace and how it was built, for Persian history and mythology. |
+| 178 | DD-PE2 | Mythology | Write DD-PE2, The Apadana and its reliefs, for Persian history and mythology. |
+| 179 | DD-PE3 | Mythology | Write DD-PE3, The palaces, the Treasury and the tombs, for Persian history and mythology. |
+| 180 | DD-PE4 | Mythology | Write DD-PE4, The archives in depth, for Persian history and mythology. |
+| 181 | DD-PE5 | Mythology | Write DD-PE5, The burning, for Persian history and mythology. |
+| 182 | DD-PE6 | Mythology | Write DD-PE6, Rediscovery, excavation and what is still unknown: the synthesis, for Persian history and mythology. |
+| 183 | DD-PE7 | Mythology | Write DD-PE7, The poem as a made thing, for Persian history and mythology. |
+| 184 | DD-PE8 | Mythology | Write DD-PE8, Zahhak, Kaveh and Feridun, read closely, for Persian history and mythology. |
+| 185 | DD-PE9 | Mythology | Write DD-PE9, Rostam and Sohrab, read closely, for Persian history and mythology. |
+| 186 | DD-PE10 | Mythology | Write DD-PE10, Siyavash, read closely, for Persian history and mythology. |
+| 187 | DD-PE11 | Mythology | Write DD-PE11, Rostam and Esfandiyar, read closely, for Persian history and mythology. |
+| 188 | DD-PE12 | Mythology | Write DD-PE12, The Shahnameh after Ferdowsi: the synthesis, for Persian history and mythology. |
+| 189 | NS3 | Mythology | Write NS3, The timeline spine and how the dates are made, for Viking and Norse history and mythology. |
+| 190 | NS4 | Mythology | Write NS4, The Bronze and early Iron Age north, for Viking and Norse history and mythology. |
+| 191 | NS5 | Mythology | Write NS5, The Migration and Vendel periods, for Viking and Norse history and mythology. |
+| 192 | NS6 | Mythology | Write NS6, Runes, for Viking and Norse history and mythology. |
+| 193 | NS7 | Mythology | Write NS7, Why the Viking Age happened, for Viking and Norse history and mythology. |
+| 194 | NS8 | Mythology | Write NS8, Ships and seafaring, for Viking and Norse history and mythology. |
+| 195 | NS9 | Mythology | Write NS9, The first raids: Britain and Ireland to 850, for Viking and Norse history and mythology. |
+| 196 | NS10 | Mythology | Write NS10, Francia and the Continent, for Viking and Norse history and mythology. |
+| 197 | NS11 | Mythology | Write NS11, The Great Army and the Danelaw, for Viking and Norse history and mythology. |
+| 198 | NS12 | Mythology | Write NS12, Ireland, Scotland and the Isles, for Viking and Norse history and mythology. |
+| 199 | NS13 | Mythology | Write NS13, The Rus and the eastern roads, for Viking and Norse history and mythology. |
+| 200 | NS14 | Mythology | Write NS14, Byzantium, the Caliphate and the silver, for Viking and Norse history and mythology. |
+| 201 | NS15 | Mythology | Write NS15, The North Atlantic: Faroe and Iceland, for Viking and Norse history and mythology. |
+| 202 | NS16 | Mythology | Write NS16, Greenland and Vinland, for Viking and Norse history and mythology. |
+| 203 | NS17 | Mythology | Write NS17, Kings, chieftains and the thing, for Viking and Norse history and mythology. |
+| 204 | NS18 | Mythology | Write NS18, Farm, household and slavery, for Viking and Norse history and mythology. |
+| 205 | NS19 | Mythology | Write NS19, Women and gender, for Viking and Norse history and mythology. |
+| 206 | NS20 | Mythology | Write NS20, Towns and trade, for Viking and Norse history and mythology. |
+| 207 | NS21 | Mythology | Write NS21, War: weapons, warriors and fortresses, for Viking and Norse history and mythology. |
+| 208 | NS22 | Mythology | Write NS22, Art and craft, for Viking and Norse history and mythology. |
+| 209 | NS23 | Mythology | Write NS23, Death and burial, for Viking and Norse history and mythology. |
+| 210 | NS24 | Mythology | Write NS24, Denmark: Jelling and Harald Bluetooth, for Viking and Norse history and mythology. |
+| 211 | NS25 | Mythology | Write NS25, Norway: from Harald Fairhair to Saint Olaf, for Viking and Norse history and mythology. |
+| 212 | NS26 | Mythology | Write NS26, Sweden: Svear, Götar and the rune stones, for Viking and Norse history and mythology. |
+| 213 | NS27 | Mythology | Write NS27, The conversion, for Viking and Norse history and mythology. |
+| 214 | NS28 | Mythology | Write NS28, Cnut and the North Sea empire, for Viking and Norse history and mythology. |
+| 215 | NS29 | Mythology | Write NS29, 1066 and the ends of the Viking Age, for Viking and Norse history and mythology. |
+| 216 | NS30 | Mythology | Write NS30, Iceland: the commonwealth that wrote it down, for Viking and Norse history and mythology. |
+| 217 | NS31 | Mythology | Write NS31, The Poetic Edda, for Viking and Norse history and mythology. |
+| 218 | NS32 | Mythology | Write NS32, Skaldic poetry and the kenning, for Viking and Norse history and mythology. |
+| 219 | NS33 | Mythology | Write NS33, Snorri Sturluson and the Prose Edda, for Viking and Norse history and mythology. |
+| 220 | NS34 | Mythology | Write NS34, The sagas as sources, for Viking and Norse history and mythology. |
+| 221 | NS35 | Mythology | Write NS35, The outside witnesses, for Viking and Norse history and mythology. |
+| 222 | NS36 | Mythology | Write NS36, What Norse religion was, for Viking and Norse history and mythology. |
+| 223 | NS37 | Mythology | Write NS37, Creation: Ginnungagap, Ymir and the first people, for Viking and Norse history and mythology. |
+| 224 | NS38 | Mythology | Write NS38, Yggdrasil and the shape of the world, for Viking and Norse history and mythology. |
+| 225 | NS39 | Mythology | Write NS39, Odin, for Viking and Norse history and mythology. |
+| 226 | NS40 | Mythology | Write NS40, Thor, for Viking and Norse history and mythology. |
+| 227 | NS41 | Mythology | Write NS41, Loki, for Viking and Norse history and mythology. |
+| 228 | NS42 | Mythology | Write NS42, Freyr, Freyja, Njord and the Vanir, for Viking and Norse history and mythology. |
+| 229 | NS43 | Mythology | Write NS43, The other gods and goddesses: a field guide, for Viking and Norse history and mythology. |
+| 230 | NS44 | Mythology | Write NS44, Giants, dwarfs, elves, dísir, norns and valkyries, for Viking and Norse history and mythology. |
+| 231 | NS45 | Mythology | Write NS45, The death of Baldr, for Viking and Norse history and mythology. |
+| 232 | NS46 | Mythology | Write NS46, Ragnarok, for Viking and Norse history and mythology. |
+| 233 | NS47 | Mythology | Write NS47, Cult: sacrifice, halls and sacred places, for Viking and Norse history and mythology. |
+| 234 | NS48 | Mythology | Write NS48, Seiðr, magic and the Sámi neighbours, for Viking and Norse history and mythology. |
+| 235 | NS49 | Mythology | Write NS49, Death and the afterlife, for Viking and Norse history and mythology. |
+| 236 | NS50 | Mythology | Write NS50, Fate, honour and wisdom: the Hávamál and the heroic ethic, for Viking and Norse history and mythology. |
+| 237 | NS51 | Mythology | Write NS51, Sigurd and the Volsungs, for Viking and Norse history and mythology. |
+| 238 | NS52 | Mythology | Write NS52, The other heroes: Helgi, Völund, Starkad and Ragnar, for Viking and Norse history and mythology. |
+| 239 | NS53 | Mythology | Write NS53, Reception: how the Vikings reached you, for Viking and Norse history and mythology. |
+| 240 | NS54 | Mythology | Write NS54, Reading a rune stone, a site and a museum, for Viking and Norse history and mythology. |
+| 241 | NS55 | Mythology | Write NS55, Capstone: the whole thing in one sitting, for Viking and Norse history and mythology. |
+| 242 | DD-NS1 | Mythology | Write DD-NS1, Building a Viking ship, for Viking and Norse history and mythology. |
+| 243 | DD-NS2 | Mythology | Write DD-NS2, Sailing and navigating, for Viking and Norse history and mythology. |
+| 244 | DD-NS3 | Mythology | Write DD-NS3, Oseberg, for Viking and Norse history and mythology. |
+| 245 | DD-NS4 | Mythology | Write DD-NS4, Gokstad, Tune, Ladby and the wider family, for Viking and Norse history and mythology. |
+| 246 | DD-NS5 | Mythology | Write DD-NS5, Skuldelev, Roskilde and the ships that worked, for Viking and Norse history and mythology. |
+| 247 | DD-NS6 | Mythology | Write DD-NS6, The ship in the mind: the synthesis, for Viking and Norse history and mythology. |
+| 248 | DD-NS7 | Mythology | Write DD-NS7, How a saga works, for Viking and Norse history and mythology. |
+| 249 | DD-NS8 | Mythology | Write DD-NS8, Egil's saga, read closely, for Viking and Norse history and mythology. |
+| 250 | DD-NS9 | Mythology | Write DD-NS9, Njál's saga, read closely, for Viking and Norse history and mythology. |
+| 251 | DD-NS10 | Mythology | Write DD-NS10, Laxdæla saga and Gísli's saga, read closely, for Viking and Norse history and mythology. |
+| 252 | DD-NS11 | Mythology | Write DD-NS11, The Vinland sagas and Heimskringla, read as history, for Viking and Norse history and mythology. |
+| 253 | DD-NS12 | Mythology | Write DD-NS12, What the sagas are evidence for: the synthesis, for Viking and Norse history and mythology. |
+| 254 | CE1 | Mythology | Write CE1, How we know anything: three kinds of evidence and the evidence key, for Celtic history and mythology. |
+| 255 | CE2 | Mythology | Write CE2, The word Celt, the languages, the lands and the names, for Celtic history and mythology. |
+| 256 | CE3 | Mythology | Write CE3, The timeline spine and how the dates are made, for Celtic history and mythology. |
+| 257 | CE4 | Mythology | Write CE4, Where the Celtic languages came from, for Celtic history and mythology. |
+| 258 | CE5 | Mythology | Write CE5, Hallstatt: salt, princes and the Mediterranean, for Celtic history and mythology. |
+| 259 | CE6 | Mythology | Write CE6, La Tène: the art and the warrior, for Celtic history and mythology. |
+| 260 | CE7 | Mythology | Write CE7, The migrations: Italy, Rome, Delphi and Galatia, for Celtic history and mythology. |
+| 261 | CE8 | Mythology | Write CE8, The Celts of Iberia, for Celtic history and mythology. |
+| 262 | CE9 | Mythology | Write CE9, Oppida, coins and the late Iron Age, for Celtic history and mythology. |
+| 263 | CE10 | Mythology | Write CE10, The Greek and Roman writers on the Celts, for Celtic history and mythology. |
+| 264 | CE11 | Mythology | Write CE11, Gaul before Caesar, for Celtic history and mythology. |
+| 265 | CE12 | Mythology | Write CE12, Caesar's war from the Gallic side, for Celtic history and mythology. |
+| 266 | CE13 | Mythology | Write CE13, Roman Gaul and the long life of Gaulish, for Celtic history and mythology. |
+| 267 | CE14 | Mythology | Write CE14, The druids: the core account, for Celtic history and mythology. |
+| 268 | CE15 | Mythology | Write CE15, The gods and cult of Gaul and Britain, for Celtic history and mythology. |
+| 269 | CE16 | Mythology | Write CE16, Iron Age Britain, for Celtic history and mythology. |
+| 270 | CE17 | Mythology | Write CE17, The Roman conquest from the British side, for Celtic history and mythology. |
+| 271 | CE18 | Mythology | Write CE18, Roman Britain and what stayed British, for Celtic history and mythology. |
+| 272 | CE19 | Mythology | Write CE19, Iron Age Ireland, for Celtic history and mythology. |
+| 273 | CE20 | Mythology | Write CE20, The Britons after Rome, for Celtic history and mythology. |
+| 274 | CE21 | Mythology | Write CE21, Patrick and the conversion of Ireland, for Celtic history and mythology. |
+| 275 | CE22 | Mythology | Write CE22, Early Irish society: kings, kin and law, for Celtic history and mythology. |
+| 276 | CE23 | Mythology | Write CE23, Monasteries, manuscripts and the travellers, for Celtic history and mythology. |
+| 277 | CE24 | Mythology | Write CE24, Wales to 1282, for Celtic history and mythology. |
+| 278 | CE25 | Mythology | Write CE25, Cornwall, Brittany, Man and the Gaelic north, for Celtic history and mythology. |
+| 279 | CE26 | Mythology | Write CE26, Vikings, Normans and the end of the old order, for Celtic history and mythology. |
+| 280 | CE27 | Mythology | Write CE27, The Irish texts: manuscripts, dates and the nativist quarrel, for Celtic history and mythology. |
+| 281 | CE28 | Mythology | Write CE28, The cycles and the kinds of tale, for Celtic history and mythology. |
+| 282 | CE29 | Mythology | Write CE29, The Book of Invasions, for Celtic history and mythology. |
+| 283 | CE30 | Mythology | Write CE30, The Tuatha Dé Danann and the battles of Mag Tuired, for Celtic history and mythology. |
+| 284 | CE31 | Mythology | Write CE31, The gods of Ireland: a field guide, and whether they are gods, for Celtic history and mythology. |
+| 285 | CE32 | Mythology | Write CE32, The síd and the Otherworld, for Celtic history and mythology. |
+| 286 | CE33 | Mythology | Write CE33, Sovereignty and the sacred king, for Celtic history and mythology. |
+| 287 | CE34 | Mythology | Write CE34, The year: Samain, Imbolc, Beltaine, Lugnasad, for Celtic history and mythology. |
+| 288 | CE35 | Mythology | Write CE35, The Ulster Cycle: the court of Conchobar, for Celtic history and mythology. |
+| 289 | CE36 | Mythology | Write CE36, Cú Chulainn, for Celtic history and mythology. |
+| 290 | CE37 | Mythology | Write CE37, The Táin Bó Cúailnge: the core account, for Celtic history and mythology. |
+| 291 | CE38 | Mythology | Write CE38, Kings, fate and madness: the Cycles of the Kings, for Celtic history and mythology. |
+| 292 | CE39 | Mythology | Write CE39, Finn and the fíana, for Celtic history and mythology. |
+| 293 | CE40 | Mythology | Write CE40, The Welsh texts: manuscripts and dates, for Celtic history and mythology. |
+| 294 | CE41 | Mythology | Write CE41, The Four Branches of the Mabinogi, for Celtic history and mythology. |
+| 295 | CE42 | Mythology | Write CE42, Culhwch, the dreams and the romances, for Celtic history and mythology. |
+| 296 | CE43 | Mythology | Write CE43, Are there Welsh gods? The children of Dôn and of Llŷr, for Celtic history and mythology. |
+| 297 | CE44 | Mythology | Write CE44, Taliesin, Aneirin and Myrddin: the early poetry, for Celtic history and mythology. |
+| 298 | CE45 | Mythology | Write CE45, Arthur in the Celtic sources, for Celtic history and mythology. |
+| 299 | CE46 | Mythology | Write CE46, Folklore and survival, for Celtic history and mythology. |
+| 300 | CE47 | Mythology | Write CE47, Reception: how the Celts were made, for Celtic history and mythology. |
+| 301 | CE48 | Mythology | Write CE48, Reading Celtic art, a site and a museum, for Celtic history and mythology. |
+| 302 | CE49 | Mythology | Write CE49, Capstone: the whole thing in one sitting, for Celtic history and mythology. |
+| 303 | DD-CE1 | Mythology | Write DD-CE1, The text and its makers, for Celtic history and mythology. |
+| 304 | DD-CE2 | Mythology | Write DD-CE2, The fore-tales and the reasons for the war, for Celtic history and mythology. |
+| 305 | DD-CE3 | Mythology | Write DD-CE3, The boyhood deeds and the fords, for Celtic history and mythology. |
+| 306 | DD-CE4 | Mythology | Write DD-CE4, Fer Diad, for Celtic history and mythology. |
+| 307 | DD-CE5 | Mythology | Write DD-CE5, Medb, Fergus and the women of the Táin, for Celtic history and mythology. |
+| 308 | DD-CE6 | Mythology | Write DD-CE6, What the Táin is evidence for: the synthesis, for Celtic history and mythology. |
+| 309 | DD-CE7 | Mythology | Write DD-CE7, Every ancient passage, in order, for Celtic history and mythology. |
+| 310 | DD-CE8 | Mythology | Write DD-CE8, Caesar's druids against Posidonius's, for Celtic history and mythology. |
+| 311 | DD-CE9 | Mythology | Write DD-CE9, The archaeology of ritual, for Celtic history and mythology. |
+| 312 | DD-CE10 | Mythology | Write DD-CE10, The druids of Ireland and Wales, for Celtic history and mythology. |
+| 313 | DD-CE11 | Mythology | Write DD-CE11, The druids since 1500, for Celtic history and mythology. |
+| 314 | DD-CE12 | Mythology | Write DD-CE12, What can be said about the druids: the synthesis, for Celtic history and mythology. |
 
 ## Done
 
@@ -338,6 +337,7 @@ Rules for an entry (`docs/method.md` §8):
 | 2026-12-13 | PE2 | Mythology | PE2, The land, the peoples and the names, written. |
 | 2026-12-13 | EG1 | Mythology | EG1, How we know anything: the sources and the evidence key, written: the first module of Egyptian history and mythology. |
 | 2026-12-13 | EG2 | Mythology | EG2, The land: river, flood, desert and neighbours, written: the second module of Egyptian history and mythology. |
+| 2026-12-13 | EG3 | Mythology | EG3, The timeline spine and how the dates are made, written: the third module of Egyptian history and mythology. |
 | 2026-12-13 | S-CE0 | Mythology | Celtic history and mythology, a new course, added: designed; 61 modules to write; England and Scotland are next in the History track. |
 | 2026-12-13 | S-NS0 | Mythology | Viking and Norse history and mythology, a new course, added: designed; 67 modules to write; Celtic is next in the History track. |
 | 2026-12-13 | S-PE0 | Mythology | Persian history and mythology, a new course, added: designed; 65 modules to write; Norse is still to come in the History track. |
