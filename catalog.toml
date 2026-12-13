@@ -24,6 +24,7 @@ course_order = [
   "greece",
   "rome",
   "egypt",
+  "persia",
   "brand-ai",
   "ux",
   "personal-brand",
@@ -57,16 +58,9 @@ lede = "The history and mythology of one culture at a time, read together: who t
 extra = "pages/track-history.md"
 planned_anchor = "planned-courses"
 planned_drawer = true
-planned_note = "Persia, the other civilisation that borders the Greek story, then the northern and insular traditions, then East Asia. Open a course to see its scope and spine."   # S-EG0 (23 Nov 2026): Egypt left `planned` for courses/egypt/
+planned_note = "The northern and insular traditions first, then East Asia. Open a course to see its scope and spine."   # S-EG0 (23 Nov 2026): Egypt left `planned` for courses/egypt/; S-PE0 (13 Dec 2026): Persia left `planned` for courses/persia/
 # the planned history courses (the top-level `next` until P-DEC12), in the intended order: [short, name, colour, scope, sources]
 planned = [
-  [
-    "Persia",
-    "Persian history and mythology",
-    "var(--blue)",
-    "The other side of units 6 and 11, told from Persepolis rather than Athens. Elam and the Medes, Cyrus and the Achaemenid empire, Darius and Xerxes as the Persians saw them, the satrapal system, Zoroaster and the Avesta, Ahura Mazda and the dualist cosmos, the Parthians, the Sasanians and their wars with Rome, the Zoroastrian apocalyptic, then the Shahnameh as the national epic that fused myth and history into one narrative of kings.",
-    "Behistun inscription · the Avesta (Gathas, Yashts) · Herodotus · Xenophon, Cyropaedia · Firdausi, Shahnameh · Briant, From Cyrus to Alexander · Boyce, Zoroastrians",
-  ],
   [
     "Norse",
     "Viking and Norse history and mythology",

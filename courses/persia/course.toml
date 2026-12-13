@@ -1,0 +1,668 @@
+# persia: one Academy course, read by kit/courses.py (S-DEC1, 20 Nov 2026). The keys are the course dict build.py reads;
+# kit/courses.py turns `parts`, `eras` and `ticks` rows and `tracks` values into tuples. Text fields may use the
+# placeholders {content_mods} {total_mods} {nrep} {kwords} (kit/courses.py docstring).
+#
+# The fourth course of Personal Mythology, after Greece, Rome and Egypt (designed 13 Dec 2026 on Fable 5.2 by row S-HIST0,
+# filed 13 Dec 2026 by row S-PE0; docs/persia-syllabus.md): private, read by the Project's own reader (docs/reader.md), on
+# the History track. Like Egypt it is a markdown course (skills/new-course §1, P71; syllabus decision D5), not the history
+# family's courses/<id>/inputs/ form: its modules are filed as courses/persia/<code>-<slug>.md and Academy reads them
+# through kit/pack.py. Like Egypt: no source units, a seed bibliography (notes/bibliography.md), its own prompts document.
+# Codes PE1 to PE53 and DD-PE1 to DD-PE12 (syllabus D6), not the dotted unit.module form. Registry keys copied from
+# courses/egypt/course.toml and changed for this course. The [pack] table is the syllabus's sections 2 to 5 and 8 in
+# Egypt's form: the design gives each module a Takes line but no Aim or Gives line (kit/pack.py needs all three beside each
+# other), so Aim repeats the syllabus's one-line scope and Gives the brief's Deliverable, as in Egypt. kit/pack.py has no
+# part field, so the twelve syllabus units are in pages/order-notes.md. `reliefs` is not set: the outlines wait for row
+# G-R-PE (syllabus proposal P-PE4, waived at setup as for Egypt).
+
+id = "persia"
+family = "markdown"
+private = true   # S-DEC4, for kit/verify.py: the owner's own course, not public, like Greece, Rome and Egypt
+family_label = "Personal Mythology"   # as Greece, Rome and Egypt have it
+short = "Persia"
+label = "PERSIA"
+name = "Persian history and mythology"
+color = "var(--blue)"
+home_id = "persia"
+status = "in progress"
+tracks.PE = ["history", "Persia"]
+tiles.PE = "Ancient Iran from Elam to the Arab conquest: its kings, its religion and its epic, told from Iranian evidence first, every claim sourced to an opened text and graded."
+# the course data: the [pack] table below, read by kit/pack.py (S-DEC2)
+data = "courses/persia/course.toml"
+vault = "courses/persia"
+sourcing_part = "Part 13"
+source_units = false
+# kit/next_prompt.py prints this course's rows from the template there
+prompts_doc = "docs/persia-prompts.md"
+eyebrow = "PERSIA"
+
+# ---- the pack (S-DEC2, 20 Nov 2026): the course data, read by kit/pack.py (its docstring is the schema) -------
+# Everything below sits under [pack]; kit/courses.py strips it from the registry dict. Also in the pack: briefs.md
+# (the preamble and every brief, word for word), pages/*.md (the long HTML blocks), notes/ (bibliography, syllabus-flags
+# and names files). Derived, not typed here: STATUS (from each unit's `written`; [pack.status] only where the typed string
+# differs), NEXT_UNIT, the units' READINGS (their front matter `intro` and `name`), VERSION (the top changelog row).
+[pack]
+
+course_note = "Every module is sourced to Iranian texts in named, opened editions and translations (royal inscriptions by siglum, Persepolis tablets by number, the Avesta by chapter and stanza), other ancient texts in named translations, objects by museum and accession number, classical and biblical authors by book and chapter with the side they stood on, peer-reviewed articles, academic monographs, signed entries of the Encyclopaedia Iranica, the Achaemenid Royal Inscriptions online, excavation reports and museum records, each opened before it is cited and logged; grades every claim (attested, later tradition, consensus, contested, scientific, announced, conjecture); names the system every regnal date rests on; and ends with its deliverable, then the Self-test and Carry forward."
+order_lede = "One row per module in writing order, which is the code order: PE1 to PE53, then DD-PE1 to DD-PE12. Opus 5.5 writes; a fresh Opus 5.5 context checks each module before filing. Every writer searches to open its sources; \"Search on\" means the module states facts that can change and owes the six-month staleness check."
+order_foot = 'The count starts at {start}.'
+# not read by any kit/ script (the v5.1 standalone hub's identity and tiles); kept as the record. TEMPLATE_BLOCKS was [].
+title = 'Persian history and mythology'
+bar = 'PERSIA'
+brand_html = 'PERSIA <span>/</span> HISTORY AND MYTHOLOGY'
+out = 'persia.html'
+theme_key = 'persia-theme'
+learn_c = 'var(--blue)'
+build_c = 'var(--orange)'
+home_lede = "Ancient Iran from Elam to the Arab conquest, its kings, its religion and its epic, told from Iranian evidence first and from Greek, Roman, Babylonian, biblical and Arabic observers second. Every claim is sourced to an opened text and graded; every outside writer is named with his century and his side."
+home_h1 = 'Persian history and mythology'
+learn_note = "Order of writing: the code order, PE1 to PE53, then DD-PE1 to DD-PE12; search on (a staleness check owed) for PE14, PE51, PE52, DD-PE4, DD-PE6 and DD-PE12."
+template_lede = 'What a course needs before the first unit is written: see the new-course skill and design/README.md.'
+template_note = ''
+learn_tile = ['The course', 'Goal, outcomes, modules, and the written material to read.']
+build_tile = ['How the course gets made', 'Procedure, model rules, every brief, bibliography, changelog.']
+# writing order: (code, model, search)
+order = [
+  ['PE1', 'Opus 5.5', 'off'],
+  ['PE2', 'Opus 5.5', 'off'],
+  ['PE3', 'Opus 5.5', 'off'],
+  ['PE4', 'Opus 5.5', 'off'],
+  ['PE5', 'Opus 5.5', 'off'],
+  ['PE6', 'Opus 5.5', 'off'],
+  ['PE7', 'Opus 5.5', 'off'],
+  ['PE8', 'Opus 5.5', 'off'],
+  ['PE9', 'Opus 5.5', 'off'],
+  ['PE10', 'Opus 5.5', 'off'],
+  ['PE11', 'Opus 5.5', 'off'],
+  ['PE12', 'Opus 5.5', 'off'],
+  ['PE13', 'Opus 5.5', 'off'],
+  ['PE14', 'Opus 5.5', 'on'],
+  ['PE15', 'Opus 5.5', 'off'],
+  ['PE16', 'Opus 5.5', 'off'],
+  ['PE17', 'Opus 5.5', 'off'],
+  ['PE18', 'Opus 5.5', 'off'],
+  ['PE19', 'Opus 5.5', 'off'],
+  ['PE20', 'Opus 5.5', 'off'],
+  ['PE21', 'Opus 5.5', 'off'],
+  ['PE22', 'Opus 5.5', 'off'],
+  ['PE23', 'Opus 5.5', 'off'],
+  ['PE24', 'Opus 5.5', 'off'],
+  ['PE25', 'Opus 5.5', 'off'],
+  ['PE26', 'Opus 5.5', 'off'],
+  ['PE27', 'Opus 5.5', 'off'],
+  ['PE28', 'Opus 5.5', 'off'],
+  ['PE29', 'Opus 5.5', 'off'],
+  ['PE30', 'Opus 5.5', 'off'],
+  ['PE31', 'Opus 5.5', 'off'],
+  ['PE32', 'Opus 5.5', 'off'],
+  ['PE33', 'Opus 5.5', 'off'],
+  ['PE34', 'Opus 5.5', 'off'],
+  ['PE35', 'Opus 5.5', 'off'],
+  ['PE36', 'Opus 5.5', 'off'],
+  ['PE37', 'Opus 5.5', 'off'],
+  ['PE38', 'Opus 5.5', 'off'],
+  ['PE39', 'Opus 5.5', 'off'],
+  ['PE40', 'Opus 5.5', 'off'],
+  ['PE41', 'Opus 5.5', 'off'],
+  ['PE42', 'Opus 5.5', 'off'],
+  ['PE43', 'Opus 5.5', 'off'],
+  ['PE44', 'Opus 5.5', 'off'],
+  ['PE45', 'Opus 5.5', 'off'],
+  ['PE46', 'Opus 5.5', 'off'],
+  ['PE47', 'Opus 5.5', 'off'],
+  ['PE48', 'Opus 5.5', 'off'],
+  ['PE49', 'Opus 5.5', 'off'],
+  ['PE50', 'Opus 5.5', 'off'],
+  ['PE51', 'Opus 5.5', 'on'],
+  ['PE52', 'Opus 5.5', 'on'],
+  ['PE53', 'Opus 5.5', 'off'],
+  ['DD-PE1', 'Opus 5.5', 'off'],
+  ['DD-PE2', 'Opus 5.5', 'off'],
+  ['DD-PE3', 'Opus 5.5', 'off'],
+  ['DD-PE4', 'Opus 5.5', 'on'],
+  ['DD-PE5', 'Opus 5.5', 'off'],
+  ['DD-PE6', 'Opus 5.5', 'on'],
+  ['DD-PE7', 'Opus 5.5', 'off'],
+  ['DD-PE8', 'Opus 5.5', 'off'],
+  ['DD-PE9', 'Opus 5.5', 'off'],
+  ['DD-PE10', 'Opus 5.5', 'off'],
+  ['DD-PE11', 'Opus 5.5', 'off'],
+  ['DD-PE12', 'Opus 5.5', 'on'],
+]
+
+# STATUS where the typed string is not "written <d Mon>" of the unit's front matter `written`
+[pack.status]
+
+[[pack.courses]]
+key = 'PE'
+name = 'Persian history and mythology'
+color = 'var(--blue)'
+slug = 'pe'
+goal = "To know ancient Iran from Elam to the Arab conquest, its kings, its religion and its epic, well enough to place any monument, text or claim in its period and to say whether Iranian evidence or an outside observer carries it."
+tile = "Ancient Iran from Elam to the Arab conquest: its kings, its religion and its epic, told from Iranian evidence first, every claim sourced to an opened text and graded."
+intro = "Ancient Iran from Elam to the Arab conquest, told from Iranian evidence first and from Greek, Roman, Babylonian, biblical and Arabic observers second, with every claim sourced to an opened text and graded on the seven-grade key PE1 sets. Fifty-three core modules in ten syllabus units, then two deep dives of six modules each: Persepolis, and reading the Shahnameh. The fourth course of Personal Mythology, after Greece, Rome and Egypt, and the other side of the Greek and Roman wars with Persia, which it points back to."
+outcomes = "<li><strong>Outcome 1.</strong> Place any king, monument or text within its dynasty and century, and say how firm the date is; measured by PE53's examination, sections 1 and 2, and the anchor-date table of PE3 from memory (PE2 to PE34).</li><li><strong>Outcome 2.</strong> Give the main beings, the creation, the afterlife and the end of the world of Zoroastrianism, and the main figures of the epic, naming the layer (Old Avesta, Young Avesta, Pahlavi books, Shahnameh) each element rests on; measured by PE53, section 3, and the three-layer table of PE45 (PE35 to PE49, DD-PE7 to DD-PE12).</li><li><strong>Outcome 3.</strong> Grade a claim about ancient Persia on the seven-grade key, say whose side its source stood on, and name what would change the grade; measured by PE53, section 4, and the evidence matrix of PE42 (PE1, PE8, PE18, PE42, PE52, DD-PE1 to DD-PE6).</li><li><strong>A fourth, smaller outcome.</strong> Recognise an Achaemenid audience relief and a Sasanian investiture relief on sight, and read one royal name in Old Persian transcription (PE50, PE51).</li>"
+[[pack.courses.units]]
+code = "PE1"
+title = "How we know anything: the sources and the evidence key"
+scope = "The record by kind, the outside observers, Iranian studies; sets the grade key."
+deliverable = "the grade key as a one-page table (grade, definition, test, worked example), which every later module uses; then the Self-test and Carry forward"
+aim = "The record by kind, the outside observers, Iranian studies; sets the grade key"
+takes = "none"
+gives = "the grade key as a one-page table (grade, definition, test, worked example), which every later module uses; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE2"
+title = "The land, the peoples and the names"
+scope = "The plateau and its edges; Iranian languages; Persia and Iran; the transcription the course uses."
+deliverable = "a west-to-east gazetteer table (site or region, ancient names, what is there, the modules that use it) and the table of name forms; then the Self-test and Carry forward"
+aim = "The plateau and its edges; Iranian languages; Persia and Iran; the transcription the course uses"
+takes = "PE1"
+gives = "a west-to-east gazetteer table (site or region, ancient names, what is there, the modules that use it) and the table of name forms; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE3"
+title = "The timeline spine and how the dates are made"
+scope = "Dynasties and kings from Elam to 651; how firm each date is."
+deliverable = "the anchor-date table (about 30 dates, each with the system it rests on and its margin) and a timeline figure drawn from it; then the Self-test and Carry forward"
+aim = "Dynasties and kings from Elam to 651; how firm each date is"
+takes = "PE1"
+gives = "the anchor-date table (about 30 dates, each with the system it rests on and its margin) and a timeline figure drawn from it; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE4"
+title = "Elam"
+scope = "The other old civilisation of Iran: Susa, Anshan, Chogha Zanbil."
+deliverable = "Self-test and Carry forward"
+aim = "The other old civilisation of Iran: Susa, Anshan, Chogha Zanbil"
+takes = "PE2, PE3"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE5"
+title = "The Iranians arrive: Indo-Iranians and the Medes"
+scope = "Migration models; the Medes between Assyrian records and Herodotus."
+deliverable = "Self-test and Carry forward"
+aim = "Migration models; the Medes between Assyrian records and Herodotus"
+takes = "PE2, PE3"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE6"
+title = "Anshan, the Teispids and the young Cyrus"
+scope = "Who Cyrus was before he was Cyrus the Great."
+deliverable = "Self-test and Carry forward"
+aim = "Who Cyrus was before he was Cyrus the Great"
+takes = "PE4, PE5"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE7"
+title = "Cyrus: Media, Lydia and Babylon"
+scope = "Three conquests in twenty years, from the chronicles first."
+deliverable = "Self-test and Carry forward"
+aim = "Three conquests in twenty years, from the chronicles first"
+takes = "PE3, PE6"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE8"
+title = "The Cyrus Cylinder and the Cyrus of tradition"
+scope = "What the Cylinder is, and how Cyrus became a model king."
+deliverable = "a table of the Cylinder's sections (lines, what it says, the Mesopotamian parallel, what later readers made of it); then the Self-test and Carry forward"
+aim = "What the Cylinder is, and how Cyrus became a model king"
+takes = "PE7"
+gives = "a table of the Cylinder's sections (lines, what it says, the Mesopotamian parallel, what later readers made of it); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE9"
+title = "Cambyses and Egypt"
+scope = "The conquest of 525 BC and a reputation made by enemies."
+deliverable = "Self-test and Carry forward"
+aim = "The conquest of 525 BC and a reputation made by enemies"
+takes = "PE7"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE10"
+title = "Darius and Bisotun"
+scope = "The crisis of 522 BC and the king who wrote his own account."
+deliverable = "a table of the revolts of 522 to 521 BC (land, rebel, claim, battles and dates as the text gives them); then the Self-test and Carry forward"
+aim = "The crisis of 522 BC and the king who wrote his own account"
+takes = "PE6, PE9"
+gives = "a table of the revolts of 522 to 521 BC (land, rebel, claim, battles and dates as the text gives them); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE11"
+title = "Darius's empire in action"
+scope = "Campaigns, the canal, the lists of lands."
+deliverable = "Self-test and Carry forward"
+aim = "Campaigns, the canal, the lists of lands"
+takes = "PE10"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE12"
+title = "Kingship and royal ideology"
+scope = "What the inscriptions say a king is."
+deliverable = "a table of six inscriptions (siglum, king, place, what it claims) for reference in later modules; then the Self-test and Carry forward"
+aim = "What the inscriptions say a king is"
+takes = "PE10, PE11"
+gives = "a table of six inscriptions (siglum, king, place, what it claims) for reference in later modules; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE13"
+title = "The royal cities: Pasargadae, Susa, Persepolis, Ecbatana, Babylon"
+scope = "The moving court and the built statement."
+deliverable = "Self-test and Carry forward"
+aim = "The moving court and the built statement"
+takes = "PE11, PE12"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE14"
+title = "The Persepolis archives: an empire in rations"
+scope = "What some thousands of clay tablets changed."
+deliverable = "a table of five tablets read in an opened edition (number, what was issued, to whom, what it shows); then the Self-test and Carry forward"
+aim = "What some thousands of clay tablets changed"
+takes = "PE12, PE13"
+gives = "a table of five tablets read in an opened edition (number, what was issued, to whom, what it shows); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE15"
+title = "Satraps, roads, tribute and the army"
+scope = "The machinery outside the heartland."
+deliverable = "Self-test and Carry forward"
+aim = "The machinery outside the heartland"
+takes = "PE11, PE14"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE16"
+title = "The peoples of the empire"
+scope = "Babylonians, Egyptians, Judeans, Anatolians, Bactrians under Persian rule."
+deliverable = "Self-test and Carry forward"
+aim = "Babylonians, Egyptians, Judeans, Anatolians, Bactrians under Persian rule"
+takes = "PE14, PE15"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE17"
+title = "Court, women and household"
+scope = "The royal women of the tablets against the harem of the Greeks."
+deliverable = "Self-test and Carry forward"
+aim = "The royal women of the tablets against the harem of the Greeks"
+takes = "PE14"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE18"
+title = "The Greek writers on Persia"
+scope = "Herodotus, Ctesias, Xenophon and the rest, as sources."
+deliverable = "a table of the Greek and Roman writers (name, date, what he saw, how he survives, how far to trust him and for what); then the Self-test and Carry forward"
+aim = "Herodotus, Ctesias, Xenophon and the rest, as sources"
+takes = "PE1, PE12"
+gives = "a table of the Greek and Roman writers (name, date, what he saw, how he survives, how far to trust him and for what); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE19"
+title = "The Greek wars from the Persian side"
+scope = "The Ionian Revolt to Plataea as a frontier matter."
+deliverable = "Self-test and Carry forward"
+aim = "The Ionian Revolt to Plataea as a frontier matter"
+takes = "PE15, PE18"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE20"
+title = "Xerxes"
+scope = "The king behind the Greek villain."
+deliverable = "Self-test and Carry forward"
+aim = "The king behind the Greek villain"
+takes = "PE12, PE19"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE21"
+title = "Artaxerxes I to Artaxerxes II"
+scope = "A century the Greeks called decline."
+deliverable = "Self-test and Carry forward"
+aim = "A century the Greeks called decline"
+takes = "PE15, PE20"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE22"
+title = "The last Achaemenids and Alexander"
+scope = "Artaxerxes III to the burning of Persepolis."
+deliverable = "Self-test and Carry forward"
+aim = "Artaxerxes III to the burning of Persepolis"
+takes = "PE21"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE23"
+title = "Seleucid Iran and the kings of Persis"
+scope = "Greek rule on the plateau and what survived under it."
+deliverable = "Self-test and Carry forward"
+aim = "Greek rule on the plateau and what survived under it"
+takes = "PE22"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE24"
+title = "The rise of the Arsacids"
+scope = "From the Parni to an empire, on thin evidence."
+deliverable = "Self-test and Carry forward"
+aim = "From the Parni to an empire, on thin evidence"
+takes = "PE3, PE23"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE25"
+title = "Parthia and Rome"
+scope = "Carrhae to Nisibis: three centuries of a border."
+deliverable = "a table of the Roman and Parthian wars (years, cause, main event, outcome, sources and their side); then the Self-test and Carry forward"
+aim = "Carrhae to Nisibis: three centuries of a border"
+takes = "PE24"
+gives = "a table of the Roman and Parthian wars (years, cause, main event, outcome, sources and their side); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE26"
+title = "The Parthian state and its culture"
+scope = "Kings, great houses, cities, gods and the minstrels."
+deliverable = "Self-test and Carry forward"
+aim = "Kings, great houses, cities, gods and the minstrels"
+takes = "PE24"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE27"
+title = "Ardashir and the making of the Sasanian state"
+scope = "From Persis to the throne of Ctesiphon."
+deliverable = "Self-test and Carry forward"
+aim = "From Persis to the throne of Ctesiphon"
+takes = "PE23, PE26"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE28"
+title = "Shapur I: Rome, the captives and the great inscription"
+scope = "The king who took an emperor."
+deliverable = "Self-test and Carry forward"
+aim = "The king who took an emperor"
+takes = "PE27"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE29"
+title = "Kerdir, Mani and the religion of the state"
+scope = "A priest's career and a prophet's death."
+deliverable = "Self-test and Carry forward"
+aim = "A priest's career and a prophet's death"
+takes = "PE28"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE30"
+title = "The fourth and fifth centuries: Shapur II to Peroz"
+scope = "Rome, Armenia, Christians and the Huns."
+deliverable = "Self-test and Carry forward"
+aim = "Rome, Armenia, Christians and the Huns"
+takes = "PE29"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE31"
+title = "Kavad, Mazdak and Khosrow I"
+scope = "Crisis, reform and the model king."
+deliverable = "Self-test and Carry forward"
+aim = "Crisis, reform and the model king"
+takes = "PE30"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE32"
+title = "Khosrow II and the last great war"
+scope = "From Egypt to the walls of Constantinople, and the collapse."
+deliverable = "Self-test and Carry forward"
+aim = "From Egypt to the walls of Constantinople, and the collapse"
+takes = "PE31"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE33"
+title = "The Arab conquest and the end of the empire"
+scope = "Qadisiyya to the death of Yazdgerd III."
+deliverable = "Self-test and Carry forward"
+aim = "Qadisiyya to the death of Yazdgerd III"
+takes = "PE32"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE34"
+title = "Sasanian society and court culture"
+scope = "Estates, law, cities, silver and the idea of Iran."
+deliverable = "Self-test and Carry forward"
+aim = "Estates, law, cities, silver and the idea of Iran"
+takes = "PE31"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE35"
+title = "Zarathustra: the man and the problem of his date"
+scope = "A prophet with no agreed century or country."
+deliverable = "a range figure and table of the proposed dates (date, argument, who holds it); then the Self-test and Carry forward"
+aim = "A prophet with no agreed century or country"
+takes = "PE1, PE3"
+gives = "a range figure and table of the proposed dates (date, argument, who holds it); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE36"
+title = "The Avesta: what it is and how it reached us"
+scope = "A ritual text in a dead language, written down late."
+deliverable = "Self-test and Carry forward"
+aim = "A ritual text in a dead language, written down late"
+takes = "PE35"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE37"
+title = "The Gathas"
+scope = "Seventeen hymns and why they are so hard."
+deliverable = "Self-test and Carry forward"
+aim = "Seventeen hymns and why they are so hard"
+takes = "PE36"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE38"
+title = "The divine beings: Ahura Mazda, the Amesha Spentas and the yazatas"
+scope = "The Zoroastrian pantheon, in a fixed form."
+deliverable = "a field guide table of about 20 beings (name in Avestan and Middle Persian, sphere, main text); then the Self-test and Carry forward"
+aim = "The Zoroastrian pantheon, in a fixed form"
+takes = "PE36, PE37"
+gives = "a field guide table of about 20 beings (name in Avestan and Middle Persian, sphere, main text); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE39"
+title = "Cosmos: creation, the two spirits and the world-year"
+scope = "Dualism and the 12,000 years."
+deliverable = "Self-test and Carry forward"
+aim = "Dualism and the 12,000 years"
+takes = "PE38"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE40"
+title = "Death, judgement and the end of the world"
+scope = "The Chinvat bridge to the Renovation."
+deliverable = "Self-test and Carry forward"
+aim = "The Chinvat bridge to the Renovation"
+takes = "PE39"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE41"
+title = "Practice: fire, purity, priests and the dead"
+scope = "What Zoroastrians did."
+deliverable = "Self-test and Carry forward"
+aim = "What Zoroastrians did"
+takes = "PE38"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE42"
+title = "Were the Achaemenids Zoroastrians?"
+scope = "The oldest quarrel in the field."
+deliverable = "a matrix of the evidence (item, source, what each position makes of it); then the Self-test and Carry forward"
+aim = "The oldest quarrel in the field"
+takes = "PE12, PE14, PE41"
+gives = "a matrix of the evidence (item, source, what each position makes of it); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE43"
+title = "The rivals: Zurvan, Mani and Mazdak"
+scope = "Three answers to the problem of evil."
+deliverable = "Self-test and Carry forward"
+aim = "Three answers to the problem of evil"
+takes = "PE39"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE44"
+title = "The Pahlavi books and the survival of the religion"
+scope = "The ninth century writes everything down."
+deliverable = "Self-test and Carry forward"
+aim = "The ninth century writes everything down"
+takes = "PE33, PE40"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE45"
+title = "The first kings: Gayomart to Jamshid, Zahhak and Feridun"
+scope = "The mythic past, from the Avesta to the Shahnameh."
+deliverable = "a three-layer table of the figures (Avestan name and text, Pahlavi form, Shahnameh form, what changes); then the Self-test and Carry forward"
+aim = "The mythic past, from the Avesta to the Shahnameh"
+takes = "PE38, PE39"
+gives = "a three-layer table of the figures (Avestan name and text, Pahlavi form, Shahnameh form, what changes); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE46"
+title = "The Kayanians and the wars with Turan"
+scope = "Kavi kings, Afrasiyab and Siyavash."
+deliverable = "Self-test and Carry forward"
+aim = "Kavi kings, Afrasiyab and Siyavash"
+takes = "PE45"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE47"
+title = "Rostam and the Sistan cycle"
+scope = "The hero who is not in the Avesta."
+deliverable = "Self-test and Carry forward"
+aim = "The hero who is not in the Avesta"
+takes = "PE46"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE48"
+title = "From the Book of Lords to Ferdowsi"
+scope = "How the national history was made."
+deliverable = "Self-test and Carry forward"
+aim = "How the national history was made"
+takes = "PE34, PE44"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE49"
+title = "The Shahnameh as history"
+scope = "Alexander, the Arsacids and the Sasanians in the poem."
+deliverable = "a table matching the Shahnameh's Sasanian reigns to the historical kings (poem's name, king, what the poem tells, what the evidence says, module); then the Self-test and Carry forward"
+aim = "Alexander, the Arsacids and the Sasanians in the poem"
+takes = "PE48"
+gives = "a table matching the Shahnameh's Sasanian reigns to the historical kings (poem's name, king, what the poem tells, what the evidence says, module); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE50"
+title = "The scripts and the decipherment"
+scope = "Old Persian cuneiform, Aramaic, Pahlavi; Grotefend and Rawlinson."
+deliverable = "a worked reading of one name and the formula 'X, great king, king of kings' in transcription, with the sign values in a table; then the Self-test and Carry forward"
+aim = "Old Persian cuneiform, Aramaic, Pahlavi; Grotefend and Rawlinson"
+takes = "PE10, PE36"
+gives = "a worked reading of one name and the formula 'X, great king, king of kings' in transcription, with the sign values in a table; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE51"
+title = "Reading Persian art, a site and a museum"
+scope = "The rules of the reliefs, then where to go."
+deliverable = "a one-page site and museum guide (place, what to see, the module that explains it); then the Self-test and Carry forward"
+aim = "The rules of the reliefs, then where to go"
+takes = "PE13, PE28, PE34"
+gives = "a one-page site and museum guide (place, what to see, the module that explains it); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE52"
+title = "Reception: how Persia reached you"
+scope = "From Aeschylus to the present."
+deliverable = "Self-test and Carry forward"
+aim = "From Aeschylus to the present"
+takes = "PE18, PE44, PE49"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "PE53"
+title = "Capstone: the whole thing in one sitting"
+scope = "Map and forty-question examination."
+deliverable = "the one-page course map and the forty-question examination in place of the ten-question Self-test; then Carry forward, as the three ideas to take into the deep dives"
+aim = "Map and forty-question examination"
+takes = "all of PE1 to PE52 (index and Carry forward sections)"
+gives = "the one-page course map and the forty-question examination in place of the ten-question Self-test; then Carry forward, as the three ideas to take into the deep dives"
+[[pack.courses.units]]
+code = "DD-PE1"
+title = "The terrace and how it was built"
+scope = "Quarry, platform, drains, stone and mud brick, the phases."
+deliverable = "Self-test and Carry forward"
+aim = "Quarry, platform, drains, stone and mud brick, the phases"
+takes = "PE13"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-PE2"
+title = "The Apadana and its reliefs"
+scope = "The audience hall and the twenty-three delegations."
+deliverable = "Self-test and Carry forward"
+aim = "The audience hall and the twenty-three delegations"
+takes = "DD-PE1"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-PE3"
+title = "The palaces, the Treasury and the tombs"
+scope = "The rest of the terrace, building by building."
+deliverable = "Self-test and Carry forward"
+aim = "The rest of the terrace, building by building"
+takes = "DD-PE1, DD-PE2"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-PE4"
+title = "The archives in depth"
+scope = "Reading the Fortification tablets as a system."
+deliverable = "Self-test and Carry forward"
+aim = "Reading the Fortification tablets as a system"
+takes = "PE14, DD-PE1"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-PE5"
+title = "The burning"
+scope = "The spring of 330 BC in the sources and in the ground."
+deliverable = "Self-test and Carry forward"
+aim = "The spring of 330 BC in the sources and in the ground"
+takes = "PE22, DD-PE3"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-PE6"
+title = "Rediscovery, excavation and what is still unknown: the synthesis"
+scope = "Travellers to the present; written last in this dive."
+deliverable = "Self-test and Carry forward"
+aim = "Travellers to the present; written last in this dive"
+takes = "DD-PE1 to DD-PE5"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-PE7"
+title = "The poem as a made thing"
+scope = "Form, metre, structure and how to read it in translation."
+deliverable = "Self-test and Carry forward"
+aim = "Form, metre, structure and how to read it in translation"
+takes = "PE48, PE49"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-PE8"
+title = "Zahhak, Kaveh and Feridun, read closely"
+scope = "Tyranny and its end."
+deliverable = "Self-test and Carry forward"
+aim = "Tyranny and its end"
+takes = "PE45, DD-PE7"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-PE9"
+title = "Rostam and Sohrab, read closely"
+scope = "The father who kills his son."
+deliverable = "Self-test and Carry forward"
+aim = "The father who kills his son"
+takes = "PE47, DD-PE7"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-PE10"
+title = "Siyavash, read closely"
+scope = "Innocence, exile and the blood that starts a war."
+deliverable = "Self-test and Carry forward"
+aim = "Innocence, exile and the blood that starts a war"
+takes = "PE46, DD-PE7"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-PE11"
+title = "Rostam and Esfandiyar, read closely"
+scope = "Two rights, and the end of the hero."
+deliverable = "Self-test and Carry forward"
+aim = "Two rights, and the end of the hero"
+takes = "PE47, DD-PE7"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-PE12"
+title = "The Shahnameh after Ferdowsi: the synthesis"
+scope = "Manuscripts, painting, reciters and the poem's uses; written last in the course."
+deliverable = "Self-test and Carry forward"
+aim = "Manuscripts, painting, reciters and the poem's uses; written last in the course"
+takes = "DD-PE7 to DD-PE11, PE52"
+gives = "Self-test and Carry forward"
+
+# newest first
+[[pack.changelog]]
+date = '2026-12-13 12:00'
+text = "v1. Course created (new-course skill; row S-PE0) from the design of 13 Dec 2026 (Fable 5.2, row S-HIST0): frame, goal and three outcomes with a fourth, 65 modules (53 core in ten syllabus units, two deep dives of six) with one brief each and their Takes lines, the shared preamble, sourcing standard Part 13, flags F1 to F7, and a seed bibliography of 49 references checked for existence on 13 Dec 2026 (checked in full, the publisher's or issuing body's record read and giving the whole entry: 17; checked in part, search listings, a third party's page, or a record that gives only part of the entry: 32, not counted as checked; not opened: 0; struck: 0). No module written."

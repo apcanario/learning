@@ -5,7 +5,7 @@ The one source of Academy's Backlog and Changelog pages (S-PAGES, 15 Nov 2026): 
 Rules for an entry (`docs/method.md` §8):
 - **Next**: one row per item still to do, in the overall order (#, from 1, no gaps); **Done**: one row per item done, any order (the pages sort newest first), the date as `YYYY-MM-DD` (the first day, where the work ran over several).
 - **Code**: the item's short name: a unit's code (PB1, IA3), a history course's syllabus unit (G12 for Greece unit 12, R0–3 for Rome units 0 to 3), the backlog row's code for anything else (P96, S-PAGES), and K plus the session number for a site change of the kit's early sessions (K1 to K11), which had no row code. Keep it short: the column is narrow on a phone.
-- **Area**: one of Mythology (Greece, Rome, Egypt), Marketing (courses A and PB), AI (courses B and BW), UX, Sports (courses SP and AC; named Coaching until 19 Nov 2026), Supply Chain (courses SCE, SCP and AIE), Academy (the site and its method).
+- **Area**: one of Mythology (Greece, Rome, Egypt, Persia), Marketing (courses A and PB), AI (courses B and BW), UX, Sports (courses SP and AC; named Coaching until 19 Nov 2026), Supply Chain (courses SCE, SCP and AIE), Academy (the site and its method).
 - **Sentence**: one plain sentence for an ordinary reader: what it is (Next) or what happened (Done). No model names, token counts, script or file names, row mechanics (rows, chats, prompts, corrections, mirrors), agent or audit vocabulary, and no private term (`kit/private-terms.txt`; `python3 kit/private_terms.py` scans this file). No `|` in a sentence.
 - **One entry per item**: a unit, a course milestone or a visible site change. Housekeeping, corrections and re-checks are folded into the item they served, never listed on their own. A proposed item enters Next only when it is confirmed; a withdrawn one leaves it.
 - The chat that closes a backlog row moves its entry from Next to Done (or adds it to Done), renumbers Next, and adds an entry to Next for each item it confirms into the queue.
@@ -142,11 +142,77 @@ Rules for an entry (`docs/method.md` §8):
 | 126 | DD-EG19 | Mythology | Write DD-EG19, The books of the netherworld, for Egyptian history and mythology. |
 | 127 | DD-EG20 | Mythology | Write DD-EG20, The last afterlife texts, for Egyptian history and mythology. |
 | 128 | DD-EG21 | Mythology | Write DD-EG21, What the Egyptians expected of death: the synthesis, for Egyptian history and mythology. |
+| 129 | PE1 | Mythology | Write PE1, How we know anything: the sources and the evidence key, for Persian history and mythology. |
+| 130 | PE2 | Mythology | Write PE2, The land, the peoples and the names, for Persian history and mythology. |
+| 131 | PE3 | Mythology | Write PE3, The timeline spine and how the dates are made, for Persian history and mythology. |
+| 132 | PE4 | Mythology | Write PE4, Elam, for Persian history and mythology. |
+| 133 | PE5 | Mythology | Write PE5, The Iranians arrive: Indo-Iranians and the Medes, for Persian history and mythology. |
+| 134 | PE6 | Mythology | Write PE6, Anshan, the Teispids and the young Cyrus, for Persian history and mythology. |
+| 135 | PE7 | Mythology | Write PE7, Cyrus: Media, Lydia and Babylon, for Persian history and mythology. |
+| 136 | PE8 | Mythology | Write PE8, The Cyrus Cylinder and the Cyrus of tradition, for Persian history and mythology. |
+| 137 | PE9 | Mythology | Write PE9, Cambyses and Egypt, for Persian history and mythology. |
+| 138 | PE10 | Mythology | Write PE10, Darius and Bisotun, for Persian history and mythology. |
+| 139 | PE11 | Mythology | Write PE11, Darius's empire in action, for Persian history and mythology. |
+| 140 | PE12 | Mythology | Write PE12, Kingship and royal ideology, for Persian history and mythology. |
+| 141 | PE13 | Mythology | Write PE13, The royal cities: Pasargadae, Susa, Persepolis, Ecbatana, Babylon, for Persian history and mythology. |
+| 142 | PE14 | Mythology | Write PE14, The Persepolis archives: an empire in rations, for Persian history and mythology. |
+| 143 | PE15 | Mythology | Write PE15, Satraps, roads, tribute and the army, for Persian history and mythology. |
+| 144 | PE16 | Mythology | Write PE16, The peoples of the empire, for Persian history and mythology. |
+| 145 | PE17 | Mythology | Write PE17, Court, women and household, for Persian history and mythology. |
+| 146 | PE18 | Mythology | Write PE18, The Greek writers on Persia, for Persian history and mythology. |
+| 147 | PE19 | Mythology | Write PE19, The Greek wars from the Persian side, for Persian history and mythology. |
+| 148 | PE20 | Mythology | Write PE20, Xerxes, for Persian history and mythology. |
+| 149 | PE21 | Mythology | Write PE21, Artaxerxes I to Artaxerxes II, for Persian history and mythology. |
+| 150 | PE22 | Mythology | Write PE22, The last Achaemenids and Alexander, for Persian history and mythology. |
+| 151 | PE23 | Mythology | Write PE23, Seleucid Iran and the kings of Persis, for Persian history and mythology. |
+| 152 | PE24 | Mythology | Write PE24, The rise of the Arsacids, for Persian history and mythology. |
+| 153 | PE25 | Mythology | Write PE25, Parthia and Rome, for Persian history and mythology. |
+| 154 | PE26 | Mythology | Write PE26, The Parthian state and its culture, for Persian history and mythology. |
+| 155 | PE27 | Mythology | Write PE27, Ardashir and the making of the Sasanian state, for Persian history and mythology. |
+| 156 | PE28 | Mythology | Write PE28, Shapur I: Rome, the captives and the great inscription, for Persian history and mythology. |
+| 157 | PE29 | Mythology | Write PE29, Kerdir, Mani and the religion of the state, for Persian history and mythology. |
+| 158 | PE30 | Mythology | Write PE30, The fourth and fifth centuries: Shapur II to Peroz, for Persian history and mythology. |
+| 159 | PE31 | Mythology | Write PE31, Kavad, Mazdak and Khosrow I, for Persian history and mythology. |
+| 160 | PE32 | Mythology | Write PE32, Khosrow II and the last great war, for Persian history and mythology. |
+| 161 | PE33 | Mythology | Write PE33, The Arab conquest and the end of the empire, for Persian history and mythology. |
+| 162 | PE34 | Mythology | Write PE34, Sasanian society and court culture, for Persian history and mythology. |
+| 163 | PE35 | Mythology | Write PE35, Zarathustra: the man and the problem of his date, for Persian history and mythology. |
+| 164 | PE36 | Mythology | Write PE36, The Avesta: what it is and how it reached us, for Persian history and mythology. |
+| 165 | PE37 | Mythology | Write PE37, The Gathas, for Persian history and mythology. |
+| 166 | PE38 | Mythology | Write PE38, The divine beings: Ahura Mazda, the Amesha Spentas and the yazatas, for Persian history and mythology. |
+| 167 | PE39 | Mythology | Write PE39, Cosmos: creation, the two spirits and the world-year, for Persian history and mythology. |
+| 168 | PE40 | Mythology | Write PE40, Death, judgement and the end of the world, for Persian history and mythology. |
+| 169 | PE41 | Mythology | Write PE41, Practice: fire, purity, priests and the dead, for Persian history and mythology. |
+| 170 | PE42 | Mythology | Write PE42, Were the Achaemenids Zoroastrians?, for Persian history and mythology. |
+| 171 | PE43 | Mythology | Write PE43, The rivals: Zurvan, Mani and Mazdak, for Persian history and mythology. |
+| 172 | PE44 | Mythology | Write PE44, The Pahlavi books and the survival of the religion, for Persian history and mythology. |
+| 173 | PE45 | Mythology | Write PE45, The first kings: Gayomart to Jamshid, Zahhak and Feridun, for Persian history and mythology. |
+| 174 | PE46 | Mythology | Write PE46, The Kayanians and the wars with Turan, for Persian history and mythology. |
+| 175 | PE47 | Mythology | Write PE47, Rostam and the Sistan cycle, for Persian history and mythology. |
+| 176 | PE48 | Mythology | Write PE48, From the Book of Lords to Ferdowsi, for Persian history and mythology. |
+| 177 | PE49 | Mythology | Write PE49, The Shahnameh as history, for Persian history and mythology. |
+| 178 | PE50 | Mythology | Write PE50, The scripts and the decipherment, for Persian history and mythology. |
+| 179 | PE51 | Mythology | Write PE51, Reading Persian art, a site and a museum, for Persian history and mythology. |
+| 180 | PE52 | Mythology | Write PE52, Reception: how Persia reached you, for Persian history and mythology. |
+| 181 | PE53 | Mythology | Write PE53, Capstone: the whole thing in one sitting, for Persian history and mythology. |
+| 182 | DD-PE1 | Mythology | Write DD-PE1, The terrace and how it was built, for Persian history and mythology. |
+| 183 | DD-PE2 | Mythology | Write DD-PE2, The Apadana and its reliefs, for Persian history and mythology. |
+| 184 | DD-PE3 | Mythology | Write DD-PE3, The palaces, the Treasury and the tombs, for Persian history and mythology. |
+| 185 | DD-PE4 | Mythology | Write DD-PE4, The archives in depth, for Persian history and mythology. |
+| 186 | DD-PE5 | Mythology | Write DD-PE5, The burning, for Persian history and mythology. |
+| 187 | DD-PE6 | Mythology | Write DD-PE6, Rediscovery, excavation and what is still unknown: the synthesis, for Persian history and mythology. |
+| 188 | DD-PE7 | Mythology | Write DD-PE7, The poem as a made thing, for Persian history and mythology. |
+| 189 | DD-PE8 | Mythology | Write DD-PE8, Zahhak, Kaveh and Feridun, read closely, for Persian history and mythology. |
+| 190 | DD-PE9 | Mythology | Write DD-PE9, Rostam and Sohrab, read closely, for Persian history and mythology. |
+| 191 | DD-PE10 | Mythology | Write DD-PE10, Siyavash, read closely, for Persian history and mythology. |
+| 192 | DD-PE11 | Mythology | Write DD-PE11, Rostam and Esfandiyar, read closely, for Persian history and mythology. |
+| 193 | DD-PE12 | Mythology | Write DD-PE12, The Shahnameh after Ferdowsi: the synthesis, for Persian history and mythology. |
 
 ## Done
 
 | Date | Code | Area | What happened |
 |---|---|---|---|
+| 2026-12-13 | S-PE0 | Mythology | Persian history and mythology, a new course, added: designed; 65 modules to write; Norse is still to come in the History track. |
 | 2026-11-23 | S-EG0 | Mythology | Egyptian history and mythology, a new course, added: designed; 78 modules to write; Persia is still to come in the History track. |
 | 2026-11-23 | S-AC0 | Sports | Managing an Athlete's Career, a new course, added: designed; 18 units to write; Running a Squad is still to come in the Sports track. |
 | 2026-11-23 | S-AIE0 | Supply Chain | AI in Supply Chain Execution, a new course, added: designed; 14 units to write. |

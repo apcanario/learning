@@ -252,9 +252,81 @@ The private course **EG · Egyptian history and mythology**, created 23 Nov 2026
 | 77 | DD-EG20 | EG | The last afterlife texts | not written | Opus 5.5 | off | `courses/egypt/DD-EG20-the-last-afterlife-texts.md` |
 | 78 | DD-EG21 | EG | What the Egyptians expected of death: the synthesis | not written | Opus 5.5 | off | `courses/egypt/DD-EG21-what-the-egyptians-expected-of-death-the-synthesis.md` |
 
+## Persia
+
+The private course **PE · Persian history and mythology**, created 13 Dec 2026 (row S-PE0; syllabus designed 13 Dec 2026 on Fable 5.2 by row S-HIST0, `docs/persia-syllabus.md`): the fourth course of Personal Mythology, after Greece, Rome and Egypt, read by the Project's own reader (`docs/reader.md`), on the History track. A markdown course (P71; syllabus decision D5), not the history family's form: its modules are PE1 to PE53 and DD-PE1 to DD-PE12 (decision D6), filed as `courses/persia/<code>-<slug>.md`, in Personal Mythology's module anatomy (`kit/AGENT-SPEC.md`, its Persia section). Written under the source-credibility floor (`docs/method.md` §9): no source units; a seed bibliography of 49 references, checked for existence only (of the 49 entries, checked in full 17; checked in part 32 (not counted as checked); not opened 0; struck 0; `vault/persia/notes/bibliography.md`); no case register. Fifty-three core modules in ten syllabus units, and two deep dives of six (Persepolis, reading the Shahnameh). 0 of 65 written. A module is written when its file is in `courses/persia/`. Briefs: the course's Briefs page in Academy (`vault/persia/briefs.md`, with the Takes lines in `vault/persia/course.toml`). Build order: the Build order page, in code order (PE1 to PE53, then DD-PE1 to DD-PE12), with no gate; the search flag means a staleness check is owed, on for PE14, PE51, PE52, DD-PE4, DD-PE6 and DD-PE12. Sourcing: `docs/sourcing-standard.md` Parts 1 and 13. Syllabus flags: `vault/persia/notes/syllabus-flags.md`. Decisions: the syllabus's §8. Prompts: `docs/persia-prompts.md`, printed by `kit/next_prompt.py`, in seventeen bundles of up to four modules. Fresh checks: `audits/persia/`.
+
+| # | Unit | Course | Title | Status | Model | Search | Path |
+|---|---|---|---|---|---|---|---|
+| 1 | PE1 | PE | How we know anything: the sources and the evidence key | not written | Opus 5.5 | off | `courses/persia/PE1-how-we-know-anything-the-sources-and-the-evidence-key.md` |
+| 2 | PE2 | PE | The land, the peoples and the names | not written | Opus 5.5 | off | `courses/persia/PE2-the-land-the-peoples-and-the-names.md` |
+| 3 | PE3 | PE | The timeline spine and how the dates are made | not written | Opus 5.5 | off | `courses/persia/PE3-the-timeline-spine-and-how-the-dates-are-made.md` |
+| 4 | PE4 | PE | Elam | not written | Opus 5.5 | off | `courses/persia/PE4-elam.md` |
+| 5 | PE5 | PE | The Iranians arrive: Indo-Iranians and the Medes | not written | Opus 5.5 | off | `courses/persia/PE5-the-iranians-arrive-indo-iranians-and-the-medes.md` |
+| 6 | PE6 | PE | Anshan, the Teispids and the young Cyrus | not written | Opus 5.5 | off | `courses/persia/PE6-anshan-the-teispids-and-the-young-cyrus.md` |
+| 7 | PE7 | PE | Cyrus: Media, Lydia and Babylon | not written | Opus 5.5 | off | `courses/persia/PE7-cyrus-media-lydia-and-babylon.md` |
+| 8 | PE8 | PE | The Cyrus Cylinder and the Cyrus of tradition | not written | Opus 5.5 | off | `courses/persia/PE8-the-cyrus-cylinder-and-the-cyrus-of-tradition.md` |
+| 9 | PE9 | PE | Cambyses and Egypt | not written | Opus 5.5 | off | `courses/persia/PE9-cambyses-and-egypt.md` |
+| 10 | PE10 | PE | Darius and Bisotun | not written | Opus 5.5 | off | `courses/persia/PE10-darius-and-bisotun.md` |
+| 11 | PE11 | PE | Darius's empire in action | not written | Opus 5.5 | off | `courses/persia/PE11-dariuss-empire-in-action.md` |
+| 12 | PE12 | PE | Kingship and royal ideology | not written | Opus 5.5 | off | `courses/persia/PE12-kingship-and-royal-ideology.md` |
+| 13 | PE13 | PE | The royal cities: Pasargadae, Susa, Persepolis, Ecbatana, Babylon | not written | Opus 5.5 | off | `courses/persia/PE13-the-royal-cities-pasargadae-susa-persepolis-ecbatana-babylon.md` |
+| 14 | PE14 | PE | The Persepolis archives: an empire in rations | not written | Opus 5.5 | on | `courses/persia/PE14-the-persepolis-archives-an-empire-in-rations.md` |
+| 15 | PE15 | PE | Satraps, roads, tribute and the army | not written | Opus 5.5 | off | `courses/persia/PE15-satraps-roads-tribute-and-the-army.md` |
+| 16 | PE16 | PE | The peoples of the empire | not written | Opus 5.5 | off | `courses/persia/PE16-the-peoples-of-the-empire.md` |
+| 17 | PE17 | PE | Court, women and household | not written | Opus 5.5 | off | `courses/persia/PE17-court-women-and-household.md` |
+| 18 | PE18 | PE | The Greek writers on Persia | not written | Opus 5.5 | off | `courses/persia/PE18-the-greek-writers-on-persia.md` |
+| 19 | PE19 | PE | The Greek wars from the Persian side | not written | Opus 5.5 | off | `courses/persia/PE19-the-greek-wars-from-the-persian-side.md` |
+| 20 | PE20 | PE | Xerxes | not written | Opus 5.5 | off | `courses/persia/PE20-xerxes.md` |
+| 21 | PE21 | PE | Artaxerxes I to Artaxerxes II | not written | Opus 5.5 | off | `courses/persia/PE21-artaxerxes-i-to-artaxerxes-ii.md` |
+| 22 | PE22 | PE | The last Achaemenids and Alexander | not written | Opus 5.5 | off | `courses/persia/PE22-the-last-achaemenids-and-alexander.md` |
+| 23 | PE23 | PE | Seleucid Iran and the kings of Persis | not written | Opus 5.5 | off | `courses/persia/PE23-seleucid-iran-and-the-kings-of-persis.md` |
+| 24 | PE24 | PE | The rise of the Arsacids | not written | Opus 5.5 | off | `courses/persia/PE24-the-rise-of-the-arsacids.md` |
+| 25 | PE25 | PE | Parthia and Rome | not written | Opus 5.5 | off | `courses/persia/PE25-parthia-and-rome.md` |
+| 26 | PE26 | PE | The Parthian state and its culture | not written | Opus 5.5 | off | `courses/persia/PE26-the-parthian-state-and-its-culture.md` |
+| 27 | PE27 | PE | Ardashir and the making of the Sasanian state | not written | Opus 5.5 | off | `courses/persia/PE27-ardashir-and-the-making-of-the-sasanian-state.md` |
+| 28 | PE28 | PE | Shapur I: Rome, the captives and the great inscription | not written | Opus 5.5 | off | `courses/persia/PE28-shapur-i-rome-the-captives-and-the-great-inscription.md` |
+| 29 | PE29 | PE | Kerdir, Mani and the religion of the state | not written | Opus 5.5 | off | `courses/persia/PE29-kerdir-mani-and-the-religion-of-the-state.md` |
+| 30 | PE30 | PE | The fourth and fifth centuries: Shapur II to Peroz | not written | Opus 5.5 | off | `courses/persia/PE30-the-fourth-and-fifth-centuries-shapur-ii-to-peroz.md` |
+| 31 | PE31 | PE | Kavad, Mazdak and Khosrow I | not written | Opus 5.5 | off | `courses/persia/PE31-kavad-mazdak-and-khosrow-i.md` |
+| 32 | PE32 | PE | Khosrow II and the last great war | not written | Opus 5.5 | off | `courses/persia/PE32-khosrow-ii-and-the-last-great-war.md` |
+| 33 | PE33 | PE | The Arab conquest and the end of the empire | not written | Opus 5.5 | off | `courses/persia/PE33-the-arab-conquest-and-the-end-of-the-empire.md` |
+| 34 | PE34 | PE | Sasanian society and court culture | not written | Opus 5.5 | off | `courses/persia/PE34-sasanian-society-and-court-culture.md` |
+| 35 | PE35 | PE | Zarathustra: the man and the problem of his date | not written | Opus 5.5 | off | `courses/persia/PE35-zarathustra-the-man-and-the-problem-of-his-date.md` |
+| 36 | PE36 | PE | The Avesta: what it is and how it reached us | not written | Opus 5.5 | off | `courses/persia/PE36-the-avesta-what-it-is-and-how-it-reached-us.md` |
+| 37 | PE37 | PE | The Gathas | not written | Opus 5.5 | off | `courses/persia/PE37-the-gathas.md` |
+| 38 | PE38 | PE | The divine beings: Ahura Mazda, the Amesha Spentas and the yazatas | not written | Opus 5.5 | off | `courses/persia/PE38-the-divine-beings-ahura-mazda-the-amesha-spentas-and-the-yazatas.md` |
+| 39 | PE39 | PE | Cosmos: creation, the two spirits and the world-year | not written | Opus 5.5 | off | `courses/persia/PE39-cosmos-creation-the-two-spirits-and-the-world-year.md` |
+| 40 | PE40 | PE | Death, judgement and the end of the world | not written | Opus 5.5 | off | `courses/persia/PE40-death-judgement-and-the-end-of-the-world.md` |
+| 41 | PE41 | PE | Practice: fire, purity, priests and the dead | not written | Opus 5.5 | off | `courses/persia/PE41-practice-fire-purity-priests-and-the-dead.md` |
+| 42 | PE42 | PE | Were the Achaemenids Zoroastrians? | not written | Opus 5.5 | off | `courses/persia/PE42-were-the-achaemenids-zoroastrians.md` |
+| 43 | PE43 | PE | The rivals: Zurvan, Mani and Mazdak | not written | Opus 5.5 | off | `courses/persia/PE43-the-rivals-zurvan-mani-and-mazdak.md` |
+| 44 | PE44 | PE | The Pahlavi books and the survival of the religion | not written | Opus 5.5 | off | `courses/persia/PE44-the-pahlavi-books-and-the-survival-of-the-religion.md` |
+| 45 | PE45 | PE | The first kings: Gayomart to Jamshid, Zahhak and Feridun | not written | Opus 5.5 | off | `courses/persia/PE45-the-first-kings-gayomart-to-jamshid-zahhak-and-feridun.md` |
+| 46 | PE46 | PE | The Kayanians and the wars with Turan | not written | Opus 5.5 | off | `courses/persia/PE46-the-kayanians-and-the-wars-with-turan.md` |
+| 47 | PE47 | PE | Rostam and the Sistan cycle | not written | Opus 5.5 | off | `courses/persia/PE47-rostam-and-the-sistan-cycle.md` |
+| 48 | PE48 | PE | From the Book of Lords to Ferdowsi | not written | Opus 5.5 | off | `courses/persia/PE48-from-the-book-of-lords-to-ferdowsi.md` |
+| 49 | PE49 | PE | The Shahnameh as history | not written | Opus 5.5 | off | `courses/persia/PE49-the-shahnameh-as-history.md` |
+| 50 | PE50 | PE | The scripts and the decipherment | not written | Opus 5.5 | off | `courses/persia/PE50-the-scripts-and-the-decipherment.md` |
+| 51 | PE51 | PE | Reading Persian art, a site and a museum | not written | Opus 5.5 | on | `courses/persia/PE51-reading-persian-art-a-site-and-a-museum.md` |
+| 52 | PE52 | PE | Reception: how Persia reached you | not written | Opus 5.5 | on | `courses/persia/PE52-reception-how-persia-reached-you.md` |
+| 53 | PE53 | PE | Capstone: the whole thing in one sitting | not written | Opus 5.5 | off | `courses/persia/PE53-capstone-the-whole-thing-in-one-sitting.md` |
+| 54 | DD-PE1 | PE | The terrace and how it was built | not written | Opus 5.5 | off | `courses/persia/DD-PE1-the-terrace-and-how-it-was-built.md` |
+| 55 | DD-PE2 | PE | The Apadana and its reliefs | not written | Opus 5.5 | off | `courses/persia/DD-PE2-the-apadana-and-its-reliefs.md` |
+| 56 | DD-PE3 | PE | The palaces, the Treasury and the tombs | not written | Opus 5.5 | off | `courses/persia/DD-PE3-the-palaces-the-treasury-and-the-tombs.md` |
+| 57 | DD-PE4 | PE | The archives in depth | not written | Opus 5.5 | on | `courses/persia/DD-PE4-the-archives-in-depth.md` |
+| 58 | DD-PE5 | PE | The burning | not written | Opus 5.5 | off | `courses/persia/DD-PE5-the-burning.md` |
+| 59 | DD-PE6 | PE | Rediscovery, excavation and what is still unknown: the synthesis | not written | Opus 5.5 | on | `courses/persia/DD-PE6-rediscovery-excavation-and-what-is-still-unknown-the-synthesis.md` |
+| 60 | DD-PE7 | PE | The poem as a made thing | not written | Opus 5.5 | off | `courses/persia/DD-PE7-the-poem-as-a-made-thing.md` |
+| 61 | DD-PE8 | PE | Zahhak, Kaveh and Feridun, read closely | not written | Opus 5.5 | off | `courses/persia/DD-PE8-zahhak-kaveh-and-feridun-read-closely.md` |
+| 62 | DD-PE9 | PE | Rostam and Sohrab, read closely | not written | Opus 5.5 | off | `courses/persia/DD-PE9-rostam-and-sohrab-read-closely.md` |
+| 63 | DD-PE10 | PE | Siyavash, read closely | not written | Opus 5.5 | off | `courses/persia/DD-PE10-siyavash-read-closely.md` |
+| 64 | DD-PE11 | PE | Rostam and Esfandiyar, read closely | not written | Opus 5.5 | off | `courses/persia/DD-PE11-rostam-and-esfandiyar-read-closely.md` |
+| 65 | DD-PE12 | PE | The Shahnameh after Ferdowsi: the synthesis | not written | Opus 5.5 | on | `courses/persia/DD-PE12-the-shahnameh-after-ferdowsi-the-synthesis.md` |
+
 ## Courses to come (Personal Mythology)
 
-Listed in `catalog.toml` (the History track's `planned`; the top-level `next` until P-DEC12) as coming soon, with a scope and reading spine each: Persia, Norse, Celtic, English, Scottish, Chinese, Japanese (Egypt left the list on 23 Nov 2026 for its own section above, row S-EG0). A new course is added with the `new-course` skill.
+Listed in `catalog.toml` (the History track's `planned`; the top-level `next` until P-DEC12) as coming soon, with a scope and reading spine each: Norse, Celtic, English, Scottish, Chinese, Japanese (Egypt left the list on 23 Nov 2026 for its own section above, row S-EG0; Persia on 13 Dec 2026, row S-PE0). A new course is added with the `new-course` skill.
 
 ## Courses to come (Supply Chain)
 
