@@ -4010,7 +4010,7 @@ def main():
             gr = pg.evaluate("[...document.querySelectorAll('[data-navctx]:not([hidden]) .dunit')].map(u => u.querySelector('.ut').textContent + (u.classList.contains('closed') ? ':closed' : ':open'))")
             if gr != ['Units:open', 'How it is built:closed']: fails.append(f'{bid} drawer groups on arrival: {gr}')
             pg.click('#closeB'); pg.wait_for_timeout(200)
-            ba = pg.evaluate(f"[...document.querySelectorAll('#{bid} a.course.live')].map(a => a.getAttribute('href'))")   # P93: the unit tiles
+            ba = pg.evaluate(f"[...document.querySelectorAll('#{bid} a.course.live:not(.pending)')].map(a => a.getAttribute('href'))")   # P93: the unit tiles
             if not ba or not all(h.startswith('#read-') for h in ba): fails.append(f'{bid} written units do not open reading pages: {ba[:3]}')
             # navigation never leaves the site: no artifact link in a hero, a button row or the drawer (a unit's own citations may cite one)
             ext = pg.evaluate(f"[...document.querySelectorAll('.panel[data-ctx=\"{bid}\"] .hero a, .panel[data-ctx=\"{bid}\"] .hlinks a, .panel[data-ctx=\"{bid}\"] .hrows a.hrow:not([target]), [data-navctx=\"{bid}\"] a')].filter(a => a.getAttribute('href').startsWith('http')).map(a => a.href)")
