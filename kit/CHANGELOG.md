@@ -4,6 +4,7 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 
 ## Where things stand
 
+- **S-LAND1 (13 Dec 2026)**: `kit/land.py`: a landing whose commits touch only records the build does not read skips the build check and `verify.py` and runs `rot_check.py` and `private_terms.py`; four paths added to `NOBUILD` (`docs/project-instructions.md`, `docs/pm-status-2026-10-28.md`, `docs/p30-b4-fixes.md`, `docs/archive/`). No page changed.
 - **W-SCE14 (28 Nov 2026)**: SCE14 Implementers and administrators filed (fresh check fix, 16 applied, 2 held, 5 extra fixes); quality review of SCE14 (F151) run on the unit as corrected, keep, 15 of 16 findings applied, 1 held; 12 case facts, 19 flag rows (five corrections to filed units held for W-SCE-CORR); 0 edits outside the unit; no kit code changed.
 - **W-SCE13 (28 Nov 2026)**: SCE13 Users by role filed (fresh check fix, 16 applied, 2 held, 6 extra fixes); quality review of SCE13 (F150) run on the unit as corrected, fix, all 27 findings applied; 8 case facts, 16 flag rows (five corrections to filed units held for W-SCE-CORR); 0 edits outside the unit; no kit code changed.
 - **W-SCE12 (28 Nov 2026)**: SCE12 The sale filed (fresh check fix, 12 applied, 7 held, 7 extra fixes; 7 edits outside the unit to SCE11 and the notes); quality review of SCE12 (F137) run, fix, all 18 findings applied; 8 case facts, 14 flag rows (SCE13, SCE14 and SCE15 quality reviews open); no kit code changed.

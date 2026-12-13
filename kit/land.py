@@ -18,7 +18,7 @@ docs/site-log.md Next merged by code and renumbered, Done by date and code; kit/
 conflict on a build-output key (BUILD_OUTPUT_KEY) taken from upstream and rebuilt, on a source key a stop; build output
 regenerated); after a merge, saved row prompts that were purely generated are
 re-saved from the merged tree (kit/next_prompt.py --row/--save); the preservation check (every line and file upstream added since the start is still in HEAD);
-sanity (markers, JSON/TOML parse, index_check); the build check (baseline.py --check: every differing output declared in
+sanity (markers, JSON/TOML parse, index_check); when our commits touch only NOBUILD paths (records the build does not read) the build check and verify.py are not run and rot_check.py and private_terms.py are (S-LAND1); otherwise the build check (baseline.py --check: every differing output declared in
 --expected or in D, the keys either side's own commits changed in baseline.json; then re-recorded and checked clean); verify.py; a plain push of
 HEAD to main (a rejected push fetches and goes round again, 6 attempts); release the lock (always, in a finally).
 
@@ -43,8 +43,12 @@ MIN_LINE = 12
 GENERATED = re.compile(r'^(kit/academy/|kit/bibliography/|kit/README\.md$|kit/verify-hashes\.json$|'
                        r'courses/[^/]+/bibliography/unit-[^/]+\.md$)')
 # changes that cannot change build output (build.py does not read them); anything else triggers the build check
+# S-LAND1 (13 Dec 2026): docs/project-instructions.md, docs/pm-status-2026-10-28.md, docs/p30-b4-fixes.md and
+# docs/archive/ joined the list: no build script, catalog, edition, brand or course.toml names them (grep, 13 Dec 2026);
+# rot_check.py reads project-instructions.md, and the light checks below run it. Add a path here only with that proof.
 NOBUILD = re.compile(r'^(out/|docs/landing\.lock$|docs/BACKLOG\.md$|docs/CHANGELOG\.md$|kit/CHANGELOG\.md$|'
-                     r'kit/baseline\.json$|kit/verify-hashes\.json$|docs/parallel-landing\.md$)')
+                     r'kit/baseline\.json$|kit/verify-hashes\.json$|docs/parallel-landing\.md$|'
+                     r'docs/project-instructions\.md$|docs/pm-status-2026-10-28\.md$|docs/p30-b4-fixes\.md$|docs/archive/)')
 OURS_FIRST = {'docs/CHANGELOG.md'}   # newest first: the landing chat's row goes on top
 KEYED = {'docs/BACKLOG.md'}
 BASELINE = 'kit/baseline.json'
@@ -1311,6 +1315,18 @@ def integrate(row, start, up, o, expected, drops, rep, ctx, lock_row, orig):
         rep['baseline'] = 'not needed (no build-relevant change of ours)'
     if o.no_verify:
         rep['verify'] = 'skipped (--no-verify)'
+    elif not build_paths and not rep['regen']:
+        # S-LAND1 (13 Dec 2026): nothing the build reads changed on our side and no output was regenerated, so the
+        # built site is upstream's, which its own landing verified. verify.py (15 to 45 min) is not run; the two checks
+        # that read the record files themselves are: rot_check.py (live instructions) and private_terms.py.
+        say('light checks (no build-relevant change of ours): rot_check.py, private_terms.py')
+        for chk in ('rot_check.py', 'private_terms.py'):
+            r = run([sys.executable, chk], cwd=ROOT / 'kit')
+            if r.returncode:
+                git('reset', '-q', '--hard', 'HEAD')
+                raise Stop(f'{chk} did not pass on the combined tree:\n' + (r.stdout + r.stderr)[-2000:],
+                           'fix what it names, commit, land again')
+        rep['verify'] = 'not run (no build-relevant change of ours); rot_check.py and private_terms.py OK'
     else:
         say('verify.py (scoped)')
         t0 = time.time()
