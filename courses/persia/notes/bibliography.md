@@ -88,3 +88,23 @@ Counts: **checked in full 17**; checked in part 32 (not counted as checked); not
 | Z6 | Yarshater, E. "Iranian National History." In E. Yarshater (ed.), *The Cambridge History of Iran* 3(1), Cambridge University Press, 1983, 359–478 (the design's 477 corrected). DOI 10.1017/CHOL9780521200929.014. | Press | <https://www.cambridge.org/core/books/cambridge-history-of-iran/iranian-national-history/8124EBA4DADE860F8992A2AD7E4E1BB1> | In full: the publisher's chapter record read | PE45 to PE48 |
 | Z7 | Davis, D. "The Problem of Ferdowsî's Sources." *Journal of the American Oriental Society* 116 (1996), 48–57. | DOI | <https://law-journals-books.vlex.com/vid/the-problem-of-ferdowsi-s-sources-53636011> | In part: listings only (an aggregator's page whose title matches); no JSTOR or journal page was returned, and no DOI was seen | PE48 |
 | Z8 | Davidson, O. M. *Poet and Hero in the Persian Book of Kings*. Myth and Poetics. Cornell University Press, Ithaca and London, 1994. | Press | <https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/poet-and-hero-in-the-persian-book-of-kings-by-olga-m-davidson-pp-xiii-197-ithaca-and-london-cornell-university-press-1994/A32A5B9437C117B37A3DBAC35337ABE2> | In part: listings only (reviews in the *Journal of the Royal Asiatic Society* and the *International Journal of Middle East Studies* whose titles carry the record); no publisher's page was returned | PE47, PE48 |
+
+
+## Not opened (flag F2), added by the PE1 filer, 13 Dec 2026
+
+Each book carries no claim in the module named. Codes in the first column are the writer's own.
+
+| Seed ref | Reference | Status | Needed by |
+|---|---|---|---|
+| H2 | Kuhrt, A. *The Persian Empire: A Corpus of Sources from the Achaemenid Period* (2007) | not opened (PE1, 13 Dec 2026) | PE1; PE6 to PE22 (the inscriptions and Babylonian documents) |
+| H1 | Briant, P. *From Cyrus to Alexander* (2002) | not opened (PE1, 13 Dec 2026) | PE1, PE18 (the historiography of the Greek view) |
+| G5 | Sancisi-Weerdenburg, H., and Kuhrt, A. (eds). *Achaemenid History* I to VIII | not opened (PE1, 13 Dec 2026); PE1 cites the Workshops only through Kuhrt 2009 (EIr) | PE1, PE17, PE18 |
+| G7 | Mousavi, A. *Persepolis: Discovery and Afterlife of a World Wonder* (2012) | not opened (PE1, 13 Dec 2026) | PE1, DD-PE6 (the travellers and how the collections were formed) |
+| T2 | Grayson, A. K. *Assyrian and Babylonian Chronicles* (1975) | not opened (PE1, 13 Dec 2026); chronicle 7 cited through CDLI record P388185 | PE1, PE5, PE7 |
+| T4 | Huyse, P. Edition of ŠKZ (1999) | not opened (PE1, 13 Dec 2026); ŠKZ cited through Shahbazi 2002 and Skjærvø 2011 | PE1, PE28 |
+| T5 | Bosworth, C. E. (trans.). *The History of al-Ṭabarī*, vol. 5 | not opened (PE1, 13 Dec 2026) | PE1, PE27 to PE33 |
+| Z6 | Yarshater, E. "Iranian National History." *Cambridge History of Iran* 3(1) (1983) | not opened (PE1, 13 Dec 2026); PE1 uses Yarshater's Iranica entry "Iran iii" | PE1, PE45 to PE48 |
+| G8 | Finkel, I. (ed.). *The Cyrus Cylinder* (2013) | not opened (PE1, 13 Dec 2026); PE1 uses the British Museum record | PE1, PE8 |
+| T3 | Llewellyn-Jones, L., and Robson, J. *Ctesias' History of Persia* (2010) | not opened (PE1, 13 Dec 2026); PE1 uses Schmitt 1993 (EIr) | PE1, PE18 |
+| T1 | Kent, R. G. *Old Persian: Grammar, Texts, Lexicon* (1953) | not opened (PE1, 13 Dec 2026) | PE1, PE10, PE12, PE50 |
+| new | Sachs, A., and Hunger, H. *Astronomical Diaries and Related Texts from Babylonia*, vols 1 (1988) and 2 (1989) | not opened (PE1, 13 Dec 2026); cited only through Jones's review (1992); proposed as a new seed entry | PE1, PE3, PE24, PE25 |

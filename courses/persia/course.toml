@@ -665,4 +665,8 @@ gives = "Self-test and Carry forward"
 # newest first
 [[pack.changelog]]
 date = '2026-12-13 12:00'
+text = 'v2. PE1 written and filed (row W-PE1): How we know anything: the sources and the evidence key, the survey of the evidence and the seven-grade key every later module uses; writer, fresh checker, applier and filer each Opus 5.5, main chat Sonnet 5.5; fresh check fix (2 errors, 14 should-fix, 20 minor), its findings applied in the same chat; 15 syllabus flags raised (F8 to F22), F2 and F7 carried. 1 of 65 written.'
+
+[[pack.changelog]]
+date = '2026-12-13 12:00'
 text = "v1. Course created (new-course skill; row S-PE0) from the design of 13 Dec 2026 (Fable 5.2, row S-HIST0): frame, goal and three outcomes with a fourth, 65 modules (53 core in ten syllabus units, two deep dives of six) with one brief each and their Takes lines, the shared preamble, sourcing standard Part 13, flags F1 to F7, and a seed bibliography of 49 references checked for existence on 13 Dec 2026 (checked in full, the publisher's or issuing body's record read and giving the whole entry: 17; checked in part, search listings, a third party's page, or a record that gives only part of the entry: 32, not counted as checked; not opened: 0; struck: 0). No module written."
