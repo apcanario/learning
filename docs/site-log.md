@@ -212,16 +212,16 @@ Rules for an entry (`docs/method.md` §8):
 | 196 | NS13 | Mythology | Write NS13, The Rus and the eastern roads, for Viking and Norse history and mythology. |
 | 197 | NS14 | Mythology | Write NS14, Byzantium, the Caliphate and the silver, for Viking and Norse history and mythology. |
 | 198 | NS15 | Mythology | Write NS15, The North Atlantic: Faroe and Iceland, for Viking and Norse history and mythology. |
-| 200 | NS16 | Mythology | Write NS16, Greenland and Vinland, for Viking and Norse history and mythology. |
-| 201 | NS17 | Mythology | Write NS17, Kings, chieftains and the thing, for Viking and Norse history and mythology. |
-| 202 | NS18 | Mythology | Write NS18, Farm, household and slavery, for Viking and Norse history and mythology. |
-| 203 | NS19 | Mythology | Write NS19, Women and gender, for Viking and Norse history and mythology. |
-| 204 | NS20 | Mythology | Write NS20, Towns and trade, for Viking and Norse history and mythology. |
-| 205 | NS21 | Mythology | Write NS21, War: weapons, warriors and fortresses, for Viking and Norse history and mythology. |
-| 206 | NS22 | Mythology | Write NS22, Art and craft, for Viking and Norse history and mythology. |
-| 207 | NS23 | Mythology | Write NS23, Death and burial, for Viking and Norse history and mythology. |
-| 208 | NS24 | Mythology | Write NS24, Denmark: Jelling and Harald Bluetooth, for Viking and Norse history and mythology. |
-| 209 | NS25 | Mythology | Write NS25, Norway: from Harald Fairhair to Saint Olaf, for Viking and Norse history and mythology. |
+| 199 | NS16 | Mythology | Write NS16, Greenland and Vinland, for Viking and Norse history and mythology. |
+| 200 | NS17 | Mythology | Write NS17, Kings, chieftains and the thing, for Viking and Norse history and mythology. |
+| 201 | NS18 | Mythology | Write NS18, Farm, household and slavery, for Viking and Norse history and mythology. |
+| 202 | NS19 | Mythology | Write NS19, Women and gender, for Viking and Norse history and mythology. |
+| 203 | NS20 | Mythology | Write NS20, Towns and trade, for Viking and Norse history and mythology. |
+| 204 | NS21 | Mythology | Write NS21, War: weapons, warriors and fortresses, for Viking and Norse history and mythology. |
+| 205 | NS22 | Mythology | Write NS22, Art and craft, for Viking and Norse history and mythology. |
+| 206 | NS23 | Mythology | Write NS23, Death and burial, for Viking and Norse history and mythology. |
+| 207 | NS24 | Mythology | Write NS24, Denmark: Jelling and Harald Bluetooth, for Viking and Norse history and mythology. |
+| 208 | NS25 | Mythology | Write NS25, Norway: from Harald Fairhair to Saint Olaf, for Viking and Norse history and mythology. |
 | 209 | NS26 | Mythology | Write NS26, Sweden: Svear, Götar and the rune stones, for Viking and Norse history and mythology. |
 | 210 | NS27 | Mythology | Write NS27, The conversion, for Viking and Norse history and mythology. |
 | 211 | NS28 | Mythology | Write NS28, Cnut and the North Sea empire, for Viking and Norse history and mythology. |
