@@ -136,3 +136,124 @@ They carry no claim in EG1. (Stevenson 2015 is cited from the author's manuscrip
 - Letters criticising Hawass et al. 2010 ("Ancestry and Pathology in King Tutankhamun's Family"), *JAMA*. Status: not opened (not found at the publisher). Module: EG1.
 - Wilkinson 2000, translation of the royal annals (title not read). Status: not opened (named only as Nuzzolo 2024 reports it). Module: EG1.
 - Redford, D. B. Work on the Egyptian king lists. Status: not opened (named only as Popko 2014 reports it; title and year not read). Module: EG1.
+
+# Bibliography additions from EG2 (row W-EG2, filed 13 Dec 2026)
+
+For `notes/bibliography.md` (vault/egypt). Part 1 follows flags F2 and F9: each closed or unreachable work as "not opened", with the module that needed it; it carries no claim. Part 2 follows flag F12: each reference opened for EG2, with its open address, marked "opened in EG2". Part 3 lists the source-log rows the filing adds. Source: the writer's source log (`sources.md`, 69 rows: 59 opened, 10 not opened), the unit's Sources (53 entries), the fresh check and the quality review of 13 Dec 2026.
+
+## 1. Not opened (F2, F9)
+
+| Reference | Status | Module that needed it | Address tried, and why it failed |
+|---|---|---|---|
+| Butzer, K. W. 1976. *Early Hydraulic Civilization in Egypt*. Chicago: University of Chicago Press | not opened | EG2 | https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/early_hydraulic.pdf (the fetch returned the record and contents only, no text) |
+| Moeller, N. 2016. "The Environmental Setting", ch. 3 of *The Archaeology of Urbanism in Ancient Egypt*. Cambridge: CUP. doi 10.1017/CBO9781139942119.005 | not opened | EG1 (F9), EG2 | https://www.cambridge.org/core/books/archaeology-of-urbanism-in-ancient-egypt/environmental-setting/D93FEB644B24AB833D886F796683684A (record and reference list only). Already on F9's list for EG1: add EG2 to that row, no new row |
+| Dominy, N. J. et al. 2020. "Mummified baboons reveal the far reach of early Egyptian mariners." *eLife* | not opened | EG2; EG18 to open it (notes Needs 6) | https://elifesciences.org/articles/60860 (page did not load: JavaScript) |
+| Näser, C. 2013. "Structures and realities of Egyptian-Nubian interactions." UCL Discovery | not opened | EG2 | UCL Discovery (fetch refused by the session; the log gives the address in part only) |
+| Zaki et al. 2021. On Nile flooding in the African Humid Period. *Quaternary Science Reviews* 272 | not opened | EG2 | https://ui.adsabs.harvard.edu/abs/2021QSRv..27207200Z (fetch refused by the session) |
+| Schenkel, W. 2015. "Schwarz und weiss, rot und gruen." Heidelberg archive | not opened | EG2 | https://archiv.ub.uni-heidelberg.de/propylaeumdok/6263/1/Schenkel_Schwarz_und_weiss_rot_und_gruen_2015.pdf (access denied) |
+| Thesaurus Linguae Aegyptiae, lemma 164430 (km.t) | not opened | EG2; EG53, EG54 for signs (F1) | https://thesaurus-linguae-aegyptiae.de/lemma/164430 (bot verification page) |
+| Heidelberg Propylaeum volume on Heliopolis (title not read) | not opened | EG2 | https://books.ub.uni-heidelberg.de/propylaeum/catalog/view/1272/2184/111961 (access denied) |
+| Article on Wadi Gawasis, *Journal of Ancient Egyptian Interconnections*, University of Arizona (title not read) | not opened | EG2 | https://journals.uair.arizona.edu/index.php/jaei/article/download/65/69 (redirected; not retried) |
+| Strabo, *Geography* 17.1.11–24, trans. H. L. Jones, LacusCurtius page 17A2 | not opened | EG2 | https://penelope.uchicago.edu/thayer/E/Roman/Texts/Strabo/17A2*.html (fetch refused by the session) |
+
+The writer's log names Zaki et al. 2021 by first author only (no initials, no title).
+
+Not opened by the checkers (their claims stay as the writer read them, not confirmed): the fresh check did not open Brown University's Abydos page, the EES Abydos page, Holdaway and Wendrich 2017, Katary 2011, Moreno García 2013, Sullivan 2010 and Williamson 2015 (46 of 53 opened); the quality review did not open the Southampton record of Pennington et al. 2017 (fetch refused) and the OeAW record of Izdebski and Mulryan (bot check) (56 references opened, 2 not opened).
+
+## 2. Opened in EG2 (F12)
+
+Every row: opened in EG2, 13 Dec 2026. "Abstract only" or "excerpt" marks a reference whose claims in EG2 rest on that part alone.
+
+### Ancient authors in translation
+
+| Reference | Open address | Read |
+|---|---|---|
+| Herodotus, *Histories* book 2, trans. A. D. Godley, Loeb 1920, at LacusCurtius | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2A%2A.html | first 100,000 characters (2.1 to about 2.98). Not on F12's list (F12 has Manetho, Diodorus, Strabo, Plutarch): a new row. The page names the Loeb 1920 edition but not the translator; Godley is inferred from that edition |
+| Strabo, *Geography* 17.1.1–10, trans. H. L. Jones, Loeb vol. VIII 1932, at LacusCurtius (page 17A1) | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17A1*.html | full page. F12 has the LacusCurtius Strabo already: add EG2 and this page |
+| Strabo, *Geography* 17.1.25–54, trans. H. L. Jones, at LacusCurtius (page 17a3) | https://penelope.uchicago.edu/Thayer/e/roman/texts/Strabo/17a3*.html | full page |
+
+### Mission, museum and institute pages (each read 13 Dec 2026)
+
+| Reference | Open address |
+|---|---|
+| Austrian Archaeological Institute, Cairo branch, "Tell el-Dabʿa" | https://www.oeaw.ac.at/en/oeai/institute/branches/cairo/excavations-projects/tell-el-dab%CA%BFa |
+| Boston University, "Archaeological Investigations at Mersa/Wadi Gawasis, Egypt" | https://www.bu.edu/archaeology/archaeological-investigations-at-mersa-wadi-gawasis-egypt/ |
+| Brown University, Abydos Excavations, "Abydos Site Overview" | https://sites.brown.edu/archaeology/?p=626 |
+| Darnell, J. C. with Darnell, D., "Abu Ziyar and Tundaba Remains", Theban Desert Road Survey, Yale Egyptology | https://egyptology.yale.edu/expeditions/past-and-joint-projects/theban-desert-road-survey-yale-toshka-desert-survey/abu-ziyar/remains |
+| Egypt Exploration Society, "The cemeteries and temples of Abydos", 30 Aug 2017 | https://www.ees.ac.uk/resource/the-cemeteries-and-temples-of-abydos.html |
+| ERC Project ELEPHANTINE (V. Lepper), Staatliche Museen zu Berlin, "Project" | https://elephantine.smb.museum/project/ |
+| Hierakonpolis Expedition, "About Hierakonpolis" | https://hierakonpolis-online.org/index.php/about-hierakonpolis |
+| Kamrin, J. 2017. "Telling Time in Ancient Egypt." Heilbrunn Timeline, Metropolitan Museum of Art | https://www.metmuseum.org/essays/telling-time-in-ancient-egypt |
+
+### UCLA Encyclopedia of Egyptology articles
+
+| Reference | Open address |
+|---|---|
+| Arbuckle MacLeod, C. 2026. "Tamarisk" (the printed form of the surname was not settled: quality review cv4) | https://doi.org/10.5070/G9.3917 (PDF https://escholarship.org/content/qt5643w0c3/qt5643w0c3.pdf) |
+| Bárta, M. 2017. "Radjedef to the Eighth Dynasty" | https://escholarship.org/content/qt67n4m4c4/qt67n4m4c4.pdf |
+| Bloxam, E. 2010. "Quarrying and Mining (Stone)" | https://journalpub.escholarship.org/nelc_uee/article/4005/galley/2581/download |
+| Broschat, K. 2024. "Gold, Electrum, and Silver" | https://doi.org/10.5070/G9.4379 (PDF https://escholarship.org/content/qt6b66g1gq/qt6b66g1gq.pdf) |
+| Cohen, S. 2016. "History of Egypt in Palestine" | https://journalpub.escholarship.org/nelc_uee/article/4767/galley/2681/download |
+| Coulon, L. 2008. "Famine" | https://escholarship.org/content/qt2nv473z9/qt2nv473z9.pdf |
+| Driaux, D. 2026. "Community Water Supply" | https://doi.org/10.5070/G9.4337 (PDF https://escholarship.org/content/qt6js6t0wh/qt6js6t0wh.pdf) |
+| Harrell, J. A. 2012a. "Building Stones" | https://escholarship.org/content/qt3fd124g0/qt3fd124g0.pdf |
+| Harrell, J. A. 2012b. "Gemstones" | https://escholarship.org/content/qt57f2d2sk/qt57f2d2sk.pdf |
+| Katary, S. L. D. 2011. "Taxation (until the End of the Third Intermediate Period)" | https://escholarship.org/content/qt9p13z2vp/qt9p13z2vp.pdf |
+| Kockelmann, H. 2012. "Philae" | https://escholarship.org/content/qt1456t8bn/qt1456t8bn.pdf |
+| Kuckertz, J. 2021. "Meroe and Egypt" | https://escholarship.org/content/qt6061m848/qt6061m848.pdf |
+| Leprohon, R. J. 2010. "Patterns of Royal Name-Giving" | https://escholarship.org/uc/item/51b2647c.pdf |
+| Moreno García, J. C. 2008. "Estates (Old Kingdom)" | https://journalpub.escholarship.org/nelc_uee/article/3944/galley/2520/download |
+| Moreno García, J. C. 2013. "Land Donations" | https://journalpub.escholarship.org/nelc_uee/article/4484/galley/2642/download |
+| Pope, J. 2019. "25th Dynasty" | https://escholarship.org/content/qt69w5x557/qt69w5x557.pdf |
+| Rademakers, F. W., Odler, M. and Auenmüller, J. 2024. "Copper-based Metallurgy (up to 332 BCE)" | https://doi.org/10.5070/G9.4307 (PDF https://escholarship.org/content/qt6rn017r8/qt6rn017r8.pdf) |
+| Riggs, C. and Baines, J. 2012. "Ethnicity" | https://escholarship.org/uc/item/32r9x0jr |
+| Stevens, A. 2016. "Tell el-Amarna" | https://escholarship.org/content/qt1k66566f/qt1k66566f.pdf |
+| Sullivan, E. A. 2010. "Karnak: Development of the Temple of Amun-Ra" | https://journalpub.escholarship.org/nelc_uee/article/3992/galley/2568/download |
+| Toivari-Viitala, J. 2011. "Deir el-Medina (Development)" | https://journalpub.escholarship.org/nelc_uee/article/4022/galley/2599/download |
+| Williamson, J. 2015. "Amarna Period" | https://journalpub.escholarship.org/nelc_uee/article/4764/galley/2679/download |
+| Zivie-Coche, C. 2008. "Late Period Temples" | https://journalpub.escholarship.org/nelc_uee/article/3959/galley/2535/download |
+
+### Other modern works
+
+| Reference | Open address | Read |
+|---|---|---|
+| Bagnall, R. S., Aravecchia, N., Cribiore, R., Davoli, P., Kaper, O. E. and McFadden, S. 2015. *An Oasis City*. ISAW and NYU Press, ch. 6 | https://dlib.nyu.edu/awdl/isaw/oasis-city/chapter6.xhtml | chapter 6 in full |
+| Bard, K. A. and Fattovich, R. 2026. *Harbor of the Pharaohs to the Land of Punt*. Naples: UniorPress (same ISBN 978-88-95044-11-8 as the Naples 2007 book) | https://doi.org/10.6093/978-88-95044-11-8 (record https://www.fedoabooks.unina.it/index.php/fedoapress/en/catalog/book/727) | abstract only |
+| Bunbury, J. M., Pennington, B. and Pryer, L. 2019. *BMSAES* 24: 7–14 (pages not confirmed by the fresh check) | https://eprints.soton.ac.uk/453585/1/Bunbury_et_al_2019_BMSAES_24.pdf | full text |
+| Bunbury, J. and Rowe, R. 2021. *The Nile: Mobility and Management*. CUP Elements | https://doi.org/10.1017/9781108919913 | abstract only |
+| Buzon, M. R. and Smith, S. T. 2023. "Tumuli at Tombos." *African Archaeological Review* 40 (4). doi 10.1007/s10437-023-09524-x | https://escholarship.org/content/qt58f9b7xg/qt58f9b7xg.pdf | full text |
+| Darnell, J. C. 2021. *Egypt and the Desert*. CUP Elements | https://doi.org/10.1017/9781108900683 | abstract only |
+| Davoli, P. 2024. "The Fayum: A Changing Landscape." In Del Corso and Ricciardetto (eds), *Greek Culture in Hellenistic Egypt*. De Gruyter (book doi 10.1515/9783111334646) | https://airus.unisalento.it/retrieve/6a788993-2164-4472-b5b8-053c41123677/Changing%20landscape.pdf | full text |
+| Hillier, J. K., Bunbury, J. M. and Graham, A. 2006 (published 2007). *JAS* 34 (7): 1011–1015. doi 10.1016/j.jas.2006.09.011 | https://repository.lboro.ac.uk/articles/Monuments_on_a_migrating_Nile/9484628/files/17109842.pdf | full preprint |
+| Holdaway, S. J. and Wendrich, W. (eds) 2017. *The Desert Fayum Reinvestigated*. Cotsen Institute | https://escholarship.org/uc/item/49t6s1b9 | abstract only |
+| Ikram, S. 2010. *Ancient Egypt: An Introduction*. CUP | https://assets.cambridge.org/97805218/59073/excerpt/9780521859073_excerpt.pdf | publisher's excerpt, pp. 1–10 only |
+| Kuper, R. and Kröpelin, S. 2006. *Science* 313: 803–807. doi 10.1126/science.1130989 | https://www.uni-koeln.de/sfb389/sonstiges/kroepelin/242 2006 Kuper Kroepelin Science 313  (11 August 2006).pdf | full text (Cologne copy) |
+| Mahfouz, E.-S. 2023. *SHEDET* 10: 143–165. doi 10.21608/shedet.2023.291531 | https://journals.ekb.eg/article_291531_b92bd06b24f834fd81e2c8b66c458d80.pdf | full text |
+| Osama, S., El-Kady, M. and Magdy, H. 2016. *Journal of the Faculty of Tourism and Hotels, Alexandria University* 13 (1) (peer review of the 2016 article not confirmed) | https://journals.ekb.eg/article_47388_57866fb5e6e4cb04e11b2e91c0d8284d.pdf | full text |
+| Pennington, B. T., Sturt, F., Wilson, P., Rowland, J. and Brown, A. G. 2017. *QSR* 170: 212–231 (volume and pages not confirmed by the quality review). doi 10.1016/j.quascirev.2017.06.017 | https://eprints.soton.ac.uk/411413/1/Pennington_Fluvial_Evolution_Holocene_Nile_Delta_QSR.pdf | first 100,000 characters |
+| Pinch, G. 2004. "Black Land, Red Land." In *Egyptian Myth: A Very Short Introduction*. OUP | https://doi.org/10.1093/actrade/9780192803467.003.0006 | abstract only |
+| Sowada, K. 2024. "Byblos and the Early Egyptian State." In *Byblos: A Legacy Unearthed*, 89–96. Sidestone | https://research-management.mq.edu.au/ws/portalfiles/portal/399881752/12_Byblos_Byblos_and_the_Early_Egyptian_State_2024.pdf | the chapter |
+| Toonen, W. H. J. et al. 2018. *Geoarchaeology* 33: 273–290. doi 10.1002/gea.21631 | https://eprints.soton.ac.uk/421159/1/Toonen_et_al_2018_Geoarchaeology_33.pdf | full text |
+| Wilson, P. 2017. "Landscapes of the Bashmur." In Willems and Dahms (eds), *The Nile*, 345–368. transcript. doi 10.14361/9783839436158-011 | https://durham-repository.worktribe.com/OutputFile/1154032 | author's manuscript |
+| Wilson, P. 2019. "Human and Deltaic Environments in Northern Egypt in Late Antiquity." In Izdebski and Mulryan (eds, not checked against a publisher's record), *Environment and Society in the Long Late Antiquity*, 224–244. Brill | https://durham-repository.worktribe.com/OutputFile/1342532 (record https://zenon.dainst.org/Record/002018502/Description) | author's manuscript |
+
+### Opened in EG2 but carrying nothing in it
+
+| Reference | Open address | Read |
+|---|---|---|
+| Vittmann, G. 2013. "Personal Names: Structures and Patterns." UEE | https://escholarship.org/content/qt42v9x6xp/qt42v9x6xp.pdf | full text |
+| Collier, S. 1993. "The Khepresh Crown of Pharaoh." *Ufahamu* 21 | https://escholarship.org/content/qt1654z7gv/qt1654z7gv.pdf | full text |
+| Huebner, S. R. 2025. "Reconstructing the Nile." *Journal of Ancient History* 13 (2): 307–362. doi 10.1515/jah-2025-0013 | https://www.degruyterbrill.com/document/doi/10.1515/jah-2025-0013/html | visible part only (not open access) |
+| Schiestl, R. 2024. "New Land amongst New Rivers?" In K. Blouin (ed.), *The Nile Delta*. CUP. doi 10.1017/9781009175166.006 | https://cambridge.org/core/books/nile-delta/new-land-amongst-new-rivers/4A2159717F7C2BC0BABF5E7D42049D06 | abstract only |
+| NYU Institute of Fine Arts, "Current Institute Projects at Abydos" | https://www.ifa.nyu.edu/academics/abydos/abydos-ancient.htm | full page |
+| Theban Mapping Project, "About the TMP" | https://Thebanmappingproject.com/about | full page |
+
+## 3. Source-log rows added at filing
+
+The writer's log (`sources.md`) has no row for these; the filing records them (quality review q23 and pass 1).
+
+| Reference | Address | Opened by | Carries |
+|---|---|---|---|
+| DAI Zenon record 000733905: Bard, K. A. and Fattovich, R. 2007. *Harbor of the Pharaohs to the Land of Punt: Archaeological Investigations at Mersa/Wadi Gawasis, Egypt, 2001–2005*. Naples: Università degli Studi di Napoli "L'Orientale". ISBN 978-88-95044-11-8, 285 pp. | https://zenon.dainst.org/Record/000733905/Description | fresh checker (f41) and quality reviewer (q23), 13 Dec 2026 | the Sources note on Bard and Fattovich 2026 (same ISBN as the 2007 book) |
+| Peer Review Process page of the *Journal of the Faculty of Tourism and Hotels, Alexandria University* | not in the filer's packet: the main chat adds it from the applier's record | applier or quality reviewer, 13 Dec 2026 (the Sources entry says "read 13 December 2026") | the Sources note on Osama et al. 2016: double-blind review by two reviewers, no start date |
+| Herodotus book 2 at LacusCurtius (log row 29) | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2A%2A.html | writer; confirmed by the quality review (2A, to about 2.98) | the row exists in the log; the filing adds it to the bibliography (Part 2), as F12 did for Strabo |

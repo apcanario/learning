@@ -4,6 +4,7 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 
 ## Where things stand
 
+- **W-EG2 · EG2 filed (13 Dec 2026).** The land: river, flood, desert and neighbours: gazetteer, three figures, 53 sources; fresh check fix · 3 error, 23 should-fix, 25 minor (53 applied, 4 held); quality review under rule 13 fix · 1 error, 9 should-fix, 17 minor (38 applied, 12 held); flags F17 to F31; EG1's lost-towns passage to be corrected by the next row (F17). 2 of 78 written.
 - **W-EG1 (13 Dec 2026): EG1 filed.** The first Egypt module, filed through `kit/thin.py insert` from records.json; no file under `kit/` changed.
 - **S-LAND1 (13 Dec 2026)**: `kit/land.py`: a landing whose commits touch only records the build does not read skips the build check and `verify.py` and runs `rot_check.py` and `private_terms.py`; four paths added to `NOBUILD` (`docs/project-instructions.md`, `docs/pm-status-2026-10-28.md`, `docs/p30-b4-fixes.md`, `docs/archive/`). No page changed.
 - **W-SCE14 (28 Nov 2026)**: SCE14 Implementers and administrators filed (fresh check fix, 16 applied, 2 held, 5 extra fixes); quality review of SCE14 (F151) run on the unit as corrected, keep, 15 of 16 findings applied, 1 held; 12 case facts, 19 flag rows (five corrections to filed units held for W-SCE-CORR); 0 edits outside the unit; no kit code changed.
@@ -192,6 +193,10 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 ## 
 
 
+
+## 13 Dec 2026 · Session W-EG2 · EG2 filed (row W-EG2)
+
+Row W-EG2 filed EG2, The land: river, flood, desert and neighbours (Opus 5.5 writer, search off). A separate Opus 5.5 agent ran the fresh check (fix · 3 error, 23 should-fix, 25 minor; 53 applied, 4 held: f31, d3, d4, d5). A third ran the quality review under rule 13, because flags F2, F8, F9, F10, F12, F15 and F16 named EG2 before writing (fix · 1 error, 9 should-fix, 17 minor; 38 applied, 12 held: q27, cv1 to cv10, cv12). Fifteen flags raised, F17 to F31: F17 is the correction of EG1's lost-towns passage, held for the next row because the records have no correction field; F18 and F19 are brief matters for the owner's veto (tin; Ta-shema against Ta Shemaw). F8, F9, F10, F12, F15 and F16 carried; F2 unchanged. The Quality review EG2 row is resolved. Bibliography additions in the filing: 10 references not opened, every reference opened for EG2 with its address, and the source-log rows for the Zenon record and the Herodotus page. Object: the nilometer at Syene and Elephantine. 2 of 78 written; next EG3.
 
 ## 13 Dec 2026 · Session W-EG1 · EG1 filed
 
