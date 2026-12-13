@@ -782,5 +782,9 @@ gives = "a one-page table of change over time (period, texts, who used them, des
 
 # newest first
 [[pack.changelog]]
+date = '2026-12-13 13:00'
+text = 'v2. EG1 written and filed (row W-EG1): How we know anything: the sources and the evidence key, with its grade key and decision figure; Opus 5.5 writer, fresh check by a separate Opus 5.5 agent (fix · 3 error, 14 should-fix, 11 minor; 25 findings applied, 3 held and replaced by corrected fixes, 21 further fixes applied), report `audits/egypt/fresh-check-EG1.md`; nine syllabus flags raised, F2 carried. 1 of 78 written.'
+
+[[pack.changelog]]
 date = '2026-11-23 14:00'
 text = "v1. Course created (new-course skill; row S-EG0) from the design of 21 Nov 2026 (Fable 5.2): frame, goal and three outcomes with a fourth, 78 modules (57 core in twelve syllabus units, three deep dives of seven) with one brief each and their Takes lines, the shared preamble, sourcing standard Part 12, flags F1 to F5, and a seed bibliography of 70 references checked for existence on 23 Nov 2026 (checked in full, the publisher's or issuing body's record read and giving the whole entry: 30; checked in part, search listings, a third party's page, or a record that gives only part of the entry: 40, not counted as checked; not opened: 0; struck: 0). No module written."
