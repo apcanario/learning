@@ -142,7 +142,7 @@ The deliverable. The gazetteer gives the places a reader must be able to place, 
 | Bornholm | Denmark | More than 100 hoards deposited c. 850 to c. 1150 (Ingvardson 2024) | NS14, NS20 |
 | Hedeby (Haithabu) | Germany | Trade town on the Schlei, central to trade from the eighth to the eleventh century, joined to the Danevirke in the tenth (Wikinger Museum Haithabu); Wulfstan's starting point (Englert and Trakadas 2009) | NS10, NS20, NS24 |
 | Dorestad | Netherlands | Frisia's chief trading centre to the mid-ninth century; attacked from 834; gone in the 870s (Cooijmans) | NS10 |
-| Lindisfarne (Holy Island) | United Kingdom (England) | Monastery raided in 793, on 8 June as Story gives the day; her page does not name the text the date rests on (Story, English Heritage) | NS9 |
+| Lindisfarne (Holy Island) | United Kingdom (England) | Monastery raided in 793, on 8 June as the Anglo-Saxon Chronicle gives it in Whitelock's translation (1961, module NS3): the day later tradition, the raid attested by Alcuin's letter (Story, English Heritage) | NS9 |
 | Repton | United Kingdom (England) | The Great Army's winter of 873 to 874 in the Anglo-Saxon Chronicle; a charnel of at least 264 people, radiocarbon dated to one late ninth-century event (Jarman and others 2018) | NS11 |
 | Cuerdale | United Kingdom (England) | Silver hoard buried around 905, by its latest coins (module NS1) | NS11, NS12 |
 | Dublin (Áth Cliath) | Ireland | Fought over by "dark heathens" and "fair-haired foreigners" in the annal for 851 (Annals of Ulster U851.3; CELT's page notes AD 850) | NS12 |
@@ -301,3 +301,5 @@ Forms follow the rule above. "Old Norse form" is written by the letter rule; the
 Object: none
 
 Fresh check 2026-12-13 (claude-opus-5-5): fix · 2 errors, 11 should-fix, 13 minor; report `audits/norse/fresh-check-NS2.md`
+
+Correction 2026-12-13, found by the NS3 writer (convention), checked by a fresh Opus 5.5 agent

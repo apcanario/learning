@@ -4,6 +4,7 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 
 ## Where things stand
 
+- **13 Dec 2026 · W-NS3 · NS3 filed.** The timeline spine and how the dates are made (norse, Opus 5.5): fresh check fix, 35 of 39 fixes applied; NS1 and NS2 corrected to the date convention (6 change blocks); flags F43 to F53; F15 and F29 resolved.
 - **W-NS2 (13 Dec 2026).** NS2 filed with the course's rule for name forms (titles keep þ and ð; elsewhere th and d); NS1 corrected by the row's quality review and corrections check (20 change blocks, New 1 applied by hand because `kit/thin.py correct` needs a non-empty replacement fence).
 - **W-EG3 · EG3 filed (13 Dec 2026).** The timeline spine and how the dates are made: anchor-date table of 31 dates, three figures, 21 sources; fresh check fix · 3 error, 14 should-fix, 20 minor (37 applied, 0 held, extras x1 to x10); quality review fix · 1 error, 5 should-fix, 8 minor (14 applied, 0 held, extras x1 to x5); flags F32 to F45; F8 and F29 resolved; EG1's Bronk Ramsey ranges to get "95 per cent" in the next row (F32). 3 of 78 written.
 - **W-NS1 (13 Dec 2026).** `kit/verify.py` `SHELL_MAX` now has a 2% margin on 1 MB (Pedro's instruction, 13 Dec 2026; P-SHELL1 stays proposed). Academy published: artifact version 1797186190-e449 (8 files patched, each read back by sha256; the shell reads 546 bytes larger live than built, the platform's wrapper), deploy.sh to https://apcanario.github.io/academy/ as apcanario/academy 7937fbe. Proposed kit row: the fresh checker's findings came in the form `[error | accuracy]`, but `kit/thin.py fixes` parses only `[error] [accuracy]`; make the parser take both forms, or fix the checker's template to one form.
@@ -197,6 +198,10 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 ## 
 
 
+
+## 13 Dec 2026 · Session 3 · NS3, the timeline spine
+
+Row W-NS3 wrote NS3 in an isolated packet (writer, fresh checker, applier, corrections checker and filer each a fresh Opus 5.5 agent; thin main chat on Sonnet 5.5). The fresh check gave fix: 3 errors, 11 should-fix, 11 minor; 35 of 39 fixes applied, 4 held with reasons. The corrections check passed 6 change blocks to NS1 and NS2, all applied, closing F15 and F29. Eleven flags raised (F43 to F53): two resolved at filing, a note for docs/norse-prompts.md (F45), the books not opened (F46), the source kinds for Pedro to decide (F52) and the stale "pending NS3" text in NS2 (F53). No kit file changed. 3 of 67 written; next NS4.
 
 ## 13 Dec 2026 · Session W-NS2 · NS2 filed; NS1 quality review and corrections
 
