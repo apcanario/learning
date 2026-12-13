@@ -108,3 +108,46 @@ Each book carries no claim in the module named. Codes in the first column are th
 | T3 | Llewellyn-Jones, L., and Robson, J. *Ctesias' History of Persia* (2010) | not opened (PE1, 13 Dec 2026); PE1 uses Schmitt 1993 (EIr) | PE1, PE18 |
 | T1 | Kent, R. G. *Old Persian: Grammar, Texts, Lexicon* (1953) | not opened (PE1, 13 Dec 2026) | PE1, PE10, PE12, PE50 |
 | new | Sachs, A., and Hunger, H. *Astronomical Diaries and Related Texts from Babylonia*, vols 1 (1988) and 2 (1989) | not opened (PE1, 13 Dec 2026); cited only through Jones's review (1992); proposed as a new seed entry | PE1, PE3, PE24, PE25 |
+
+## Added by the PE2 filer, 13 Dec 2026
+
+Not opened, needed by PE2 (flag F2; notes.md, Needs 6; flag F30):
+- Boucharlat, R. "Qanāt and Falaj: Polycentric and Multi-Period Innovations." HAL halshs-01809304. Access-denied page, 13 Dec 2026. No claim in PE2. Needed by PE2, PE26, PE34.
+
+Not opened, named in the unit but not listed in notes.md (each carries no claim of its own; the unit cites an opened reporter):
+- Gnoli, G. *The Idea of Iran* (1989): reported through Cereti 2015 (EIr "Gnoli, Gherardo").
+- Isidore of Charax, *Parthian Stations*: reported through Calmard 2015 (EIr "Kermanshah iv").
+- The Fattahi luminescence papers: reported through Manuel, Lightfoot and Fattahi 2018 (unsure item 5).
+
+Not found by search (notes.md, Needs 4 and 5; flags F28, F29):
+- EIr "Rostam" (the epic hero): no entry returned. Needed by PE47, DD-PE9, DD-PE11.
+- Achaemenid Royal Inscriptions online (ARIo), text pages for DB, DNa, XPh: none returned. For seed bibliography R2.
+
+Read in summary or abstract only:
+- Richard 2019, chapter 9 (CUP): chapter summary only. Needed in full by PE52 (flag F27).
+- Velázquez Muñoz 2013 (Gerión 31): abstract only.
+- Zia-Ebrahimi 2011 (Iranian Studies 44.4): abstract only.
+
+Added, opened by PE2 (notes.md, Needs 8; flag F32):
+- Iran Gazetteer (Archaeological Gazetteer of Iran, Pourdavoud Institute, UCLA; signed entries by A. Mousavi), https://irangazetteer.ucla.edu. Signed, not peer-reviewed.
+- *Old Iranian Online* (S. L. Harvey, W. P. Lehmann and J. Slocum, Linguistics Research Center, University of Texas at Austin), https://lrc.la.utexas.edu/eieol/aveol.
+- Manuel, M., Lightfoot, D., and Fattahi, M. 2018. *Water History* 10: 13–30.
+- Bailiff, I. K., et al. 2018. *Water History* 10: 73–84 (full author list not shown).
+- Zia-Ebrahimi, R. 2011. *Iranian Studies* 44.4: 445–472. https://doi.org/10.1080/00210862.2011.569326 (abstract read).
+
+## Flags carried by PE2 (set to `carried`)
+
+- F1: no script printed; words given in PE2's transcription (fresh check, Part 13).
+- F2: opened reporters used; the closed paper (Boucharlat) listed under Needs (F30). Already carried.
+- F7: Iranica cited at iranicaonline.org, as PE1 set. Already carried.
+- F9: Iranica read at iranicaonline.org only; no Brill entry compared.
+- F20: PE2 does not cover the early travellers; handed on by F26 (PE50 or DD-PE6). The Parthian inscriptions stay with PE24 or PE26.
+- F22: PE1's 100-year key used (Polybius graded later tradition).
+
+## For the main chat
+
+- PE2 line 340 is "# Unsure: PE2": the same `# ` line after the title as PE1's Change 16 (F36). AGENT-SPEC.md line 24 forbids it. Not edited by the filer.
+- PE2 unsure item 2 still says the 1935 year is uncertain; the body now dates it from Richard's summary (fresh check fix). Not edited by the filer.
+- F38: PE1's front matter is now `search: on` (Change 6) while course.toml and the index say off; kit/index_check.py may report it.
+- records.json has no `case_lines`, `kit_bullet` or `kit_session`: no case register and no kit change in this filing.
+- Counts for PE2's fresh check come from report.md's verdict line; there is no PE2 corrections report in corrections/. The 14 of 17 PE1 count comes from the row prompt; the report in corrections/ gives 15 PASS and 2 FAIL.
