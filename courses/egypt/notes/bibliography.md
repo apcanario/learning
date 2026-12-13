@@ -373,3 +373,119 @@ Notes for two EG2 rows (EG2 filing, Part 2), from the applier's list of EG1 and 
 | Sowada, K. 2024. "Byblos and the Early Egyptian State." In *Byblos: A Legacy Unearthed*, 89–96. Sidestone | First Dynasty c. 3100–2870 BC | UEE Dynasty 1 c. 2950–2800 | differs by source: 150 years at the start, 70 at the end |
 | Sowada 2024 (same row) | end of Old Kingdom expeditions c. 2200 BC; "First Dynasty to c. 2200 BC" | UEE Dynasty 6 ends c. 2200; Old Kingdom ends c. 2168 | differs by source: equal to the end of Dynasty 6, 32 years before the end of the Old Kingdom (not "agrees", as the fresh check had it) |
 | Austrian Archaeological Institute, Cairo branch, "Tell el-Dabʿa" | Hyksos capital c. 1640–1530 BC | UEE Dynasty 15 c. 1640–1532 | agrees within two years (strictly, differs by source at the end) |
+# Bibliography additions from EG4 (row W-EG4, filed 13 Dec 2026)
+
+For `notes/bibliography.md` (vault/egypt). Part 1 follows flags F2, F9, F20 and F37 (and F48): each closed or unreachable work as "not opened", with the module that needed it; it carries no claim. Part 2 follows flags F12, F27 and F38 (and F50): each reference opened for EG4, with its open address, marked "opened in EG4". Part 3 lists the source-log rows that the appliers added and the filing records. Source: the writer's source log (`sources.md`: 21 opened and cited rows, 5 opened rows carrying nothing, 10 rows not opened), the first applier's additions (2 opened and cited rows, 2 opened rows carrying nothing, 9 rows reopened), the second applier's additions (2 opened and cited rows, 1 opened row carrying nothing, 9 rows reopened), the unit's Sources (23 entries), the writer's notes (Needs 1 and 3), the fresh check and the quality review of 13 Dec 2026.
+
+## 1. Not opened (F2, F9, F20, F37)
+
+### Closed for EG4
+
+| Reference | Status | Module that needed it | Address tried, and why it failed |
+|---|---|---|---|
+| Dreyer, G. 1998. *Umm el-Qaab I*. Mainz: von Zabern | not opened | EG4; EG5, EG53 | not found open. Cited only as Mattessich 2002, Stevenson 2016 and Campagno 2013 report it |
+| Quibell, J. E. and Green, F. W. 1902. *Hierakonpolis* II | not opened | EG4 | https://digi.ub.uni-heidelberg.de/diglit/quibell1902bd2/0059 (Heidelberg digital copy: bot-protection page). The 1902 size of Tomb 100 is given only as Trost 2012 reports it |
+| Williams, B. B. 1986. *Excavations Between Abu Simbel and the Sudan Frontier, Part 1: The A-Group Royal Cemetery at Qustul: Cemetery L*. OINE 3. Chicago: Oriental Institute | not opened (the text) | EG4; EG14 | https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oine3.pdf (the fetch returned the publisher's record and description only). Williams' thesis is cited only from Campagno 2013; the record is in Part 2 |
+| Engel, E.-M. "The Royal Tombs at Umm el-Qa'ab." Heidelberg, Propylaeum-DOK | not opened | EG4; EG5, EG6 | https://archiv.ub.uni-heidelberg.de/propylaeumdok/5195/1/Engel_The_Royal_Tombs.pdf (bot-protection page) |
+| Görsdorf, J., Dreyer, G. and Hartung, U. 1998. "New 14C dating of the archaic royal necropolis Umm el-Qaab at Abydos (Egypt)." *Radiocarbon* | not opened | EG4; EG5, EG6 | https://resolve.cambridge.org/core/journals/radiocarbon/article/new-14c-dating-of-the-archaic-royal-necropolis-umm-elqaab-at-abydos-egypt/31F093FEBFB5C0BDC7815D83B3CF8988 (redirect; not followed, not retried). U-j's own dates are given only as McGovern et al. 2009 report them |
+| Brunton, G. and Caton-Thompson, G. 1928. *The Badarian Civilisation* | not opened | EG4 | only an *Antiquity* review's address was seen in a search; the fetch was refused by the proxy (address too long) |
+| Caton-Thompson, G. and Gardner, E. W. 1934. *The Desert Fayum* | not opened | EG4 | not tried; cited only as Wendrich and Holdaway 2018 report it |
+| Petrie, W. M. F. and Quibell, J. E. 1896. *Naqada and Ballas* | not opened | EG4 | not tried; cited only as Stevenson 2016 reports it |
+| Wengrow, D. 2006. *The Archaeology of Early Egypt* | not opened | EG4; EG5 | not tried; cited only as Stevenson 2016 reports it |
+| Hendrickx, S. 2006, in Hornung, Krauss and Warburton (eds) 2006 (title not read) | not opened | EG4 | not tried; cited only as Stevenson 2016 and Campagno 2013 report it. Add EG4 to the EG3 row of Hornung, Krauss and Warburton (eds) 2006 |
+| Kaiser, W. 1957 (title not read) | not opened | EG4 | not tried; cited only as Stevenson 2016 and Trost 2012 report it |
+| Baines, J. 2004, on the earliest writing (title not read) | not opened | EG4; EG53 (F60) | not tried; cited only as Stevenson 2016 reports it |
+| Baines' press interview (the WhyFiles) and Baines 1998, as Mattessich 2002, notes 3 and 4, cite them | not opened | EG4; EG53 (F60) | not tried; Baines' doubts on the U-j readings are given only as Mattessich reports them |
+| Boehmer, R. M. 1974, on the Gebel el-Arak knife handle | not opened | EG4 | not tried; cited only as Trost 2012 reports it |
+| Hartung, U. 2001, on the U-j jars as imports (title not read) | not opened | EG4; EG5 | not tried; cited only as Stevenson 2016 reports it |
+| Porat, N. and Goren, Y. 2002, on the U-j jars as local imitations | not opened | EG4 | not tried; cited only as Stevenson 2016 reports it |
+| Burleigh, R. 1983, the radiocarbon date on shells from Tomb 100 (3685 BC) | not opened | EG4 | not tried; cited only as Trost 2012 reports it |
+| Stauder, A. 2010. "The Earliest Egyptian Writing." In C. Woods (ed.), *Visible Language*, OIMP 32. Chicago: ISAC | not opened (the chapter) | EG4; EG53 | https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oimp32.pdf (the fetch returned 32,975 characters of front matter; the chapter was not reached). The volume is in Part 2 as opened, carrying nothing |
+| The Louvre's record of the Gebel el-Arak knife | not opened | EG4 | no record found; the two Louvre knife records opened are other objects (Part 2). No accession number is given in the unit |
+| Maksoud, S. A., El Hadidi, M. N. and Amer, W. M. 1994. "Beer from the early dynasties (3500–3400 cal B.C.) of Upper Egypt, detected by archaeochemical methods." *Vegetation History and Archaeobotany* 3: 219–224 | not opened (the paper) | EG4 (F62) | not tried at the publisher; the IFAO record is in Part 2. The unit's Sources list it as "Record only ... not opened"; the body does not cite it |
+| Wilkinson, T. A. H. 1999. *Early Dynastic Egypt*. Routledge (seed H6, which names EG4 to EG7) | not opened | EG4; EG5 to EG7 | not tried; cited only as Stevenson 2016 reports it |
+| A chapter on early writing, Presses universitaires de Provence (OpenEdition); title not read | not opened | EG4 | https://books.openedition.org/pup/40828 (bot check) |
+| An article in *Journal of Ancient Egyptian Interconnections* (University of Arizona); title not read | not opened | EG4 | https://journals.librarypublishing.arizona.edu/jaei/article/1188/galley/1183/download (access denied) |
+| A PDF at IRD Horizon; title not read | not opened | EG4 | https://horizon.documentation.ird.fr/exl-doc/pleins_textes/2023-08/010087813.pdf (redirect to a maintenance page; not followed) |
+| eScholarship item 5q7413vt; title not read | not opened | EG4 | https://escholarship.org/uc/item/5q7413vt (empty page) |
+
+### Named by F9, F20 and F37, not opened for EG4 either
+
+EG4 neither opened nor needed any of the works on F9's and F20's lists; each keeps its EG1 or EG2 row as filed, and no module is added to it. Of F37's works (EG3), only Hornung, Krauss and Warburton (eds) 2006 is named in EG4, through Hendrickx 2006: add EG4 to that row.
+
+Not opened by the checkers (their claims stay as the writer and the appliers read them, not confirmed): the quality review did not open Dreyer 1998, Görsdorf, Dreyer and Hartung 1998, the text of Williams 1986, Quibell and Green 1902 or Wengrow 2006; it could not confirm Mattessich 2002's DOI (the Pollux record was a bot check, and Crossref was not reached) or the editors of the Campagno entry.
+
+## 2. Opened in EG4 (F12, F27, F38)
+
+Every row: opened in EG4, 13 Dec 2026. "Abstract only" or "record only" marks a reference whose claims in EG4 rest on that part alone. Where F12 (EG1) or F38 (EG3) already holds the reference, add EG4 to that row; do not add a new row. F27 (EG2) holds no reference opened for EG4. Seed rows R4 (mission pages, the Hierakonpolis Expedition among them) and C3 (Dee et al. 2013) already name EG4.
+
+### Museum and institute records
+
+| Reference | Open address | Read |
+|---|---|---|
+| ISAC Museum, University of Chicago. "Qustul Incense Burner," OIM 24069 | https://isac.uchicago.edu/node/2804 | object page |
+| ISAC, University of Chicago. Record of Williams, B. B. 1986, OINE 3. doi 10.83354/x5xf-ek51 | https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oine3.pdf | record and description only: carries Seele's two seasons and the phrase "unusually large and wealthy tombs" |
+| Egyptian Museum, Cairo. Page on the restoration and display of the mural painting of Tomb 100, Hierakonpolis (unsigned; no accession number given) | https://egyptianmuseumcairo.eg/?p=6796 | museum page |
+| IFAO Early Egypt Bibliography, record BEO 11958 (Maksoud, El Hadidi and Amer 1994) | https://www.ifao.egnet.net/bases/beo/beo11958 | record only: carries that a peer-reviewed report of the beer residue exists |
+
+### Mission and project pages
+
+| Reference | Open address | Read |
+|---|---|---|
+| Hierakonpolis Expedition. "HK6: Elite Cemetery." Hierakonpolis Online (footer 08-2025). Seed R4 names EG4 | https://hierakonpolis-online.org/index.php/explore-the-predynastic-cemeteries/hk6-elite-cemetery | full page (writer; reopened by both appliers) |
+| Hierakonpolis Expedition. "The Ceremonial Center (HK29A)." Hierakonpolis Online (footer 07-2025) | https://hierakonpolis-online.org/index.php/explore-the-predynastic-settlement/hk29-the-ceremonial-center | full page |
+| Hierakonpolis Expedition. "HK24 - Breweries by the Cultivation." Hierakonpolis Online (footer 07-2025) | https://hierakonpolis-online.org/index.php/explore-the-predynastic-settlement/breweries/hk24-breweries-by-the-cultivation | full page (writer; reopened by both appliers) |
+| Friedman, R. 1998. "1898–1998: Hierakonpolis Celebrates 100 Years of Discoveries," and "Archaeology of Archaeologists." *Nekhen News* 10. EG2's row "About Hierakonpolis" is a different page | https://www.hierakonpolis-online.org/files/hk_nn/nn-10-1998.pdf | first 100,000 of 101,486 characters |
+| Topoi Excellence Cluster, Berlin. Project A-2-4, "The Neolithic in the Nile Delta" (J. Rowland) | https://topoi.org/project/a-2-4 | project page |
+| University of Vienna, Department of Egyptology. "Royal Burial and the Chronology of Egypt at the Birth of the Egyptian State: The Pottery from Abydos Cemetery B" (project page) | https://egyptology.univie.ac.at/forschung/projekte/abgeschlossene-projekte/projekt-abydos-b-cemetery-pottery/ | full page |
+| Hartung, U. 2017. "Gouvernorat Kafr esch-Scheich, Ägypten. Tell el-Faraʿin (Buto) im Nildelta." *e-Forschungsberichte des DAI* 2017, Faszikel 2: 21–24. doi 10.34780/1m9o-0bzo | https://publications.dainst.org/journals/efb/article/view/1981 | abstract only (the English abstract on the publisher's page) |
+
+### UCLA Encyclopedia of Egyptology
+
+| Reference | Open address |
+|---|---|
+| Schneider, T. "Chronology." UEE chronology page (no date or version; read 13 Dec 2026). F38 has it (EG3): add EG4 | https://uee.ucla.edu/chronology |
+| Campagno, M. 2013. "Late Fourth Millennium BCE." UEE, Version 1, July 2013, ark:/21198/zz002hcngn. Page numbers not settled (F63) | https://journalpub.escholarship.org/nelc_uee/article/4753/galley/2670/download |
+
+### Other modern works
+
+| Reference | Open address | Read |
+|---|---|---|
+| Stevenson, A. 2016. "The Egyptian Predynastic and State Formation." *Journal of Archaeological Research* 24 (4): 421–468. doi 10.1007/s10814-016-9094-7 (CC BY 4.0) | https://link.springer.com/article/10.1007/s10814-016-9094-7 (publisher's full text); https://core.ac.uk/download/79518353.pdf (open copy; first 100,000 of 168,366 characters); record at https://discovery-pp.ucl.ac.uk/id/eprint/1496035 | full text (publisher); open copy in part; record |
+| Dee, M. et al. 2013. *Proceedings of the Royal Society A* 469 (2159): 20130395. doi 10.1098/rspa.2013.0395. F12 (EG1) and F38 (EG3) have it: add EG4 | https://pmc.ncbi.nlm.nih.gov/articles/PMC3780825/ | full text |
+| Friedman, R. F., Van Neer, W. and Linseele, V. 2011. "The elite Predynastic cemetery at Hierakonpolis: 2009–2010 update." In R. F. Friedman and P. N. Fiske (eds), *Egypt at its Origins 3*. OLA 205. Leuven: Peeters, 157–191 | https://fundacionieae.es/wp-content/uploads/2024/08/Friedman_R_Van_Neer_W_Linseele_V_2011_Th.pdf | full text (second applier; the fetch paraphrased it). Peer review of the volume not confirmed; listed in the unit's Sources, not cited in its body (F62) |
+| Holmes, D. L. and Friedman, R. F. 1994. "Survey and Test Excavations in the Badari Region, Egypt." *Proceedings of the Prehistoric Society* 60 (1): 105–142. doi 10.1017/S0079497X0000342X | https://cambridge.org/core/journals/proceedings-of-the-prehistoric-society/article/survey-and-test-excavations-in-the-badari-region-egypt/3A177F54A6FA9C0C5DAD45F3BE828886 | abstract only (the publisher's record and abstract) |
+| Linseele, V. et al. 2014. "New Archaeozoological Data from the Fayum 'Neolithic' with a Critical Assessment of the Evidence for Early Stock Keeping in Egypt." *PLoS ONE* 9 (10): e108517. doi 10.1371/journal.pone.0108517 | https://pmc.ncbi.nlm.nih.gov/articles/PMC4195595 | first 100,000 of 221,600 characters |
+| Mattessich, R. 2002. "Oldest writings, and inventory tags of Egypt." *Accounting Historians Journal* 29 (1): 195–208. doi 10.2308/0148-4184.29.1.195 (from a record address only). Review essay of Dreyer 1998 | https://core.ac.uk/download/288025208.pdf | full text |
+| McGovern, P. E., Mirzoian, A. and Hall, G. R. 2009. "Ancient Egyptian herbal wines." *PNAS* 106 (18): 7361–7366. doi 10.1073/pnas.0811578106 | https://pmc.ncbi.nlm.nih.gov/articles/PMC2678600 | full text |
+| Streit, K. 2017. "Transregional Interactions between Egypt and the Southern Levant in the 6th Millennium calBC." *Ägypten und Levante* 27: 403–429. Vienna: Austrian Academy of Sciences | https://austriaca.at:443/0xc1aa5576 0x00374166.pdf | full text (two reads; the table of Merimde dates read as garbled) |
+| Trost, F. 2012. "Das berühmte Grab 100 von Hierakonpolis." *Almogaren* 43: 35–73. Vienna: Institutum Canarium. Peer review not confirmed | https://mdc.ulpgc.es/files/original/fac8f858b30e33a826db9c7708aafb5cc5f1a6a9.pdf | full text (as the fetch summarised it) |
+| Wendrich, W. and Holdaway, S. 2018. "Basket use, raw materials and arguments on early and Middle Holocene mobility in the Fayum, Egypt." *Quaternary International* 468 (B): 240–249. doi 10.1016/j.quaint.2017.01.010 | https://escholarship.org/content/qt2xj377dz/qt2xj377dz.pdf (author's copy); record at https://researchers.mq.edu.au/en/publications/basket-use-raw-materials-and-arguments-on-early-and-middle-holoce/ | full text; publisher's record (first applier) for part, pages and DOI |
+
+### Opened in EG4 but carrying nothing in it
+
+| Reference | Open address | Why it carries nothing |
+|---|---|---|
+| Woods, C. (ed.) 2010 (2015 reprint). *Visible Language*. OIMP 32. ISAC | https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oimp32.pdf | front matter only; Stauder's chapter not reached (Part 1) |
+| Baines, J. 2008. "On the Evolution, Purpose, and Forms of Egyptian Annals." In Engel, Müller and Hartung (eds), *Zeichen aus dem Sand*. Harrassowitz | https://ora.ox.ac.uk/objects/uuid:d8c406c9-e9ea-4bac-86ef-8477eb58ff81/files/me78f530ab734f8378643802554620f33 | mentions U-j only in passing (p. 20) |
+| Piquette, K. E. 2013. "'It Is Written'?" In Piquette and Whitehouse (eds), *Writing as Material Practice*. Ubiquity Press. doi 10.5334/bai.k | https://www.ubiquitypress.com/site/chapters/10.5334/bai.k | abstract only; nothing on U-j used |
+| Louvre records E 10873 C and E 11029 3 (flint knives) | https://collections.louvre.fr/en/ark:/53355/cl010009828 ; https://collections.louvre.fr/en/ark:/53355/cl010521546 | not the Gebel el-Arak knife |
+| ISAC Museum exhibitions page | https://isac.uchicago.edu/museum-exhibits/nubia/qustul-incense-burner | exhibitions listing, no object |
+| eGrove record of Mattessich 2002 | https://egrove.olemiss.edu/aah_journal/vol29/iss1/7 | title, author, volume, issue; no DOI, no page range |
+| IFAO Early Egypt Bibliography, BEO 11500 (Mattessich 2002) | https://www.ifao.egnet.net/bases/beo/?os=6933 | confirms pp. 195–208; no DOI |
+| Wang, J., Friedman, R. and Baba, M. 2021. "Predynastic beer production, distribution, and consumption at Hierakonpolis, Egypt." *Journal of Anthropological Archaeology* 64: 101347 | https://anthropology.dartmouth.edu/sites/anthropology.prod/files/anthropology/wysiwyg/wang_et_al._-_2021_-_predynastic_beer_production_distribution_and_con5.pdf | analyses HK11C and the Khasekhemwy fort, not HK24; checked for the fresh check's f8 only |
+
+## 3. Source-log rows added at filing
+
+The writer's log has no row for these; the appliers' additions to `sources.md` hold them, and the filing records them.
+
+| Reference | Address | Opened by | Carries |
+|---|---|---|---|
+| Macquarie University record of Wendrich and Holdaway 2018 (log row 22) | https://researchers.mq.edu.au/en/publications/basket-use-raw-materials-and-arguments-on-early-and-middle-holoce/ | first applier, 13 Dec 2026 | volume 468, Part B, pp. 240–249; the DOI |
+| Pollux record of Mattessich 2002 (log row 23) | https://pollux-fid.de/r/cr-10.2308/0148-4184.29.1.195 | first applier, 13 Dec 2026 (bot check only) | the DOI, from the record address only (F64) |
+| eGrove and IFAO BEO 11500 records of Mattessich 2002 | as in Part 2 | first applier, 13 Dec 2026 | nothing in the unit |
+| Friedman, Van Neer and Linseele 2011 (log row 24) | https://fundacionieae.es/wp-content/uploads/2024/08/Friedman_R_Van_Neer_W_Linseele_V_2011_Th.pdf | second applier, 13 Dec 2026 | E8 4930±50 BP, Beta-216824, 3790–3640 BC (2 sigma); Tomb 33 elephant 4850±40 BP, Beta-252910, 3660–3640 BC (1 sigma); Tomb 19 aurochs 4850±60 BP, Beta-142094, 3670–3635 BC (1 sigma). In the unit's Sources, not cited in its body (F62) |
+| IFAO BEO 11958, Maksoud et al. 1994 (log row 25) | https://www.ifao.egnet.net/bases/beo/beo11958 | second applier, 13 Dec 2026 | record only. In the unit's Sources as not opened, not cited in its body (F62) |
+| Wang, Friedman and Baba 2021 | as in Part 2 | second applier, 13 Dec 2026 | nothing in the unit |
+
+Rows 2, 3, 4, 6, 9, 10, 13, 15 and 19 of the writer's log were reopened by the first applier, and rows 2, 4, 6, 7, 11, 12, 16, 17 and 19 by the second, at the same addresses on 13 Dec 2026; their new readings are in `sources.md` and change no address above.

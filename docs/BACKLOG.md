@@ -349,7 +349,6 @@ The third course of Personal Mythology, EG · Egyptian history and mythology (78
 
 | # | Spec | Model | Prompt to paste |
 |---|---|---|---|
-| W-EG4 | Write, fresh-check and file unit EG4, Predynastic Egypt, of Egyptian history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-EG1 |
 
 #### Bundle 2 · W-EG5, W-EG6, W-EG7, W-EG8
 

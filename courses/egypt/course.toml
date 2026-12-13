@@ -782,6 +782,10 @@ gives = "a one-page table of change over time (period, texts, who used them, des
 
 # newest first
 [[pack.changelog]]
+date = '2026-12-13 23:35'
+text = 'v5. EG4 written and filed (row W-EG4): Predynastic Egypt, with its Self-test and Carry forward and four figures; Opus 5.5 writer, fresh check by a separate Opus 5.5 agent (fix · 1 error, 13 should-fix, 11 minor; 23 applied, 2 held (f15, f23), extra x1), report `audits/egypt/fresh-check-EG4.md`; quality review by a third Opus 5.5 agent (fix · 1 error, 9 should-fix, 17 minor; 27 applied, 0 held, extras x1 to x5), report `audits/egypt/quality-review-EG4-2026-12-13.md`; twenty syllabus flags raised (F46 to F65); F2, F3, F12, F15, F21, F22, F27, F38 and F43 carried; F32 left open; the Quality review rows of EG1, EG2, EG3 and EG4 resolved. 4 of 78 written.'
+
+[[pack.changelog]]
 date = '2026-12-13 19:50'
 text = 'v4. EG3 written and filed (row W-EG3): The timeline spine and how the dates are made, with its anchor-date table of 31 dates and three figures; Opus 5.5 writer, fresh check by a separate Opus 5.5 agent (fix · 3 error, 14 should-fix, 20 minor; 37 applied, 0 held, extras x1 to x10), report `audits/egypt/fresh-check-EG3.md`; quality review by a third Opus 5.5 agent (fix · 1 error, 5 should-fix, 8 minor; 14 applied, 0 held, extras x1 to x5), report `audits/egypt/quality-review-EG3-2026-12-13.md`; fourteen syllabus flags raised (F32 to F45); F8 and F29 resolved; F9, F12, F15, F20, F22 and F27 carried; F2 unchanged. 3 of 78 written.'
 
