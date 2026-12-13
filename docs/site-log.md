@@ -205,134 +205,133 @@ Rules for an entry (`docs/method.md` §8):
 | 189 | DD-PE10 | Mythology | Write DD-PE10, Siyavash, read closely, for Persian history and mythology. |
 | 190 | DD-PE11 | Mythology | Write DD-PE11, Rostam and Esfandiyar, read closely, for Persian history and mythology. |
 | 191 | DD-PE12 | Mythology | Write DD-PE12, The Shahnameh after Ferdowsi: the synthesis, for Persian history and mythology. |
-| 192 | NS1 | Mythology | Write NS1, How we know anything: the sources and the evidence key, for Viking and Norse history and mythology. |
-| 193 | NS2 | Mythology | Write NS2, The lands, the sea, the peoples and the names, for Viking and Norse history and mythology. |
-| 194 | NS3 | Mythology | Write NS3, The timeline spine and how the dates are made, for Viking and Norse history and mythology. |
-| 195 | NS4 | Mythology | Write NS4, The Bronze and early Iron Age north, for Viking and Norse history and mythology. |
-| 196 | NS5 | Mythology | Write NS5, The Migration and Vendel periods, for Viking and Norse history and mythology. |
-| 197 | NS6 | Mythology | Write NS6, Runes, for Viking and Norse history and mythology. |
-| 198 | NS7 | Mythology | Write NS7, Why the Viking Age happened, for Viking and Norse history and mythology. |
-| 199 | NS8 | Mythology | Write NS8, Ships and seafaring, for Viking and Norse history and mythology. |
-| 200 | NS9 | Mythology | Write NS9, The first raids: Britain and Ireland to 850, for Viking and Norse history and mythology. |
-| 201 | NS10 | Mythology | Write NS10, Francia and the Continent, for Viking and Norse history and mythology. |
-| 202 | NS11 | Mythology | Write NS11, The Great Army and the Danelaw, for Viking and Norse history and mythology. |
-| 203 | NS12 | Mythology | Write NS12, Ireland, Scotland and the Isles, for Viking and Norse history and mythology. |
-| 204 | NS13 | Mythology | Write NS13, The Rus and the eastern roads, for Viking and Norse history and mythology. |
-| 205 | NS14 | Mythology | Write NS14, Byzantium, the Caliphate and the silver, for Viking and Norse history and mythology. |
-| 206 | NS15 | Mythology | Write NS15, The North Atlantic: Faroe and Iceland, for Viking and Norse history and mythology. |
-| 207 | NS16 | Mythology | Write NS16, Greenland and Vinland, for Viking and Norse history and mythology. |
-| 208 | NS17 | Mythology | Write NS17, Kings, chieftains and the thing, for Viking and Norse history and mythology. |
-| 209 | NS18 | Mythology | Write NS18, Farm, household and slavery, for Viking and Norse history and mythology. |
-| 210 | NS19 | Mythology | Write NS19, Women and gender, for Viking and Norse history and mythology. |
-| 211 | NS20 | Mythology | Write NS20, Towns and trade, for Viking and Norse history and mythology. |
-| 212 | NS21 | Mythology | Write NS21, War: weapons, warriors and fortresses, for Viking and Norse history and mythology. |
-| 213 | NS22 | Mythology | Write NS22, Art and craft, for Viking and Norse history and mythology. |
-| 214 | NS23 | Mythology | Write NS23, Death and burial, for Viking and Norse history and mythology. |
-| 215 | NS24 | Mythology | Write NS24, Denmark: Jelling and Harald Bluetooth, for Viking and Norse history and mythology. |
-| 216 | NS25 | Mythology | Write NS25, Norway: from Harald Fairhair to Saint Olaf, for Viking and Norse history and mythology. |
-| 217 | NS26 | Mythology | Write NS26, Sweden: Svear, Götar and the rune stones, for Viking and Norse history and mythology. |
-| 218 | NS27 | Mythology | Write NS27, The conversion, for Viking and Norse history and mythology. |
-| 219 | NS28 | Mythology | Write NS28, Cnut and the North Sea empire, for Viking and Norse history and mythology. |
-| 220 | NS29 | Mythology | Write NS29, 1066 and the ends of the Viking Age, for Viking and Norse history and mythology. |
-| 221 | NS30 | Mythology | Write NS30, Iceland: the commonwealth that wrote it down, for Viking and Norse history and mythology. |
-| 222 | NS31 | Mythology | Write NS31, The Poetic Edda, for Viking and Norse history and mythology. |
-| 223 | NS32 | Mythology | Write NS32, Skaldic poetry and the kenning, for Viking and Norse history and mythology. |
-| 224 | NS33 | Mythology | Write NS33, Snorri Sturluson and the Prose Edda, for Viking and Norse history and mythology. |
-| 225 | NS34 | Mythology | Write NS34, The sagas as sources, for Viking and Norse history and mythology. |
-| 226 | NS35 | Mythology | Write NS35, The outside witnesses, for Viking and Norse history and mythology. |
-| 227 | NS36 | Mythology | Write NS36, What Norse religion was, for Viking and Norse history and mythology. |
-| 228 | NS37 | Mythology | Write NS37, Creation: Ginnungagap, Ymir and the first people, for Viking and Norse history and mythology. |
-| 229 | NS38 | Mythology | Write NS38, Yggdrasil and the shape of the world, for Viking and Norse history and mythology. |
-| 230 | NS39 | Mythology | Write NS39, Odin, for Viking and Norse history and mythology. |
-| 231 | NS40 | Mythology | Write NS40, Thor, for Viking and Norse history and mythology. |
-| 232 | NS41 | Mythology | Write NS41, Loki, for Viking and Norse history and mythology. |
-| 233 | NS42 | Mythology | Write NS42, Freyr, Freyja, Njord and the Vanir, for Viking and Norse history and mythology. |
-| 234 | NS43 | Mythology | Write NS43, The other gods and goddesses: a field guide, for Viking and Norse history and mythology. |
-| 235 | NS44 | Mythology | Write NS44, Giants, dwarfs, elves, dísir, norns and valkyries, for Viking and Norse history and mythology. |
-| 236 | NS45 | Mythology | Write NS45, The death of Baldr, for Viking and Norse history and mythology. |
-| 237 | NS46 | Mythology | Write NS46, Ragnarok, for Viking and Norse history and mythology. |
-| 238 | NS47 | Mythology | Write NS47, Cult: sacrifice, halls and sacred places, for Viking and Norse history and mythology. |
-| 239 | NS48 | Mythology | Write NS48, Seiðr, magic and the Sámi neighbours, for Viking and Norse history and mythology. |
-| 240 | NS49 | Mythology | Write NS49, Death and the afterlife, for Viking and Norse history and mythology. |
-| 241 | NS50 | Mythology | Write NS50, Fate, honour and wisdom: the Hávamál and the heroic ethic, for Viking and Norse history and mythology. |
-| 242 | NS51 | Mythology | Write NS51, Sigurd and the Volsungs, for Viking and Norse history and mythology. |
-| 243 | NS52 | Mythology | Write NS52, The other heroes: Helgi, Völund, Starkad and Ragnar, for Viking and Norse history and mythology. |
-| 244 | NS53 | Mythology | Write NS53, Reception: how the Vikings reached you, for Viking and Norse history and mythology. |
-| 245 | NS54 | Mythology | Write NS54, Reading a rune stone, a site and a museum, for Viking and Norse history and mythology. |
-| 246 | NS55 | Mythology | Write NS55, Capstone: the whole thing in one sitting, for Viking and Norse history and mythology. |
-| 247 | DD-NS1 | Mythology | Write DD-NS1, Building a Viking ship, for Viking and Norse history and mythology. |
-| 248 | DD-NS2 | Mythology | Write DD-NS2, Sailing and navigating, for Viking and Norse history and mythology. |
-| 249 | DD-NS3 | Mythology | Write DD-NS3, Oseberg, for Viking and Norse history and mythology. |
-| 250 | DD-NS4 | Mythology | Write DD-NS4, Gokstad, Tune, Ladby and the wider family, for Viking and Norse history and mythology. |
-| 251 | DD-NS5 | Mythology | Write DD-NS5, Skuldelev, Roskilde and the ships that worked, for Viking and Norse history and mythology. |
-| 252 | DD-NS6 | Mythology | Write DD-NS6, The ship in the mind: the synthesis, for Viking and Norse history and mythology. |
-| 253 | DD-NS7 | Mythology | Write DD-NS7, How a saga works, for Viking and Norse history and mythology. |
-| 254 | DD-NS8 | Mythology | Write DD-NS8, Egil's saga, read closely, for Viking and Norse history and mythology. |
-| 255 | DD-NS9 | Mythology | Write DD-NS9, Njál's saga, read closely, for Viking and Norse history and mythology. |
-| 256 | DD-NS10 | Mythology | Write DD-NS10, Laxdæla saga and Gísli's saga, read closely, for Viking and Norse history and mythology. |
-| 257 | DD-NS11 | Mythology | Write DD-NS11, The Vinland sagas and Heimskringla, read as history, for Viking and Norse history and mythology. |
-| 258 | DD-NS12 | Mythology | Write DD-NS12, What the sagas are evidence for: the synthesis, for Viking and Norse history and mythology. |
-| 259 | CE1 | Mythology | Write CE1, How we know anything: three kinds of evidence and the evidence key, for Celtic history and mythology. |
-| 260 | CE2 | Mythology | Write CE2, The word Celt, the languages, the lands and the names, for Celtic history and mythology. |
-| 261 | CE3 | Mythology | Write CE3, The timeline spine and how the dates are made, for Celtic history and mythology. |
-| 262 | CE4 | Mythology | Write CE4, Where the Celtic languages came from, for Celtic history and mythology. |
-| 263 | CE5 | Mythology | Write CE5, Hallstatt: salt, princes and the Mediterranean, for Celtic history and mythology. |
-| 264 | CE6 | Mythology | Write CE6, La Tène: the art and the warrior, for Celtic history and mythology. |
-| 265 | CE7 | Mythology | Write CE7, The migrations: Italy, Rome, Delphi and Galatia, for Celtic history and mythology. |
-| 266 | CE8 | Mythology | Write CE8, The Celts of Iberia, for Celtic history and mythology. |
-| 267 | CE9 | Mythology | Write CE9, Oppida, coins and the late Iron Age, for Celtic history and mythology. |
-| 268 | CE10 | Mythology | Write CE10, The Greek and Roman writers on the Celts, for Celtic history and mythology. |
-| 269 | CE11 | Mythology | Write CE11, Gaul before Caesar, for Celtic history and mythology. |
-| 270 | CE12 | Mythology | Write CE12, Caesar's war from the Gallic side, for Celtic history and mythology. |
-| 271 | CE13 | Mythology | Write CE13, Roman Gaul and the long life of Gaulish, for Celtic history and mythology. |
-| 272 | CE14 | Mythology | Write CE14, The druids: the core account, for Celtic history and mythology. |
-| 273 | CE15 | Mythology | Write CE15, The gods and cult of Gaul and Britain, for Celtic history and mythology. |
-| 274 | CE16 | Mythology | Write CE16, Iron Age Britain, for Celtic history and mythology. |
-| 275 | CE17 | Mythology | Write CE17, The Roman conquest from the British side, for Celtic history and mythology. |
-| 276 | CE18 | Mythology | Write CE18, Roman Britain and what stayed British, for Celtic history and mythology. |
-| 277 | CE19 | Mythology | Write CE19, Iron Age Ireland, for Celtic history and mythology. |
-| 278 | CE20 | Mythology | Write CE20, The Britons after Rome, for Celtic history and mythology. |
-| 279 | CE21 | Mythology | Write CE21, Patrick and the conversion of Ireland, for Celtic history and mythology. |
-| 280 | CE22 | Mythology | Write CE22, Early Irish society: kings, kin and law, for Celtic history and mythology. |
-| 281 | CE23 | Mythology | Write CE23, Monasteries, manuscripts and the travellers, for Celtic history and mythology. |
-| 282 | CE24 | Mythology | Write CE24, Wales to 1282, for Celtic history and mythology. |
-| 283 | CE25 | Mythology | Write CE25, Cornwall, Brittany, Man and the Gaelic north, for Celtic history and mythology. |
-| 284 | CE26 | Mythology | Write CE26, Vikings, Normans and the end of the old order, for Celtic history and mythology. |
-| 285 | CE27 | Mythology | Write CE27, The Irish texts: manuscripts, dates and the nativist quarrel, for Celtic history and mythology. |
-| 286 | CE28 | Mythology | Write CE28, The cycles and the kinds of tale, for Celtic history and mythology. |
-| 287 | CE29 | Mythology | Write CE29, The Book of Invasions, for Celtic history and mythology. |
-| 288 | CE30 | Mythology | Write CE30, The Tuatha Dé Danann and the battles of Mag Tuired, for Celtic history and mythology. |
-| 289 | CE31 | Mythology | Write CE31, The gods of Ireland: a field guide, and whether they are gods, for Celtic history and mythology. |
-| 290 | CE32 | Mythology | Write CE32, The síd and the Otherworld, for Celtic history and mythology. |
-| 291 | CE33 | Mythology | Write CE33, Sovereignty and the sacred king, for Celtic history and mythology. |
-| 292 | CE34 | Mythology | Write CE34, The year: Samain, Imbolc, Beltaine, Lugnasad, for Celtic history and mythology. |
-| 293 | CE35 | Mythology | Write CE35, The Ulster Cycle: the court of Conchobar, for Celtic history and mythology. |
-| 294 | CE36 | Mythology | Write CE36, Cú Chulainn, for Celtic history and mythology. |
-| 295 | CE37 | Mythology | Write CE37, The Táin Bó Cúailnge: the core account, for Celtic history and mythology. |
-| 296 | CE38 | Mythology | Write CE38, Kings, fate and madness: the Cycles of the Kings, for Celtic history and mythology. |
-| 297 | CE39 | Mythology | Write CE39, Finn and the fíana, for Celtic history and mythology. |
-| 298 | CE40 | Mythology | Write CE40, The Welsh texts: manuscripts and dates, for Celtic history and mythology. |
-| 299 | CE41 | Mythology | Write CE41, The Four Branches of the Mabinogi, for Celtic history and mythology. |
-| 300 | CE42 | Mythology | Write CE42, Culhwch, the dreams and the romances, for Celtic history and mythology. |
-| 301 | CE43 | Mythology | Write CE43, Are there Welsh gods? The children of Dôn and of Llŷr, for Celtic history and mythology. |
-| 302 | CE44 | Mythology | Write CE44, Taliesin, Aneirin and Myrddin: the early poetry, for Celtic history and mythology. |
-| 303 | CE45 | Mythology | Write CE45, Arthur in the Celtic sources, for Celtic history and mythology. |
-| 304 | CE46 | Mythology | Write CE46, Folklore and survival, for Celtic history and mythology. |
-| 305 | CE47 | Mythology | Write CE47, Reception: how the Celts were made, for Celtic history and mythology. |
-| 306 | CE48 | Mythology | Write CE48, Reading Celtic art, a site and a museum, for Celtic history and mythology. |
-| 307 | CE49 | Mythology | Write CE49, Capstone: the whole thing in one sitting, for Celtic history and mythology. |
-| 308 | DD-CE1 | Mythology | Write DD-CE1, The text and its makers, for Celtic history and mythology. |
-| 309 | DD-CE2 | Mythology | Write DD-CE2, The fore-tales and the reasons for the war, for Celtic history and mythology. |
-| 310 | DD-CE3 | Mythology | Write DD-CE3, The boyhood deeds and the fords, for Celtic history and mythology. |
-| 311 | DD-CE4 | Mythology | Write DD-CE4, Fer Diad, for Celtic history and mythology. |
-| 312 | DD-CE5 | Mythology | Write DD-CE5, Medb, Fergus and the women of the Táin, for Celtic history and mythology. |
-| 313 | DD-CE6 | Mythology | Write DD-CE6, What the Táin is evidence for: the synthesis, for Celtic history and mythology. |
-| 314 | DD-CE7 | Mythology | Write DD-CE7, Every ancient passage, in order, for Celtic history and mythology. |
-| 315 | DD-CE8 | Mythology | Write DD-CE8, Caesar's druids against Posidonius's, for Celtic history and mythology. |
-| 316 | DD-CE9 | Mythology | Write DD-CE9, The archaeology of ritual, for Celtic history and mythology. |
-| 317 | DD-CE10 | Mythology | Write DD-CE10, The druids of Ireland and Wales, for Celtic history and mythology. |
-| 318 | DD-CE11 | Mythology | Write DD-CE11, The druids since 1500, for Celtic history and mythology. |
-| 319 | DD-CE12 | Mythology | Write DD-CE12, What can be said about the druids: the synthesis, for Celtic history and mythology. |
+| 192 | NS2 | Mythology | Write NS2, The lands, the sea, the peoples and the names, for Viking and Norse history and mythology. |
+| 193 | NS3 | Mythology | Write NS3, The timeline spine and how the dates are made, for Viking and Norse history and mythology. |
+| 194 | NS4 | Mythology | Write NS4, The Bronze and early Iron Age north, for Viking and Norse history and mythology. |
+| 195 | NS5 | Mythology | Write NS5, The Migration and Vendel periods, for Viking and Norse history and mythology. |
+| 196 | NS6 | Mythology | Write NS6, Runes, for Viking and Norse history and mythology. |
+| 197 | NS7 | Mythology | Write NS7, Why the Viking Age happened, for Viking and Norse history and mythology. |
+| 198 | NS8 | Mythology | Write NS8, Ships and seafaring, for Viking and Norse history and mythology. |
+| 199 | NS9 | Mythology | Write NS9, The first raids: Britain and Ireland to 850, for Viking and Norse history and mythology. |
+| 200 | NS10 | Mythology | Write NS10, Francia and the Continent, for Viking and Norse history and mythology. |
+| 201 | NS11 | Mythology | Write NS11, The Great Army and the Danelaw, for Viking and Norse history and mythology. |
+| 202 | NS12 | Mythology | Write NS12, Ireland, Scotland and the Isles, for Viking and Norse history and mythology. |
+| 203 | NS13 | Mythology | Write NS13, The Rus and the eastern roads, for Viking and Norse history and mythology. |
+| 204 | NS14 | Mythology | Write NS14, Byzantium, the Caliphate and the silver, for Viking and Norse history and mythology. |
+| 205 | NS15 | Mythology | Write NS15, The North Atlantic: Faroe and Iceland, for Viking and Norse history and mythology. |
+| 206 | NS16 | Mythology | Write NS16, Greenland and Vinland, for Viking and Norse history and mythology. |
+| 207 | NS17 | Mythology | Write NS17, Kings, chieftains and the thing, for Viking and Norse history and mythology. |
+| 208 | NS18 | Mythology | Write NS18, Farm, household and slavery, for Viking and Norse history and mythology. |
+| 209 | NS19 | Mythology | Write NS19, Women and gender, for Viking and Norse history and mythology. |
+| 210 | NS20 | Mythology | Write NS20, Towns and trade, for Viking and Norse history and mythology. |
+| 211 | NS21 | Mythology | Write NS21, War: weapons, warriors and fortresses, for Viking and Norse history and mythology. |
+| 212 | NS22 | Mythology | Write NS22, Art and craft, for Viking and Norse history and mythology. |
+| 213 | NS23 | Mythology | Write NS23, Death and burial, for Viking and Norse history and mythology. |
+| 214 | NS24 | Mythology | Write NS24, Denmark: Jelling and Harald Bluetooth, for Viking and Norse history and mythology. |
+| 215 | NS25 | Mythology | Write NS25, Norway: from Harald Fairhair to Saint Olaf, for Viking and Norse history and mythology. |
+| 216 | NS26 | Mythology | Write NS26, Sweden: Svear, Götar and the rune stones, for Viking and Norse history and mythology. |
+| 217 | NS27 | Mythology | Write NS27, The conversion, for Viking and Norse history and mythology. |
+| 218 | NS28 | Mythology | Write NS28, Cnut and the North Sea empire, for Viking and Norse history and mythology. |
+| 219 | NS29 | Mythology | Write NS29, 1066 and the ends of the Viking Age, for Viking and Norse history and mythology. |
+| 220 | NS30 | Mythology | Write NS30, Iceland: the commonwealth that wrote it down, for Viking and Norse history and mythology. |
+| 221 | NS31 | Mythology | Write NS31, The Poetic Edda, for Viking and Norse history and mythology. |
+| 222 | NS32 | Mythology | Write NS32, Skaldic poetry and the kenning, for Viking and Norse history and mythology. |
+| 223 | NS33 | Mythology | Write NS33, Snorri Sturluson and the Prose Edda, for Viking and Norse history and mythology. |
+| 224 | NS34 | Mythology | Write NS34, The sagas as sources, for Viking and Norse history and mythology. |
+| 225 | NS35 | Mythology | Write NS35, The outside witnesses, for Viking and Norse history and mythology. |
+| 226 | NS36 | Mythology | Write NS36, What Norse religion was, for Viking and Norse history and mythology. |
+| 227 | NS37 | Mythology | Write NS37, Creation: Ginnungagap, Ymir and the first people, for Viking and Norse history and mythology. |
+| 228 | NS38 | Mythology | Write NS38, Yggdrasil and the shape of the world, for Viking and Norse history and mythology. |
+| 229 | NS39 | Mythology | Write NS39, Odin, for Viking and Norse history and mythology. |
+| 230 | NS40 | Mythology | Write NS40, Thor, for Viking and Norse history and mythology. |
+| 231 | NS41 | Mythology | Write NS41, Loki, for Viking and Norse history and mythology. |
+| 232 | NS42 | Mythology | Write NS42, Freyr, Freyja, Njord and the Vanir, for Viking and Norse history and mythology. |
+| 233 | NS43 | Mythology | Write NS43, The other gods and goddesses: a field guide, for Viking and Norse history and mythology. |
+| 234 | NS44 | Mythology | Write NS44, Giants, dwarfs, elves, dísir, norns and valkyries, for Viking and Norse history and mythology. |
+| 235 | NS45 | Mythology | Write NS45, The death of Baldr, for Viking and Norse history and mythology. |
+| 236 | NS46 | Mythology | Write NS46, Ragnarok, for Viking and Norse history and mythology. |
+| 237 | NS47 | Mythology | Write NS47, Cult: sacrifice, halls and sacred places, for Viking and Norse history and mythology. |
+| 238 | NS48 | Mythology | Write NS48, Seiðr, magic and the Sámi neighbours, for Viking and Norse history and mythology. |
+| 239 | NS49 | Mythology | Write NS49, Death and the afterlife, for Viking and Norse history and mythology. |
+| 240 | NS50 | Mythology | Write NS50, Fate, honour and wisdom: the Hávamál and the heroic ethic, for Viking and Norse history and mythology. |
+| 241 | NS51 | Mythology | Write NS51, Sigurd and the Volsungs, for Viking and Norse history and mythology. |
+| 242 | NS52 | Mythology | Write NS52, The other heroes: Helgi, Völund, Starkad and Ragnar, for Viking and Norse history and mythology. |
+| 243 | NS53 | Mythology | Write NS53, Reception: how the Vikings reached you, for Viking and Norse history and mythology. |
+| 244 | NS54 | Mythology | Write NS54, Reading a rune stone, a site and a museum, for Viking and Norse history and mythology. |
+| 245 | NS55 | Mythology | Write NS55, Capstone: the whole thing in one sitting, for Viking and Norse history and mythology. |
+| 246 | DD-NS1 | Mythology | Write DD-NS1, Building a Viking ship, for Viking and Norse history and mythology. |
+| 247 | DD-NS2 | Mythology | Write DD-NS2, Sailing and navigating, for Viking and Norse history and mythology. |
+| 248 | DD-NS3 | Mythology | Write DD-NS3, Oseberg, for Viking and Norse history and mythology. |
+| 249 | DD-NS4 | Mythology | Write DD-NS4, Gokstad, Tune, Ladby and the wider family, for Viking and Norse history and mythology. |
+| 250 | DD-NS5 | Mythology | Write DD-NS5, Skuldelev, Roskilde and the ships that worked, for Viking and Norse history and mythology. |
+| 251 | DD-NS6 | Mythology | Write DD-NS6, The ship in the mind: the synthesis, for Viking and Norse history and mythology. |
+| 252 | DD-NS7 | Mythology | Write DD-NS7, How a saga works, for Viking and Norse history and mythology. |
+| 253 | DD-NS8 | Mythology | Write DD-NS8, Egil's saga, read closely, for Viking and Norse history and mythology. |
+| 254 | DD-NS9 | Mythology | Write DD-NS9, Njál's saga, read closely, for Viking and Norse history and mythology. |
+| 255 | DD-NS10 | Mythology | Write DD-NS10, Laxdæla saga and Gísli's saga, read closely, for Viking and Norse history and mythology. |
+| 256 | DD-NS11 | Mythology | Write DD-NS11, The Vinland sagas and Heimskringla, read as history, for Viking and Norse history and mythology. |
+| 257 | DD-NS12 | Mythology | Write DD-NS12, What the sagas are evidence for: the synthesis, for Viking and Norse history and mythology. |
+| 258 | CE1 | Mythology | Write CE1, How we know anything: three kinds of evidence and the evidence key, for Celtic history and mythology. |
+| 259 | CE2 | Mythology | Write CE2, The word Celt, the languages, the lands and the names, for Celtic history and mythology. |
+| 260 | CE3 | Mythology | Write CE3, The timeline spine and how the dates are made, for Celtic history and mythology. |
+| 261 | CE4 | Mythology | Write CE4, Where the Celtic languages came from, for Celtic history and mythology. |
+| 262 | CE5 | Mythology | Write CE5, Hallstatt: salt, princes and the Mediterranean, for Celtic history and mythology. |
+| 263 | CE6 | Mythology | Write CE6, La Tène: the art and the warrior, for Celtic history and mythology. |
+| 264 | CE7 | Mythology | Write CE7, The migrations: Italy, Rome, Delphi and Galatia, for Celtic history and mythology. |
+| 265 | CE8 | Mythology | Write CE8, The Celts of Iberia, for Celtic history and mythology. |
+| 266 | CE9 | Mythology | Write CE9, Oppida, coins and the late Iron Age, for Celtic history and mythology. |
+| 267 | CE10 | Mythology | Write CE10, The Greek and Roman writers on the Celts, for Celtic history and mythology. |
+| 268 | CE11 | Mythology | Write CE11, Gaul before Caesar, for Celtic history and mythology. |
+| 269 | CE12 | Mythology | Write CE12, Caesar's war from the Gallic side, for Celtic history and mythology. |
+| 270 | CE13 | Mythology | Write CE13, Roman Gaul and the long life of Gaulish, for Celtic history and mythology. |
+| 271 | CE14 | Mythology | Write CE14, The druids: the core account, for Celtic history and mythology. |
+| 272 | CE15 | Mythology | Write CE15, The gods and cult of Gaul and Britain, for Celtic history and mythology. |
+| 273 | CE16 | Mythology | Write CE16, Iron Age Britain, for Celtic history and mythology. |
+| 274 | CE17 | Mythology | Write CE17, The Roman conquest from the British side, for Celtic history and mythology. |
+| 275 | CE18 | Mythology | Write CE18, Roman Britain and what stayed British, for Celtic history and mythology. |
+| 276 | CE19 | Mythology | Write CE19, Iron Age Ireland, for Celtic history and mythology. |
+| 277 | CE20 | Mythology | Write CE20, The Britons after Rome, for Celtic history and mythology. |
+| 278 | CE21 | Mythology | Write CE21, Patrick and the conversion of Ireland, for Celtic history and mythology. |
+| 279 | CE22 | Mythology | Write CE22, Early Irish society: kings, kin and law, for Celtic history and mythology. |
+| 280 | CE23 | Mythology | Write CE23, Monasteries, manuscripts and the travellers, for Celtic history and mythology. |
+| 281 | CE24 | Mythology | Write CE24, Wales to 1282, for Celtic history and mythology. |
+| 282 | CE25 | Mythology | Write CE25, Cornwall, Brittany, Man and the Gaelic north, for Celtic history and mythology. |
+| 283 | CE26 | Mythology | Write CE26, Vikings, Normans and the end of the old order, for Celtic history and mythology. |
+| 284 | CE27 | Mythology | Write CE27, The Irish texts: manuscripts, dates and the nativist quarrel, for Celtic history and mythology. |
+| 285 | CE28 | Mythology | Write CE28, The cycles and the kinds of tale, for Celtic history and mythology. |
+| 286 | CE29 | Mythology | Write CE29, The Book of Invasions, for Celtic history and mythology. |
+| 287 | CE30 | Mythology | Write CE30, The Tuatha Dé Danann and the battles of Mag Tuired, for Celtic history and mythology. |
+| 288 | CE31 | Mythology | Write CE31, The gods of Ireland: a field guide, and whether they are gods, for Celtic history and mythology. |
+| 289 | CE32 | Mythology | Write CE32, The síd and the Otherworld, for Celtic history and mythology. |
+| 290 | CE33 | Mythology | Write CE33, Sovereignty and the sacred king, for Celtic history and mythology. |
+| 291 | CE34 | Mythology | Write CE34, The year: Samain, Imbolc, Beltaine, Lugnasad, for Celtic history and mythology. |
+| 292 | CE35 | Mythology | Write CE35, The Ulster Cycle: the court of Conchobar, for Celtic history and mythology. |
+| 293 | CE36 | Mythology | Write CE36, Cú Chulainn, for Celtic history and mythology. |
+| 294 | CE37 | Mythology | Write CE37, The Táin Bó Cúailnge: the core account, for Celtic history and mythology. |
+| 295 | CE38 | Mythology | Write CE38, Kings, fate and madness: the Cycles of the Kings, for Celtic history and mythology. |
+| 296 | CE39 | Mythology | Write CE39, Finn and the fíana, for Celtic history and mythology. |
+| 297 | CE40 | Mythology | Write CE40, The Welsh texts: manuscripts and dates, for Celtic history and mythology. |
+| 298 | CE41 | Mythology | Write CE41, The Four Branches of the Mabinogi, for Celtic history and mythology. |
+| 299 | CE42 | Mythology | Write CE42, Culhwch, the dreams and the romances, for Celtic history and mythology. |
+| 300 | CE43 | Mythology | Write CE43, Are there Welsh gods? The children of Dôn and of Llŷr, for Celtic history and mythology. |
+| 301 | CE44 | Mythology | Write CE44, Taliesin, Aneirin and Myrddin: the early poetry, for Celtic history and mythology. |
+| 302 | CE45 | Mythology | Write CE45, Arthur in the Celtic sources, for Celtic history and mythology. |
+| 303 | CE46 | Mythology | Write CE46, Folklore and survival, for Celtic history and mythology. |
+| 304 | CE47 | Mythology | Write CE47, Reception: how the Celts were made, for Celtic history and mythology. |
+| 305 | CE48 | Mythology | Write CE48, Reading Celtic art, a site and a museum, for Celtic history and mythology. |
+| 306 | CE49 | Mythology | Write CE49, Capstone: the whole thing in one sitting, for Celtic history and mythology. |
+| 307 | DD-CE1 | Mythology | Write DD-CE1, The text and its makers, for Celtic history and mythology. |
+| 308 | DD-CE2 | Mythology | Write DD-CE2, The fore-tales and the reasons for the war, for Celtic history and mythology. |
+| 309 | DD-CE3 | Mythology | Write DD-CE3, The boyhood deeds and the fords, for Celtic history and mythology. |
+| 310 | DD-CE4 | Mythology | Write DD-CE4, Fer Diad, for Celtic history and mythology. |
+| 311 | DD-CE5 | Mythology | Write DD-CE5, Medb, Fergus and the women of the Táin, for Celtic history and mythology. |
+| 312 | DD-CE6 | Mythology | Write DD-CE6, What the Táin is evidence for: the synthesis, for Celtic history and mythology. |
+| 313 | DD-CE7 | Mythology | Write DD-CE7, Every ancient passage, in order, for Celtic history and mythology. |
+| 314 | DD-CE8 | Mythology | Write DD-CE8, Caesar's druids against Posidonius's, for Celtic history and mythology. |
+| 315 | DD-CE9 | Mythology | Write DD-CE9, The archaeology of ritual, for Celtic history and mythology. |
+| 316 | DD-CE10 | Mythology | Write DD-CE10, The druids of Ireland and Wales, for Celtic history and mythology. |
+| 317 | DD-CE11 | Mythology | Write DD-CE11, The druids since 1500, for Celtic history and mythology. |
+| 318 | DD-CE12 | Mythology | Write DD-CE12, What can be said about the druids: the synthesis, for Celtic history and mythology. |
 
 ## Done
 
@@ -513,3 +512,4 @@ Rules for an entry (`docs/method.md` §8):
 | 2026-11-29 | SCE16 | Supply Chain | SCE16, Money, written: the lines a customer pays over an execution system's life, who is paid on each and when, what two listed vendors' yearly accounts and the public record show, what buyers report spending, switching costs, and a worked cost model for the case company, a blank template and a glossary. |
 | 2026-11-29 | DD-SCE1 | Supply Chain | DD-SCE1, Deep dive: the logistics provider's business, written. |
 | 2026-11-29 | DD-SCE2 | Supply Chain | DD-SCE2, Deep dive: peak and exceptions, written; the course Supply Chain Execution for Product Teams is complete, 20 of 20 units. |
+| 2026-12-13 | NS1 | Mythology | NS1, How we know anything: the sources and the evidence key, written; it sets the seven-grade key every later Norse module uses. |
