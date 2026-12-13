@@ -1,0 +1,686 @@
+# norse: one Academy course, read by kit/courses.py (S-DEC1, 20 Nov 2026). The keys are the course dict build.py reads;
+# kit/courses.py turns `parts`, `eras` and `ticks` rows and `tracks` values into tuples. Text fields may use the
+# placeholders {content_mods} {total_mods} {nrep} {kwords} (kit/courses.py docstring).
+#
+# The fifth course of Personal Mythology, after Greece, Rome, Egypt and Persia (designed 13 Dec 2026 on Fable 5.2 by row
+# S-HIST0, filed 13 Dec 2026 by row S-NS0; docs/norse-syllabus.md): private, read by the Project's own reader
+# (docs/reader.md), on the History track. Like Egypt and Persia it is a markdown course (skills/new-course §1, P71; syllabus
+# decision D5), not the history family's courses/<id>/inputs/ form: its modules are filed as courses/norse/<code>-<slug>.md
+# and Academy reads them through kit/pack.py. Like Egypt and Persia: no source units, a seed bibliography
+# (notes/bibliography.md), its own prompts document. Codes NS1 to NS55 and DD-NS1 to DD-NS12 (syllabus D6), not the dotted
+# unit.module form. Registry keys copied from courses/persia/course.toml and changed for this course. The [pack] table is
+# the syllabus's sections 2 to 5 and 8 in Egypt's form: the design gives each module a Takes line but no Aim or Gives line
+# (kit/pack.py needs all three beside each other), so Aim repeats the syllabus's one-line scope and Gives the brief's
+# Deliverable, as in Egypt. kit/pack.py has no part field, so the thirteen syllabus units are in pages/order-notes.md.
+# `reliefs` is not set: the outlines wait for row G-R-NS (syllabus proposal P-NS4, waived at setup as for Egypt).
+
+id = "norse"
+family = "markdown"
+private = true   # S-DEC4, for kit/verify.py: the owner's own course, not public, like Greece, Rome, Egypt and Persia
+family_label = "Personal Mythology"   # as Greece, Rome, Egypt and Persia have it
+short = "Norse"
+label = "NORSE"
+name = "Viking and Norse history and mythology"
+color = "var(--teal)"
+home_id = "norse"
+status = "in progress"
+tracks.NS = ["history", "Norse"]
+tiles.NS = "The Viking Age from the first raids to 1066 and the Norse gods as the sources preserve them, pagan-period witnesses kept apart from Christian-period writers, every claim sourced to an opened text and graded."
+# the course data: the [pack] table below, read by kit/pack.py (S-DEC2)
+data = "courses/norse/course.toml"
+vault = "courses/norse"
+sourcing_part = "Part 14"
+source_units = false
+# kit/next_prompt.py prints this course's rows from the template there
+prompts_doc = "docs/norse-prompts.md"
+eyebrow = "NORSE"
+
+# ---- the pack (S-DEC2, 20 Nov 2026): the course data, read by kit/pack.py (its docstring is the schema) -------
+# Everything below sits under [pack]; kit/courses.py strips it from the registry dict. Also in the pack: briefs.md
+# (the preamble and every brief, word for word), pages/*.md (the long HTML blocks), notes/ (bibliography, syllabus-flags
+# and names files). Derived, not typed here: STATUS (from each unit's `written`; [pack.status] only where the typed string
+# differs), NEXT_UNIT, the units' READINGS (their front matter `intro` and `name`), VERSION (the top changelog row).
+[pack]
+
+course_note = "Every module is sourced to Norse texts in named, opened editions and translations (eddic poems and skaldic stanzas by their standard designations, runic inscriptions by signum from an opened database record), Latin, Old English, Irish, Arabic, Greek and Slavonic texts in named translations with the side their writers stood on, objects and sites by museum, accession number or excavation publication, peer-reviewed articles and scientific studies, academic monographs, the Viking Society's publications and the Skaldic Project's edition, each opened before it is cited and logged; grades every claim (attested, later tradition, consensus, contested, scientific, announced, conjecture); keeps the pagan-period witnesses apart from Snorri and the sagas, and says \"Snorri alone\" where that is the case; and ends with its deliverable, then the Self-test and Carry forward."
+order_lede = "One row per module in writing order, which is the code order: NS1 to NS55, then DD-NS1 to DD-NS12. Opus 5.5 writes; a fresh Opus 5.5 context checks each module before filing. Every writer searches to open its sources; \"Search on\" means the module states facts that can change and owes the six-month staleness check."
+order_foot = 'The count starts at {start}.'
+# not read by any kit/ script (the v5.1 standalone hub's identity and tiles); kept as the record. TEMPLATE_BLOCKS was [].
+title = 'Viking and Norse history and mythology'
+bar = 'NORSE'
+brand_html = 'NORSE <span>/</span> HISTORY AND MYTHOLOGY'
+out = 'norse.html'
+theme_key = 'norse-theme'
+learn_c = 'var(--teal)'
+build_c = 'var(--orange)'
+home_lede = "The Viking Age from the first raids to 1066, on four fronts, and the Norse gods as the sources preserve them. Almost everything told about those gods was written by Christians in Iceland two to three centuries after the conversion, so every module keeps the pagan-period witnesses (place names, finds, images, skaldic verse) apart from Snorri and the sagas. Every claim is sourced to an opened text and graded."
+home_h1 = 'Viking and Norse history and mythology'
+learn_note = "Order of writing: the code order, NS1 to NS55, then DD-NS1 to DD-NS12; search on (a staleness check owed) for NS5, NS6, NS16, NS19, NS24, NS53, NS54, DD-NS3 and DD-NS4."
+template_lede = 'What a course needs before the first unit is written: see the new-course skill and design/README.md.'
+template_note = ''
+learn_tile = ['The course', 'Goal, outcomes, modules, and the written material to read.']
+build_tile = ['How the course gets made', 'Procedure, model rules, every brief, bibliography, changelog.']
+# writing order: (code, model, search)
+order = [
+  ['NS1', 'Opus 5.5', 'off'],
+  ['NS2', 'Opus 5.5', 'off'],
+  ['NS3', 'Opus 5.5', 'off'],
+  ['NS4', 'Opus 5.5', 'off'],
+  ['NS5', 'Opus 5.5', 'on'],
+  ['NS6', 'Opus 5.5', 'on'],
+  ['NS7', 'Opus 5.5', 'off'],
+  ['NS8', 'Opus 5.5', 'off'],
+  ['NS9', 'Opus 5.5', 'off'],
+  ['NS10', 'Opus 5.5', 'off'],
+  ['NS11', 'Opus 5.5', 'off'],
+  ['NS12', 'Opus 5.5', 'off'],
+  ['NS13', 'Opus 5.5', 'off'],
+  ['NS14', 'Opus 5.5', 'off'],
+  ['NS15', 'Opus 5.5', 'off'],
+  ['NS16', 'Opus 5.5', 'on'],
+  ['NS17', 'Opus 5.5', 'off'],
+  ['NS18', 'Opus 5.5', 'off'],
+  ['NS19', 'Opus 5.5', 'on'],
+  ['NS20', 'Opus 5.5', 'off'],
+  ['NS21', 'Opus 5.5', 'off'],
+  ['NS22', 'Opus 5.5', 'off'],
+  ['NS23', 'Opus 5.5', 'off'],
+  ['NS24', 'Opus 5.5', 'on'],
+  ['NS25', 'Opus 5.5', 'off'],
+  ['NS26', 'Opus 5.5', 'off'],
+  ['NS27', 'Opus 5.5', 'off'],
+  ['NS28', 'Opus 5.5', 'off'],
+  ['NS29', 'Opus 5.5', 'off'],
+  ['NS30', 'Opus 5.5', 'off'],
+  ['NS31', 'Opus 5.5', 'off'],
+  ['NS32', 'Opus 5.5', 'off'],
+  ['NS33', 'Opus 5.5', 'off'],
+  ['NS34', 'Opus 5.5', 'off'],
+  ['NS35', 'Opus 5.5', 'off'],
+  ['NS36', 'Opus 5.5', 'off'],
+  ['NS37', 'Opus 5.5', 'off'],
+  ['NS38', 'Opus 5.5', 'off'],
+  ['NS39', 'Opus 5.5', 'off'],
+  ['NS40', 'Opus 5.5', 'off'],
+  ['NS41', 'Opus 5.5', 'off'],
+  ['NS42', 'Opus 5.5', 'off'],
+  ['NS43', 'Opus 5.5', 'off'],
+  ['NS44', 'Opus 5.5', 'off'],
+  ['NS45', 'Opus 5.5', 'off'],
+  ['NS46', 'Opus 5.5', 'off'],
+  ['NS47', 'Opus 5.5', 'off'],
+  ['NS48', 'Opus 5.5', 'off'],
+  ['NS49', 'Opus 5.5', 'off'],
+  ['NS50', 'Opus 5.5', 'off'],
+  ['NS51', 'Opus 5.5', 'off'],
+  ['NS52', 'Opus 5.5', 'off'],
+  ['NS53', 'Opus 5.5', 'on'],
+  ['NS54', 'Opus 5.5', 'on'],
+  ['NS55', 'Opus 5.5', 'off'],
+  ['DD-NS1', 'Opus 5.5', 'off'],
+  ['DD-NS2', 'Opus 5.5', 'off'],
+  ['DD-NS3', 'Opus 5.5', 'on'],
+  ['DD-NS4', 'Opus 5.5', 'on'],
+  ['DD-NS5', 'Opus 5.5', 'off'],
+  ['DD-NS6', 'Opus 5.5', 'off'],
+  ['DD-NS7', 'Opus 5.5', 'off'],
+  ['DD-NS8', 'Opus 5.5', 'off'],
+  ['DD-NS9', 'Opus 5.5', 'off'],
+  ['DD-NS10', 'Opus 5.5', 'off'],
+  ['DD-NS11', 'Opus 5.5', 'off'],
+  ['DD-NS12', 'Opus 5.5', 'off'],
+]
+
+# STATUS where the typed string is not "written <d Mon>" of the unit's front matter `written`
+[pack.status]
+
+[[pack.courses]]
+key = 'NS'
+name = 'Viking and Norse history and mythology'
+color = 'var(--teal)'
+slug = 'ns'
+goal = "To know the Viking Age from the first raids to 1066 and the Norse gods as the sources preserve them, well enough to place any find, text or claim in its century and to say whether a pagan-period witness or a Christian-period writer carries it."
+tile = "The Viking Age from the first raids to 1066 and the Norse gods as the sources preserve them, pagan-period witnesses kept apart from Christian-period writers, every claim sourced to an opened text and graded."
+intro = "The Viking Age from the first raids to 1066, west, east, across the North Atlantic and at home, and the Norse gods as the sources preserve them, with every claim sourced to an opened text and graded on the seven-grade key NS1 sets. Fifty-five core modules in eleven syllabus units, then two deep dives of six modules each: the ship, and reading the sagas. The fifth course of Personal Mythology, after Greece, Rome, Egypt and Persia; it keeps the pagan-period witnesses apart from Snorri and the sagas, written two to three centuries after the conversion, in every module."
+outcomes = "<li><strong>Outcome 1.</strong> Place any event, find or king of the Viking Age within its region and half-century, and say what the date rests on; measured by NS55's examination, sections 1 and 2, and the anchor-date table of NS3 from memory (NS2 to NS30).</li><li><strong>Outcome 2.</strong> Give the cosmos, the main gods and the main myths as the sources state them, naming for each element its earliest witness and whether Snorri stands alone; measured by NS55, section 3, and the source tables of NS37 and NS45 (NS31 to NS52).</li><li><strong>Outcome 3.</strong> Grade a claim about the Vikings or the Norse gods on the seven-grade key, and name what would change the grade; measured by NS55, section 4, and the saga table of NS34 (NS1, NS34, NS53, DD-NS1 to DD-NS12).</li><li><strong>A fourth, smaller outcome.</strong> Read a rune-stone memorial formula in transliteration and date an object by its art style (NS6, NS22, NS54).</li>"
+[[pack.courses.units]]
+code = "NS1"
+title = "How we know anything: the sources and the evidence key"
+scope = "The record by kind and the two-century gap; sets the grade key."
+deliverable = "the grade key as a one-page table (grade, definition, test, worked example), which every later module uses; then the Self-test and Carry forward"
+aim = "The record by kind and the two-century gap; sets the grade key"
+takes = "none"
+gives = "the grade key as a one-page table (grade, definition, test, worked example), which every later module uses; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS2"
+title = "The lands, the sea, the peoples and the names"
+scope = "Scandinavia as geography; the words viking, Norse, Dane, Rus; the name forms the course uses."
+deliverable = "a gazetteer table (place, modern country, what is there, the modules that use it) and the table of name forms; then the Self-test and Carry forward"
+aim = "Scandinavia as geography; the words viking, Norse, Dane, Rus; the name forms the course uses"
+takes = "NS1"
+gives = "a gazetteer table (place, modern country, what is there, the modules that use it) and the table of name forms; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS3"
+title = "The timeline spine and how the dates are made"
+scope = "From the Roman Iron Age to 1264; how firm each date is."
+deliverable = "the anchor-date table (about 30 dates, each with what it rests on and its margin) and a timeline figure drawn from it; then the Self-test and Carry forward"
+aim = "From the Roman Iron Age to 1264; how firm each date is"
+takes = "NS1"
+gives = "the anchor-date table (about 30 dates, each with what it rests on and its margin) and a timeline figure drawn from it; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS4"
+title = "The Bronze and early Iron Age north"
+scope = "Rock art, bogs and the first outside witnesses."
+deliverable = "Self-test and Carry forward"
+aim = "Rock art, bogs and the first outside witnesses"
+takes = "NS2, NS3"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS5"
+title = "The Migration and Vendel periods"
+scope = "Gold, halls, the disaster of 536 and the kings before the Vikings."
+deliverable = "Self-test and Carry forward"
+aim = "Gold, halls, the disaster of 536 and the kings before the Vikings"
+takes = "NS4"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS6"
+title = "Runes"
+scope = "The older and younger futhark, and what people wrote."
+deliverable = "the two futharks as a table (transliteration, sound, name where an early source gives one) and three inscriptions read word by word by their signum; then the Self-test and Carry forward"
+aim = "The older and younger futhark, and what people wrote"
+takes = "NS5"
+gives = "the two futharks as a table (transliteration, sound, name where an early source gives one) and three inscriptions read word by word by their signum; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS7"
+title = "Why the Viking Age happened"
+scope = "Causes proposed, and what each rests on."
+deliverable = "a matrix of the proposed causes (cause, evidence for, evidence against, who argues it); then the Self-test and Carry forward"
+aim = "Causes proposed, and what each rests on"
+takes = "NS5"
+gives = "a matrix of the proposed causes (cause, evidence for, evidence against, who argues it); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS8"
+title = "Ships and seafaring"
+scope = "The tool that made the age, in a core module."
+deliverable = "Self-test and Carry forward"
+aim = "The tool that made the age, in a core module"
+takes = "NS5"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS9"
+title = "The first raids: Britain and Ireland to 850"
+scope = "Portland, Lindisfarne, Iona and what the annals record."
+deliverable = "Self-test and Carry forward"
+aim = "Portland, Lindisfarne, Iona and what the annals record"
+takes = "NS7, NS8"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS10"
+title = "Francia and the Continent"
+scope = "Dorestad to Normandy, and the price of peace."
+deliverable = "Self-test and Carry forward"
+aim = "Dorestad to Normandy, and the price of peace"
+takes = "NS9"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS11"
+title = "The Great Army and the Danelaw"
+scope = "865 to 954 in England, with the camps in the ground."
+deliverable = "Self-test and Carry forward"
+aim = "865 to 954 in England, with the camps in the ground"
+takes = "NS9"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS12"
+title = "Ireland, Scotland and the Isles"
+scope = "Dublin, the Northern and Western Isles, Man."
+deliverable = "Self-test and Carry forward"
+aim = "Dublin, the Northern and Western Isles, Man"
+takes = "NS9"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS13"
+title = "The Rus and the eastern roads"
+scope = "Staraya Ladoga to Kiev, and the argument over who the Rus were."
+deliverable = "Self-test and Carry forward"
+aim = "Staraya Ladoga to Kiev, and the argument over who the Rus were"
+takes = "NS7, NS8"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS14"
+title = "Byzantium, the Caliphate and the silver"
+scope = "Dirhams, slaves, Ibn Fadlan and the Varangians."
+deliverable = "Self-test and Carry forward"
+aim = "Dirhams, slaves, Ibn Fadlan and the Varangians"
+takes = "NS13"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS15"
+title = "The North Atlantic: Faroe and Iceland"
+scope = "Settling empty islands, in the texts and in the tephra."
+deliverable = "Self-test and Carry forward"
+aim = "Settling empty islands, in the texts and in the tephra"
+takes = "NS8"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS16"
+title = "Greenland and Vinland"
+scope = "Erik the Red, L'Anse aux Meadows and the year 1021."
+deliverable = "Self-test and Carry forward"
+aim = "Erik the Red, L'Anse aux Meadows and the year 1021"
+takes = "NS15"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS17"
+title = "Kings, chieftains and the thing"
+scope = "Power, law and the free man."
+deliverable = "Self-test and Carry forward"
+aim = "Power, law and the free man"
+takes = "NS7"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS18"
+title = "Farm, household and slavery"
+scope = "Where most people lived, and who was not free."
+deliverable = "Self-test and Carry forward"
+aim = "Where most people lived, and who was not free"
+takes = "NS17"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS19"
+title = "Women and gender"
+scope = "Keys, textiles, the grave Bj 581 and the limits of the evidence."
+deliverable = "Self-test and Carry forward"
+aim = "Keys, textiles, the grave Bj 581 and the limits of the evidence"
+takes = "NS18"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS20"
+title = "Towns and trade"
+scope = "Ribe, Hedeby, Birka, Kaupang and the network."
+deliverable = "Self-test and Carry forward"
+aim = "Ribe, Hedeby, Birka, Kaupang and the network"
+takes = "NS7, NS14"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS21"
+title = "War: weapons, warriors and fortresses"
+scope = "From the war band to the ring forts."
+deliverable = "Self-test and Carry forward"
+aim = "From the war band to the ring forts"
+takes = "NS11, NS17"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS22"
+title = "Art and craft"
+scope = "The six styles, and how to date a thing by its animals."
+deliverable = "a style table (style, dates as an opened source gives them, type find, how to recognise it) and a timeline figure; then the Self-test and Carry forward"
+aim = "The six styles, and how to date a thing by its animals"
+takes = "NS5, NS20"
+gives = "a style table (style, dates as an opened source gives them, type find, how to recognise it) and a timeline figure; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS23"
+title = "Death and burial"
+scope = "Cremation, mounds, chambers and ships: what was done with the dead."
+deliverable = "Self-test and Carry forward"
+aim = "Cremation, mounds, chambers and ships: what was done with the dead"
+takes = "NS18, NS22"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS24"
+title = "Denmark: Jelling and Harald Bluetooth"
+scope = "A kingdom announces itself in stone, timber and earth."
+deliverable = "Self-test and Carry forward"
+aim = "A kingdom announces itself in stone, timber and earth"
+takes = "NS21"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS25"
+title = "Norway: from Harald Fairhair to Saint Olaf"
+scope = "The unification story against the evidence."
+deliverable = "Self-test and Carry forward"
+aim = "The unification story against the evidence"
+takes = "NS17"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS26"
+title = "Sweden: Svear, Götar and the rune stones"
+scope = "The kingdom with the fewest texts."
+deliverable = "Self-test and Carry forward"
+aim = "The kingdom with the fewest texts"
+takes = "NS17"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS27"
+title = "The conversion"
+scope = "How the north became Christian, and how fast."
+deliverable = "Self-test and Carry forward"
+aim = "How the north became Christian, and how fast"
+takes = "NS24, NS25, NS26"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS28"
+title = "Cnut and the North Sea empire"
+scope = "England conquered, twice."
+deliverable = "Self-test and Carry forward"
+aim = "England conquered, twice"
+takes = "NS11, NS24"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS29"
+title = "1066 and the ends of the Viking Age"
+scope = "Stamford Bridge, and what really stopped."
+deliverable = "Self-test and Carry forward"
+aim = "Stamford Bridge, and what really stopped"
+takes = "NS25, NS28"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS30"
+title = "Iceland: the commonwealth that wrote it down"
+scope = "A society without a king, 930 to 1262."
+deliverable = "Self-test and Carry forward"
+aim = "A society without a king, 930 to 1262"
+takes = "NS15, NS27"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS31"
+title = "The Poetic Edda"
+scope = "One manuscript, its poems, and the problem of their age."
+deliverable = "a table of the mythological poems (poem, speaker and frame, what it tells, the range of dates proposed and by whom); then the Self-test and Carry forward"
+aim = "One manuscript, its poems, and the problem of their age"
+takes = "NS1, NS30"
+gives = "a table of the mythological poems (poem, speaker and frame, what it tells, the range of dates proposed and by whom); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS32"
+title = "Skaldic poetry and the kenning"
+scope = "The nearest thing to a pagan voice."
+deliverable = "ten kennings worked (the kenning, its parts, what it means, the myth behind it, the poet and stanza); then the Self-test and Carry forward"
+aim = "The nearest thing to a pagan voice"
+takes = "NS31"
+gives = "ten kennings worked (the kenning, its parts, what it means, the myth behind it, the poet and stanza); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS33"
+title = "Snorri Sturluson and the Prose Edda"
+scope = "A Christian chieftain's handbook of pagan myth."
+deliverable = "Self-test and Carry forward"
+aim = "A Christian chieftain's handbook of pagan myth"
+takes = "NS30, NS32"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS34"
+title = "The sagas as sources"
+scope = "Kings' sagas, family sagas, legendary sagas: what each can carry."
+deliverable = "a table of the saga kinds (kind, examples, date written, period told, what it can be used for and what not); then the Self-test and Carry forward"
+aim = "Kings' sagas, family sagas, legendary sagas: what each can carry"
+takes = "NS30"
+gives = "a table of the saga kinds (kind, examples, date written, period told, what it can be used for and what not); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS35"
+title = "The outside witnesses"
+scope = "Tacitus to Saxo: writers who were not Norse pagans either."
+deliverable = "a table of the outside witnesses (writer, date, how close he was, what he reports, how it has been tested); then the Self-test and Carry forward"
+aim = "Tacitus to Saxo: writers who were not Norse pagans either"
+takes = "NS1"
+gives = "a table of the outside witnesses (writer, date, how close he was, what he reports, how it has been tested); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS36"
+title = "What Norse religion was"
+scope = "No name, no book, no creed: custom, place and variation."
+deliverable = "Self-test and Carry forward"
+aim = "No name, no book, no creed: custom, place and variation"
+takes = "NS31 to NS35"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS37"
+title = "Creation: Ginnungagap, Ymir and the first people"
+scope = "The beginning, in three poems and one handbook."
+deliverable = "a source table of the creation (element, Völuspá, Vafþrúðnismál, Grímnismál, Snorri: present or absent, with stanza or chapter); then the Self-test and Carry forward"
+aim = "The beginning, in three poems and one handbook"
+takes = "NS31, NS33, NS36"
+gives = "a source table of the creation (element, Völuspá, Vafþrúðnismál, Grímnismál, Snorri: present or absent, with stanza or chapter); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS38"
+title = "Yggdrasil and the shape of the world"
+scope = "The tree, the wells, Asgard and Midgard, and the 'nine worlds' problem."
+deliverable = "Self-test and Carry forward"
+aim = "The tree, the wells, Asgard and Midgard, and the 'nine worlds' problem"
+takes = "NS37"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS39"
+title = "Odin"
+scope = "The god of kings, poets and the hanged."
+deliverable = "Self-test and Carry forward"
+aim = "The god of kings, poets and the hanged"
+takes = "NS36, NS32"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS40"
+title = "Thor"
+scope = "The god most people called on."
+deliverable = "Self-test and Carry forward"
+aim = "The god most people called on"
+takes = "NS36, NS32"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS41"
+title = "Loki"
+scope = "The figure nobody can classify."
+deliverable = "Self-test and Carry forward"
+aim = "The figure nobody can classify"
+takes = "NS39, NS40"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS42"
+title = "Freyr, Freyja, Njord and the Vanir"
+scope = "Fertility, wealth, the sea, and a war between gods."
+deliverable = "Self-test and Carry forward"
+aim = "Fertility, wealth, the sea, and a war between gods"
+takes = "NS36, NS39"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS43"
+title = "The other gods and goddesses: a field guide"
+scope = "About twenty figures in a fixed form."
+deliverable = "the field guide as a table; then the Self-test and Carry forward"
+aim = "About twenty figures in a fixed form"
+takes = "NS36 to NS42"
+gives = "the field guide as a table; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS44"
+title = "Giants, dwarfs, elves, dísir, norns and valkyries"
+scope = "The other peoples of the myths."
+deliverable = "Self-test and Carry forward"
+aim = "The other peoples of the myths"
+takes = "NS38"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS45"
+title = "The death of Baldr"
+scope = "One myth in three incompatible versions."
+deliverable = "a source table of the myth (motif, each witness: present, absent or different); then the Self-test and Carry forward"
+aim = "One myth in three incompatible versions"
+takes = "NS39, NS41"
+gives = "a source table of the myth (motif, each witness: present, absent or different); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS46"
+title = "Ragnarok"
+scope = "The end, the survivors, and the question of Christian influence."
+deliverable = "Self-test and Carry forward"
+aim = "The end, the survivors, and the question of Christian influence"
+takes = "NS45"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS47"
+title = "Cult: sacrifice, halls and sacred places"
+scope = "What was done, where, and by whom."
+deliverable = "Self-test and Carry forward"
+aim = "What was done, where, and by whom"
+takes = "NS35, NS36"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS48"
+title = "Seiðr, magic and the Sámi neighbours"
+scope = "The seeress, the staff and the borders of the manly."
+deliverable = "Self-test and Carry forward"
+aim = "The seeress, the staff and the borders of the manly"
+takes = "NS19, NS39"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS49"
+title = "Death and the afterlife"
+scope = "Valhalla, Hel, the mound and the sea: no single answer."
+deliverable = "Self-test and Carry forward"
+aim = "Valhalla, Hel, the mound and the sea: no single answer"
+takes = "NS23, NS44"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS50"
+title = "Fate, honour and wisdom: the Hávamál and the heroic ethic"
+scope = "What a good life and a good death were said to be."
+deliverable = "Self-test and Carry forward"
+aim = "What a good life and a good death were said to be"
+takes = "NS31, NS39"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS51"
+title = "Sigurd and the Volsungs"
+scope = "One legend from the Rhine to Iceland, in stone and verse."
+deliverable = "a table of the legend's persons with their historical counterparts, where one is proposed, and the source for each identification; then the Self-test and Carry forward"
+aim = "One legend from the Rhine to Iceland, in stone and verse"
+takes = "NS31, NS34"
+gives = "a table of the legend's persons with their historical counterparts, where one is proposed, and the source for each identification; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS52"
+title = "The other heroes: Helgi, Völund, Starkad and Ragnar"
+scope = "Legend at the edge of history."
+deliverable = "Self-test and Carry forward"
+aim = "Legend at the edge of history"
+takes = "NS51"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS53"
+title = "Reception: how the Vikings reached you"
+scope = "From the antiquarians to the screen, with the misuses named."
+deliverable = "Self-test and Carry forward"
+aim = "From the antiquarians to the screen, with the misuses named"
+takes = "NS1, NS46"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS54"
+title = "Reading a rune stone, a site and a museum"
+scope = "What to look for, and where to go."
+deliverable = "a one-page site and museum guide (place, what to see, the module that explains it); then the Self-test and Carry forward"
+aim = "What to look for, and where to go"
+takes = "NS6, NS22, NS23, NS24"
+gives = "a one-page site and museum guide (place, what to see, the module that explains it); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "NS55"
+title = "Capstone: the whole thing in one sitting"
+scope = "Map and forty-question examination."
+deliverable = "the one-page course map and the forty-question examination in place of the ten-question Self-test; then Carry forward, as the three ideas to take into the deep dives"
+aim = "Map and forty-question examination"
+takes = "all of NS1 to NS54 (index and Carry forward sections)"
+gives = "the one-page course map and the forty-question examination in place of the ten-question Self-test; then Carry forward, as the three ideas to take into the deep dives"
+[[pack.courses.units]]
+code = "DD-NS1"
+title = "Building a Viking ship"
+scope = "From the oak to the launch."
+deliverable = "Self-test and Carry forward"
+aim = "From the oak to the launch"
+takes = "NS8"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-NS2"
+title = "Sailing and navigating"
+scope = "What the reconstructions have and have not proved."
+deliverable = "Self-test and Carry forward"
+aim = "What the reconstructions have and have not proved"
+takes = "DD-NS1"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-NS3"
+title = "Oseberg"
+scope = "The richest grave of the age."
+deliverable = "Self-test and Carry forward"
+aim = "The richest grave of the age"
+takes = "NS23, DD-NS1"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-NS4"
+title = "Gokstad, Tune, Ladby and the wider family"
+scope = "The other ship graves, and Sutton Hoo and Salme as contrasts."
+deliverable = "Self-test and Carry forward"
+aim = "The other ship graves, and Sutton Hoo and Salme as contrasts"
+takes = "DD-NS3"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-NS5"
+title = "Skuldelev, Roskilde and the ships that worked"
+scope = "Wrecks, not graves: the ships as they were used."
+deliverable = "Self-test and Carry forward"
+aim = "Wrecks, not graves: the ships as they were used"
+takes = "DD-NS1, DD-NS2"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-NS6"
+title = "The ship in the mind: the synthesis"
+scope = "Image, poem, grave and state; written last in this dive."
+deliverable = "Self-test and Carry forward"
+aim = "Image, poem, grave and state; written last in this dive"
+takes = "DD-NS1 to DD-NS5"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-NS7"
+title = "How a saga works"
+scope = "Style, structure, verse in prose, and the manuscripts."
+deliverable = "Self-test and Carry forward"
+aim = "Style, structure, verse in prose, and the manuscripts"
+takes = "NS34"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-NS8"
+title = "Egil's saga, read closely"
+scope = "A poet, a killer and a king's enemy."
+deliverable = "Self-test and Carry forward"
+aim = "A poet, a killer and a king's enemy"
+takes = "NS32, DD-NS7"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-NS9"
+title = "Njál's saga, read closely"
+scope = "Law, feud and the burning."
+deliverable = "Self-test and Carry forward"
+aim = "Law, feud and the burning"
+takes = "NS30, DD-NS7"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-NS10"
+title = "Laxdæla saga and Gísli's saga, read closely"
+scope = "Love, honour and the outlaw."
+deliverable = "Self-test and Carry forward"
+aim = "Love, honour and the outlaw"
+takes = "NS19, DD-NS7"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-NS11"
+title = "The Vinland sagas and Heimskringla, read as history"
+scope = "Testing saga against spade and annal."
+deliverable = "Self-test and Carry forward"
+aim = "Testing saga against spade and annal"
+takes = "NS16, NS25, DD-NS7"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-NS12"
+title = "What the sagas are evidence for: the synthesis"
+scope = "Written last in the course."
+deliverable = "Self-test and Carry forward"
+aim = "Written last in the course"
+takes = "DD-NS7 to DD-NS11, NS34"
+gives = "Self-test and Carry forward"
+
+# newest first
+[[pack.changelog]]
+date = '2026-12-13 12:00'
+text = "v1. Course created (new-course skill; row S-NS0) from the design of 13 Dec 2026 (Fable 5.2, row S-HIST0): frame, goal and three outcomes with a fourth, 67 modules (55 core in eleven syllabus units, two deep dives of six) with one brief each and their Takes lines, the shared preamble, sourcing standard Part 14, flags F1 to F7, and a seed bibliography of 55 references checked for existence on 13 Dec 2026 (checked in full, the publisher's or issuing body's record read and giving the whole entry: 30; checked in part, search listings, a third party's page, or a record that gives only part of the entry: 23, not counted as checked; not opened: 2; struck: 0). No module written."

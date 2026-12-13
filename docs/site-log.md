@@ -5,7 +5,7 @@ The one source of Academy's Backlog and Changelog pages (S-PAGES, 15 Nov 2026): 
 Rules for an entry (`docs/method.md` §8):
 - **Next**: one row per item still to do, in the overall order (#, from 1, no gaps); **Done**: one row per item done, any order (the pages sort newest first), the date as `YYYY-MM-DD` (the first day, where the work ran over several).
 - **Code**: the item's short name: a unit's code (PB1, IA3), a history course's syllabus unit (G12 for Greece unit 12, R0–3 for Rome units 0 to 3), the backlog row's code for anything else (P96, S-PAGES), and K plus the session number for a site change of the kit's early sessions (K1 to K11), which had no row code. Keep it short: the column is narrow on a phone.
-- **Area**: one of Mythology (Greece, Rome, Egypt, Persia), Marketing (courses A and PB), AI (courses B and BW), UX, Sports (courses SP and AC; named Coaching until 19 Nov 2026), Supply Chain (courses SCE, SCP and AIE), Academy (the site and its method).
+- **Area**: one of Mythology (Greece, Rome, Egypt, Persia, Norse), Marketing (courses A and PB), AI (courses B and BW), UX, Sports (courses SP and AC; named Coaching until 19 Nov 2026), Supply Chain (courses SCE, SCP and AIE), Academy (the site and its method).
 - **Sentence**: one plain sentence for an ordinary reader: what it is (Next) or what happened (Done). No model names, token counts, script or file names, row mechanics (rows, chats, prompts, corrections, mirrors), agent or audit vocabulary, and no private term (`kit/private-terms.txt`; `python3 kit/private_terms.py` scans this file). No `|` in a sentence.
 - **One entry per item**: a unit, a course milestone or a visible site change. Housekeeping, corrections and re-checks are folded into the item they served, never listed on their own. A proposed item enters Next only when it is confirmed; a withdrawn one leaves it.
 - The chat that closes a backlog row moves its entry from Next to Done (or adds it to Done), renumbers Next, and adds an entry to Next for each item it confirms into the queue.
@@ -207,11 +207,79 @@ Rules for an entry (`docs/method.md` §8):
 | 191 | DD-PE10 | Mythology | Write DD-PE10, Siyavash, read closely, for Persian history and mythology. |
 | 192 | DD-PE11 | Mythology | Write DD-PE11, Rostam and Esfandiyar, read closely, for Persian history and mythology. |
 | 193 | DD-PE12 | Mythology | Write DD-PE12, The Shahnameh after Ferdowsi: the synthesis, for Persian history and mythology. |
+| 194 | NS1 | Mythology | Write NS1, How we know anything: the sources and the evidence key, for Viking and Norse history and mythology. |
+| 195 | NS2 | Mythology | Write NS2, The lands, the sea, the peoples and the names, for Viking and Norse history and mythology. |
+| 196 | NS3 | Mythology | Write NS3, The timeline spine and how the dates are made, for Viking and Norse history and mythology. |
+| 197 | NS4 | Mythology | Write NS4, The Bronze and early Iron Age north, for Viking and Norse history and mythology. |
+| 198 | NS5 | Mythology | Write NS5, The Migration and Vendel periods, for Viking and Norse history and mythology. |
+| 199 | NS6 | Mythology | Write NS6, Runes, for Viking and Norse history and mythology. |
+| 200 | NS7 | Mythology | Write NS7, Why the Viking Age happened, for Viking and Norse history and mythology. |
+| 201 | NS8 | Mythology | Write NS8, Ships and seafaring, for Viking and Norse history and mythology. |
+| 202 | NS9 | Mythology | Write NS9, The first raids: Britain and Ireland to 850, for Viking and Norse history and mythology. |
+| 203 | NS10 | Mythology | Write NS10, Francia and the Continent, for Viking and Norse history and mythology. |
+| 204 | NS11 | Mythology | Write NS11, The Great Army and the Danelaw, for Viking and Norse history and mythology. |
+| 205 | NS12 | Mythology | Write NS12, Ireland, Scotland and the Isles, for Viking and Norse history and mythology. |
+| 206 | NS13 | Mythology | Write NS13, The Rus and the eastern roads, for Viking and Norse history and mythology. |
+| 207 | NS14 | Mythology | Write NS14, Byzantium, the Caliphate and the silver, for Viking and Norse history and mythology. |
+| 208 | NS15 | Mythology | Write NS15, The North Atlantic: Faroe and Iceland, for Viking and Norse history and mythology. |
+| 209 | NS16 | Mythology | Write NS16, Greenland and Vinland, for Viking and Norse history and mythology. |
+| 210 | NS17 | Mythology | Write NS17, Kings, chieftains and the thing, for Viking and Norse history and mythology. |
+| 211 | NS18 | Mythology | Write NS18, Farm, household and slavery, for Viking and Norse history and mythology. |
+| 212 | NS19 | Mythology | Write NS19, Women and gender, for Viking and Norse history and mythology. |
+| 213 | NS20 | Mythology | Write NS20, Towns and trade, for Viking and Norse history and mythology. |
+| 214 | NS21 | Mythology | Write NS21, War: weapons, warriors and fortresses, for Viking and Norse history and mythology. |
+| 215 | NS22 | Mythology | Write NS22, Art and craft, for Viking and Norse history and mythology. |
+| 216 | NS23 | Mythology | Write NS23, Death and burial, for Viking and Norse history and mythology. |
+| 217 | NS24 | Mythology | Write NS24, Denmark: Jelling and Harald Bluetooth, for Viking and Norse history and mythology. |
+| 218 | NS25 | Mythology | Write NS25, Norway: from Harald Fairhair to Saint Olaf, for Viking and Norse history and mythology. |
+| 219 | NS26 | Mythology | Write NS26, Sweden: Svear, Götar and the rune stones, for Viking and Norse history and mythology. |
+| 220 | NS27 | Mythology | Write NS27, The conversion, for Viking and Norse history and mythology. |
+| 221 | NS28 | Mythology | Write NS28, Cnut and the North Sea empire, for Viking and Norse history and mythology. |
+| 222 | NS29 | Mythology | Write NS29, 1066 and the ends of the Viking Age, for Viking and Norse history and mythology. |
+| 223 | NS30 | Mythology | Write NS30, Iceland: the commonwealth that wrote it down, for Viking and Norse history and mythology. |
+| 224 | NS31 | Mythology | Write NS31, The Poetic Edda, for Viking and Norse history and mythology. |
+| 225 | NS32 | Mythology | Write NS32, Skaldic poetry and the kenning, for Viking and Norse history and mythology. |
+| 226 | NS33 | Mythology | Write NS33, Snorri Sturluson and the Prose Edda, for Viking and Norse history and mythology. |
+| 227 | NS34 | Mythology | Write NS34, The sagas as sources, for Viking and Norse history and mythology. |
+| 228 | NS35 | Mythology | Write NS35, The outside witnesses, for Viking and Norse history and mythology. |
+| 229 | NS36 | Mythology | Write NS36, What Norse religion was, for Viking and Norse history and mythology. |
+| 230 | NS37 | Mythology | Write NS37, Creation: Ginnungagap, Ymir and the first people, for Viking and Norse history and mythology. |
+| 231 | NS38 | Mythology | Write NS38, Yggdrasil and the shape of the world, for Viking and Norse history and mythology. |
+| 232 | NS39 | Mythology | Write NS39, Odin, for Viking and Norse history and mythology. |
+| 233 | NS40 | Mythology | Write NS40, Thor, for Viking and Norse history and mythology. |
+| 234 | NS41 | Mythology | Write NS41, Loki, for Viking and Norse history and mythology. |
+| 235 | NS42 | Mythology | Write NS42, Freyr, Freyja, Njord and the Vanir, for Viking and Norse history and mythology. |
+| 236 | NS43 | Mythology | Write NS43, The other gods and goddesses: a field guide, for Viking and Norse history and mythology. |
+| 237 | NS44 | Mythology | Write NS44, Giants, dwarfs, elves, dísir, norns and valkyries, for Viking and Norse history and mythology. |
+| 238 | NS45 | Mythology | Write NS45, The death of Baldr, for Viking and Norse history and mythology. |
+| 239 | NS46 | Mythology | Write NS46, Ragnarok, for Viking and Norse history and mythology. |
+| 240 | NS47 | Mythology | Write NS47, Cult: sacrifice, halls and sacred places, for Viking and Norse history and mythology. |
+| 241 | NS48 | Mythology | Write NS48, Seiðr, magic and the Sámi neighbours, for Viking and Norse history and mythology. |
+| 242 | NS49 | Mythology | Write NS49, Death and the afterlife, for Viking and Norse history and mythology. |
+| 243 | NS50 | Mythology | Write NS50, Fate, honour and wisdom: the Hávamál and the heroic ethic, for Viking and Norse history and mythology. |
+| 244 | NS51 | Mythology | Write NS51, Sigurd and the Volsungs, for Viking and Norse history and mythology. |
+| 245 | NS52 | Mythology | Write NS52, The other heroes: Helgi, Völund, Starkad and Ragnar, for Viking and Norse history and mythology. |
+| 246 | NS53 | Mythology | Write NS53, Reception: how the Vikings reached you, for Viking and Norse history and mythology. |
+| 247 | NS54 | Mythology | Write NS54, Reading a rune stone, a site and a museum, for Viking and Norse history and mythology. |
+| 248 | NS55 | Mythology | Write NS55, Capstone: the whole thing in one sitting, for Viking and Norse history and mythology. |
+| 249 | DD-NS1 | Mythology | Write DD-NS1, Building a Viking ship, for Viking and Norse history and mythology. |
+| 250 | DD-NS2 | Mythology | Write DD-NS2, Sailing and navigating, for Viking and Norse history and mythology. |
+| 251 | DD-NS3 | Mythology | Write DD-NS3, Oseberg, for Viking and Norse history and mythology. |
+| 252 | DD-NS4 | Mythology | Write DD-NS4, Gokstad, Tune, Ladby and the wider family, for Viking and Norse history and mythology. |
+| 253 | DD-NS5 | Mythology | Write DD-NS5, Skuldelev, Roskilde and the ships that worked, for Viking and Norse history and mythology. |
+| 254 | DD-NS6 | Mythology | Write DD-NS6, The ship in the mind: the synthesis, for Viking and Norse history and mythology. |
+| 255 | DD-NS7 | Mythology | Write DD-NS7, How a saga works, for Viking and Norse history and mythology. |
+| 256 | DD-NS8 | Mythology | Write DD-NS8, Egil's saga, read closely, for Viking and Norse history and mythology. |
+| 257 | DD-NS9 | Mythology | Write DD-NS9, Njál's saga, read closely, for Viking and Norse history and mythology. |
+| 258 | DD-NS10 | Mythology | Write DD-NS10, Laxdæla saga and Gísli's saga, read closely, for Viking and Norse history and mythology. |
+| 259 | DD-NS11 | Mythology | Write DD-NS11, The Vinland sagas and Heimskringla, read as history, for Viking and Norse history and mythology. |
+| 260 | DD-NS12 | Mythology | Write DD-NS12, What the sagas are evidence for: the synthesis, for Viking and Norse history and mythology. |
 
 ## Done
 
 | Date | Code | Area | What happened |
 |---|---|---|---|
+| 2026-12-13 | S-NS0 | Mythology | Viking and Norse history and mythology, a new course, added: designed; 67 modules to write; Celtic is next in the History track. |
 | 2026-12-13 | S-PE0 | Mythology | Persian history and mythology, a new course, added: designed; 65 modules to write; Norse is still to come in the History track. |
 | 2026-11-23 | S-EG0 | Mythology | Egyptian history and mythology, a new course, added: designed; 78 modules to write; Persia is still to come in the History track. |
 | 2026-11-23 | S-AC0 | Sports | Managing an Athlete's Career, a new course, added: designed; 18 units to write; Running a Squad is still to come in the Sports track. |

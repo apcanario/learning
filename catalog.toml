@@ -25,6 +25,7 @@ course_order = [
   "rome",
   "egypt",
   "persia",
+  "norse",
   "brand-ai",
   "ux",
   "personal-brand",
@@ -58,16 +59,9 @@ lede = "The history and mythology of one culture at a time, read together: who t
 extra = "pages/track-history.md"
 planned_anchor = "planned-courses"
 planned_drawer = true
-planned_note = "The northern and insular traditions first, then East Asia. Open a course to see its scope and spine."   # S-EG0 (23 Nov 2026): Egypt left `planned` for courses/egypt/; S-PE0 (13 Dec 2026): Persia left `planned` for courses/persia/
+planned_note = "The Celtic and insular traditions first, then East Asia. Open a course to see its scope and spine."   # S-EG0 (23 Nov 2026): Egypt left `planned` for courses/egypt/; S-PE0 (13 Dec 2026): Persia left `planned` for courses/persia/; S-NS0 (13 Dec 2026): Norse left `planned` for courses/norse/
 # the planned history courses (the top-level `next` until P-DEC12), in the intended order: [short, name, colour, scope, sources]
 planned = [
-  [
-    "Norse",
-    "Viking and Norse history and mythology",
-    "var(--teal)",
-    "The Scandinavian Iron Age and the Viking expansion, 793 to 1066 and beyond: raids, trade routes to Byzantium and Baghdad, the settlement of Iceland, Greenland and Vinland, the Danelaw, Normandy, the Rus, the conversion. Then the mythology as the two Eddas preserve it: Ymir and the world's making, Yggdrasil and the nine worlds, Odin, Thor, Loki, Freyja and the Vanir war, the death of Baldr, Ragnarok, the heroic legends of Sigurd and the Volsungs, and the problem of a pagan mythology written down by Christians two centuries late.",
-    "Poetic Edda · Snorri, Prose Edda · Heimskringla · Saga of the Volsungs · Egil's Saga · Njal's Saga · Price, Children of Ash and Elm · Lindow, Norse Mythology",
-  ],
   [
     "Celts",
     "Celtic history and mythology",

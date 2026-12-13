@@ -324,9 +324,83 @@ The private course **PE · Persian history and mythology**, created 13 Dec 2026 
 | 64 | DD-PE11 | PE | Rostam and Esfandiyar, read closely | not written | Opus 5.5 | off | `courses/persia/DD-PE11-rostam-and-esfandiyar-read-closely.md` |
 | 65 | DD-PE12 | PE | The Shahnameh after Ferdowsi: the synthesis | not written | Opus 5.5 | on | `courses/persia/DD-PE12-the-shahnameh-after-ferdowsi-the-synthesis.md` |
 
+## Norse
+
+The private course **NS · Viking and Norse history and mythology**, created 13 Dec 2026 (row S-NS0; syllabus designed 13 Dec 2026 on Fable 5.2 by row S-HIST0, `docs/norse-syllabus.md`): the fifth course of Personal Mythology, after Greece, Rome, Egypt and Persia, read by the Project's own reader (`docs/reader.md`), on the History track. A markdown course (P71; syllabus decision D5), not the history family's form: its modules are NS1 to NS55 and DD-NS1 to DD-NS12 (decision D6), filed as `courses/norse/<code>-<slug>.md`, in Personal Mythology's module anatomy (`kit/AGENT-SPEC.md`, its Norse section). Written under the source-credibility floor (`docs/method.md` §9): no source units; a seed bibliography of 55 references, checked for existence only (of the 55 entries, checked in full 30; checked in part 23 (not counted as checked); not opened 2; struck 0; `vault/norse/notes/bibliography.md`); no case register. Fifty-five core modules in eleven syllabus units, and two deep dives of six (the ship, reading the sagas). 0 of 67 written. A module is written when its file is in `courses/norse/`. Briefs: the course's Briefs page in Academy (`vault/norse/briefs.md`, with the Takes lines in `vault/norse/course.toml`). Build order: the Build order page, in code order (NS1 to NS55, then DD-NS1 to DD-NS12), with no gate; the search flag means a staleness check is owed, on for NS5, NS6, NS16, NS19, NS24, NS53, NS54, DD-NS3 and DD-NS4. Sourcing: `docs/sourcing-standard.md` Parts 1 and 14. Syllabus flags: `vault/norse/notes/syllabus-flags.md`. Decisions: the syllabus's §8. Prompts: `docs/norse-prompts.md`, printed by `kit/next_prompt.py`, in seventeen bundles of up to four modules. Fresh checks: `audits/norse/`.
+
+| # | Unit | Course | Title | Status | Model | Search | Path |
+|---|---|---|---|---|---|---|---|
+| 1 | NS1 | NS | How we know anything: the sources and the evidence key | not written | Opus 5.5 | off | `courses/norse/NS1-how-we-know-anything-the-sources-and-the-evidence-key.md` |
+| 2 | NS2 | NS | The lands, the sea, the peoples and the names | not written | Opus 5.5 | off | `courses/norse/NS2-the-lands-the-sea-the-peoples-and-the-names.md` |
+| 3 | NS3 | NS | The timeline spine and how the dates are made | not written | Opus 5.5 | off | `courses/norse/NS3-the-timeline-spine-and-how-the-dates-are-made.md` |
+| 4 | NS4 | NS | The Bronze and early Iron Age north | not written | Opus 5.5 | off | `courses/norse/NS4-the-bronze-and-early-iron-age-north.md` |
+| 5 | NS5 | NS | The Migration and Vendel periods | not written | Opus 5.5 | on | `courses/norse/NS5-the-migration-and-vendel-periods.md` |
+| 6 | NS6 | NS | Runes | not written | Opus 5.5 | on | `courses/norse/NS6-runes.md` |
+| 7 | NS7 | NS | Why the Viking Age happened | not written | Opus 5.5 | off | `courses/norse/NS7-why-the-viking-age-happened.md` |
+| 8 | NS8 | NS | Ships and seafaring | not written | Opus 5.5 | off | `courses/norse/NS8-ships-and-seafaring.md` |
+| 9 | NS9 | NS | The first raids: Britain and Ireland to 850 | not written | Opus 5.5 | off | `courses/norse/NS9-the-first-raids-britain-and-ireland-to-850.md` |
+| 10 | NS10 | NS | Francia and the Continent | not written | Opus 5.5 | off | `courses/norse/NS10-francia-and-the-continent.md` |
+| 11 | NS11 | NS | The Great Army and the Danelaw | not written | Opus 5.5 | off | `courses/norse/NS11-the-great-army-and-the-danelaw.md` |
+| 12 | NS12 | NS | Ireland, Scotland and the Isles | not written | Opus 5.5 | off | `courses/norse/NS12-ireland-scotland-and-the-isles.md` |
+| 13 | NS13 | NS | The Rus and the eastern roads | not written | Opus 5.5 | off | `courses/norse/NS13-the-rus-and-the-eastern-roads.md` |
+| 14 | NS14 | NS | Byzantium, the Caliphate and the silver | not written | Opus 5.5 | off | `courses/norse/NS14-byzantium-the-caliphate-and-the-silver.md` |
+| 15 | NS15 | NS | The North Atlantic: Faroe and Iceland | not written | Opus 5.5 | off | `courses/norse/NS15-the-north-atlantic-faroe-and-iceland.md` |
+| 16 | NS16 | NS | Greenland and Vinland | not written | Opus 5.5 | on | `courses/norse/NS16-greenland-and-vinland.md` |
+| 17 | NS17 | NS | Kings, chieftains and the thing | not written | Opus 5.5 | off | `courses/norse/NS17-kings-chieftains-and-the-thing.md` |
+| 18 | NS18 | NS | Farm, household and slavery | not written | Opus 5.5 | off | `courses/norse/NS18-farm-household-and-slavery.md` |
+| 19 | NS19 | NS | Women and gender | not written | Opus 5.5 | on | `courses/norse/NS19-women-and-gender.md` |
+| 20 | NS20 | NS | Towns and trade | not written | Opus 5.5 | off | `courses/norse/NS20-towns-and-trade.md` |
+| 21 | NS21 | NS | War: weapons, warriors and fortresses | not written | Opus 5.5 | off | `courses/norse/NS21-war-weapons-warriors-and-fortresses.md` |
+| 22 | NS22 | NS | Art and craft | not written | Opus 5.5 | off | `courses/norse/NS22-art-and-craft.md` |
+| 23 | NS23 | NS | Death and burial | not written | Opus 5.5 | off | `courses/norse/NS23-death-and-burial.md` |
+| 24 | NS24 | NS | Denmark: Jelling and Harald Bluetooth | not written | Opus 5.5 | on | `courses/norse/NS24-denmark-jelling-and-harald-bluetooth.md` |
+| 25 | NS25 | NS | Norway: from Harald Fairhair to Saint Olaf | not written | Opus 5.5 | off | `courses/norse/NS25-norway-from-harald-fairhair-to-saint-olaf.md` |
+| 26 | NS26 | NS | Sweden: Svear, Götar and the rune stones | not written | Opus 5.5 | off | `courses/norse/NS26-sweden-svear-gotar-and-the-rune-stones.md` |
+| 27 | NS27 | NS | The conversion | not written | Opus 5.5 | off | `courses/norse/NS27-the-conversion.md` |
+| 28 | NS28 | NS | Cnut and the North Sea empire | not written | Opus 5.5 | off | `courses/norse/NS28-cnut-and-the-north-sea-empire.md` |
+| 29 | NS29 | NS | 1066 and the ends of the Viking Age | not written | Opus 5.5 | off | `courses/norse/NS29-1066-and-the-ends-of-the-viking-age.md` |
+| 30 | NS30 | NS | Iceland: the commonwealth that wrote it down | not written | Opus 5.5 | off | `courses/norse/NS30-iceland-the-commonwealth-that-wrote-it-down.md` |
+| 31 | NS31 | NS | The Poetic Edda | not written | Opus 5.5 | off | `courses/norse/NS31-the-poetic-edda.md` |
+| 32 | NS32 | NS | Skaldic poetry and the kenning | not written | Opus 5.5 | off | `courses/norse/NS32-skaldic-poetry-and-the-kenning.md` |
+| 33 | NS33 | NS | Snorri Sturluson and the Prose Edda | not written | Opus 5.5 | off | `courses/norse/NS33-snorri-sturluson-and-the-prose-edda.md` |
+| 34 | NS34 | NS | The sagas as sources | not written | Opus 5.5 | off | `courses/norse/NS34-the-sagas-as-sources.md` |
+| 35 | NS35 | NS | The outside witnesses | not written | Opus 5.5 | off | `courses/norse/NS35-the-outside-witnesses.md` |
+| 36 | NS36 | NS | What Norse religion was | not written | Opus 5.5 | off | `courses/norse/NS36-what-norse-religion-was.md` |
+| 37 | NS37 | NS | Creation: Ginnungagap, Ymir and the first people | not written | Opus 5.5 | off | `courses/norse/NS37-creation-ginnungagap-ymir-and-the-first-people.md` |
+| 38 | NS38 | NS | Yggdrasil and the shape of the world | not written | Opus 5.5 | off | `courses/norse/NS38-yggdrasil-and-the-shape-of-the-world.md` |
+| 39 | NS39 | NS | Odin | not written | Opus 5.5 | off | `courses/norse/NS39-odin.md` |
+| 40 | NS40 | NS | Thor | not written | Opus 5.5 | off | `courses/norse/NS40-thor.md` |
+| 41 | NS41 | NS | Loki | not written | Opus 5.5 | off | `courses/norse/NS41-loki.md` |
+| 42 | NS42 | NS | Freyr, Freyja, Njord and the Vanir | not written | Opus 5.5 | off | `courses/norse/NS42-freyr-freyja-njord-and-the-vanir.md` |
+| 43 | NS43 | NS | The other gods and goddesses: a field guide | not written | Opus 5.5 | off | `courses/norse/NS43-the-other-gods-and-goddesses-a-field-guide.md` |
+| 44 | NS44 | NS | Giants, dwarfs, elves, dísir, norns and valkyries | not written | Opus 5.5 | off | `courses/norse/NS44-giants-dwarfs-elves-disir-norns-and-valkyries.md` |
+| 45 | NS45 | NS | The death of Baldr | not written | Opus 5.5 | off | `courses/norse/NS45-the-death-of-baldr.md` |
+| 46 | NS46 | NS | Ragnarok | not written | Opus 5.5 | off | `courses/norse/NS46-ragnarok.md` |
+| 47 | NS47 | NS | Cult: sacrifice, halls and sacred places | not written | Opus 5.5 | off | `courses/norse/NS47-cult-sacrifice-halls-and-sacred-places.md` |
+| 48 | NS48 | NS | Seiðr, magic and the Sámi neighbours | not written | Opus 5.5 | off | `courses/norse/NS48-seir-magic-and-the-sami-neighbours.md` |
+| 49 | NS49 | NS | Death and the afterlife | not written | Opus 5.5 | off | `courses/norse/NS49-death-and-the-afterlife.md` |
+| 50 | NS50 | NS | Fate, honour and wisdom: the Hávamál and the heroic ethic | not written | Opus 5.5 | off | `courses/norse/NS50-fate-honour-and-wisdom-the-havamal-and-the-heroic-ethic.md` |
+| 51 | NS51 | NS | Sigurd and the Volsungs | not written | Opus 5.5 | off | `courses/norse/NS51-sigurd-and-the-volsungs.md` |
+| 52 | NS52 | NS | The other heroes: Helgi, Völund, Starkad and Ragnar | not written | Opus 5.5 | off | `courses/norse/NS52-the-other-heroes-helgi-volund-starkad-and-ragnar.md` |
+| 53 | NS53 | NS | Reception: how the Vikings reached you | not written | Opus 5.5 | on | `courses/norse/NS53-reception-how-the-vikings-reached-you.md` |
+| 54 | NS54 | NS | Reading a rune stone, a site and a museum | not written | Opus 5.5 | on | `courses/norse/NS54-reading-a-rune-stone-a-site-and-a-museum.md` |
+| 55 | NS55 | NS | Capstone: the whole thing in one sitting | not written | Opus 5.5 | off | `courses/norse/NS55-capstone-the-whole-thing-in-one-sitting.md` |
+| 56 | DD-NS1 | NS | Building a Viking ship | not written | Opus 5.5 | off | `courses/norse/DD-NS1-building-a-viking-ship.md` |
+| 57 | DD-NS2 | NS | Sailing and navigating | not written | Opus 5.5 | off | `courses/norse/DD-NS2-sailing-and-navigating.md` |
+| 58 | DD-NS3 | NS | Oseberg | not written | Opus 5.5 | on | `courses/norse/DD-NS3-oseberg.md` |
+| 59 | DD-NS4 | NS | Gokstad, Tune, Ladby and the wider family | not written | Opus 5.5 | on | `courses/norse/DD-NS4-gokstad-tune-ladby-and-the-wider-family.md` |
+| 60 | DD-NS5 | NS | Skuldelev, Roskilde and the ships that worked | not written | Opus 5.5 | off | `courses/norse/DD-NS5-skuldelev-roskilde-and-the-ships-that-worked.md` |
+| 61 | DD-NS6 | NS | The ship in the mind: the synthesis | not written | Opus 5.5 | off | `courses/norse/DD-NS6-the-ship-in-the-mind-the-synthesis.md` |
+| 62 | DD-NS7 | NS | How a saga works | not written | Opus 5.5 | off | `courses/norse/DD-NS7-how-a-saga-works.md` |
+| 63 | DD-NS8 | NS | Egil's saga, read closely | not written | Opus 5.5 | off | `courses/norse/DD-NS8-egils-saga-read-closely.md` |
+| 64 | DD-NS9 | NS | Njál's saga, read closely | not written | Opus 5.5 | off | `courses/norse/DD-NS9-njals-saga-read-closely.md` |
+| 65 | DD-NS10 | NS | Laxdæla saga and Gísli's saga, read closely | not written | Opus 5.5 | off | `courses/norse/DD-NS10-laxdla-saga-and-gislis-saga-read-closely.md` |
+| 66 | DD-NS11 | NS | The Vinland sagas and Heimskringla, read as history | not written | Opus 5.5 | off | `courses/norse/DD-NS11-the-vinland-sagas-and-heimskringla-read-as-history.md` |
+| 67 | DD-NS12 | NS | What the sagas are evidence for: the synthesis | not written | Opus 5.5 | off | `courses/norse/DD-NS12-what-the-sagas-are-evidence-for-the-synthesis.md` |
+
 ## Courses to come (Personal Mythology)
 
-Listed in `catalog.toml` (the History track's `planned`; the top-level `next` until P-DEC12) as coming soon, with a scope and reading spine each: Norse, Celtic, English, Scottish, Chinese, Japanese (Egypt left the list on 23 Nov 2026 for its own section above, row S-EG0; Persia on 13 Dec 2026, row S-PE0). A new course is added with the `new-course` skill.
+Listed in `catalog.toml` (the History track's `planned`; the top-level `next` until P-DEC12) as coming soon, with a scope and reading spine each: Celtic, English, Scottish, Chinese, Japanese (Egypt left the list on 23 Nov 2026 for its own section above, row S-EG0; Persia on 13 Dec 2026, row S-PE0; Norse on 13 Dec 2026, row S-NS0). A new course is added with the `new-course` skill.
 
 ## Courses to come (Supply Chain)
 

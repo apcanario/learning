@@ -1,6 +1,6 @@
 # Sourcing standard
 
-One checklist for the writer (before handing a unit in) and the auditor (when sampling it). Part 1 applies to every course. Parts 2 to 13 are each course family's own rules, taken from its brief preamble and its spec (Parts 8 to 10, 12 and 13 from their courses' syllabuses, section 6; Part 11 from its course's shared preamble); a unit must also pass its own course's part. Every item is phrased so it can be answered yes or no about one claim or one unit.
+One checklist for the writer (before handing a unit in) and the auditor (when sampling it). Part 1 applies to every course. Parts 2 to 14 are each course family's own rules, taken from its brief preamble and its spec (Parts 8 to 10 and 12 to 14 from their courses' syllabuses, section 6; Part 11 from its course's shared preamble); a unit must also pass its own course's part. Every item is phrased so it can be answered yes or no about one claim or one unit.
 
 A **checkable claim** is any sentence that carries a number, a date, a named source, an attribution ("X argued Y", "the source says"), a mechanism or a recommendation. The auditor's sample is drawn from these (method.md §6).
 
@@ -285,6 +285,31 @@ A **checkable claim** is any sentence that carries a number, a date, a named sou
 - [ ] Topics that touch living faiths or identities (PE8, PE33, PE35 to PE44, PE52, DD-PE10, DD-PE12) report evidence and named positions and argue for no confession, nation or camp.
 - [ ] A word in Old Persian, Avestan or Middle Persian follows PE2's transcription; no cuneiform, Avestan or Pahlavi sign is printed (flag F1).
 - [ ] "Module X covers Y", "Greek module X", "Rome module X" and "Egypt module X" are written only after opening that module.
+- [ ] Where the search flag is on, every current fact carries the date it was read.
+- [ ] Every Self-test answer agrees with the body; the deliverable adds no unsourced claim.
+- [ ] Links are given as links, the DOI address for a paper.
+
+## Part 14 · Viking and Norse history and mythology (from section 6 of `docs/norse-syllabus.md`)
+
+- [ ] Every claim that carries a date, a number, a name, an attribution or an interpretation is sourced where it is made.
+- [ ] Each source is one of: a Norse text in a named, opened edition or translation; a runic inscription by its signum, from an opened database record or edition; a Latin, Old English, Irish, Arabic, Greek or Slavonic text in a named, opened edition or translation; an object, grave or site by museum and accession number, find name or excavation publication; a peer-reviewed journal article; a monograph or edited volume from an academic press; a publication of the Viking Society for Northern Research; the Skaldic Project's edition; an excavation report or the page of the museum or mission that dug; a museum's own collection record; a peer-reviewed scientific study.
+- [ ] No video, documentary, television drama, podcast, social-media post, unsigned web page, general encyclopaedia or wiki, re-enactment, neo-pagan or nationalist site, press report, popular book by a non-specialist, or Victorian translation or retelling is cited as a source; one may be named only as the claim under examination.
+- [ ] Every reference in Sources is in the module's source log with the address opened, what was read (full text, chapter, abstract, database record or catalogue record) and the date; a claim that rests on an abstract or a record alone says so.
+- [ ] Every Sources entry matches its publisher's or Crossref's record: authors or editors, title, journal or press, year, volume, pages, DOI or ISBN.
+- [ ] Every claim carries one of the seven grades (attested, later tradition, consensus, contested, scientific, announced, conjecture), and the grade follows NS1's key.
+- [ ] A Norse text is cited by its standard designation and by the edition or translation opened; stanza numbers follow that edition and the module names it; the translator is named; a quotation is under 15 words and was read in that translation.
+- [ ] A later source is never cited as if contemporary, and a Christian writer never as a pagan: the module states the gap in centuries between the source and what it describes (Snorri, an eddic poem as written c. 1270, a saga, Saxo, Adam of Bremen) and says of an annal whose side wrote it.
+- [ ] A statement about pagan belief or cult names the kind of evidence it rests on: a place name, a find, an image, a skaldic stanza with the case for its date, an eddic poem, Snorri alone, a saga, an outside witness. "Snorri alone" is said in those words.
+- [ ] Every date follows NS3's convention and says what it rests on; a date from a saga alone is tradition.
+- [ ] Every number (ships, men, silver, settlers, graves) names whose figure it is; an annalist's fleet figure is a claim.
+- [ ] A modern scholar is named for a view only from that scholar's own opened text, or from an opened peer-reviewed review or handbook chapter that reports it, named as the reporter.
+- [ ] Every disagreement between sources or between scholars is in a dispute box with a named source or scholar on each side.
+- [ ] A scientific result (a tree-ring or radiocarbon date, an isotope or ancient-DNA study) states its sample, its method and its published criticism, if any; a result on one grave or one site is not generalised.
+- [ ] A discovery or a reading known only from an announcement or a preprint is graded announced, dated, and never built upon.
+- [ ] A popular claim is named as a claim, stated as it circulates, set against its evidence or against "no peer-reviewed source found", and not mocked.
+- [ ] Topics that touch living faiths, peoples or identities (NS19, NS36 to NS50, NS53) report evidence and named positions and argue for no confession, nation or camp; a racist or nationalist use of the material is described from the scholarship that documents it and is never a source.
+- [ ] Old Norse names follow NS2's forms; a rune is given in transliteration by the inscription's signum and never printed as a sign (flag F1).
+- [ ] "Module X covers Y", "Greek module X" and "Rome module X" are written only after opening that module.
 - [ ] Where the search flag is on, every current fact carries the date it was read.
 - [ ] Every Self-test answer agrees with the body; the deliverable adds no unsourced claim.
 - [ ] Links are given as links, the DOI address for a paper.
