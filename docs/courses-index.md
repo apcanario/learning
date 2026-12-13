@@ -398,9 +398,77 @@ The private course **NS · Viking and Norse history and mythology**, created 13 
 | 66 | DD-NS11 | NS | The Vinland sagas and Heimskringla, read as history | not written | Opus 5.5 | off | `courses/norse/DD-NS11-the-vinland-sagas-and-heimskringla-read-as-history.md` |
 | 67 | DD-NS12 | NS | What the sagas are evidence for: the synthesis | not written | Opus 5.5 | off | `courses/norse/DD-NS12-what-the-sagas-are-evidence-for-the-synthesis.md` |
 
+## Celts
+
+The private course **CE · Celtic history and mythology**, created 13 Dec 2026 (row S-CE0; syllabus designed 13 Dec 2026 on Fable 5.2 by row S-HIST0, `docs/celts-syllabus.md`): the sixth course of Personal Mythology, after Greece, Rome, Egypt, Persia and Norse, read by the Project's own reader (`docs/reader.md`), on the History track. A markdown course (P71; syllabus decision D5), not the history family's form: its modules are CE1 to CE49 and DD-CE1 to DD-CE12 (decision D6), filed as `courses/celts/<code>-<slug>.md`, in Personal Mythology's module anatomy (`kit/AGENT-SPEC.md`, its Celts section). Written under the source-credibility floor (`docs/method.md` §9): no source units; a seed bibliography of 48 references, checked for existence only (of the 48 entries, checked in full 11; checked in part 35 (not counted as checked); not opened 2; struck 0; `vault/celts/notes/bibliography.md`); no case register. Forty-nine core modules in ten syllabus units, and two deep dives of six (the Táin, the druids). 0 of 61 written. A module is written when its file is in `courses/celts/`. Briefs: the course's Briefs page in Academy (`vault/celts/briefs.md`, with the Takes lines in `vault/celts/course.toml`). Build order: the Build order page, in code order (CE1 to CE49, then DD-CE1 to DD-CE12), with no gate; the search flag means a staleness check is owed, on for CE4, CE16, CE34, CE47, CE48 and DD-CE11. Sourcing: `docs/sourcing-standard.md` Parts 1 and 15. Syllabus flags: `vault/celts/notes/syllabus-flags.md`. Decisions: the syllabus's §8. Prompts: `docs/celts-prompts.md`, printed by `kit/next_prompt.py`, in sixteen bundles of up to four modules. Fresh checks: `audits/celts/`.
+
+| # | Unit | Course | Title | Status | Model | Search | Path |
+|---|---|---|---|---|---|---|---|
+| 1 | CE1 | CE | How we know anything: three kinds of evidence and the evidence key | not written | Opus 5.5 | off | `courses/celts/CE1-how-we-know-anything-three-kinds-of-evidence-and-the-evidence-key.md` |
+| 2 | CE2 | CE | The word Celt, the languages, the lands and the names | not written | Opus 5.5 | off | `courses/celts/CE2-the-word-celt-the-languages-the-lands-and-the-names.md` |
+| 3 | CE3 | CE | The timeline spine and how the dates are made | not written | Opus 5.5 | off | `courses/celts/CE3-the-timeline-spine-and-how-the-dates-are-made.md` |
+| 4 | CE4 | CE | Where the Celtic languages came from | not written | Opus 5.5 | on | `courses/celts/CE4-where-the-celtic-languages-came-from.md` |
+| 5 | CE5 | CE | Hallstatt: salt, princes and the Mediterranean | not written | Opus 5.5 | off | `courses/celts/CE5-hallstatt-salt-princes-and-the-mediterranean.md` |
+| 6 | CE6 | CE | La Tène: the art and the warrior | not written | Opus 5.5 | off | `courses/celts/CE6-la-tene-the-art-and-the-warrior.md` |
+| 7 | CE7 | CE | The migrations: Italy, Rome, Delphi and Galatia | not written | Opus 5.5 | off | `courses/celts/CE7-the-migrations-italy-rome-delphi-and-galatia.md` |
+| 8 | CE8 | CE | The Celts of Iberia | not written | Opus 5.5 | off | `courses/celts/CE8-the-celts-of-iberia.md` |
+| 9 | CE9 | CE | Oppida, coins and the late Iron Age | not written | Opus 5.5 | off | `courses/celts/CE9-oppida-coins-and-the-late-iron-age.md` |
+| 10 | CE10 | CE | The Greek and Roman writers on the Celts | not written | Opus 5.5 | off | `courses/celts/CE10-the-greek-and-roman-writers-on-the-celts.md` |
+| 11 | CE11 | CE | Gaul before Caesar | not written | Opus 5.5 | off | `courses/celts/CE11-gaul-before-caesar.md` |
+| 12 | CE12 | CE | Caesar's war from the Gallic side | not written | Opus 5.5 | off | `courses/celts/CE12-caesars-war-from-the-gallic-side.md` |
+| 13 | CE13 | CE | Roman Gaul and the long life of Gaulish | not written | Opus 5.5 | off | `courses/celts/CE13-roman-gaul-and-the-long-life-of-gaulish.md` |
+| 14 | CE14 | CE | The druids: the core account | not written | Opus 5.5 | off | `courses/celts/CE14-the-druids-the-core-account.md` |
+| 15 | CE15 | CE | The gods and cult of Gaul and Britain | not written | Opus 5.5 | off | `courses/celts/CE15-the-gods-and-cult-of-gaul-and-britain.md` |
+| 16 | CE16 | CE | Iron Age Britain | not written | Opus 5.5 | on | `courses/celts/CE16-iron-age-britain.md` |
+| 17 | CE17 | CE | The Roman conquest from the British side | not written | Opus 5.5 | off | `courses/celts/CE17-the-roman-conquest-from-the-british-side.md` |
+| 18 | CE18 | CE | Roman Britain and what stayed British | not written | Opus 5.5 | off | `courses/celts/CE18-roman-britain-and-what-stayed-british.md` |
+| 19 | CE19 | CE | Iron Age Ireland | not written | Opus 5.5 | off | `courses/celts/CE19-iron-age-ireland.md` |
+| 20 | CE20 | CE | The Britons after Rome | not written | Opus 5.5 | off | `courses/celts/CE20-the-britons-after-rome.md` |
+| 21 | CE21 | CE | Patrick and the conversion of Ireland | not written | Opus 5.5 | off | `courses/celts/CE21-patrick-and-the-conversion-of-ireland.md` |
+| 22 | CE22 | CE | Early Irish society: kings, kin and law | not written | Opus 5.5 | off | `courses/celts/CE22-early-irish-society-kings-kin-and-law.md` |
+| 23 | CE23 | CE | Monasteries, manuscripts and the travellers | not written | Opus 5.5 | off | `courses/celts/CE23-monasteries-manuscripts-and-the-travellers.md` |
+| 24 | CE24 | CE | Wales to 1282 | not written | Opus 5.5 | off | `courses/celts/CE24-wales-to-1282.md` |
+| 25 | CE25 | CE | Cornwall, Brittany, Man and the Gaelic north | not written | Opus 5.5 | off | `courses/celts/CE25-cornwall-brittany-man-and-the-gaelic-north.md` |
+| 26 | CE26 | CE | Vikings, Normans and the end of the old order | not written | Opus 5.5 | off | `courses/celts/CE26-vikings-normans-and-the-end-of-the-old-order.md` |
+| 27 | CE27 | CE | The Irish texts: manuscripts, dates and the nativist quarrel | not written | Opus 5.5 | off | `courses/celts/CE27-the-irish-texts-manuscripts-dates-and-the-nativist-quarrel.md` |
+| 28 | CE28 | CE | The cycles and the kinds of tale | not written | Opus 5.5 | off | `courses/celts/CE28-the-cycles-and-the-kinds-of-tale.md` |
+| 29 | CE29 | CE | The Book of Invasions | not written | Opus 5.5 | off | `courses/celts/CE29-the-book-of-invasions.md` |
+| 30 | CE30 | CE | The Tuatha Dé Danann and the battles of Mag Tuired | not written | Opus 5.5 | off | `courses/celts/CE30-the-tuatha-de-danann-and-the-battles-of-mag-tuired.md` |
+| 31 | CE31 | CE | The gods of Ireland: a field guide, and whether they are gods | not written | Opus 5.5 | off | `courses/celts/CE31-the-gods-of-ireland-a-field-guide-and-whether-they-are-gods.md` |
+| 32 | CE32 | CE | The síd and the Otherworld | not written | Opus 5.5 | off | `courses/celts/CE32-the-sid-and-the-otherworld.md` |
+| 33 | CE33 | CE | Sovereignty and the sacred king | not written | Opus 5.5 | off | `courses/celts/CE33-sovereignty-and-the-sacred-king.md` |
+| 34 | CE34 | CE | The year: Samain, Imbolc, Beltaine, Lugnasad | not written | Opus 5.5 | on | `courses/celts/CE34-the-year-samain-imbolc-beltaine-lugnasad.md` |
+| 35 | CE35 | CE | The Ulster Cycle: the court of Conchobar | not written | Opus 5.5 | off | `courses/celts/CE35-the-ulster-cycle-the-court-of-conchobar.md` |
+| 36 | CE36 | CE | Cú Chulainn | not written | Opus 5.5 | off | `courses/celts/CE36-cu-chulainn.md` |
+| 37 | CE37 | CE | The Táin Bó Cúailnge: the core account | not written | Opus 5.5 | off | `courses/celts/CE37-the-tain-bo-cuailnge-the-core-account.md` |
+| 38 | CE38 | CE | Kings, fate and madness: the Cycles of the Kings | not written | Opus 5.5 | off | `courses/celts/CE38-kings-fate-and-madness-the-cycles-of-the-kings.md` |
+| 39 | CE39 | CE | Finn and the fíana | not written | Opus 5.5 | off | `courses/celts/CE39-finn-and-the-fiana.md` |
+| 40 | CE40 | CE | The Welsh texts: manuscripts and dates | not written | Opus 5.5 | off | `courses/celts/CE40-the-welsh-texts-manuscripts-and-dates.md` |
+| 41 | CE41 | CE | The Four Branches of the Mabinogi | not written | Opus 5.5 | off | `courses/celts/CE41-the-four-branches-of-the-mabinogi.md` |
+| 42 | CE42 | CE | Culhwch, the dreams and the romances | not written | Opus 5.5 | off | `courses/celts/CE42-culhwch-the-dreams-and-the-romances.md` |
+| 43 | CE43 | CE | Are there Welsh gods? The children of Dôn and of Llŷr | not written | Opus 5.5 | off | `courses/celts/CE43-are-there-welsh-gods-the-children-of-don-and-of-llyr.md` |
+| 44 | CE44 | CE | Taliesin, Aneirin and Myrddin: the early poetry | not written | Opus 5.5 | off | `courses/celts/CE44-taliesin-aneirin-and-myrddin-the-early-poetry.md` |
+| 45 | CE45 | CE | Arthur in the Celtic sources | not written | Opus 5.5 | off | `courses/celts/CE45-arthur-in-the-celtic-sources.md` |
+| 46 | CE46 | CE | Folklore and survival | not written | Opus 5.5 | off | `courses/celts/CE46-folklore-and-survival.md` |
+| 47 | CE47 | CE | Reception: how the Celts were made | not written | Opus 5.5 | on | `courses/celts/CE47-reception-how-the-celts-were-made.md` |
+| 48 | CE48 | CE | Reading Celtic art, a site and a museum | not written | Opus 5.5 | on | `courses/celts/CE48-reading-celtic-art-a-site-and-a-museum.md` |
+| 49 | CE49 | CE | Capstone: the whole thing in one sitting | not written | Opus 5.5 | off | `courses/celts/CE49-capstone-the-whole-thing-in-one-sitting.md` |
+| 50 | DD-CE1 | CE | The text and its makers | not written | Opus 5.5 | off | `courses/celts/DD-CE1-the-text-and-its-makers.md` |
+| 51 | DD-CE2 | CE | The fore-tales and the reasons for the war | not written | Opus 5.5 | off | `courses/celts/DD-CE2-the-fore-tales-and-the-reasons-for-the-war.md` |
+| 52 | DD-CE3 | CE | The boyhood deeds and the fords | not written | Opus 5.5 | off | `courses/celts/DD-CE3-the-boyhood-deeds-and-the-fords.md` |
+| 53 | DD-CE4 | CE | Fer Diad | not written | Opus 5.5 | off | `courses/celts/DD-CE4-fer-diad.md` |
+| 54 | DD-CE5 | CE | Medb, Fergus and the women of the Táin | not written | Opus 5.5 | off | `courses/celts/DD-CE5-medb-fergus-and-the-women-of-the-tain.md` |
+| 55 | DD-CE6 | CE | What the Táin is evidence for: the synthesis | not written | Opus 5.5 | off | `courses/celts/DD-CE6-what-the-tain-is-evidence-for-the-synthesis.md` |
+| 56 | DD-CE7 | CE | Every ancient passage, in order | not written | Opus 5.5 | off | `courses/celts/DD-CE7-every-ancient-passage-in-order.md` |
+| 57 | DD-CE8 | CE | Caesar's druids against Posidonius's | not written | Opus 5.5 | off | `courses/celts/DD-CE8-caesars-druids-against-posidoniuss.md` |
+| 58 | DD-CE9 | CE | The archaeology of ritual | not written | Opus 5.5 | off | `courses/celts/DD-CE9-the-archaeology-of-ritual.md` |
+| 59 | DD-CE10 | CE | The druids of Ireland and Wales | not written | Opus 5.5 | off | `courses/celts/DD-CE10-the-druids-of-ireland-and-wales.md` |
+| 60 | DD-CE11 | CE | The druids since 1500 | not written | Opus 5.5 | on | `courses/celts/DD-CE11-the-druids-since-1500.md` |
+| 61 | DD-CE12 | CE | What can be said about the druids: the synthesis | not written | Opus 5.5 | off | `courses/celts/DD-CE12-what-can-be-said-about-the-druids-the-synthesis.md` |
+
 ## Courses to come (Personal Mythology)
 
-Listed in `catalog.toml` (the History track's `planned`; the top-level `next` until P-DEC12) as coming soon, with a scope and reading spine each: Celtic, English, Scottish, Chinese, Japanese (Egypt left the list on 23 Nov 2026 for its own section above, row S-EG0; Persia on 13 Dec 2026, row S-PE0; Norse on 13 Dec 2026, row S-NS0). A new course is added with the `new-course` skill.
+Listed in `catalog.toml` (the History track's `planned`; the top-level `next` until P-DEC12) as coming soon, with a scope and reading spine each: English, Scottish, Chinese, Japanese (Egypt left the list on 23 Nov 2026 for its own section above, row S-EG0; Persia on 13 Dec 2026, row S-PE0; Norse on 13 Dec 2026, row S-NS0; Celtic on 13 Dec 2026, row S-CE0). A new course is added with the `new-course` skill.
 
 ## Courses to come (Supply Chain)
 

@@ -1,0 +1,632 @@
+# celts: one Academy course, read by kit/courses.py (S-DEC1, 20 Nov 2026). The keys are the course dict build.py reads;
+# kit/courses.py turns `parts`, `eras` and `ticks` rows and `tracks` values into tuples. Text fields may use the
+# placeholders {content_mods} {total_mods} {nrep} {kwords} (kit/courses.py docstring).
+#
+# The sixth course of Personal Mythology, after Greece, Rome, Egypt, Persia and Norse (designed 13 Dec 2026 on Fable 5.2 by
+# row S-HIST0, filed 13 Dec 2026 by row S-CE0; docs/celts-syllabus.md): private, read by the Project's own reader
+# (docs/reader.md), on the History track. Like Egypt, Persia and Norse it is a markdown course (skills/new-course §1, P71; syllabus
+# decision D5), not the history family's courses/<id>/inputs/ form: its modules are filed as courses/celts/<code>-<slug>.md
+# and Academy reads them through kit/pack.py. Like Egypt, Persia and Norse: no source units, a seed bibliography
+# (notes/bibliography.md), its own prompts document. Codes CE1 to CE49 and DD-CE1 to DD-CE12 (syllabus D6), not the dotted
+# unit.module form. Registry keys copied from courses/norse/course.toml and changed for this course. The [pack] table is
+# the syllabus's sections 2 to 5 and 8 in Egypt's form: the design gives each module a Takes line but no Aim or Gives line
+# (kit/pack.py needs all three beside each other), so Aim repeats the syllabus's one-line scope and Gives the brief's
+# Deliverable, as in Egypt. kit/pack.py has no part field, so the twelve syllabus units are in pages/order-notes.md.
+# `reliefs` is not set: the outlines wait for row G-R-CE (syllabus proposal P-CE4, waived at setup as for Egypt).
+
+id = "celts"
+family = "markdown"
+private = true   # S-DEC4, for kit/verify.py: the owner's own course, not public, like Greece, Rome, Egypt, Persia and Norse
+family_label = "Personal Mythology"   # as Greece, Rome, Egypt, Persia and Norse have it
+short = "Celts"
+label = "CELTS"
+name = "Celtic history and mythology"
+color = "var(--purple)"
+home_id = "celts"
+status = "in progress"
+tracks.CE = ["history", "Celts"]
+tiles.CE = "The Celtic-speaking peoples from the Iron Age to the medieval literatures of Ireland and Wales, Iron Age evidence, Greek and Roman observers and medieval Christian writers kept apart, every claim sourced to an opened text and graded."
+# the course data: the [pack] table below, read by kit/pack.py (S-DEC2)
+data = "courses/celts/course.toml"
+vault = "courses/celts"
+sourcing_part = "Part 15"
+source_units = false
+# kit/next_prompt.py prints this course's rows from the template there
+prompts_doc = "docs/celts-prompts.md"
+eyebrow = "CELTS"
+
+# ---- the pack (S-DEC2, 20 Nov 2026): the course data, read by kit/pack.py (its docstring is the schema) -------
+# Everything below sits under [pack]; kit/courses.py strips it from the registry dict. Also in the pack: briefs.md
+# (the preamble and every brief, word for word), pages/*.md (the long HTML blocks), notes/ (bibliography, syllabus-flags
+# and names files). Derived, not typed here: STATUS (from each unit's `written`; [pack.status] only where the typed string
+# differs), NEXT_UNIT, the units' READINGS (their front matter `intro` and `name`), VERSION (the top changelog row).
+[pack]
+
+course_note = "Every module is sourced to Celtic texts in named, opened editions and translations (by standard designation and recension, the translator named; a text read at CELT cited as the printed edition it reproduces), inscriptions by corpus number from an opened record, Greek and Latin writers by book and chapter in named translations with their dates and the writers they drew on, objects and sites by museum, accession number or excavation publication, peer-reviewed articles and scientific studies, and academic monographs, each opened before it is cited and logged; grades every claim (attested, later tradition, consensus, contested, scientific, announced, conjecture); says of every statement which of the three kinds of evidence carries it (Iron Age archaeology or inscription, a Greek or Roman writer, a medieval Irish or Welsh text) and gives a medieval text both its dates; and ends with its deliverable, then the Self-test and Carry forward."
+order_lede = "One row per module in writing order, which is the code order: CE1 to CE49, then DD-CE1 to DD-CE12. Opus 5.5 writes; a fresh Opus 5.5 context checks each module before filing. Every writer searches to open its sources; \"Search on\" means the module states facts that can change and owes the six-month staleness check."
+order_foot = 'The count starts at {start}.'
+# not read by any kit/ script (the v5.1 standalone hub's identity and tiles); kept as the record. TEMPLATE_BLOCKS was [].
+title = 'Celtic history and mythology'
+bar = 'CELTS'
+brand_html = 'CELTS <span>/</span> HISTORY AND MYTHOLOGY'
+out = 'celts.html'
+theme_key = 'celts-theme'
+learn_c = 'var(--purple)'
+build_c = 'var(--orange)'
+home_lede = "The Celtic-speaking peoples from the Iron Age to the medieval literatures of Ireland and Wales. The three bodies of evidence do not overlap: Iron Age archaeology has no stories, the Greek and Roman writers were outsiders and enemies, and the Irish and Welsh stories were written by Christians five to twelve centuries later. Every module says which of the three carries each statement, gives a medieval text both its dates, and sources every claim to an opened text, graded."
+home_h1 = 'Celtic history and mythology'
+learn_note = "Order of writing: the code order, CE1 to CE49, then DD-CE1 to DD-CE12; search on (a staleness check owed) for CE4, CE16, CE34, CE47, CE48 and DD-CE11."
+template_lede = 'What a course needs before the first unit is written: see the new-course skill and design/README.md.'
+template_note = ''
+learn_tile = ['The course', 'Goal, outcomes, modules, and the written material to read.']
+build_tile = ['How the course gets made', 'Procedure, model rules, every brief, bibliography, changelog.']
+# writing order: (code, model, search)
+order = [
+  ['CE1', 'Opus 5.5', 'off'],
+  ['CE2', 'Opus 5.5', 'off'],
+  ['CE3', 'Opus 5.5', 'off'],
+  ['CE4', 'Opus 5.5', 'on'],
+  ['CE5', 'Opus 5.5', 'off'],
+  ['CE6', 'Opus 5.5', 'off'],
+  ['CE7', 'Opus 5.5', 'off'],
+  ['CE8', 'Opus 5.5', 'off'],
+  ['CE9', 'Opus 5.5', 'off'],
+  ['CE10', 'Opus 5.5', 'off'],
+  ['CE11', 'Opus 5.5', 'off'],
+  ['CE12', 'Opus 5.5', 'off'],
+  ['CE13', 'Opus 5.5', 'off'],
+  ['CE14', 'Opus 5.5', 'off'],
+  ['CE15', 'Opus 5.5', 'off'],
+  ['CE16', 'Opus 5.5', 'on'],
+  ['CE17', 'Opus 5.5', 'off'],
+  ['CE18', 'Opus 5.5', 'off'],
+  ['CE19', 'Opus 5.5', 'off'],
+  ['CE20', 'Opus 5.5', 'off'],
+  ['CE21', 'Opus 5.5', 'off'],
+  ['CE22', 'Opus 5.5', 'off'],
+  ['CE23', 'Opus 5.5', 'off'],
+  ['CE24', 'Opus 5.5', 'off'],
+  ['CE25', 'Opus 5.5', 'off'],
+  ['CE26', 'Opus 5.5', 'off'],
+  ['CE27', 'Opus 5.5', 'off'],
+  ['CE28', 'Opus 5.5', 'off'],
+  ['CE29', 'Opus 5.5', 'off'],
+  ['CE30', 'Opus 5.5', 'off'],
+  ['CE31', 'Opus 5.5', 'off'],
+  ['CE32', 'Opus 5.5', 'off'],
+  ['CE33', 'Opus 5.5', 'off'],
+  ['CE34', 'Opus 5.5', 'on'],
+  ['CE35', 'Opus 5.5', 'off'],
+  ['CE36', 'Opus 5.5', 'off'],
+  ['CE37', 'Opus 5.5', 'off'],
+  ['CE38', 'Opus 5.5', 'off'],
+  ['CE39', 'Opus 5.5', 'off'],
+  ['CE40', 'Opus 5.5', 'off'],
+  ['CE41', 'Opus 5.5', 'off'],
+  ['CE42', 'Opus 5.5', 'off'],
+  ['CE43', 'Opus 5.5', 'off'],
+  ['CE44', 'Opus 5.5', 'off'],
+  ['CE45', 'Opus 5.5', 'off'],
+  ['CE46', 'Opus 5.5', 'off'],
+  ['CE47', 'Opus 5.5', 'on'],
+  ['CE48', 'Opus 5.5', 'on'],
+  ['CE49', 'Opus 5.5', 'off'],
+  ['DD-CE1', 'Opus 5.5', 'off'],
+  ['DD-CE2', 'Opus 5.5', 'off'],
+  ['DD-CE3', 'Opus 5.5', 'off'],
+  ['DD-CE4', 'Opus 5.5', 'off'],
+  ['DD-CE5', 'Opus 5.5', 'off'],
+  ['DD-CE6', 'Opus 5.5', 'off'],
+  ['DD-CE7', 'Opus 5.5', 'off'],
+  ['DD-CE8', 'Opus 5.5', 'off'],
+  ['DD-CE9', 'Opus 5.5', 'off'],
+  ['DD-CE10', 'Opus 5.5', 'off'],
+  ['DD-CE11', 'Opus 5.5', 'on'],
+  ['DD-CE12', 'Opus 5.5', 'off'],
+]
+
+# STATUS where the typed string is not "written <d Mon>" of the unit's front matter `written`
+[pack.status]
+
+[[pack.courses]]
+key = 'CE'
+name = 'Celtic history and mythology'
+color = 'var(--purple)'
+slug = 'ce'
+goal = "To know the Celtic-speaking peoples from the Iron Age to the medieval literatures of Ireland and Wales, well enough to place any find, text or claim in its region and century and to say whether Iron Age evidence, a Greek or Roman observer, or a medieval Christian writer carries it."
+tile = "The Celtic-speaking peoples from the Iron Age to the medieval literatures of Ireland and Wales, Iron Age evidence, Greek and Roman observers and medieval Christian writers kept apart, every claim sourced to an opened text and graded."
+intro = "The Celtic-speaking peoples from the Iron Age on the Continent and in Britain and Ireland to the medieval literatures of Ireland and Wales, with every claim sourced to an opened text and graded on the seven-grade key CE1 sets. Forty-nine core modules in ten syllabus units, then two deep dives of six modules each: the Táin, and the druids. The sixth course of Personal Mythology, after Greece, Rome, Egypt, Persia and Norse; in every module it says which of the three kinds of evidence carries a statement (Iron Age archaeology or inscription, a Greek or Roman writer, a medieval Irish or Welsh text), and it gives a medieval text the date of its oldest manuscript and the date proposed for its composition."
+outcomes = "<li><strong>Outcome 1.</strong> Place any find, people, writer or text within its region and century, and give a medieval text both its dates; measured by CE49's examination, sections 1 and 2, and the anchor-date table of CE3 from memory (CE2 to CE26).</li><li><strong>Outcome 2.</strong> Give the main figures and stories of the Irish and Welsh traditions as the texts state them, naming the text, its date and any Iron Age evidence that stands beside it; measured by CE49, section 3, and the field guide of CE31 and the table of CE43 (CE27 to CE45, DD-CE1 to DD-CE6).</li><li><strong>Outcome 3.</strong> Grade a claim about the Celts or the druids on the seven-grade key, say which of the three kinds of evidence it rests on, and name what would change the grade; measured by CE49, section 4, and the dossier of DD-CE7 (CE1, CE10, CE14, CE34, CE47, DD-CE7 to DD-CE12).</li><li><strong>A fourth, smaller outcome.</strong> Recognise La Tène ornament and name its style, and read an ogham name in transliteration (CE6, CE19, CE48).</li>"
+[[pack.courses.units]]
+code = "CE1"
+title = "How we know anything: three kinds of evidence and the evidence key"
+scope = "Archaeology, outsiders, late texts; sets the grade key."
+deliverable = "the grade key as a one-page table (grade, definition, test, worked example), which every later module uses; then the Self-test and Carry forward"
+aim = "Archaeology, outsiders, late texts; sets the grade key"
+takes = "none"
+gives = "the grade key as a one-page table (grade, definition, test, worked example), which every later module uses; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE2"
+title = "The word Celt, the languages, the lands and the names"
+scope = "Who was called Celtic, by whom, and what the language family is."
+deliverable = "a gazetteer table (place, region, what is there, the modules that use it), a table of the Celtic languages with dates of attestation, and the table of name forms; then the Self-test and Carry forward"
+aim = "Who was called Celtic, by whom, and what the language family is"
+takes = "CE1"
+gives = "a gazetteer table (place, region, what is there, the modules that use it), a table of the Celtic languages with dates of attestation, and the table of name forms; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE3"
+title = "The timeline spine and how the dates are made"
+scope = "Hallstatt to the Norman conquests; two dates for every text."
+deliverable = "the anchor-date table (about 30 dates, each with what it rests on and its margin) and a timeline figure drawn from it; then the Self-test and Carry forward"
+aim = "Hallstatt to the Norman conquests; two dates for every text"
+takes = "CE1"
+gives = "the anchor-date table (about 30 dates, each with what it rests on and its margin) and a timeline figure drawn from it; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE4"
+title = "Where the Celtic languages came from"
+scope = "Hallstatt, the Atlantic or the centre: three models and the genetic evidence."
+deliverable = "a matrix of the three models (homeland, date, main evidence, main objection, who holds it); then the Self-test and Carry forward"
+aim = "Hallstatt, the Atlantic or the centre: three models and the genetic evidence"
+takes = "CE2, CE3"
+gives = "a matrix of the three models (homeland, date, main evidence, main objection, who holds it); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE5"
+title = "Hallstatt: salt, princes and the Mediterranean"
+scope = "The first Iron Age north of the Alps."
+deliverable = "Self-test and Carry forward"
+aim = "The first Iron Age north of the Alps"
+takes = "CE3, CE4"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE6"
+title = "La Tène: the art and the warrior"
+scope = "A style, a site and a society."
+deliverable = "a style table (style, dates as an opened source gives them, type object, how to recognise it); then the Self-test and Carry forward"
+aim = "A style, a site and a society"
+takes = "CE5"
+gives = "a style table (style, dates as an opened source gives them, type object, how to recognise it); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE7"
+title = "The migrations: Italy, Rome, Delphi and Galatia"
+scope = "Celts in Mediterranean history, told by their enemies."
+deliverable = "Self-test and Carry forward"
+aim = "Celts in Mediterranean history, told by their enemies"
+takes = "CE6"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE8"
+title = "The Celts of Iberia"
+scope = "Celtiberians, castros and the western edge."
+deliverable = "Self-test and Carry forward"
+aim = "Celtiberians, castros and the western edge"
+takes = "CE4, CE6"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE9"
+title = "Oppida, coins and the late Iron Age"
+scope = "Towns before Rome."
+deliverable = "Self-test and Carry forward"
+aim = "Towns before Rome"
+takes = "CE6"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE10"
+title = "The Greek and Roman writers on the Celts"
+scope = "Posidonius and his heirs, Caesar and his purposes."
+deliverable = "a table of the writers (name, date, what he saw, whom he copied, what he is good and bad for); then the Self-test and Carry forward"
+aim = "Posidonius and his heirs, Caesar and his purposes"
+takes = "CE1, CE7"
+gives = "a table of the writers (name, date, what he saw, whom he copied, what he is good and bad for); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE11"
+title = "Gaul before Caesar"
+scope = "Peoples, politics and the Roman province."
+deliverable = "Self-test and Carry forward"
+aim = "Peoples, politics and the Roman province"
+takes = "CE9, CE10"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE12"
+title = "Caesar's war from the Gallic side"
+scope = "58 to 50 BC, read against its only narrator."
+deliverable = "Self-test and Carry forward"
+aim = "58 to 50 BC, read against its only narrator"
+takes = "CE11"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE13"
+title = "Roman Gaul and the long life of Gaulish"
+scope = "What survived the conquest."
+deliverable = "Self-test and Carry forward"
+aim = "What survived the conquest"
+takes = "CE12"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE14"
+title = "The druids: the core account"
+scope = "What the sources say, in one module."
+deliverable = "a table of every ancient passage on druids (author, date, reference, what it says, where the author got it); then the Self-test and Carry forward"
+aim = "What the sources say, in one module"
+takes = "CE10, CE13"
+gives = "a table of every ancient passage on druids (author, date, reference, what it says, where the author got it); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE15"
+title = "The gods and cult of Gaul and Britain"
+scope = "Names in stone, sanctuaries in the ground."
+deliverable = "a field guide table of about 20 deities (name, where attested, kind of evidence, Roman equation if any); then the Self-test and Carry forward"
+aim = "Names in stone, sanctuaries in the ground"
+takes = "CE13, CE14"
+gives = "a field guide table of about 20 deities (name, where attested, kind of evidence, Roman equation if any); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE16"
+title = "Iron Age Britain"
+scope = "Hillforts, chariots, coins and kin."
+deliverable = "Self-test and Carry forward"
+aim = "Hillforts, chariots, coins and kin"
+takes = "CE3, CE6"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE17"
+title = "The Roman conquest from the British side"
+scope = "Caratacus, Cartimandua, Boudica, Mona, Calgacus."
+deliverable = "Self-test and Carry forward"
+aim = "Caratacus, Cartimandua, Boudica, Mona, Calgacus"
+takes = "CE16"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE18"
+title = "Roman Britain and what stayed British"
+scope = "Gods, curses, language and the north."
+deliverable = "Self-test and Carry forward"
+aim = "Gods, curses, language and the north"
+takes = "CE15, CE17"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE19"
+title = "Iron Age Ireland"
+scope = "The royal sites, the bog bodies and a puzzle."
+deliverable = "Self-test and Carry forward"
+aim = "The royal sites, the bog bodies and a puzzle"
+takes = "CE3, CE6"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE20"
+title = "The Britons after Rome"
+scope = "Gildas, the Saxons, the kingdoms and Brittany."
+deliverable = "Self-test and Carry forward"
+aim = "Gildas, the Saxons, the kingdoms and Brittany"
+takes = "CE18"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE21"
+title = "Patrick and the conversion of Ireland"
+scope = "Two short texts by a fifth-century bishop, and everything built on them."
+deliverable = "Self-test and Carry forward"
+aim = "Two short texts by a fifth-century bishop, and everything built on them"
+takes = "CE19"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE22"
+title = "Early Irish society: kings, kin and law"
+scope = "The world the tales were written in."
+deliverable = "Self-test and Carry forward"
+aim = "The world the tales were written in"
+takes = "CE21"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE23"
+title = "Monasteries, manuscripts and the travellers"
+scope = "Iona to Bobbio, and the books."
+deliverable = "Self-test and Carry forward"
+aim = "Iona to Bobbio, and the books"
+takes = "CE21, CE22"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE24"
+title = "Wales to 1282"
+scope = "Kingdoms, law and the poets."
+deliverable = "Self-test and Carry forward"
+aim = "Kingdoms, law and the poets"
+takes = "CE20"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE25"
+title = "Cornwall, Brittany, Man and the Gaelic north"
+scope = "The other Celtic-speaking lands to the twelfth century."
+deliverable = "Self-test and Carry forward"
+aim = "The other Celtic-speaking lands to the twelfth century"
+takes = "CE20, CE23"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE26"
+title = "Vikings, Normans and the end of the old order"
+scope = "Ireland from 795 to 1171, briefly."
+deliverable = "Self-test and Carry forward"
+aim = "Ireland from 795 to 1171, briefly"
+takes = "CE22, CE23"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE27"
+title = "The Irish texts: manuscripts, dates and the nativist quarrel"
+scope = "What kind of evidence a saga is."
+deliverable = "a table of the main manuscripts (name, date, where kept, main contents) and a range figure of the dates proposed for five texts; then the Self-test and Carry forward"
+aim = "What kind of evidence a saga is"
+takes = "CE22, CE23, CE26"
+gives = "a table of the main manuscripts (name, date, where kept, main contents) and a range figure of the dates proposed for five texts; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE28"
+title = "The cycles and the kinds of tale"
+scope = "How the stories are sorted, then and now."
+deliverable = "Self-test and Carry forward"
+aim = "How the stories are sorted, then and now"
+takes = "CE27"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE29"
+title = "The Book of Invasions"
+scope = "Ireland's origin legend as learned history."
+deliverable = "a table of the six invasions (who, from where, what they did, how they ended, what scholars think lies behind each); then the Self-test and Carry forward"
+aim = "Ireland's origin legend as learned history"
+takes = "CE27, CE28"
+gives = "a table of the six invasions (who, from where, what they did, how they ended, what scholars think lies behind each); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE30"
+title = "The Tuatha Dé Danann and the battles of Mag Tuired"
+scope = "The central myth, in a ninth-century text and an eleventh-century frame."
+deliverable = "Self-test and Carry forward"
+aim = "The central myth, in a ninth-century text and an eleventh-century frame"
+takes = "CE29"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE31"
+title = "The gods of Ireland: a field guide, and whether they are gods"
+scope = "About twenty figures in a fixed form."
+deliverable = "the field guide as a table, with a column for the kind of evidence; then the Self-test and Carry forward"
+aim = "About twenty figures in a fixed form"
+takes = "CE15, CE30"
+gives = "the field guide as a table, with a column for the kind of evidence; then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE32"
+title = "The síd and the Otherworld"
+scope = "Mounds, islands and the voyage tales."
+deliverable = "Self-test and Carry forward"
+aim = "Mounds, islands and the voyage tales"
+takes = "CE31"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE33"
+title = "Sovereignty and the sacred king"
+scope = "The king's truth, the woman of the land, and a contested model."
+deliverable = "Self-test and Carry forward"
+aim = "The king's truth, the woman of the land, and a contested model"
+takes = "CE22, CE31"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE34"
+title = "The year: Samain, Imbolc, Beltaine, Lugnasad"
+scope = "What the early sources say of the festivals, and what was added later."
+deliverable = "a table of the four festivals (name, date, earliest source, what that source says, what was added later and when); then the Self-test and Carry forward"
+aim = "What the early sources say of the festivals, and what was added later"
+takes = "CE13, CE31"
+gives = "a table of the four festivals (name, date, earliest source, what that source says, what was added later and when); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE35"
+title = "The Ulster Cycle: the court of Conchobar"
+scope = "The setting and the tales around the Táin."
+deliverable = "Self-test and Carry forward"
+aim = "The setting and the tales around the Táin"
+takes = "CE27, CE28"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE36"
+title = "Cú Chulainn"
+scope = "A hero's life from conception to death."
+deliverable = "Self-test and Carry forward"
+aim = "A hero's life from conception to death"
+takes = "CE35"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE37"
+title = "The Táin Bó Cúailnge: the core account"
+scope = "Ireland's long prose epic in one module."
+deliverable = "Self-test and Carry forward"
+aim = "Ireland's long prose epic in one module"
+takes = "CE36"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE38"
+title = "Kings, fate and madness: the Cycles of the Kings"
+scope = "Conaire's doom, Cormac's wisdom, Suibne's flight."
+deliverable = "Self-test and Carry forward"
+aim = "Conaire's doom, Cormac's wisdom, Suibne's flight"
+takes = "CE33"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE39"
+title = "Finn and the fíana"
+scope = "The hunter-warriors outside the kingdom."
+deliverable = "Self-test and Carry forward"
+aim = "The hunter-warriors outside the kingdom"
+takes = "CE28"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE40"
+title = "The Welsh texts: manuscripts and dates"
+scope = "Four ancient books, two story books, and the triads."
+deliverable = "a table of the manuscripts and of the eleven tales (tale, group, manuscript, range of dates proposed); then the Self-test and Carry forward"
+aim = "Four ancient books, two story books, and the triads"
+takes = "CE24, CE27"
+gives = "a table of the manuscripts and of the eleven tales (tale, group, manuscript, range of dates proposed); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE41"
+title = "The Four Branches of the Mabinogi"
+scope = "Pwyll, Branwen, Manawydan, Math."
+deliverable = "Self-test and Carry forward"
+aim = "Pwyll, Branwen, Manawydan, Math"
+takes = "CE40"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE42"
+title = "Culhwch, the dreams and the romances"
+scope = "The rest of the Mabinogion."
+deliverable = "Self-test and Carry forward"
+aim = "The rest of the Mabinogion"
+takes = "CE40"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE43"
+title = "Are there Welsh gods? The children of Dôn and of Llŷr"
+scope = "The comparative method and its limits."
+deliverable = "a table of the proposed equations (Welsh figure, Irish, Gaulish or British, basis, how strong); then the Self-test and Carry forward"
+aim = "The comparative method and its limits"
+takes = "CE15, CE31, CE41"
+gives = "a table of the proposed equations (Welsh figure, Irish, Gaulish or British, basis, how strong); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE44"
+title = "Taliesin, Aneirin and Myrddin: the early poetry"
+scope = "The oldest Welsh verse and the prophets."
+deliverable = "Self-test and Carry forward"
+aim = "The oldest Welsh verse and the prophets"
+takes = "CE20, CE40"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE45"
+title = "Arthur in the Celtic sources"
+scope = "From a battle list to a king, before the romances."
+deliverable = "a table of every mention of Arthur before Geoffrey (text, date, what it says, how the date is argued); then the Self-test and Carry forward"
+aim = "From a battle list to a king, before the romances"
+takes = "CE20, CE44"
+gives = "a table of every mention of Arthur before Geoffrey (text, date, what it says, how the date is argued); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE46"
+title = "Folklore and survival"
+scope = "What the collectors found, and what it can prove."
+deliverable = "Self-test and Carry forward"
+aim = "What the collectors found, and what it can prove"
+takes = "CE32, CE39"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE47"
+title = "Reception: how the Celts were made"
+scope = "From Lhuyd to the Celtic knot, with the inventions named."
+deliverable = "Self-test and Carry forward"
+aim = "From Lhuyd to the Celtic knot, with the inventions named"
+takes = "CE2, CE14, CE34"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE48"
+title = "Reading Celtic art, a site and a museum"
+scope = "What to look for, and where to go."
+deliverable = "a one-page site and museum guide (place, what to see, the module that explains it); then the Self-test and Carry forward"
+aim = "What to look for, and where to go"
+takes = "CE6, CE16, CE19, CE23"
+gives = "a one-page site and museum guide (place, what to see, the module that explains it); then the Self-test and Carry forward"
+[[pack.courses.units]]
+code = "CE49"
+title = "Capstone: the whole thing in one sitting"
+scope = "Map and forty-question examination."
+deliverable = "the one-page course map and the forty-question examination in place of the ten-question Self-test; then Carry forward, as the three ideas to take into the deep dives"
+aim = "Map and forty-question examination"
+takes = "all of CE1 to CE48 (index and Carry forward sections)"
+gives = "the one-page course map and the forty-question examination in place of the ten-question Self-test; then Carry forward, as the three ideas to take into the deep dives"
+[[pack.courses.units]]
+code = "DD-CE1"
+title = "The text and its makers"
+scope = "Recensions, manuscripts, compilers."
+deliverable = "Self-test and Carry forward"
+aim = "Recensions, manuscripts, compilers"
+takes = "CE37, CE27"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-CE2"
+title = "The fore-tales and the reasons for the war"
+scope = "How the bulls, the exile and the curse were explained."
+deliverable = "Self-test and Carry forward"
+aim = "How the bulls, the exile and the curse were explained"
+takes = "CE35, DD-CE1"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-CE3"
+title = "The boyhood deeds and the fords"
+scope = "The hero defined, then tested one man at a time."
+deliverable = "Self-test and Carry forward"
+aim = "The hero defined, then tested one man at a time"
+takes = "CE36, DD-CE1"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-CE4"
+title = "Fer Diad"
+scope = "The fight with the foster-brother."
+deliverable = "Self-test and Carry forward"
+aim = "The fight with the foster-brother"
+takes = "DD-CE3"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-CE5"
+title = "Medb, Fergus and the women of the Táin"
+scope = "A queen written by clerics."
+deliverable = "Self-test and Carry forward"
+aim = "A queen written by clerics"
+takes = "CE33, DD-CE2"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-CE6"
+title = "What the Táin is evidence for: the synthesis"
+scope = "Written last in this dive."
+deliverable = "Self-test and Carry forward"
+aim = "Written last in this dive"
+takes = "DD-CE1 to DD-CE5"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-CE7"
+title = "Every ancient passage, in order"
+scope = "The whole dossier, with dates and dependencies."
+deliverable = "Self-test and Carry forward"
+aim = "The whole dossier, with dates and dependencies"
+takes = "CE14"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-CE8"
+title = "Caesar's druids against Posidonius's"
+scope = "Two pictures and the politics of each."
+deliverable = "Self-test and Carry forward"
+aim = "Two pictures and the politics of each"
+takes = "DD-CE7, CE10"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-CE9"
+title = "The archaeology of ritual"
+scope = "What the ground gives, and whether a druid can be found in it."
+deliverable = "Self-test and Carry forward"
+aim = "What the ground gives, and whether a druid can be found in it"
+takes = "CE15, DD-CE7"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-CE10"
+title = "The druids of Ireland and Wales"
+scope = "The same word in a Christian literature."
+deliverable = "Self-test and Carry forward"
+aim = "The same word in a Christian literature"
+takes = "CE21, CE22, DD-CE7"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-CE11"
+title = "The druids since 1500"
+scope = "How a lost priesthood became a living one."
+deliverable = "Self-test and Carry forward"
+aim = "How a lost priesthood became a living one"
+takes = "CE47, DD-CE8"
+gives = "Self-test and Carry forward"
+[[pack.courses.units]]
+code = "DD-CE12"
+title = "What can be said about the druids: the synthesis"
+scope = "Written last in the course."
+deliverable = "Self-test and Carry forward"
+aim = "Written last in the course"
+takes = "DD-CE7 to DD-CE11"
+gives = "Self-test and Carry forward"
+
+# newest first
+[[pack.changelog]]
+date = '2026-12-13 12:00'
+text = "v1. Course created (new-course skill; row S-CE0) from the design of 13 Dec 2026 (Fable 5.2, row S-HIST0): frame, goal and three outcomes with a fourth, 61 modules (49 core in ten syllabus units, two deep dives of six) with one brief each and their Takes lines, the shared preamble, sourcing standard Part 15, flags F1 to F7, and a seed bibliography of 48 references checked for existence on 13 Dec 2026 (checked in full, the publisher's or issuing body's record read and giving the whole entry: 11; checked in part, search listings, a third party's page, or a record that gives only part of the entry: 35, not counted as checked; not opened: 2; struck: 0). No module written."

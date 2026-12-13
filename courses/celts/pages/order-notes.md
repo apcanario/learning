@@ -1,0 +1,9 @@
+<div class="report"><ul>
+  <li><strong>Why this order:</strong> the code order, CE1 to CE49, then DD-CE1 to DD-CE12. CE1 comes first because it sets the grade key. Each module is written after every module before it is filed, so the modules written from others (CE49, DD-CE6, DD-CE12) already stand last in their groups.</li>
+  <li><strong>Units:</strong> 0 · Foundations, CE1 to CE3; 1 · The Iron Age on the Continent, CE4 to CE9; 2 · Gaul, Rome and the old religion, CE10 to CE15; 3 · Britain and Ireland to the end of Rome, CE16 to CE19; 4 · The early medieval Celtic world, CE20 to CE26; 5 · How the texts were made, CE27 and CE28; 6 · The gods and the Otherworld in Ireland, CE29 to CE34; 7 · The heroic cycles of Ireland, CE35 to CE39; 8 · Wales and Britain, CE40 to CE45; 9 · Legacy, CE46 to CE49; 10 · Deep dive I: the Táin, DD-CE1 to DD-CE6; 11 · Deep dive II: the druids, DD-CE7 to DD-CE12.</li>
+  <li><strong>Chats:</strong> setup alone, then sixteen writing chats of four modules each in writing order (the last takes DD-CE12 and works the closing corrections), all started from the same two-line starter.</li>
+  <li><strong>Read points:</strong> after bundle 1 (CE1 to CE4, the test of the access rule) and after bundle 13 (CE49 filed, the core complete); starting the next writing chat is the go. No gate row.</li>
+  <li><strong>Brief changes:</strong> a flag that would change a brief is proposed, never applied by the chat that raised it; a writer never rewords a brief.</li>
+  <li><strong>Rewrite gate:</strong> no new module starts while a rewrite verdict is open on an earlier one.</li>
+  <li><strong>Carry forward:</strong> an error found in a filed module goes into the next module's prompt and is fixed there first; a flag that names a later module travels to its writer.</li>
+</ul></div>

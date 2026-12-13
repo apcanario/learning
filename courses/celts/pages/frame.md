@@ -1,0 +1,16 @@
+<h2 class="hsec">Frame</h2>
+<section class="howto edge" style="--hc:var(--red)"><h2>Pick</h2>
+  <p><strong>A Personal Mythology course of 49 core modules and 12 deep-dive modules, registered as a markdown course, written under the source-credibility floor, in 16 chats of four modules after one setup chat.</strong></p>
+  <ul><li>Third in the History track's planned order, after Persia and Norse.</li><li>The open scholarly base is good for the texts (the CELT corpus, the dictionary of Irish, the corpus of Gaulish inscriptions) and for the recent genetic work; it is thinner for the archaeology, which is mostly in books.</li><li>The size follows the subject: an Iron Age told by archaeology and by enemies, then two medieval literatures, with a unit of source criticism between them.</li></ul>
+  <p class="over"><strong>Override if:</strong> bundle 1 shows writers could not open enough sources to cover a brief; then the access rule is changed before bundle 2 is started.</p>
+</section>
+<div class="report"><ul>
+  <li><strong>What the course is for.</strong> To know the Celtic-speaking peoples from the Iron Age to the medieval literatures of Ireland and Wales, well enough to place any find, text or claim in its region and century and to say whether Iron Age evidence, a Greek or Roman observer, or a medieval Christian writer carries it. It is the sixth course of Personal Mythology, after Greece, Rome, Egypt, Persia and Norse.</li>
+  <li><strong>Three meanings of 'Celtic'.</strong> 'Celtic' means three things that do not coincide: a language family, an art style and an ancient ethnic name. No ancient writer called the peoples of Britain or Ireland Celts. The course says which sense it means every time (CE2).</li>
+  <li><strong>Three kinds of evidence.</strong> The three bodies of evidence do not overlap: Iron Age archaeology has no stories, the classical writers were outsiders and enemies, and the Irish and Welsh stories were written by Christians five to twelve centuries later. Joining them is the field's oldest habit and its oldest fault (CE1, CE27).</li>
+  <li><strong>The druids.</strong> Almost nothing is known of the druids. The second deep dive exists to show how little, and how the gap was filled (CE14, DD-CE7 to DD-CE12).</li>
+  <li><strong>Modern invention.</strong> More modern invention has gathered here than anywhere else in the series: druid orders, the eight-fold year, 'Celtic Christianity', forged Welsh triads, Ossian. Each is named as a claim or as a modern creation with its date, and living religions are described without judgement (CE34, CE47).</li>
+  <li><strong>A moving field.</strong> The ancient-DNA work and the modern uses of the material change year by year. Six modules owe a staleness check (CE4, CE16, CE34, CE47, CE48, DD-CE11).</li>
+  <li><strong>Faith and identity.</strong> Modern Druid and pagan religions, Christian traditions of the 'Celtic church', and Irish, Welsh, Scottish, Breton and Galician national feeling all draw on this material: evidence and named positions only (flag F5).</li>
+  <li><strong>Closed books.</strong> Much of the archaeology is in books that do not open. The floor forbids a claim on an unopened reference: a writer uses an opened reporter, a peer-reviewed review or a handbook chapter, or leaves the name out (flag F2).</li>
+</ul></div>

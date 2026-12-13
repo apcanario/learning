@@ -1,6 +1,6 @@
 # Sourcing standard
 
-One checklist for the writer (before handing a unit in) and the auditor (when sampling it). Part 1 applies to every course. Parts 2 to 14 are each course family's own rules, taken from its brief preamble and its spec (Parts 8 to 10 and 12 to 14 from their courses' syllabuses, section 6; Part 11 from its course's shared preamble); a unit must also pass its own course's part. Every item is phrased so it can be answered yes or no about one claim or one unit.
+One checklist for the writer (before handing a unit in) and the auditor (when sampling it). Part 1 applies to every course. Parts 2 to 15 are each course family's own rules, taken from its brief preamble and its spec (Parts 8 to 10 and 12 to 15 from their courses' syllabuses, section 6; Part 11 from its course's shared preamble); a unit must also pass its own course's part. Every item is phrased so it can be answered yes or no about one claim or one unit.
 
 A **checkable claim** is any sentence that carries a number, a date, a named source, an attribution ("X argued Y", "the source says"), a mechanism or a recommendation. The auditor's sample is drawn from these (method.md §6).
 
@@ -310,6 +310,32 @@ A **checkable claim** is any sentence that carries a number, a date, a named sou
 - [ ] Topics that touch living faiths, peoples or identities (NS19, NS36 to NS50, NS53) report evidence and named positions and argue for no confession, nation or camp; a racist or nationalist use of the material is described from the scholarship that documents it and is never a source.
 - [ ] Old Norse names follow NS2's forms; a rune is given in transliteration by the inscription's signum and never printed as a sign (flag F1).
 - [ ] "Module X covers Y", "Greek module X" and "Rome module X" are written only after opening that module.
+- [ ] Where the search flag is on, every current fact carries the date it was read.
+- [ ] Every Self-test answer agrees with the body; the deliverable adds no unsourced claim.
+- [ ] Links are given as links, the DOI address for a paper.
+
+## Part 15 · Celtic history and mythology (from section 6 of `docs/celts-syllabus.md`)
+
+- [ ] Every claim that carries a date, a number, a name, an attribution or an interpretation is sourced where it is made.
+- [ ] Each source is one of: a Celtic-language text in a named, opened edition or translation; an inscription by its corpus number, from an opened record or edition; a Greek or Latin text by book and chapter, in a named, opened edition or translation; an object, grave or site by museum and accession number, find name or excavation publication; a peer-reviewed journal article; a monograph or edited volume from an academic press; a text in the CELT corpus that reproduces a named scholarly edition, cited as that edition; an excavation report or the page of the museum or mission that dug; a museum's own collection record; a peer-reviewed scientific study.
+- [ ] No video, documentary, podcast, social-media post, unsigned web page, general encyclopaedia or wiki, neo-pagan, 'Celtic spirituality', clan, tourist or nationalist site, press report, popular book by a non-specialist, or Victorian or Celtic Revival retelling is cited as a source; one may be named only as the claim under examination.
+- [ ] Every reference in Sources is in the module's source log with the address opened, what was read (full text, chapter, abstract, database record or catalogue record) and the date; a claim that rests on an abstract or a record alone says so.
+- [ ] Every Sources entry matches its publisher's or Crossref's record: authors or editors, title, journal or press, year, volume, pages, DOI or ISBN.
+- [ ] Every claim carries one of the seven grades (attested, later tradition, consensus, contested, scientific, announced, conjecture), and the grade follows CE1's key.
+- [ ] Every statement names which of the three kinds of evidence carries it: Iron Age archaeology or inscription, a Greek or Roman writer, or a medieval Irish or Welsh text. Two kinds are joined only in a sentence that says they are being joined and by whom.
+- [ ] A Celtic text is cited by its standard designation and by the edition or translation opened; the recension is named; the translator is named; a quotation is under 15 words and was read in that translation.
+- [ ] A medieval text is never cited as if it were pagan or Iron Age evidence: the module gives the date of its oldest manuscript and the date proposed for its composition, and states the gap in centuries to what it describes.
+- [ ] A Greek or Roman writer is cited with his date, with the earlier writer he drew on where that is known, and as an outsider; his numbers are his.
+- [ ] Every date follows CE3's convention and says what it rests on.
+- [ ] A modern scholar is named for a view only from that scholar's own opened text, or from an opened peer-reviewed review or handbook chapter that reports it, named as the reporter.
+- [ ] Every disagreement between sources or between scholars is in a dispute box with a named source or scholar on each side.
+- [ ] An equation between a medieval literary figure and an ancient god (Lug and Lugus) states its basis, a shared name or more, and its strength; a shared name is not a shared myth.
+- [ ] A scientific result (a tree-ring or radiocarbon date, an isotope or ancient-DNA study) states its sample, its method and its published criticism, if any; genetic ancestry is never written as language or identity.
+- [ ] A discovery or a reading known only from an announcement or a preprint is graded announced, dated, and never built upon.
+- [ ] A popular claim is named as a claim, stated as it circulates, set against its evidence or against "no peer-reviewed source found", and not mocked.
+- [ ] Topics that touch living faiths, nations or identities (CE14, CE21, CE29 to CE34, CE46, CE47, DD-CE7 to DD-CE12) report evidence and named positions and argue for no confession, nation or camp; a modern religion is described from its own published statements and from the scholarship on it.
+- [ ] Irish, Welsh and Gaulish names follow CE2's forms; ogham is given in transliteration and never printed as strokes (flag F1).
+- [ ] "Module X covers Y", "Greek module X", "Rome module X" and "Norse module X" are written only after opening that module.
 - [ ] Where the search flag is on, every current fact carries the date it was read.
 - [ ] Every Self-test answer agrees with the body; the deliverable adds no unsourced claim.
 - [ ] Links are given as links, the DOI address for a paper.

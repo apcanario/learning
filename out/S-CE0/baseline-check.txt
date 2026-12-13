@@ -1,0 +1,20 @@
+academy: built in 224 s, 506 files
+greece: built in 37 s, 82 files
+academy: added academy/celts-ce/bibliography.html
+academy: added academy/celts-ce/briefs.html
+academy: added academy/celts-ce/built.html
+academy: added academy/celts-ce/home.html
+academy: added academy/norse-ns/bibliography.html
+academy: added academy/norse-ns/briefs.html
+academy: added academy/norse-ns/built.html
+academy: added academy/norse-ns/home.html
+academy: added academy/persia-pe/bibliography.html
+academy: added academy/persia-pe/briefs.html
+academy: added academy/persia-pe/built.html
+academy: added academy/persia-pe/home.html
+academy: changed README.md
+academy: changed academy/changelog.html
+academy: changed academy/index.html
+academy: 506 files, 15 differ (12 added, 0 removed, 3 changed)
+greece: 82 files, 0 differ
+baseline: 15 files differ

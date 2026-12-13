@@ -26,6 +26,7 @@ course_order = [
   "egypt",
   "persia",
   "norse",
+  "celts",
   "brand-ai",
   "ux",
   "personal-brand",
@@ -59,16 +60,9 @@ lede = "The history and mythology of one culture at a time, read together: who t
 extra = "pages/track-history.md"
 planned_anchor = "planned-courses"
 planned_drawer = true
-planned_note = "The Celtic and insular traditions first, then East Asia. Open a course to see its scope and spine."   # S-EG0 (23 Nov 2026): Egypt left `planned` for courses/egypt/; S-PE0 (13 Dec 2026): Persia left `planned` for courses/persia/; S-NS0 (13 Dec 2026): Norse left `planned` for courses/norse/
+planned_note = "England and Scotland first, then East Asia. Open a course to see its scope and spine."   # S-EG0 (23 Nov 2026): Egypt left `planned` for courses/egypt/; S-PE0 (13 Dec 2026): Persia left `planned` for courses/persia/; S-NS0 (13 Dec 2026): Norse left `planned` for courses/norse/; S-CE0 (13 Dec 2026): Celts left `planned` for courses/celts/
 # the planned history courses (the top-level `next` until P-DEC12), in the intended order: [short, name, colour, scope, sources]
 planned = [
-  [
-    "Celts",
-    "Celtic history and mythology",
-    "var(--purple)",
-    "Hallstatt and La Tène, the Celtic expansion across Europe, the sack of Rome and Delphi, Gaul and Caesar's conquest, the druids as the Greeks and Romans described them, Roman Britain, then the two literary survivals: the Irish cycles (the Mythological Cycle and the Tuatha Dé Danann, the Ulster Cycle and Cú Chulainn, the Fenian Cycle, the Kings' Cycle) and the Welsh Mabinogion, with the question of how much is pre-Christian myth and how much medieval literature.",
-    "Caesar, Gallic War · Lebor Gabála Érenn · Táin Bó Cúailnge · the Mabinogion · Cunliffe, The Ancient Celts · Koch, Celtic Culture",
-  ],
   [
     "England",
     "English history and mythology",
