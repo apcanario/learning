@@ -4,6 +4,7 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 
 ## Where things stand
 
+- **PE5 filed (W-PE5, 14 Dec 2026).** The Iranians arrive: Indo-Iranians and the Medes; fresh check fix (3 errors, 17 should-fix, 11 minor), 31 findings applied; flags F81 to F93 raised (three contradictions with filed PE2 and PE3, ten Needs), F2, F16, F22 carried; about 6,900 words, over the guide, stated in the intro.
 - **W-PE4 (14 Dec 2026).** PE4 filed in courses/persia/ by the thin flow (thin.py stage filer, insert); index_check and private_terms run after insert; flags F66 to F80; PE3 quality-review changes applied (10 of 11).
 - **W-PE3 (13 Dec 2026).** PE3 filed in courses/persia/ by the thin flow (thin.py stage filer, insert); index_check and private_terms run after insert; flags F39 to F65.
 - **W-NS4 (13 Dec 2026).** NS4 filed by a fresh Opus 5.5 filer from its packet; records inserted by `kit/thin.py insert`; no kit file changed. Academy published: artifact version 1797204449-dbeb (8 files patched), deploy.sh as apcanario/academy 344ad26. Landed as 7f6faa519.
@@ -205,6 +206,10 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 ## 
 
 
+
+## 14 Dec 2026 · Session W-PE5 · W-PE5, PE5 written and filed
+
+Row W-PE5 wrote, checked and filed PE5 (The Iranians arrive: Indo-Iranians and the Medes) on Opus 5.5 agents under a thin Sonnet 5.5 main chat. Fresh check: fix, 3 errors, 17 should-fix, 11 minor; all 31 applied, one in a different form. Flags F81 to F93: PE3's 834 BC and its conversion of the Median reigns, PE2's Parsua of 843 BC, and ten Needs (the Iranica 'Media' subsections, closed books for notes/bibliography.md, Godin Tepe, length, pointers for PE7 and PE41). Next unit PE6.
 
 ## 14 Dec 2026 · Session W-PE4 · PE4 filed; PE3 quality review and corrections
 
