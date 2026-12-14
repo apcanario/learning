@@ -151,3 +151,27 @@ Added, opened by PE2 (notes.md, Needs 8; flag F32):
 - F38: PE1's front matter is now `search: on` (Change 6) while course.toml and the index say off; kit/index_check.py may report it.
 - records.json has no `case_lines`, `kit_bullet` or `kit_session`: no case register and no kit change in this filing.
 - Counts for PE2's fresh check come from report.md's verdict line; there is no PE2 corrections report in corrections/. The 14 of 17 PE1 count comes from the row prompt; the report in corrections/ gives 15 PASS and 2 FAIL.
+
+
+## Added by the PE3 filer (13 Dec 2026)
+Not opened (flag F2), each with the module that needed it, 13 Dec 2026:
+- Parker, R. A., and Dubberstein, W. H. *Babylonian Chronology, 626 B.C. – A.D. 45*. SAOC 24, University of Chicago Press, 1942. ISAC record only (https://isac.uchicago.edu/node/3069); the PDF was not opened. Needed by PE3 (and PE6 to PE22).
+- Sachs, A. J., and Hunger, H. *Astronomical Diaries and Related Texts from Babylonia* (ADART). Not opened (already listed by PE1); needed by PE3, PE22 to PE25.
+- Nöldeke, Th. *Geschichte der Perser und Araber zur Zeit der Sasaniden*, p. 411 (28 April 224): reported by Wiesehöfer 1986; not opened. Needed by PE3, PE27.
+- Shahbazi, A. S. 1977. "The 'Traditional Date of Zoroaster' Explained." BSOAS: closed by redirect. Needed by PE35.
+- Stolper, M. W. "Some Ghost Facts from Achaemenid Babylonian Texts." JHS: closed by redirect. Needed by PE21.
+- Gertoux, G. 2018. "Dating the reigns of Xerxes and Artaxerxes" (RAI 61, Peeters): seen only as a BiblioIranica post; named only as the claim under examination in PE3.
+- Brodersen, K. *Polyainos: Strategika*, De Gruyter, 2017: not opened; its review (Fratantuono, BMCR 2018.02.45) opened. Needed by PE3, PE18, PE22.
+- McEwan, the Kish tablet of Cyrus's year 9 (no. 123): reported by Dandamayev 1993; edition not opened.
+
+Opened by PE3 (add as checked, with the extent read):
+- Boiy, T. 2000. JCS 52: 115–121. doi:10.2307/1359689 (read in full at bu.edu).
+- Assar, G. R. F. 2009. *Electrum* 15: 195–234 (to character 100,000 of 139,657).
+- Simonetta, A. M. 2009. *Electrum* 15: 141–194 (record and references only).
+- Kingsley, P. 1990. BSOAS 53.2: 245–265 (extract).
+- Taqizadeh, S. H. 1943. BSOAS 11.1: 6–51 (abstract and notes).
+- Gnoli, G. 2000. *Zoroaster in History* (Yarshater Center description only; book not read).
+- ADsD: Astronomical Diaries Digital, Austrian Academy of Sciences, on Oracc (project page), beside R2.
+- Felix, W. 1995. EIr "Dinon", VII/4, 419–420, updated 13 Nov 2013. Reopened by the filer 13 Dec 2026: the page as fetched gives the floruit as "approximately 360-30 B.C.E." (probably 360–330), from Artaxerxes III's reconquest of Egypt in 343/42; PE3's "mid-fourth century BC" holds either way.
+- Fratantuono, L. 2018. BMCR 2018.02.45.
+- The Iranica entries of PE3's Sources (Alram 1986; Badian 1994, 2000; Dandamayev 1990, 1993; Dandamayev and Medvedskaya 2006; Diakonoff 1993; Howard-Johnston 2000; Lewental 2014; Malandra 2009; Morony 1986; Sancisi-Weerdenburg 1994; Schindel 2013; Schippmann 1986; Schmitt 1983, 1986a, 1986b, 1994; Shahbazi 1986, 1988, 1994, 2002, 2005; Strootman 2015a, 2015b; Vallat 1998; Weber 2016; Wiesehöfer 1986).

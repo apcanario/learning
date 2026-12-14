@@ -664,6 +664,10 @@ gives = "Self-test and Carry forward"
 
 # newest first
 [[pack.changelog]]
+date = '2026-12-13 23:45'
+text = "v4. PE3 written and filed (row W-PE3): The timeline spine and how the dates are made, the six periods, the eras, the king lists and the course's dating convention, with the anchor-date table (32 rows) and a timeline drawn from it; writer, fresh checker, applier and filer each Opus 5.5, main chat Sonnet 5.5; fresh check fix (2 errors, 13 should-fix, 14 minor), its findings applied in the same chat; 27 syllabus flags raised (F39 to F65), F2, F22 and F25 carried, F14 resolved. Three PE1 and PE2 dates corrected to the convention (F39 to F41). Quality reviews of PE1 and PE2 (13 Dec 2026): 46 changes checked, 42 passed (F58, F59, resolved); the 4 not applied are F54 to F57. 3 of 65 written."
+
+[[pack.changelog]]
 date = '2026-12-13 20:33'
 text = "v3. PE2 written and filed (row W-PE2): The land, the peoples and the names, the plateau and its edges, the Iranian languages, Persia and Iran and the course's transcription, with a west-to-east gazetteer (21 rows) and a table of name forms (15 rows); writer, fresh checker, applier and filer each Opus 5.5, main chat Sonnet 5.5; fresh check fix (2 errors, 12 should-fix, 12 minor), its findings applied in the same chat; 16 syllabus flags raised (F23 to F38), F1, F2, F7, F9, F20 and F22 carried. Quality review of PE1 (13 Dec 2026): 17 changes checked, 15 passed, 14 applied (F34, resolved); the 3 not applied are open as F35 to F37; F38 on PE1's search flag. 2 of 65 written."
 

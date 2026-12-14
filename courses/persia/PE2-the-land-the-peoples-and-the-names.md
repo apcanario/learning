@@ -174,7 +174,7 @@ Sites and regions run roughly from west to east; the order is this course's plac
 
 | Site or region | Ancient names | What is there | Modules |
 |---|---|---|---|
-| Ctesiphon (on the Tigris, about 35 km south of Baghdad) | Aramaic *Mahoze*; Arabic *al-Mada'en*, "the cities" (Kröger 1993) | Arsacid winter residence from Mithradates I, Sasanian capital and coronation city from Ardashir I; the standing audience hall of the palace called Ayvan-e Kesra; taken by Muslim troops in March 637 (Kröger 1993) | PE25, PE27, PE32, PE33 |
+| Ctesiphon (on the Tigris, about 35 km south of Baghdad) | Aramaic *Mahoze*; Arabic *al-Mada'en*, "the cities" (Kröger 1993) | Arsacid winter residence from Mithradates I, Sasanian capital and coronation city from Ardashir I; the standing audience hall of the palace called Ayvan-e Kesra; taken by Muslim troops in March 637 (Kröger 1993); Morony 1986 narrates the capture after Qadisiyya, which he dates probably to June 637, and Lewental 2014 finds the sources unclear on the battle's date (636 or 637 for many scholars, earlier for Pourshariati as he reports her), so the date of the capture is disputed (module PE3) | PE25, PE27, PE32, PE33 |
 | Khuzestan (Susiana) | Old Persian *Uja*, Elam; Greek Susiana (Jacobs 2006) | The lowland of the Karun, Karkheh and Dez, the Zagros's western foreland (Ehlers 2011; Borjian 2011) | PE4 |
 | Susa (Shush) | Susa | More than 5,000 years of settlement; Uruk-period remains under the Apadana; the palace of Darius I; French excavation from Dieulafoy (1885 to 1886) and de Morgan (arrived 16 December 1897, digging from two days later); the stele of Hammurabi found there in January 1902 (Gasche 2009, EIr "Susa i") | PE4, PE13 |
 | Chogha Zanbil | Elamite *Al Untaš Napiriša*; Assyrian *Dur Untaš* (Carter 1992) | The city of the Elamite king Untash-Napirisha (about 1275 to 1240 BC in Carter's dating), about 40 km south-east of Susa, with a ziggurat preserved to more than 25 m (Carter 1992, EIr "Choga Zanbil") | PE4 |
@@ -307,9 +307,11 @@ The standard English form is the one this course uses. Other columns give the fo
 - Keyvani, M. "Kabir-kuh." *Encyclopaedia Iranica* XV/3, 273–274; 15 Sept 2009, updated 16 Oct 2012. https://www.iranicaonline.org/?p=4333
 - Kröger, J. "Ctesiphon." *Encyclopaedia Iranica*; 15 Dec 1993. https://iranicaonline.org/articles/ctesiphon
 - Leriche, P. "Bactria i. Pre-Islamic period." *Encyclopaedia Iranica* (the parent entry "Bactria", https://www.iranicaonline.org/?p=6387, gives 15 Dec 1988, III/4, 339–344; the sub-entry page shows no date). https://www.iranicaonline.org/articles/bactria/bactria-i-pre-islamic-period/
+- Lewental, D. G. "Qādesiya, Battle of." *Encyclopaedia Iranica*; 21 July 2014. https://iranicaonline.org/articles/qadesiya-battle. Cited for the unclear date of the battle.
 - MacKenzie, D. N. 1998. "Ērān, Ērānšahr." *Encyclopaedia Iranica* VIII/5, 534; 15 Dec 1998, updated 17 March 2015. https://iranicaonline.org/articles/eran-eransah
 - MacKenzie, D. N. 1998. "Ērān-wēz." *Encyclopaedia Iranica* VIII/5, 536; 15 Dec 1998, updated 17 March 2015. https://www.iranicaonline.org/?p=8949
 - Manuel, M., Lightfoot, D., and Fattahi, M. "The sustainability of ancient water control techniques in Iran: an overview." *Water History* 10 (2018): 13–30. https://doi.org/10.1007/s12685-017-0200-7 (read at https://link.springer.com/article/10.1007/s12685-017-0200-7/fulltext.html)
+- Morony, M. "ʿArab ii. Arab conquest of Iran." *Encyclopaedia Iranica* II/2, 203–210; 15 Dec 1986, updated 25 Aug 2016. https://iranicaonline.org/articles/arab-ii. Cited for the order of Qadisiyya and the capture of Ctesiphon.
 - Mousavi, A. 2020. "Takht-e Sōleymān." *The Iran Gazetteer* (Archaeological Gazetteer of Iran), Pourdavoud Institute, UCLA; 21 Nov 2020, updated 2 Dec 2026. https://irangazetteer.ucla.edu/catalogue/takht-e-soleyman/
 - Mousavi, A. 2021. "Bīshāpūr." *The Iran Gazetteer*, UCLA; 28 May 2021, updated 30 Nov 2026. https://irangazetteer.ucla.edu/catalogue/bishapur/
 - Mousavi, A. 2023. "Firuzabad (Shahr-e Gūr, Ardashir Khwarrah)." *The Iran Gazetteer*, UCLA; 6 Sept 2023, updated 2 Dec 2026. https://irangazetteer.ucla.edu/catalogue/firuzabad-shahr-e-gur-ardashir-khwarra
@@ -357,3 +359,5 @@ Object: none
 Fresh check 2026-12-13 (claude-opus-5-5): fix · 2 errors, 12 should-fix, 12 minor; report `audits/persia/fresh-check-PE2.md`
 
 Correction note (13 Dec 2026, W-PE3): 42 changes of the second quality review applied after a fresh check (audits/persia/corrections-2026-12-13-PE1-PE2-qr2.md); Changes 15, 16, 22 and 30 failed the check and are not applied.
+
+Correction 13 Dec 2026 (W-PE3, fresh-checked, report audits/persia/corrections-2026-12-13-PE1-PE2-qr3.md): the Bahram II and Yazdgerd I dates (PE1) and the date of the capture of Ctesiphon (PE2) now point to module PE3.

@@ -547,7 +547,6 @@ The fourth course of Personal Mythology, PE · Persian history and mythology (65
 | # | Spec | Model | Prompt to paste |
 |---|---|---|---|
 Persian history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course persia --bundle 4` and work what it prints in full, unattended. |
-| W-PE3 | Write, fresh-check and file unit PE3, The timeline spine and how the dates are made, of Persian history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
 Persian history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course persia --bundle 4` and work what it prints in full, unattended. |
 | W-PE4 | Write, fresh-check and file unit PE4, Elam, of Persian history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-PE1 |
 
