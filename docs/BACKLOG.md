@@ -546,8 +546,6 @@ The fourth course of Personal Mythology, PE · Persian history and mythology (65
 
 | # | Spec | Model | Prompt to paste |
 |---|---|---|---|
-| W-PE5 | Write, fresh-check and file unit PE5, The Iranians arrive: Indo-Iranians and the Medes, of Persian history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
-Persian history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course persia --bundle 4` and work what it prints in full, unattended. |
 | W-PE6 | Write, fresh-check and file unit PE6, Anshan, the Teispids and the young Cyrus, of Persian history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-PE5 |
 | W-PE7 | Write, fresh-check and file unit PE7, Cyrus: Media, Lydia and Babylon, of Persian history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-PE5 |
 | W-PE8 | Write, fresh-check and file unit PE8, The Cyrus Cylinder and the Cyrus of tradition, of Persian history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-PE5 |
