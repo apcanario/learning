@@ -1,3 +1,15 @@
+---
+audit: fresh check
+unit: PE4 · Elam
+course: persia · Persian history and mythology
+model: claude-opus-5-5
+date: 2026-12-14
+chat: this session (W-PE4 bundle chat)
+verdict: fix · 2 errors, 7 should-fix, 12 minor
+---
+
+The checker's final report from its hand-back, saved before any finding was applied (findings as one line each; the Confirmed list condensed).
+
 Model: Opus 5.5 (claude-opus-5-5), fresh isolated agent context, live search. Date: 14 December 2026. Packet: the PE4 checker folder. The write to out/report.md was refused, so the report was returned as the agent's reply; findings are saved as returned (as one line each, with the Fix and Basis), and the Confirmed list is condensed.
 
 Verdict: PE4 · fix · 2 error, 7 should-fix, 12 minor (finding 21 has two replacements)

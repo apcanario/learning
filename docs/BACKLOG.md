@@ -542,14 +542,6 @@ Egyptian history and mythology, next bundle. Thin main chat on Sonnet 5.5; every
 
 The fourth course of Personal Mythology, PE · Persian history and mythology (65 modules: 53 core in ten syllabus units, 12 in two deep dives), private, on the History track, registered by S-PE0 as a markdown course (`courses/persia/`; the syllabus is `docs/persia-syllabus.md`). Written under the source-credibility floor: no source units, a seed bibliography, no case register. In writing order, which is the code order, PE1 to PE53, then DD-PE1 to DD-PE12, after W-DD-EG21. `kit/next_prompt.py` prints each row's prompt from the template in `docs/persia-prompts.md` (`QUEUE` holds the course after Egyptian history and mythology; no `HOLDS` and no `GATES` entry). No gate row and no review row: a read by the owner sits on a bundle boundary (after bundle 1 and after bundle 14), and starting the next chat is the go. The rows run in seventeen bundles, one chat each, grouped as the prompts document's section 0 lists them: the first row of each group holds the course's starter line (`python3 kit/next_prompt.py --starter persia`), the others "runs in the chat of <first row>"; the last chat works the closing corrections.
 
-#### Bundle 1 · W-PE1, W-PE2, W-PE3, W-PE4
-
-| # | Spec | Model | Prompt to paste |
-|---|---|---|---|
-Persian history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course persia --bundle 4` and work what it prints in full, unattended. |
-Persian history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course persia --bundle 4` and work what it prints in full, unattended. |
-| W-PE4 | Write, fresh-check and file unit PE4, Elam, of Persian history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-PE1 |
-
 #### Bundle 2 · W-PE5, W-PE6, W-PE7, W-PE8
 
 | # | Spec | Model | Prompt to paste |
