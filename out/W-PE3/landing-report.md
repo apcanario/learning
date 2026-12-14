@@ -1,0 +1,213 @@
+## land W-PE3 · 2026-12-14T00:59:09+00:00
+
+- start: a70454e78 (.git/land/started/W-PE3.json)
+- upstream commits absorbed: 11
+  - 1e4c4ea land W-EG4: verify record
+  - 4ccae34 land W-EG4: baseline re-recorded for expected differences
+  - 56f7014 W-EG4: rebased, site-log renumbered, rebuilt
+  - 8ae4cc5 W-EG4: Predynastic Egypt filed
+  - 60a357e W-EG3: landing report
+  - 3e87887 W-NS4: record publish identifiers in the changelog
+  - 7cff8f0 W-NS4: record publish and deploy identifiers
+  - 7f6faa5 land W-NS4: verify record
+  - 188b4c3 land W-NS4: baseline re-recorded for expected differences
+  - 23b5258 W-NS4: build records
+  - 502edf7 W-NS4: NS4 filed, NS1 Viksø correction, records
+- lines preserved: 1315 upstream-added lines in 22 files, all present
+- accepted drops (--expected): 187
+  - docs/site-log.md: | 125 | PE3 | Mythology | Write PE3, The timeline spine and how the dates are made, for Persian history and mythology. |
+  - docs/site-log.md: | 126 | PE4 | Mythology | Write PE4, Elam, for Persian history and mythology. |
+  - docs/site-log.md: | 127 | PE5 | Mythology | Write PE5, The Iranians arrive: Indo-Iranians and the Medes, for Persian history and mythology. |
+  - docs/site-log.md: | 128 | PE6 | Mythology | Write PE6, Anshan, the Teispids and the young Cyrus, for Persian history and mythology. |
+  - docs/site-log.md: | 129 | PE7 | Mythology | Write PE7, Cyrus: Media, Lydia and Babylon, for Persian history and mythology. |
+  - docs/site-log.md: | 130 | PE8 | Mythology | Write PE8, The Cyrus Cylinder and the Cyrus of tradition, for Persian history and mythology. |
+  - docs/site-log.md: | 131 | PE9 | Mythology | Write PE9, Cambyses and Egypt, for Persian history and mythology. |
+  - docs/site-log.md: | 132 | PE10 | Mythology | Write PE10, Darius and Bisotun, for Persian history and mythology. |
+  - docs/site-log.md: | 133 | PE11 | Mythology | Write PE11, Darius's empire in action, for Persian history and mythology. |
+  - docs/site-log.md: | 134 | PE12 | Mythology | Write PE12, Kingship and royal ideology, for Persian history and mythology. |
+  - docs/site-log.md: | 135 | PE13 | Mythology | Write PE13, The royal cities: Pasargadae, Susa, Persepolis, Ecbatana, Babylon, for Persian history and mythology. |
+  - docs/site-log.md: | 136 | PE14 | Mythology | Write PE14, The Persepolis archives: an empire in rations, for Persian history and mythology. |
+  - docs/site-log.md: | 137 | PE15 | Mythology | Write PE15, Satraps, roads, tribute and the army, for Persian history and mythology. |
+  - docs/site-log.md: | 138 | PE16 | Mythology | Write PE16, The peoples of the empire, for Persian history and mythology. |
+  - docs/site-log.md: | 139 | PE17 | Mythology | Write PE17, Court, women and household, for Persian history and mythology. |
+  - docs/site-log.md: | 140 | PE18 | Mythology | Write PE18, The Greek writers on Persia, for Persian history and mythology. |
+  - docs/site-log.md: | 141 | PE19 | Mythology | Write PE19, The Greek wars from the Persian side, for Persian history and mythology. |
+  - docs/site-log.md: | 142 | PE20 | Mythology | Write PE20, Xerxes, for Persian history and mythology. |
+  - docs/site-log.md: | 143 | PE21 | Mythology | Write PE21, Artaxerxes I to Artaxerxes II, for Persian history and mythology. |
+  - docs/site-log.md: | 144 | PE22 | Mythology | Write PE22, The last Achaemenids and Alexander, for Persian history and mythology. |
+  - docs/site-log.md: | 145 | PE23 | Mythology | Write PE23, Seleucid Iran and the kings of Persis, for Persian history and mythology. |
+  - docs/site-log.md: | 146 | PE24 | Mythology | Write PE24, The rise of the Arsacids, for Persian history and mythology. |
+  - docs/site-log.md: | 147 | PE25 | Mythology | Write PE25, Parthia and Rome, for Persian history and mythology. |
+  - docs/site-log.md: | 148 | PE26 | Mythology | Write PE26, The Parthian state and its culture, for Persian history and mythology. |
+  - docs/site-log.md: | 149 | PE27 | Mythology | Write PE27, Ardashir and the making of the Sasanian state, for Persian history and mythology. |
+  - docs/site-log.md: | 150 | PE28 | Mythology | Write PE28, Shapur I: Rome, the captives and the great inscription, for Persian history and mythology. |
+  - docs/site-log.md: | 151 | PE29 | Mythology | Write PE29, Kerdir, Mani and the religion of the state, for Persian history and mythology. |
+  - docs/site-log.md: | 152 | PE30 | Mythology | Write PE30, The fourth and fifth centuries: Shapur II to Peroz, for Persian history and mythology. |
+  - docs/site-log.md: | 153 | PE31 | Mythology | Write PE31, Kavad, Mazdak and Khosrow I, for Persian history and mythology. |
+  - docs/site-log.md: | 154 | PE32 | Mythology | Write PE32, Khosrow II and the last great war, for Persian history and mythology. |
+  - docs/site-log.md: | 155 | PE33 | Mythology | Write PE33, The Arab conquest and the end of the empire, for Persian history and mythology. |
+  - docs/site-log.md: | 156 | PE34 | Mythology | Write PE34, Sasanian society and court culture, for Persian history and mythology. |
+  - docs/site-log.md: | 157 | PE35 | Mythology | Write PE35, Zarathustra: the man and the problem of his date, for Persian history and mythology. |
+  - docs/site-log.md: | 158 | PE36 | Mythology | Write PE36, The Avesta: what it is and how it reached us, for Persian history and mythology. |
+  - docs/site-log.md: | 159 | PE37 | Mythology | Write PE37, The Gathas, for Persian history and mythology. |
+  - docs/site-log.md: | 160 | PE38 | Mythology | Write PE38, The divine beings: Ahura Mazda, the Amesha Spentas and the yazatas, for Persian history and mythology. |
+  - docs/site-log.md: | 161 | PE39 | Mythology | Write PE39, Cosmos: creation, the two spirits and the world-year, for Persian history and mythology. |
+  - docs/site-log.md: | 162 | PE40 | Mythology | Write PE40, Death, judgement and the end of the world, for Persian history and mythology. |
+  - docs/site-log.md: | 163 | PE41 | Mythology | Write PE41, Practice: fire, purity, priests and the dead, for Persian history and mythology. |
+  - docs/site-log.md: | 164 | PE42 | Mythology | Write PE42, Were the Achaemenids Zoroastrians?, for Persian history and mythology. |
+  - docs/site-log.md: | 165 | PE43 | Mythology | Write PE43, The rivals: Zurvan, Mani and Mazdak, for Persian history and mythology. |
+  - docs/site-log.md: | 166 | PE44 | Mythology | Write PE44, The Pahlavi books and the survival of the religion, for Persian history and mythology. |
+  - docs/site-log.md: | 167 | PE45 | Mythology | Write PE45, The first kings: Gayomart to Jamshid, Zahhak and Feridun, for Persian history and mythology. |
+  - docs/site-log.md: | 168 | PE46 | Mythology | Write PE46, The Kayanians and the wars with Turan, for Persian history and mythology. |
+  - docs/site-log.md: | 169 | PE47 | Mythology | Write PE47, Rostam and the Sistan cycle, for Persian history and mythology. |
+  - docs/site-log.md: | 170 | PE48 | Mythology | Write PE48, From the Book of Lords to Ferdowsi, for Persian history and mythology. |
+  - docs/site-log.md: | 171 | PE49 | Mythology | Write PE49, The Shahnameh as history, for Persian history and mythology. |
+  - docs/site-log.md: | 172 | PE50 | Mythology | Write PE50, The scripts and the decipherment, for Persian history and mythology. |
+  - docs/site-log.md: | 173 | PE51 | Mythology | Write PE51, Reading Persian art, a site and a museum, for Persian history and mythology. |
+  - docs/site-log.md: | 174 | PE52 | Mythology | Write PE52, Reception: how Persia reached you, for Persian history and mythology. |
+  - docs/site-log.md: | 175 | PE53 | Mythology | Write PE53, Capstone: the whole thing in one sitting, for Persian history and mythology. |
+  - docs/site-log.md: | 176 | DD-PE1 | Mythology | Write DD-PE1, The terrace and how it was built, for Persian history and mythology. |
+  - docs/site-log.md: | 177 | DD-PE2 | Mythology | Write DD-PE2, The Apadana and its reliefs, for Persian history and mythology. |
+  - docs/site-log.md: | 178 | DD-PE3 | Mythology | Write DD-PE3, The palaces, the Treasury and the tombs, for Persian history and mythology. |
+  - docs/site-log.md: | 179 | DD-PE4 | Mythology | Write DD-PE4, The archives in depth, for Persian history and mythology. |
+  - docs/site-log.md: | 180 | DD-PE5 | Mythology | Write DD-PE5, The burning, for Persian history and mythology. |
+  - docs/site-log.md: | 181 | DD-PE6 | Mythology | Write DD-PE6, Rediscovery, excavation and what is still unknown: the synthesis, for Persian history and mythology. |
+  - docs/site-log.md: | 182 | DD-PE7 | Mythology | Write DD-PE7, The poem as a made thing, for Persian history and mythology. |
+  - docs/site-log.md: | 183 | DD-PE8 | Mythology | Write DD-PE8, Zahhak, Kaveh and Feridun, read closely, for Persian history and mythology. |
+  - docs/site-log.md: | 184 | DD-PE9 | Mythology | Write DD-PE9, Rostam and Sohrab, read closely, for Persian history and mythology. |
+  - docs/site-log.md: | 185 | DD-PE10 | Mythology | Write DD-PE10, Siyavash, read closely, for Persian history and mythology. |
+  - docs/site-log.md: | 186 | DD-PE11 | Mythology | Write DD-PE11, Rostam and Esfandiyar, read closely, for Persian history and mythology. |
+  - docs/site-log.md: | 187 | DD-PE12 | Mythology | Write DD-PE12, The Shahnameh after Ferdowsi: the synthesis, for Persian history and mythology. |
+  - docs/site-log.md: | 188 | NS5 | Mythology | Write NS5, The Migration and Vendel periods, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 189 | NS6 | Mythology | Write NS6, Runes, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 190 | NS7 | Mythology | Write NS7, Why the Viking Age happened, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 191 | NS8 | Mythology | Write NS8, Ships and seafaring, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 192 | NS9 | Mythology | Write NS9, The first raids: Britain and Ireland to 850, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 193 | NS10 | Mythology | Write NS10, Francia and the Continent, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 194 | NS11 | Mythology | Write NS11, The Great Army and the Danelaw, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 195 | NS12 | Mythology | Write NS12, Ireland, Scotland and the Isles, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 196 | NS13 | Mythology | Write NS13, The Rus and the eastern roads, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 197 | NS14 | Mythology | Write NS14, Byzantium, the Caliphate and the silver, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 198 | NS15 | Mythology | Write NS15, The North Atlantic: Faroe and Iceland, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 199 | NS16 | Mythology | Write NS16, Greenland and Vinland, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 200 | NS17 | Mythology | Write NS17, Kings, chieftains and the thing, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 201 | NS18 | Mythology | Write NS18, Farm, household and slavery, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 202 | NS19 | Mythology | Write NS19, Women and gender, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 203 | NS20 | Mythology | Write NS20, Towns and trade, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 204 | NS21 | Mythology | Write NS21, War: weapons, warriors and fortresses, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 205 | NS22 | Mythology | Write NS22, Art and craft, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 206 | NS23 | Mythology | Write NS23, Death and burial, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 207 | NS24 | Mythology | Write NS24, Denmark: Jelling and Harald Bluetooth, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 208 | NS25 | Mythology | Write NS25, Norway: from Harald Fairhair to Saint Olaf, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 209 | NS26 | Mythology | Write NS26, Sweden: Svear, Götar and the rune stones, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 210 | NS27 | Mythology | Write NS27, The conversion, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 211 | NS28 | Mythology | Write NS28, Cnut and the North Sea empire, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 212 | NS29 | Mythology | Write NS29, 1066 and the ends of the Viking Age, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 213 | NS30 | Mythology | Write NS30, Iceland: the commonwealth that wrote it down, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 214 | NS31 | Mythology | Write NS31, The Poetic Edda, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 215 | NS32 | Mythology | Write NS32, Skaldic poetry and the kenning, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 216 | NS33 | Mythology | Write NS33, Snorri Sturluson and the Prose Edda, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 217 | NS34 | Mythology | Write NS34, The sagas as sources, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 218 | NS35 | Mythology | Write NS35, The outside witnesses, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 219 | NS36 | Mythology | Write NS36, What Norse religion was, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 220 | NS37 | Mythology | Write NS37, Creation: Ginnungagap, Ymir and the first people, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 221 | NS38 | Mythology | Write NS38, Yggdrasil and the shape of the world, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 222 | NS39 | Mythology | Write NS39, Odin, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 223 | NS40 | Mythology | Write NS40, Thor, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 224 | NS41 | Mythology | Write NS41, Loki, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 225 | NS42 | Mythology | Write NS42, Freyr, Freyja, Njord and the Vanir, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 226 | NS43 | Mythology | Write NS43, The other gods and goddesses: a field guide, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 227 | NS44 | Mythology | Write NS44, Giants, dwarfs, elves, dísir, norns and valkyries, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 228 | NS45 | Mythology | Write NS45, The death of Baldr, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 229 | NS46 | Mythology | Write NS46, Ragnarok, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 230 | NS47 | Mythology | Write NS47, Cult: sacrifice, halls and sacred places, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 231 | NS48 | Mythology | Write NS48, Seiðr, magic and the Sámi neighbours, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 232 | NS49 | Mythology | Write NS49, Death and the afterlife, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 233 | NS50 | Mythology | Write NS50, Fate, honour and wisdom: the Hávamál and the heroic ethic, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 234 | NS51 | Mythology | Write NS51, Sigurd and the Volsungs, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 235 | NS52 | Mythology | Write NS52, The other heroes: Helgi, Völund, Starkad and Ragnar, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 236 | NS53 | Mythology | Write NS53, Reception: how the Vikings reached you, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 237 | NS54 | Mythology | Write NS54, Reading a rune stone, a site and a museum, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 238 | NS55 | Mythology | Write NS55, Capstone: the whole thing in one sitting, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 239 | DD-NS1 | Mythology | Write DD-NS1, Building a Viking ship, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 240 | DD-NS2 | Mythology | Write DD-NS2, Sailing and navigating, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 241 | DD-NS3 | Mythology | Write DD-NS3, Oseberg, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 242 | DD-NS4 | Mythology | Write DD-NS4, Gokstad, Tune, Ladby and the wider family, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 243 | DD-NS5 | Mythology | Write DD-NS5, Skuldelev, Roskilde and the ships that worked, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 244 | DD-NS6 | Mythology | Write DD-NS6, The ship in the mind: the synthesis, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 245 | DD-NS7 | Mythology | Write DD-NS7, How a saga works, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 246 | DD-NS8 | Mythology | Write DD-NS8, Egil's saga, read closely, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 247 | DD-NS9 | Mythology | Write DD-NS9, Njál's saga, read closely, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 248 | DD-NS10 | Mythology | Write DD-NS10, Laxdæla saga and Gísli's saga, read closely, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 249 | DD-NS11 | Mythology | Write DD-NS11, The Vinland sagas and Heimskringla, read as history, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 250 | DD-NS12 | Mythology | Write DD-NS12, What the sagas are evidence for: the synthesis, for Viking and Norse history and mythology. |
+  - docs/site-log.md: | 251 | CE1 | Mythology | Write CE1, How we know anything: three kinds of evidence and the evidence key, for Celtic history and mythology. |
+  - docs/site-log.md: | 252 | CE2 | Mythology | Write CE2, The word Celt, the languages, the lands and the names, for Celtic history and mythology. |
+  - docs/site-log.md: | 253 | CE3 | Mythology | Write CE3, The timeline spine and how the dates are made, for Celtic history and mythology. |
+  - docs/site-log.md: | 254 | CE4 | Mythology | Write CE4, Where the Celtic languages came from, for Celtic history and mythology. |
+  - docs/site-log.md: | 255 | CE5 | Mythology | Write CE5, Hallstatt: salt, princes and the Mediterranean, for Celtic history and mythology. |
+  - docs/site-log.md: | 256 | CE6 | Mythology | Write CE6, La Tène: the art and the warrior, for Celtic history and mythology. |
+  - docs/site-log.md: | 257 | CE7 | Mythology | Write CE7, The migrations: Italy, Rome, Delphi and Galatia, for Celtic history and mythology. |
+  - docs/site-log.md: | 258 | CE8 | Mythology | Write CE8, The Celts of Iberia, for Celtic history and mythology. |
+  - docs/site-log.md: | 259 | CE9 | Mythology | Write CE9, Oppida, coins and the late Iron Age, for Celtic history and mythology. |
+  - docs/site-log.md: | 260 | CE10 | Mythology | Write CE10, The Greek and Roman writers on the Celts, for Celtic history and mythology. |
+  - docs/site-log.md: | 261 | CE11 | Mythology | Write CE11, Gaul before Caesar, for Celtic history and mythology. |
+  - docs/site-log.md: | 262 | CE12 | Mythology | Write CE12, Caesar's war from the Gallic side, for Celtic history and mythology. |
+  - docs/site-log.md: | 263 | CE13 | Mythology | Write CE13, Roman Gaul and the long life of Gaulish, for Celtic history and mythology. |
+  - docs/site-log.md: | 264 | CE14 | Mythology | Write CE14, The druids: the core account, for Celtic history and mythology. |
+  - docs/site-log.md: | 265 | CE15 | Mythology | Write CE15, The gods and cult of Gaul and Britain, for Celtic history and mythology. |
+  - docs/site-log.md: | 266 | CE16 | Mythology | Write CE16, Iron Age Britain, for Celtic history and mythology. |
+  - docs/site-log.md: | 267 | CE17 | Mythology | Write CE17, The Roman conquest from the British side, for Celtic history and mythology. |
+  - docs/site-log.md: | 268 | CE18 | Mythology | Write CE18, Roman Britain and what stayed British, for Celtic history and mythology. |
+  - docs/site-log.md: | 269 | CE19 | Mythology | Write CE19, Iron Age Ireland, for Celtic history and mythology. |
+  - docs/site-log.md: | 270 | CE20 | Mythology | Write CE20, The Britons after Rome, for Celtic history and mythology. |
+  - docs/site-log.md: | 271 | CE21 | Mythology | Write CE21, Patrick and the conversion of Ireland, for Celtic history and mythology. |
+  - docs/site-log.md: | 272 | CE22 | Mythology | Write CE22, Early Irish society: kings, kin and law, for Celtic history and mythology. |
+  - docs/site-log.md: | 273 | CE23 | Mythology | Write CE23, Monasteries, manuscripts and the travellers, for Celtic history and mythology. |
+  - docs/site-log.md: | 274 | CE24 | Mythology | Write CE24, Wales to 1282, for Celtic history and mythology. |
+  - docs/site-log.md: | 275 | CE25 | Mythology | Write CE25, Cornwall, Brittany, Man and the Gaelic north, for Celtic history and mythology. |
+  - docs/site-log.md: | 276 | CE26 | Mythology | Write CE26, Vikings, Normans and the end of the old order, for Celtic history and mythology. |
+  - docs/site-log.md: | 277 | CE27 | Mythology | Write CE27, The Irish texts: manuscripts, dates and the nativist quarrel, for Celtic history and mythology. |
+  - docs/site-log.md: | 278 | CE28 | Mythology | Write CE28, The cycles and the kinds of tale, for Celtic history and mythology. |
+  - docs/site-log.md: | 279 | CE29 | Mythology | Write CE29, The Book of Invasions, for Celtic history and mythology. |
+  - docs/site-log.md: | 280 | CE30 | Mythology | Write CE30, The Tuatha Dé Danann and the battles of Mag Tuired, for Celtic history and mythology. |
+  - docs/site-log.md: | 281 | CE31 | Mythology | Write CE31, The gods of Ireland: a field guide, and whether they are gods, for Celtic history and mythology. |
+  - docs/site-log.md: | 282 | CE32 | Mythology | Write CE32, The síd and the Otherworld, for Celtic history and mythology. |
+  - docs/site-log.md: | 283 | CE33 | Mythology | Write CE33, Sovereignty and the sacred king, for Celtic history and mythology. |
+  - docs/site-log.md: | 284 | CE34 | Mythology | Write CE34, The year: Samain, Imbolc, Beltaine, Lugnasad, for Celtic history and mythology. |
+  - docs/site-log.md: | 285 | CE35 | Mythology | Write CE35, The Ulster Cycle: the court of Conchobar, for Celtic history and mythology. |
+  - docs/site-log.md: | 286 | CE36 | Mythology | Write CE36, Cú Chulainn, for Celtic history and mythology. |
+  - docs/site-log.md: | 287 | CE37 | Mythology | Write CE37, The Táin Bó Cúailnge: the core account, for Celtic history and mythology. |
+  - docs/site-log.md: | 288 | CE38 | Mythology | Write CE38, Kings, fate and madness: the Cycles of the Kings, for Celtic history and mythology. |
+  - docs/site-log.md: | 289 | CE39 | Mythology | Write CE39, Finn and the fíana, for Celtic history and mythology. |
+  - docs/site-log.md: | 290 | CE40 | Mythology | Write CE40, The Welsh texts: manuscripts and dates, for Celtic history and mythology. |
+  - docs/site-log.md: | 291 | CE41 | Mythology | Write CE41, The Four Branches of the Mabinogi, for Celtic history and mythology. |
+  - docs/site-log.md: | 292 | CE42 | Mythology | Write CE42, Culhwch, the dreams and the romances, for Celtic history and mythology. |
+  - docs/site-log.md: | 293 | CE43 | Mythology | Write CE43, Are there Welsh gods? The children of Dôn and of Llŷr, for Celtic history and mythology. |
+  - docs/site-log.md: | 294 | CE44 | Mythology | Write CE44, Taliesin, Aneirin and Myrddin: the early poetry, for Celtic history and mythology. |
+  - docs/site-log.md: | 295 | CE45 | Mythology | Write CE45, Arthur in the Celtic sources, for Celtic history and mythology. |
+  - docs/site-log.md: | 296 | CE46 | Mythology | Write CE46, Folklore and survival, for Celtic history and mythology. |
+  - docs/site-log.md: | 297 | CE47 | Mythology | Write CE47, Reception: how the Celts were made, for Celtic history and mythology. |
+  - docs/site-log.md: | 298 | CE48 | Mythology | Write CE48, Reading Celtic art, a site and a museum, for Celtic history and mythology. |
+  - docs/site-log.md: | 299 | CE49 | Mythology | Write CE49, Capstone: the whole thing in one sitting, for Celtic history and mythology. |
+  - docs/site-log.md: | 300 | DD-CE1 | Mythology | Write DD-CE1, The text and its makers, for Celtic history and mythology. |
+  - docs/site-log.md: | 301 | DD-CE2 | Mythology | Write DD-CE2, The fore-tales and the reasons for the war, for Celtic history and mythology. |
+  - docs/site-log.md: | 302 | DD-CE3 | Mythology | Write DD-CE3, The boyhood deeds and the fords, for Celtic history and mythology. |
+  - docs/site-log.md: | 303 | DD-CE4 | Mythology | Write DD-CE4, Fer Diad, for Celtic history and mythology. |
+  - docs/site-log.md: | 304 | DD-CE5 | Mythology | Write DD-CE5, Medb, Fergus and the women of the Táin, for Celtic history and mythology. |
+  - docs/site-log.md: | 305 | DD-CE6 | Mythology | Write DD-CE6, What the Táin is evidence for: the synthesis, for Celtic history and mythology. |
+  - docs/site-log.md: | 306 | DD-CE7 | Mythology | Write DD-CE7, Every ancient passage, in order, for Celtic history and mythology. |
+  - docs/site-log.md: | 307 | DD-CE8 | Mythology | Write DD-CE8, Caesar's druids against Posidonius's, for Celtic history and mythology. |
+  - docs/site-log.md: | 308 | DD-CE9 | Mythology | Write DD-CE9, The archaeology of ritual, for Celtic history and mythology. |
+  - docs/site-log.md: | 309 | DD-CE10 | Mythology | Write DD-CE10, The druids of Ireland and Wales, for Celtic history and mythology. |
+  - docs/site-log.md: | 310 | DD-CE11 | Mythology | Write DD-CE11, The druids since 1500, for Celtic history and mythology. |
+  - docs/site-log.md: | 311 | DD-CE12 | Mythology | Write DD-CE12, What can be said about the druids: the synthesis, for Celtic history and mythology. |
+- saved row prompts: no merge, not checked
+- files auto-merged: none
+- baseline: re-recorded (10 differences: 4 declared by a side's baseline.json, 6 by --expected), then clean
+- index_check: ok
+- verify: ALL CHECKS PASSED (first line: scoped: 3 units (read-pe1, read-pe2, read-pe3), 7 course pages (persia-pe, persia-pe-build, persia-pe-order, persia-pe-briefs, persia-pe-bibliography, persia-pe)
+- lock: released; moved onto 1 of our own lock heartbeats before the push
+- push attempts: 1
+- pushed: b5bf3b3f13d1df37b51853704a0c840644a1c6ba
+
