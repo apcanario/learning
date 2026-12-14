@@ -175,3 +175,23 @@ Opened by PE3 (add as checked, with the extent read):
 - Felix, W. 1995. EIr "Dinon", VII/4, 419–420, updated 13 Nov 2013. Reopened by the filer 13 Dec 2026: the page as fetched gives the floruit as "approximately 360-30 B.C.E." (probably 360–330), from Artaxerxes III's reconquest of Egypt in 343/42; PE3's "mid-fourth century BC" holds either way.
 - Fratantuono, L. 2018. BMCR 2018.02.45.
 - The Iranica entries of PE3's Sources (Alram 1986; Badian 1994, 2000; Dandamayev 1990, 1993; Dandamayev and Medvedskaya 2006; Diakonoff 1993; Howard-Johnston 2000; Lewental 2014; Malandra 2009; Morony 1986; Sancisi-Weerdenburg 1994; Schindel 2013; Schippmann 1986; Schmitt 1983, 1986a, 1986b, 1994; Shahbazi 1986, 1988, 1994, 2002, 2005; Strootman 2015a, 2015b; Vallat 1998; Weber 2016; Wiesehöfer 1986).
+
+## Added by the PE4 filer (14 Dec 2026)
+
+Not opened (flag F2), needed by PE4, 14 Dec 2026:
+- Henkelman, W. F. M. 2008. *The Other Gods Who Are*. Achaemenid History XIV, NINO and Peeters. NINO description only (seed G1). Needed by PE4, PE14, PE42.
+- Álvarez-Mon, J., and Garrison, M. B. (eds). 2011. *Elam and Persia*. Eisenbrauns. Publisher's record and contents only; chapters read only through Zournatzi 2013. Needed by PE4, PE6, PE14.
+- Henkelman, W. F. M. 2003. "Persians, Medes and Elamites: acculturation in the Neo-Elamite period." Catalogue records only; the UCLouvain download was refused. Needed by PE4, PE6.
+- Potts, D. T. 2016. *The Archaeology of Elam*, 2nd edn (seed H6): chapter 1 opened only. Needed by PE4.
+- Jeffers, J., and Novotny, J. RINAP 5/2 text editions: not opened. Needed by PE4.
+- Aynard, J.-M. 1957: reported by Vallat 2008; not opened. Needed by PE4.
+
+Opened by PE4 (add as checked, with the extent read):
+- Desset, F., et al. 2022. ZA 112.1: 11–60, doi:10.1515/za-2022-0003 (open copy at the University of Bologna).
+- Dahl, J. L. 2023. *Akkadica* 144.2: 107–126 (accepted manuscript, Oxford Research Archive).
+- Dahl, J. L. 2025. In *The Dawn of Writing Systems*, National Museum of World Writing, Incheon, ISBN 9791199051713.
+- Zournatzi, A. 2013. Review of Álvarez-Mon and Garrison, AJA 117.1, doi:10.3764/ajaonline1171.Zournatzi.
+- Oracc, RINAP 5, Ashurbanipal 11 (Prism A), Q003710, trans. Novotny and Jeffers (to character 100,000 of 162,131).
+- UNESCO World Heritage List 113, Tchogha Zanbil (read 14 Dec 2026).
+- Iranica entries: Vallat 1998 ("Elam i"), Vallat 2008 ("Susa ii"), Englund 1998 ("Elam iii"), Hansman 1985 ("Anshan"), Carter 1992 ("Čoḡā Zanbīl"), Windfuhr 2006 ("Iran vii (3)"), Delaunay 1987 ("Aššurbanipal").
+- Louvre: collection record SB 4 (Naram-Sin stele); "The Code of Hammurabi" page; Ministère de la Culture, Jacques de Morgan site, "Law Code of Hammurabi".

@@ -664,6 +664,10 @@ gives = "Self-test and Carry forward"
 
 # newest first
 [[pack.changelog]]
+date = '2026-12-14 01:45'
+text = "v5. PE4 written and filed (row W-PE4): Elam, Susa and Anshan, Proto-Elamite and Linear Elamite and the 2022 decipherment claim, the Old, Middle and Neo-Elamite periods, Chogha Zanbil, Shutruk-Nahhunte's spoils, the sack of Susa and what Elam gave Persia, with two figures and five dispute boxes; writer, fresh checker, applier and filer each Opus 5.5, main chat Sonnet 5.5; fresh check fix (2 errors, 7 should-fix, 12 minor), 20 of its 22 replacements applied in the same chat, 2 held; 15 syllabus flags raised (F66 to F80), F2, F4 and F22 carried. Quality review of PE3 (14 Dec 2026): 11 changes checked, 10 passed and applied (F80, resolved); the failed Change 5 leaves the filed text; F77 and F78 open on PE3. 4 of 65 written."
+
+[[pack.changelog]]
 date = '2026-12-13 23:45'
 text = "v4. PE3 written and filed (row W-PE3): The timeline spine and how the dates are made, the six periods, the eras, the king lists and the course's dating convention, with the anchor-date table (32 rows) and a timeline drawn from it; writer, fresh checker, applier and filer each Opus 5.5, main chat Sonnet 5.5; fresh check fix (2 errors, 13 should-fix, 14 minor), its findings applied in the same chat; 27 syllabus flags raised (F39 to F65), F2, F22 and F25 carried, F14 resolved. Three PE1 and PE2 dates corrected to the convention (F39 to F41). Quality reviews of PE1 and PE2 (13 Dec 2026): 46 changes checked, 42 passed (F58, F59, resolved); the 4 not applied are F54 to F57. 3 of 65 written."
 

@@ -4,6 +4,7 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 
 ## Where things stand
 
+- **W-PE4 (14 Dec 2026).** PE4 filed in courses/persia/ by the thin flow (thin.py stage filer, insert); index_check and private_terms run after insert; flags F66 to F80; PE3 quality-review changes applied (10 of 11).
 - **W-PE3 (13 Dec 2026).** PE3 filed in courses/persia/ by the thin flow (thin.py stage filer, insert); index_check and private_terms run after insert; flags F39 to F65.
 - **W-NS4 (13 Dec 2026).** NS4 filed by a fresh Opus 5.5 filer from its packet; records inserted by `kit/thin.py insert`; no kit file changed. Academy published: artifact version 1797204449-dbeb (8 files patched), deploy.sh as apcanario/academy 344ad26. Landed as 7f6faa519.
 - **13 Dec 2026 · W-NS3 · NS3 filed.** The timeline spine and how the dates are made (norse, Opus 5.5): fresh check fix, 35 of 39 fixes applied; NS1 and NS2 corrected to the date convention (6 change blocks); flags F43 to F53; F15 and F29 resolved. Academy published: artifact version 1797201757-d6cf (9 files patched), deploy.sh as apcanario/academy d3626b8. Landed as cb0247321.
@@ -204,6 +205,10 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 ## 
 
 
+
+## 14 Dec 2026 · Session W-PE4 · PE4 filed; PE3 quality review and corrections
+
+PE4 (Elam) written, fresh-checked (fix) and filed; 20 of 22 fresh-check replacements applied, 2 held. The PE3 quality review's changes checked (11, 10 passed) and applied. Next unit PE5.
 
 ## 13 Dec 2026 · Session W-PE3 · PE3 filed; PE1 and PE2 quality reviews and corrections
 
