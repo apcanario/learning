@@ -211,3 +211,35 @@
 - push attempts: 1
 - pushed: b5bf3b3f13d1df37b51853704a0c840644a1c6ba
 
+## land W-PE3 · 2026-12-14T01:06:49+00:00
+
+- start: a70454e78 (.git/land/started/W-PE3.json)
+- upstream commits absorbed: 16
+  - 24d0a2d W-EG4: publish record and landing report
+  - b5bf3b3 land W-PE3: verify record
+  - f3848a5 land W-PE3: baseline re-recorded for expected differences
+  - 97ec603 W-PE3: PE3 filed, qr3 corrections, build
+  - 1c9f83d W-PE3: PE1 and PE2 quality reviews, 42 corrections applied
+  - 1e4c4ea land W-EG4: verify record
+  - 4ccae34 land W-EG4: baseline re-recorded for expected differences
+  - 56f7014 W-EG4: rebased, site-log renumbered, rebuilt
+  - 8ae4cc5 W-EG4: Predynastic Egypt filed
+  - 60a357e W-EG3: landing report
+  - 3e87887 W-NS4: record publish identifiers in the changelog
+  - 7cff8f0 W-NS4: record publish and deploy identifiers
+  - 7f6faa5 land W-NS4: verify record
+  - 188b4c3 land W-NS4: baseline re-recorded for expected differences
+  - 23b5258 W-NS4: build records
+  - 502edf7 W-NS4: NS4 filed, NS1 Viksø correction, records
+- lines preserved: 2480 upstream-added lines in 35 files, all present
+- accepted drops (--expected): 1
+  - docs/CHANGELOG.md: | 13 Dec 2026 | W-PE3 | Sonnet 5.5 (main chat); Opus 5.5 (writer, fresh checker, applier, filer, corrections checkers) | PE3 written and filed (persia), fresh c
+- saved row prompts: no merge, not checked
+- files auto-merged: none
+- baseline: not needed (no build-relevant change of ours)
+- index_check: ok
+- verify: not run (no build-relevant change of ours); rot_check.py and private_terms.py OK
+- lock: released
+- push attempts: 1
+- pushed: 5bc0e9bfdbf947ba2f0247ec793ee69b987febd9
+
