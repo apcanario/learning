@@ -876,8 +876,6 @@ The sixth course of Personal Mythology, CE · Celtic history and mythology (61 m
 
 | # | Spec | Model | Prompt to paste |
 |---|---|---|---|
-| W-CE1 | Write, fresh-check and file unit CE1, How we know anything: three kinds of evidence and the evidence key, of Celtic history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
-Celtic history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course celts --bundle 4` and work what it prints in full, unattended. |
 | W-CE2 | Write, fresh-check and file unit CE2, The word Celt, the languages, the lands and the names, of Celtic history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-CE1 |
 | W-CE3 | Write, fresh-check and file unit CE3, The timeline spine and how the dates are made, of Celtic history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-CE1 |
 | W-CE4 | Write, fresh-check and file unit CE4, Where the Celtic languages came from, of Celtic history and mythology (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-CE1 |
