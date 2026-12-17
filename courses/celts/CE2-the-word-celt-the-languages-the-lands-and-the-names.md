@@ -244,7 +244,7 @@ Each row gives what an opened source says is there; the modules are those of the
 | Crúachain | | Táin I | O'Rahilly, Táin I | KROO-uh-khin | CE37 |
 | Táin Bó Cúailnge | Táin Bó Cúalnge (CELT's title) | the tale | O'Rahilly, Táin I | TAWN boh KOO-il-nyeh | CE37 |
 | Lebor na hUidre | The Book of the Dun Cow | the manuscript | Royal Irish Academy | LEV-or nuh HUI-dhreh | CE27 |
-| Máel Muire mac Céilechair | | its main scribe (CE1) | CE1 | MAIL MUR-eh mak KAY-leh-khir | CE27 |
+| Máel Muire mac Céilechair | | one of its three main scribes (CELT T301012) | CE1 | MAIL MUR-eh mak KAY-leh-khir | CE27 |
 | Pwyll | | the Mabinogion tales | Rider-Bezerra 2011 | POO-ihll (ll as in Llangrannog) | CE41 |
 | Rhiannon | | the Mabinogion tales | Rider-Bezerra 2011 | rhee-AN-on | CE41 |
 | Pryderi | | the Mabinogion tales | Rider-Bezerra 2011 | pruh-DER-ee | CE41 |
@@ -394,3 +394,5 @@ The guides apply the two teaching pages named in the section on name forms; the 
 Object: none
 
 Fresh check 2026-12-17 (claude-opus-5-5): fix · 0 errors, 11 should-fix, 7 minor; report `audits/celts/fresh-check-CE2.md`
+
+*Correction 17 Dec 2026, found by the CE3 filer: the "Where met" cell for Máel Muire corrected to CELT T301012 (checked by a fresh Opus 5.5 agent, W-CE4).*

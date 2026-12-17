@@ -117,7 +117,7 @@ The method has two steps: date the language of the text, then subtract the scrib
 
 **Worked examples.** Each gives the two dates and who proposes the second.
 
-- **Táin Bó Cúailnge, recension I** (say roughly TAWN boh KOO-il-nyeh). Manuscript: Lebor na hUidre (LEV-or nuh HUI-dhreh), before 1106, since one of its three main scribes, Máel Muire mac Céilechair (MAIL MUR-eh mak KAY-leh-khir), was "slain by raiders at Clonmacnoise in 1106" (CELT T301012, header) [consensus]. Composition: the mid-eleventh century, Thurneysen's date, which O Daly accepted (Mac Gearailt 2010, pp. 10 and 26, reporting both) [consensus, as reported]. The tale is set in a pre-Christian Ulster; the manuscript is about eleven and a half centuries after Caesar's war (CE1), written by Christian clerics or men trained by them (CE1's working rule) [later tradition for any Iron Age content].
+- **Táin Bó Cúailnge, recension I** (say roughly TAWN boh KOO-il-nyeh). Manuscript: Lebor na hUidre (LEV-or nuh HUI-dhreh), before 1106, since one of its three main scribes, Máel Muire mac Céilechair (MAIL MUR-eh mak KAY-leh-khir), was "slain by raiders at Clonmacnoise in 1106" (CELT T301012, header) [consensus]. Composition: the mid-eleventh century, Thurneysen's date (Mac Gearailt 2010, p. 26, reporting him) [consensus, as reported]. The tale is set in a pre-Christian Ulster; the manuscript is about eleven and a half centuries after Caesar's war (CE1), written by Christian clerics or men trained by them (CE1's working rule) [later tradition for any Iron Age content].
 - **Táin Bó Cúailnge, recension II.** Manuscript: the Book of Leinster, written "ca. 1160" by Thurneysen's account, and compiled mostly in the decade after 1160 (Mac Gearailt 2010, p. 5) [consensus].
 
   **Where sources disagree.** Thurneysen dated the recension to the first quarter of the twelfth century; Mac Gearailt argues that most of it was composed in the eleventh century, and parts possibly as early as the tale *Breslech Maige Murthemne*, which he would put in the mid-eleventh century (Mac Gearailt 2010, pp. 5, 25–28) [contested].
@@ -385,3 +385,5 @@ The table drawn on one line.
 Object: none
 
 Fresh check 2026-12-17 (claude-opus-5-5): fix · 2 errors, 14 should-fix, 6 minor; report `audits/celts/fresh-check-CE3.md`
+
+*Correction 17 Dec 2026, found by the CE3 applier and the W-CE4 corrections check: the Mac Gearailt 2010 page for Thurneysen's date corrected to p. 26, reporting him.*
