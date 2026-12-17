@@ -1,0 +1,33 @@
+Result: 25 pass, 5 fail
+Checker: claude-opus-5-5, live search, 2026-12-17. Every Current text below occurs exactly once in unit.md (checked by script). Not applied, so not checked: f14 (hold) and the cv-* holds.
+
+- f1 FAIL. Breatnach 2011 (asnc.cam.ac.uk PDF, opened) has p. 42 "roughly between 660 and 680", p. 19 "quite late, dating from the fourteenth to the sixteenth centuries", p. 3 Old Irish glossing and "(mostly) MidIr glossing and commentary". Two faults: "the date of the text is Breatnach's" is not a grade from the key (his "I would date" is a proposer's reasoning, so conjecture), and "later" glosses rests on p. 30 (glossing "composed after Senchas Már"), which is not cited. Replacement: Liam Breatnach dates the law text Senchas Már "roughly between 660 and 680"; its manuscripts are "quite late", of the fourteenth to sixteenth centuries, and carry glosses and commentary composed after the text, some Old Irish and some mostly Middle Irish (Breatnach 2011, pp. 3, 19, 30 and 42) [consensus: the manuscript dates; conjecture: the date of the text, Breatnach's own argument].
+- f2 PASS. Loeb Livy vol. I (Foster, 1919; archive.org djvu text): "born in 59 b.c."; "died ... in 17 a.d.".
+- f3 PASS. LacusCurtius, Tacitus Annals introduction: "provisional date of 55 A.D."; consulate "in 97 or 98 A.D."; "publication of the Annals in 116 A.D."; no author named.
+- f4 FAIL. Facts hold (LacusCurtius de_Poetis/Lucan: "recalled from Athens by Nero", "intimate friends", "almost as the ringleader in the conspiracy of Piso"; Gutenberg #602 header "A.D. 39-A.D. 65"), but the quotation names no translator, against the brief. LacusCurtius Suetonius home: "The English translation is by J. C. Rolfe". Replacement for the citation: (Suetonius, *Life of Lucan*, trans. J. C. Rolfe, Loeb Classical Library, 1914, at LacusCurtius).
+- f5 PASS. Loeb Pliny vol. I (Rackham, first printed 1938), introduction: "born at Como in a.d. 23"; "completion of the work at a.d. 77"; fleet at Misenum "in a.d. 79", killed at Stabiae.
+- f6 PASS. Sutton ed., Philological Museum, Book 2: §39 "did originally use the Gallick speech"; -briga §32, -dunum §33, -magus §36; shared worship and druids §23; no translator named on the page. Note: a fuller locator would be 2.23, 2.32-36 and 2.39.
+- f7 PASS. Sims-Williams 2020 (Cambridge Core): "most philologists since the 1830s had come to accept that the Celtic languages descended from Proto-Indo-European" (he cites Poppe 2001).
+- f8 PASS. Same source; Dillon removed from the key row.
+- f9 FAIL. Cambridge Core abstract: "Excavations in the summer of 1998 have provided a solution to the problem of dating"; no date, sample or method, so consensus is right. But the page does not say Mallory, Brown and Baillie were the excavators, and calls nothing peer-reviewed. Replacement: [consensus: Mallory, Brown and Baillie's article in *Antiquity* says so; no date, sample or method was read here, and the date is left to CE19]
+- f10 PASS. French Ministry of Culture page: Cernunnos panel with no inscription mentioned; ESUS and TARVOS TRIGARANUS named; only the Mars panel inscription said lost.
+- f11 PASS. Hutton, Folklore (full text at informahealthcare.com/doi/abs/10.1080/0015587X.2023.2282282): belief traced mainly to Rhys and Frazer; New Year part older (O'Donovan 1847, Kelly's Manx dictionary). Dispute box form and two named sides meet the brief.
+- f12 PASS. Gieseke 2024 (journals.akademicka.pl): p. 98 "ca. 135-51 BC"; ethnography "has only come to us in fragments from his" Histories and a treatise on the ocean; p. 120 also says the Histories covered the Celts' customs. Note: the sentence runs onto p. 121; "pp. 98 and 120-121" is more exact.
+- f13 PASS. Sims-Williams 2020: "Herodotus (c. 450 bc)".
+- f15 PASS. Novallas full text (zaguan.unizar.es record 109502): official text for a public space; "likely" issued by Turiaso or Kaiskata (Cascante); hypothesis on free space around road, canal or public property, impossible to confirm for now.
+- f16 PASS. CELT T100001A header: Rawlinson B 489, early 16th c., patron Ruaidhrí Mac Craith, Ruaidhrí Ó Casaide archdeacon of Clogher to f. 32ra, continued by Ó Luinín. Reads correctly with x3.
+- f17 PASS. Caesar's 58-51 BC graded consensus (line 74); Lebor na hUidre date graded consensus (lines 91, 97).
+- f18 PASS. No isotope study is cited in the unit; the sentence adds no claim.
+- f19 PASS. LacusCurtius Polybius Introduction page: "The Introduction has been supplied by Colonel Edwards, C.B."
+- f20 PASS. Confessio page: date 807 or 808 "according to an inscription on fol. 53va, which was deciphered by Charles Graves in 1846"; signatures and the 846 death notice are not given as its basis. Agrees with body line 89.
+- f21 PASS. Removes the second H1.
+- x1 FAIL. Hutton's sentence is "The evidence provided from modern folklore is likewise doubtful and ambiguous"; the paragraph weighs mainly Manx material but also the British Mummers' Play, so "the Manx evidence" puts his words on a narrower subject. "indirect, speculative, and inconclusive" holds. Replacement: finds the evidence from modern folklore, which he draws mainly from the Isle of Man, "doubtful and ambiguous" and the evidence for the New Year "indirect, speculative, and inconclusive"
+- x2 PASS. Same source: "the evidence for the New Year is all indirect, speculative, and inconclusive"; "pretty near non-existent" verified.
+- x3 PASS. CELT header: TCD MS 1282 (H.1.8), 15th c. second half or start of 16th, Ó Luinín; neither manuscript is called the oldest.
+- x4 PASS. After f1-f6 the remaining gaps are a specialist date for Lucan, Clonmacnoise clerics, eDIL and the name guides; the Hutton title clause stays.
+- x5 PASS. Foster Loeb Livy vol. I, 1919, verified.
+- x6 FAIL. Gutenberg #602: prepared by Douglas B. Killings, May 1996, no translator on the page, verified. The Suetonius entry omits the translator. Replacement line: - Suetonius, *Life of Lucan*, trans. J. C. Rolfe, Loeb Classical Library (1914), read at LacusCurtius.
+- x7 PASS. Rackham Loeb vol. I, first printed 1938, verified (read in a PDF copy at historie.praha19.cz).
+- x8 PASS. Annals introduction names no author, verified.
+- x9 PASS. Title page: Liam Breatnach, The Early Irish Law Text Senchas Már and the Question of its Date, E. C. Quiggin Memorial Lectures 13, Dept of ASNC, Cambridge, 2011 (ISBN 978-0-9562353-9-8, optional).
+- x10 PASS. scothist index: Dana F. Sutton, "Posted February 20, 2003 Revised January 7, 2009". Note: a Latin primary text; it fits better under "Greek and Latin texts" than under "Museums, excavators and collections".
