@@ -876,9 +876,9 @@ The sixth course of Personal Mythology, CE · Celtic history and mythology (61 m
 
 | # | Spec | Model | Prompt to paste |
 |---|---|---|---|
-| W-CE3 | Write, fresh-check and file unit CE3, The timeline spine and how the dates are made, of Celtic history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
 Celtic history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course celts --bundle 4` and work what it prints in full, unattended. |
-| W-CE4 | Write, fresh-check and file unit CE4, Where the Celtic languages came from, of Celtic history and mythology (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-CE1 |
+| W-CE4 | Write, fresh-check and file unit CE4, Where the Celtic languages came from, of Celtic history and mythology (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
+Celtic history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course celts --bundle 4` and work what it prints in full, unattended. |
 
 #### Bundle 2 · W-CE5, W-CE6, W-CE7, W-CE8
 
@@ -1033,6 +1033,9 @@ Corrections to filed units or records left open by an earlier chat. From W-PB7 o
 
 | # | Correction | Why |
 |---|---|---|
+| CE3-C1 | CE1 and CE2, against the date convention of CE3 (flags F10, F60, F65): (a) CE1 "Book of Hy Many (1378–94), the Book of Ballymote (1384–1406) and the Book of Lecan (1416–18)" gets both years in full (1378–1394, 1416–1418); (b) CE1 Cassidy and others 2016, "3343–3020 cal BC" and "2026–1534 cal BC": add the probability and curve from the PNAS paper, or say the paper does not give them; (c) check each bare year below 500 in CE1 and CE2 against rule 1. | W-CE3 fresh check; F65 |
+| CE3-C2 | CE1 Máel Muire becomes "One of its three main scribes, Máel Muire mac Céilechair (...), was slain by raiders at Clonmacnoise in 1106 (CELT T301012, header; Mac Gearailt 2010, p. 7)"; CE2 table "Where met" becomes "one of its three main scribes (CELT T301012)" (flag F62). | W-CE3 filer |
+| CE3-C3 | CE3 cites Mac Gearailt 2010 pp. 10 and 26, and CE1 cites pp. 4 and 26 for Thurneysen's date: open the PDF (search for a copy that opens) and compare the pages; correct whichever is wrong. | W-CE3 applier, held f50 |
 
 ## Carried proposals (appended to the next prompt and worked in that chat unless Pedro removes them)
 
