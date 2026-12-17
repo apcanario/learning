@@ -491,6 +491,10 @@ def cmd_stage(argv):
             put(case)
         if own:
             put(ddir / 'bibliography.md')
+            if (R / 'length_check.py').exists() and c.get('id') in ('egypt', 'persia', 'norse', 'celts'):   # S-HIST1 (17 Dec 2026): the length limit's script,
+                put(R / 'length_check.py')                                                                # so the writer can run it on out/unit.md
+                if (ddir / 'reference.md').exists():                                                      # and the course's reference page, so no table is written twice
+                    put(ddir / 'reference.md')
         else:
             (out / 'sources').mkdir()
         for f in ([] if own else np.sources(r['d'].AIMS[code][1])):

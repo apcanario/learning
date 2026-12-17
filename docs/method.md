@@ -107,7 +107,7 @@ Writing: **Opus 5.5**. Fresh check: **Opus 5.5**, a separate context (§5). The 
 A unit is written in full with its deliverable, never outlined or summarised. The deliverable is the course's closing artefact: for Brand + AI, the thing in the unit's "Ships" line (a document, a table, a skill, a model), built in full inside the unit and usable without reading the unit; for Personal Mythology, the Self-test and Carry forward. It follows from the unit's own evidence and adds no unsourced claim.
 
 ### Length rule
-The topic decides. A prompt's word count ("about 3,000 words") or range ("2,000–6,000") is a guide: some topics need 2,000 words, some 6,000. Plan the section budget, write in one pass, never pad to reach a number and never cut substance to meet one. Padding is a fault; length is not. (`check.py` reports the count as a note only.)
+The topic decides. A prompt's word count ("about 3,000 words") or range ("2,000–6,000") is a guide: some topics need 2,000 words, some 6,000. Plan the section budget, write in one pass, never pad to reach a number and never cut substance to meet one. Padding is a fault; length is not. (`check.py` reports the count as a note only.) Exception (row S-HIST1, 17 Dec 2026; `docs/syllabus-review-HIST-1.md`): the History courses Egypt, Persia, Norse and Celts have a hard limit of 5,000 reading words a module, counted from the first `## ` heading to the Self-test and enforced by `kit/length_check.py`; their reference tables go to `courses/<id>/notes/reference.md` and their records to `courses/<id>/notes/records-<code>.md` (`kit/AGENT-SPEC.md`, "Length limit of the four History courses"). No other course changes.
 
 ### Live-search flag
 Every unit is flagged **on** or **off** in the build order and in `courses-index.md`.

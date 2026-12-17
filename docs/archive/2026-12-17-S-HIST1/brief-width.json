@@ -1,0 +1,2441 @@
+[
+{
+"course": "egypt",
+"code": "EG1",
+"filed": true,
+"words": 309,
+"items": 10,
+"deliv": "the grade key as a one-page table (grade, definition, test, worked example), which every later module uses; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG2",
+"filed": true,
+"words": 191,
+"items": 10,
+"deliv": "a north-to-south gazetteer table (site, ancient name, what is there, the modules that use it); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG3",
+"filed": true,
+"words": 168,
+"items": 7,
+"deliv": "the anchor-date table (about 30 dates, each with the chronology it follows and its margin) and a timeline figure drawn from it; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG4",
+"filed": true,
+"words": 122,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG5",
+"filed": false,
+"words": 120,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG6",
+"filed": false,
+"words": 112,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG7",
+"filed": false,
+"words": 167,
+"items": 10,
+"deliv": "a titulary table worked for three kings of different periods (each name in transliteration and translation, sourced); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG8",
+"filed": false,
+"words": 126,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG9",
+"filed": false,
+"words": 131,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG10",
+"filed": false,
+"words": 144,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG11",
+"filed": false,
+"words": 116,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG12",
+"filed": false,
+"words": 142,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG13",
+"filed": false,
+"words": 137,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG14",
+"filed": false,
+"words": 143,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG15",
+"filed": false,
+"words": 155,
+"items": 11,
+"deliv": "a reading list in order (text, what it is, which opened translation, how long it takes); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG16",
+"filed": false,
+"words": 167,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG17",
+"filed": false,
+"words": 142,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG18",
+"filed": false,
+"words": 166,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": true
+},
+{
+"course": "egypt",
+"code": "EG19",
+"filed": false,
+"words": 144,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG20",
+"filed": false,
+"words": 130,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG21",
+"filed": false,
+"words": 147,
+"items": 5,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG22",
+"filed": false,
+"words": 146,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG23",
+"filed": false,
+"words": 172,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG24",
+"filed": false,
+"words": 160,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG25",
+"filed": false,
+"words": 142,
+"items": 12,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG26",
+"filed": false,
+"words": 144,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG27",
+"filed": false,
+"words": 144,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG28",
+"filed": false,
+"words": 160,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG29",
+"filed": false,
+"words": 130,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG30",
+"filed": false,
+"words": 148,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG31",
+"filed": false,
+"words": 180,
+"items": 8,
+"deliv": "a table of ten of his claims about Egypt, each with the Egyptian evidence and a grade; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG32",
+"filed": false,
+"words": 143,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG33",
+"filed": false,
+"words": 133,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG34",
+"filed": false,
+"words": 141,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG35",
+"filed": false,
+"words": 165,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG36",
+"filed": false,
+"words": 164,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG37",
+"filed": false,
+"words": 185,
+"items": 10,
+"deliv": "a comparison table of the four main accounts (centre, creator, means, earliest source, date of that source); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG38",
+"filed": false,
+"words": 147,
+"items": 6,
+"deliv": "the field guide as one table the reader can keep; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG39",
+"filed": false,
+"words": 181,
+"items": 11,
+"deliv": "a source table (element of the story, earliest source, date, grade); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG40",
+"filed": false,
+"words": 157,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG41",
+"filed": false,
+"words": 160,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG42",
+"filed": false,
+"words": 159,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG43",
+"filed": false,
+"words": 156,
+"items": 12,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG44",
+"filed": false,
+"words": 162,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG45",
+"filed": false,
+"words": 158,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG46",
+"filed": false,
+"words": 179,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": true
+},
+{
+"course": "egypt",
+"code": "EG47",
+"filed": false,
+"words": 164,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG48",
+"filed": false,
+"words": 140,
+"items": 12,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG49",
+"filed": false,
+"words": 157,
+"items": 15,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG50",
+"filed": false,
+"words": 153,
+"items": 12,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG51",
+"filed": false,
+"words": 159,
+"items": 13,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG52",
+"filed": false,
+"words": 174,
+"items": 8,
+"deliv": "two worked problems from the Rhind papyrus, set out step by step from an opened edition; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG53",
+"filed": false,
+"words": 182,
+"items": 12,
+"deliv": "the uniliteral sign table (sign described, Gardiner number, transliteration, conventional sound); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG54",
+"filed": false,
+"words": 193,
+"items": 7,
+"deliv": "a one-page cartouche crib (the ten names and the ten signs); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "EG55",
+"filed": false,
+"words": 225,
+"items": 9,
+"deliv": "a one-page reading checklist for a wall and a statue; then the Self-test and Carry forward.",
+"search": true
+},
+{
+"course": "egypt",
+"code": "EG56",
+"filed": false,
+"words": 174,
+"items": 13,
+"deliv": "Self-test and Carry forward.",
+"search": true
+},
+{
+"course": "egypt",
+"code": "EG57",
+"filed": false,
+"words": 168,
+"items": 7,
+"deliv": "the one-page course map and the forty-question examination in place of the ten-question Self-test; then Carry forward, as the three ideas to take into the deep dives.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG1",
+"filed": false,
+"words": 175,
+"items": 12,
+"deliv": "a table of the major pyramids from Djoser to Menkaure (king, site, base, height, angle, volume where published, source of the figures); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG2",
+"filed": false,
+"words": 186,
+"items": 8,
+"deliv": "a supply-chain map of one casing block from Tura to the pyramid (step, evidence, grade); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG3",
+"filed": false,
+"words": 173,
+"items": 6,
+"deliv": "a comparison table of the ramp proposals (proponent, source, evidence for, objection, grade); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG4",
+"filed": false,
+"words": 159,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG5",
+"filed": false,
+"words": 169,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": true
+},
+{
+"course": "egypt",
+"code": "DD-EG6",
+"filed": false,
+"words": 175,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG7",
+"filed": false,
+"words": 191,
+"items": 8,
+"deliv": "the three lists as one table; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG8",
+"filed": false,
+"words": 152,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG9",
+"filed": false,
+"words": 183,
+"items": 11,
+"deliv": "a year-by-year table (regnal year, event, evidence, grade) and a timeline figure drawn from it; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG10",
+"filed": false,
+"words": 175,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG11",
+"filed": false,
+"words": 165,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG12",
+"filed": false,
+"words": 168,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG13",
+"filed": false,
+"words": 203,
+"items": 10,
+"deliv": "a table of the competing reconstructions (who was Neferneferuaten, who lies in KV55, who wrote to the Hittites: proponent, evidence, grade); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG14",
+"filed": false,
+"words": 198,
+"items": 8,
+"deliv": "the three lists as one table; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG15",
+"filed": false,
+"words": 171,
+"items": 12,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG16",
+"filed": false,
+"words": 171,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG17",
+"filed": false,
+"words": 171,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG18",
+"filed": false,
+"words": 192,
+"items": 4,
+"deliv": "a table of the forty-two declarations grouped by kind of wrong, from the opened translation; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG19",
+"filed": false,
+"words": 195,
+"items": 13,
+"deliv": "an hour-by-hour table of the Amduat (hour, place, event, key figures); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG20",
+"filed": false,
+"words": 160,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "egypt",
+"code": "DD-EG21",
+"filed": false,
+"words": 205,
+"items": 6,
+"deliv": "a one-page table of change over time (period, texts, who used them, destination, judgement); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE1",
+"filed": true,
+"words": 317,
+"items": 14,
+"deliv": "the grade key as a one-page table (grade, definition, test, worked example), which every later module uses; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE2",
+"filed": true,
+"words": 185,
+"items": 9,
+"deliv": "a west-to-east gazetteer table (site or region, ancient names, what is there, the modules that use it) and the table of name forms; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE3",
+"filed": true,
+"words": 174,
+"items": 8,
+"deliv": "the anchor-date table (about 30 dates, each with the system it rests on and its margin) and a timeline figure drawn from it; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE4",
+"filed": true,
+"words": 111,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE5",
+"filed": true,
+"words": 136,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE6",
+"filed": false,
+"words": 126,
+"items": 5,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE7",
+"filed": false,
+"words": 123,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE8",
+"filed": false,
+"words": 160,
+"items": 8,
+"deliv": "a table of the Cylinder's sections (lines, what it says, the Mesopotamian parallel, what later readers made of it); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE9",
+"filed": false,
+"words": 108,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE10",
+"filed": false,
+"words": 154,
+"items": 8,
+"deliv": "a table of the revolts of 522 to 521 BC (land, rebel, claim, battles and dates as the text gives them); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE11",
+"filed": false,
+"words": 115,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE12",
+"filed": false,
+"words": 152,
+"items": 11,
+"deliv": "a table of six inscriptions (siglum, king, place, what it claims) for reference in later modules; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE13",
+"filed": false,
+"words": 113,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE14",
+"filed": false,
+"words": 163,
+"items": 8,
+"deliv": "a table of five tablets read in an opened edition (number, what was issued, to whom, what it shows); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE15",
+"filed": false,
+"words": 137,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE16",
+"filed": false,
+"words": 120,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE17",
+"filed": false,
+"words": 104,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE18",
+"filed": false,
+"words": 154,
+"items": 8,
+"deliv": "a table of the Greek and Roman writers (name, date, what he saw, how he survives, how far to trust him and for what); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE19",
+"filed": false,
+"words": 115,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE20",
+"filed": false,
+"words": 99,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE21",
+"filed": false,
+"words": 126,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE22",
+"filed": false,
+"words": 134,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE23",
+"filed": false,
+"words": 96,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE24",
+"filed": false,
+"words": 111,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE25",
+"filed": false,
+"words": 131,
+"items": 8,
+"deliv": "a table of the Roman and Parthian wars (years, cause, main event, outcome, sources and their side); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE26",
+"filed": false,
+"words": 129,
+"items": 12,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE27",
+"filed": false,
+"words": 112,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE28",
+"filed": false,
+"words": 110,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE29",
+"filed": false,
+"words": 115,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE30",
+"filed": false,
+"words": 129,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE31",
+"filed": false,
+"words": 128,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE32",
+"filed": false,
+"words": 116,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE33",
+"filed": false,
+"words": 127,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE34",
+"filed": false,
+"words": 117,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE35",
+"filed": false,
+"words": 143,
+"items": 7,
+"deliv": "a range figure and table of the proposed dates (date, argument, who holds it); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE36",
+"filed": false,
+"words": 134,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE37",
+"filed": false,
+"words": 120,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE38",
+"filed": false,
+"words": 133,
+"items": 7,
+"deliv": "a field guide table of about 20 beings (name in Avestan and Middle Persian, sphere, main text); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE39",
+"filed": false,
+"words": 116,
+"items": 5,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE40",
+"filed": false,
+"words": 126,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE41",
+"filed": false,
+"words": 109,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE42",
+"filed": false,
+"words": 133,
+"items": 8,
+"deliv": "a matrix of the evidence (item, source, what each position makes of it); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE43",
+"filed": false,
+"words": 113,
+"items": 4,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE44",
+"filed": false,
+"words": 120,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE45",
+"filed": false,
+"words": 133,
+"items": 9,
+"deliv": "a three-layer table of the figures (Avestan name and text, Pahlavi form, Shahnameh form, what changes); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE46",
+"filed": false,
+"words": 107,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE47",
+"filed": false,
+"words": 111,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE48",
+"filed": false,
+"words": 130,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE49",
+"filed": false,
+"words": 137,
+"items": 8,
+"deliv": "a table matching the Shahnameh's Sasanian reigns to the historical kings (poem's name, king, what the poem tells, what the evidence says, module); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE50",
+"filed": false,
+"words": 148,
+"items": 5,
+"deliv": "a worked reading of one name and the formula 'X, great king, king of kings' in transcription, with the sign values in a table; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE51",
+"filed": false,
+"words": 139,
+"items": 8,
+"deliv": "a one-page site and museum guide (place, what to see, the module that explains it); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE52",
+"filed": false,
+"words": 147,
+"items": 12,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "PE53",
+"filed": false,
+"words": 169,
+"items": 7,
+"deliv": "the one-page course map and the forty-question examination in place of the ten-question Self-test; then Carry forward, as the three ideas to take into the deep dives.",
+"search": false
+},
+{
+"course": "persia",
+"code": "DD-PE1",
+"filed": false,
+"words": 125,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "DD-PE2",
+"filed": false,
+"words": 110,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "DD-PE3",
+"filed": false,
+"words": 117,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "DD-PE4",
+"filed": false,
+"words": 118,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "DD-PE5",
+"filed": false,
+"words": 111,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "DD-PE6",
+"filed": false,
+"words": 130,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "DD-PE7",
+"filed": false,
+"words": 103,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "DD-PE8",
+"filed": false,
+"words": 97,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "DD-PE9",
+"filed": false,
+"words": 89,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "DD-PE10",
+"filed": false,
+"words": 99,
+"items": 5,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "DD-PE11",
+"filed": false,
+"words": 114,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "persia",
+"code": "DD-PE12",
+"filed": false,
+"words": 134,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS1",
+"filed": true,
+"words": 292,
+"items": 9,
+"deliv": "the grade key as a one-page table (grade, definition, test, worked example), which every later module uses; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS2",
+"filed": true,
+"words": 189,
+"items": 10,
+"deliv": "a gazetteer table (place, modern country, what is there, the modules that use it) and the table of name forms; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS3",
+"filed": true,
+"words": 168,
+"items": 6,
+"deliv": "the anchor-date table (about 30 dates, each with what it rests on and its margin) and a timeline figure drawn from it; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS4",
+"filed": true,
+"words": 115,
+"items": 4,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS5",
+"filed": false,
+"words": 134,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS6",
+"filed": false,
+"words": 167,
+"items": 10,
+"deliv": "the two futharks as a table (transliteration, sound, name where an early source gives one) and three inscriptions read word by word by their signum; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS7",
+"filed": false,
+"words": 147,
+"items": 4,
+"deliv": "a matrix of the proposed causes (cause, evidence for, evidence against, who argues it); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS8",
+"filed": false,
+"words": 135,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS9",
+"filed": false,
+"words": 116,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS10",
+"filed": false,
+"words": 133,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS11",
+"filed": false,
+"words": 128,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS12",
+"filed": false,
+"words": 125,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS13",
+"filed": false,
+"words": 119,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS14",
+"filed": false,
+"words": 147,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS15",
+"filed": false,
+"words": 131,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS16",
+"filed": false,
+"words": 149,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS17",
+"filed": false,
+"words": 115,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS18",
+"filed": false,
+"words": 115,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS19",
+"filed": false,
+"words": 143,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS20",
+"filed": false,
+"words": 114,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS21",
+"filed": false,
+"words": 142,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS22",
+"filed": false,
+"words": 133,
+"items": 9,
+"deliv": "a style table (style, dates as an opened source gives them, type find, how to recognise it) and a timeline figure; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS23",
+"filed": false,
+"words": 135,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS24",
+"filed": false,
+"words": 123,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS25",
+"filed": false,
+"words": 136,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS26",
+"filed": false,
+"words": 132,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS27",
+"filed": false,
+"words": 126,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS28",
+"filed": false,
+"words": 133,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS29",
+"filed": false,
+"words": 119,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS30",
+"filed": false,
+"words": 133,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS31",
+"filed": false,
+"words": 153,
+"items": 8,
+"deliv": "a table of the mythological poems (poem, speaker and frame, what it tells, the range of dates proposed and by whom); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS32",
+"filed": false,
+"words": 135,
+"items": 6,
+"deliv": "ten kennings worked (the kenning, its parts, what it means, the myth behind it, the poet and stanza); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS33",
+"filed": false,
+"words": 133,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS34",
+"filed": false,
+"words": 143,
+"items": 6,
+"deliv": "a table of the saga kinds (kind, examples, date written, period told, what it can be used for and what not); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS35",
+"filed": false,
+"words": 143,
+"items": 10,
+"deliv": "a table of the outside witnesses (writer, date, how close he was, what he reports, how it has been tested); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS36",
+"filed": false,
+"words": 143,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS37",
+"filed": false,
+"words": 149,
+"items": 8,
+"deliv": "a source table of the creation (element, V\u00f6lusp\u00e1, Vaf\u00fer\u00fa\u00f0nism\u00e1l, Gr\u00edmnism\u00e1l, Snorri: present or absent, with stanza or chapter); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS38",
+"filed": false,
+"words": 122,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS39",
+"filed": false,
+"words": 139,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS40",
+"filed": false,
+"words": 120,
+"items": 5,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS41",
+"filed": false,
+"words": 131,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS42",
+"filed": false,
+"words": 128,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS43",
+"filed": false,
+"words": 131,
+"items": 18,
+"deliv": "the field guide as a table; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS44",
+"filed": false,
+"words": 137,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS45",
+"filed": false,
+"words": 148,
+"items": 10,
+"deliv": "a source table of the myth (motif, each witness: present, absent or different); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS46",
+"filed": false,
+"words": 172,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS47",
+"filed": false,
+"words": 157,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS48",
+"filed": false,
+"words": 148,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS49",
+"filed": false,
+"words": 137,
+"items": 12,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS50",
+"filed": false,
+"words": 138,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS51",
+"filed": false,
+"words": 180,
+"items": 6,
+"deliv": "a table of the legend's persons with their historical counterparts, where one is proposed, and the source for each identification; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS52",
+"filed": false,
+"words": 136,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS53",
+"filed": false,
+"words": 173,
+"items": 15,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS54",
+"filed": false,
+"words": 176,
+"items": 6,
+"deliv": "a one-page site and museum guide (place, what to see, the module that explains it); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "NS55",
+"filed": false,
+"words": 173,
+"items": 7,
+"deliv": "the one-page course map and the forty-question examination in place of the ten-question Self-test; then Carry forward, as the three ideas to take into the deep dives.",
+"search": false
+},
+{
+"course": "norse",
+"code": "DD-NS1",
+"filed": false,
+"words": 138,
+"items": 4,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "DD-NS2",
+"filed": false,
+"words": 117,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "DD-NS3",
+"filed": false,
+"words": 141,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "DD-NS4",
+"filed": false,
+"words": 125,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "DD-NS5",
+"filed": false,
+"words": 126,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "DD-NS6",
+"filed": false,
+"words": 102,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "DD-NS7",
+"filed": false,
+"words": 114,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "DD-NS8",
+"filed": false,
+"words": 121,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "DD-NS9",
+"filed": false,
+"words": 117,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "DD-NS10",
+"filed": false,
+"words": 109,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "DD-NS11",
+"filed": false,
+"words": 117,
+"items": 4,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "norse",
+"code": "DD-NS12",
+"filed": false,
+"words": 129,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE1",
+"filed": true,
+"words": 305,
+"items": 9,
+"deliv": "the grade key as a one-page table (grade, definition, test, worked example), which every later module uses; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE2",
+"filed": true,
+"words": 216,
+"items": 13,
+"deliv": "a gazetteer table (place, region, what is there, the modules that use it), a table of the Celtic languages with dates of attestation, and the table of name forms; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE3",
+"filed": true,
+"words": 193,
+"items": 6,
+"deliv": "the anchor-date table (about 30 dates, each with what it rests on and its margin) and a timeline figure drawn from it; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE4",
+"filed": true,
+"words": 176,
+"items": 7,
+"deliv": "a matrix of the three models (homeland, date, main evidence, main objection, who holds it); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE5",
+"filed": false,
+"words": 122,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE6",
+"filed": false,
+"words": 149,
+"items": 9,
+"deliv": "a style table (style, dates as an opened source gives them, type object, how to recognise it); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE7",
+"filed": false,
+"words": 155,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE8",
+"filed": false,
+"words": 135,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE9",
+"filed": false,
+"words": 120,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE10",
+"filed": false,
+"words": 163,
+"items": 10,
+"deliv": "a table of the writers (name, date, what he saw, whom he copied, what he is good and bad for); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE11",
+"filed": false,
+"words": 101,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE12",
+"filed": false,
+"words": 150,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE13",
+"filed": false,
+"words": 137,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE14",
+"filed": false,
+"words": 184,
+"items": 10,
+"deliv": "a table of every ancient passage on druids (author, date, reference, what it says, where the author got it); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE15",
+"filed": false,
+"words": 216,
+"items": 9,
+"deliv": "a field guide table of about 20 deities (name, where attested, kind of evidence, Roman equation if any); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE16",
+"filed": false,
+"words": 136,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE17",
+"filed": false,
+"words": 155,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE18",
+"filed": false,
+"words": 122,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE19",
+"filed": false,
+"words": 150,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE20",
+"filed": false,
+"words": 108,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE21",
+"filed": false,
+"words": 121,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE22",
+"filed": false,
+"words": 144,
+"items": 12,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE23",
+"filed": false,
+"words": 137,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE24",
+"filed": false,
+"words": 135,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE25",
+"filed": false,
+"words": 119,
+"items": 5,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE26",
+"filed": false,
+"words": 119,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE27",
+"filed": false,
+"words": 181,
+"items": 6,
+"deliv": "a table of the main manuscripts (name, date, where kept, main contents) and a range figure of the dates proposed for five texts; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE28",
+"filed": false,
+"words": 124,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE29",
+"filed": false,
+"words": 153,
+"items": 8,
+"deliv": "a table of the six invasions (who, from where, what they did, how they ended, what scholars think lies behind each); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE30",
+"filed": false,
+"words": 145,
+"items": 5,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE31",
+"filed": false,
+"words": 177,
+"items": 4,
+"deliv": "the field guide as a table, with a column for the kind of evidence; then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE32",
+"filed": false,
+"words": 150,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE33",
+"filed": false,
+"words": 136,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE34",
+"filed": false,
+"words": 176,
+"items": 8,
+"deliv": "a table of the four festivals (name, date, earliest source, what that source says, what was added later and when); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE35",
+"filed": false,
+"words": 134,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE36",
+"filed": false,
+"words": 131,
+"items": 11,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE37",
+"filed": false,
+"words": 141,
+"items": 4,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE38",
+"filed": false,
+"words": 129,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE39",
+"filed": false,
+"words": 135,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE40",
+"filed": false,
+"words": 167,
+"items": 7,
+"deliv": "a table of the manuscripts and of the eleven tales (tale, group, manuscript, range of dates proposed); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE41",
+"filed": false,
+"words": 136,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE42",
+"filed": false,
+"words": 111,
+"items": 6,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE43",
+"filed": false,
+"words": 169,
+"items": 13,
+"deliv": "a table of the proposed equations (Welsh figure, Irish, Gaulish or British, basis, how strong); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE44",
+"filed": false,
+"words": 148,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE45",
+"filed": false,
+"words": 193,
+"items": 10,
+"deliv": "a table of every mention of Arthur before Geoffrey (text, date, what it says, how the date is argued); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE46",
+"filed": false,
+"words": 121,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE47",
+"filed": false,
+"words": 180,
+"items": 15,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE48",
+"filed": false,
+"words": 173,
+"items": 7,
+"deliv": "a one-page site and museum guide (place, what to see, the module that explains it); then the Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "CE49",
+"filed": false,
+"words": 174,
+"items": 7,
+"deliv": "the one-page course map and the forty-question examination in place of the ten-question Self-test; then Carry forward, as the three ideas to take into the deep dives.",
+"search": false
+},
+{
+"course": "celts",
+"code": "DD-CE1",
+"filed": false,
+"words": 105,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "DD-CE2",
+"filed": false,
+"words": 108,
+"items": 8,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "DD-CE3",
+"filed": false,
+"words": 106,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "DD-CE4",
+"filed": false,
+"words": 92,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "DD-CE5",
+"filed": false,
+"words": 116,
+"items": 9,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "DD-CE6",
+"filed": false,
+"words": 112,
+"items": 5,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "DD-CE7",
+"filed": false,
+"words": 119,
+"items": 18,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "DD-CE8",
+"filed": false,
+"words": 122,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "DD-CE9",
+"filed": false,
+"words": 121,
+"items": 10,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "DD-CE10",
+"filed": false,
+"words": 135,
+"items": 7,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "DD-CE11",
+"filed": false,
+"words": 151,
+"items": 13,
+"deliv": "Self-test and Carry forward.",
+"search": false
+},
+{
+"course": "celts",
+"code": "DD-CE12",
+"filed": false,
+"words": 127,
+"items": 4,
+"deliv": "Self-test and Carry forward.",
+"search": false
+}
+]

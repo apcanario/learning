@@ -1,0 +1,1655 @@
+{
+"EG1": {
+"code": "EG1",
+"body": 6526,
+"rows": [
+[
+"21 to 23",
+"T",
+232,
+160,
+72,
+"the Palermo Stone"
+],
+[
+"40",
+"T",
+140,
+90,
+50,
+"the cultic lists"
+],
+[
+"96",
+"T",
+149,
+90,
+59,
+"the gods and spirits before the kings"
+],
+[
+"158",
+"T",
+140,
+100,
+40,
+"the French expedition"
+],
+[
+"27",
+"N",
+44,
+0,
+44,
+"the complaint about the modern edition of the annals (a note on a source)"
+],
+[
+"44",
+"T",
+179,
+120,
+59,
+"the Turin list"
+],
+[
+"66",
+"T",
+205,
+140,
+65,
+"private self-presentations"
+],
+[
+"74",
+"T",
+125,
+30,
+95,
+"why the towns are lost: EG2 lines 80 to 103 carry it; keep the pointer"
+],
+[
+"114",
+"T",
+224,
+120,
+104,
+"Herodotus: EG31 treats book 2 in full"
+],
+[
+"126 to 128",
+"T",
+303,
+200,
+103,
+"Strabo and Plutarch"
+],
+[
+"160",
+"N",
+61,
+0,
+61,
+"dispute box on the publication years of the Description (two records differ; no argument rests on it)"
+],
+[
+"162 to 164",
+"T",
+198,
+100,
+98,
+"collecting and the British occupation: the brief asks for an outline"
+],
+[
+"174",
+"T",
+158,
+50,
+108,
+"the radiocarbon programme: EG3 lines 120 to 124 carry it"
+],
+[
+"181",
+"N",
+82,
+0,
+82,
+"dispute box Huni to Radjedef and its figure (lines 183 to 188): repeated in EG3 line 134"
+],
+[
+"190 to 196",
+"N",
+224,
+0,
+224,
+"\"Where the open, reliable material is\": a record of where sources were read"
+],
+[
+"211 to 212",
+"T",
+181,
+100,
+81,
+"the Budge and press-announcement traps"
+],
+[
+"216",
+"T",
+144,
+60,
+84,
+"how to use the key"
+]
+],
+"listed": 1429,
+"disp": 80,
+"nd": 4,
+"tags": 11,
+"nt": 4,
+"lead": 35,
+"after": 4971
+},
+"EG2": {
+"code": "EG2",
+"body": 8627,
+"rows": [
+[
+"217 to 271",
+"R",
+1841,
+310,
+1531,
+"the gazetteer (49 rows): the module keeps a pointer and a table of the 12 sites to place"
+],
+[
+"82 to 103",
+"T",
+812,
+350,
+462,
+"the floodplain and the lost towns: not in the brief; EG1 points here, so the argument stays, shortened"
+],
+[
+"109 to 117",
+"N",
+122,
+0,
+122,
+"the phase table of the humid period: the timeline figure after it shows the same five phases"
+],
+[
+"55",
+"N",
+30,
+0,
+30,
+"the note on how the months column was inferred"
+],
+[
+"63 to 65",
+"T",
+241,
+150,
+91,
+"the nilometers"
+],
+[
+"144",
+"T",
+284,
+150,
+134,
+"the Fayum: the Ptolemaic reclamation and Strabo's details (the cut flag F30 lists)"
+],
+[
+"150",
+"T",
+270,
+150,
+120,
+"the oases"
+],
+[
+"166 to 175",
+"N",
+169,
+0,
+169,
+"the stone table (the cut flag F30 lists); the prose before it names the stones"
+],
+[
+"181 to 183",
+"T",
+306,
+200,
+106,
+"gold, copper and gems"
+],
+[
+"189",
+"T",
+142,
+50,
+92,
+"tin: what the one opened source does not say"
+],
+[
+"193",
+"T",
+230,
+140,
+90,
+"the roads"
+],
+[
+"199 to 201",
+"T",
+313,
+200,
+113,
+"Nubia and Kush: EG14 and EG28 treat them"
+],
+[
+"209",
+"T",
+193,
+130,
+63,
+"the Levant"
+]
+],
+"listed": 3123,
+"disp": 588,
+"nd": 6,
+"tags": 55,
+"nt": 18,
+"lead": 0,
+"after": 4861
+},
+"EG3": {
+"code": "EG3",
+"body": 7769,
+"rows": [
+[
+"59",
+"T",
+155,
+100,
+55,
+"the civil year"
+],
+[
+"174",
+"T",
+131,
+80,
+51,
+"what a co-regency is"
+],
+[
+"206 to 244",
+"R",
+1166,
+200,
+966,
+"the anchor-date table (31 rows) and its timeline: the module keeps the ten dates to memorise"
+],
+[
+"17",
+"T",
+117,
+50,
+67,
+"the dynasties as Manetho's scheme: EG1 carries it"
+],
+[
+"35",
+"T",
+188,
+100,
+88,
+"the five points on the spine table"
+],
+[
+"37",
+"T",
+100,
+40,
+60,
+"where the table ends"
+],
+[
+"39",
+"N",
+79,
+0,
+79,
+"dispute box on how Philae ended: not in the brief; EG35 treats it"
+],
+[
+"48",
+"T",
+112,
+60,
+52,
+"the biennial count"
+],
+[
+"51",
+"T",
+133,
+80,
+53,
+"the king lists: EG1 carries them"
+],
+[
+"63 to 65",
+"T",
+382,
+240,
+142,
+"the Sothic cycle and Censorinus"
+],
+[
+"90",
+"T",
+150,
+100,
+50,
+"the Ebers calendar"
+],
+[
+"100",
+"T",
+173,
+120,
+53,
+"the two reigns that carry the New Kingdom"
+],
+[
+"106 to 108",
+"T",
+221,
+150,
+71,
+"the Babylonian and Hittite links"
+],
+[
+"126",
+"T",
+231,
+150,
+81,
+"the early state programme"
+],
+[
+"132",
+"T",
+191,
+130,
+61,
+"the Old and Middle Kingdom programme"
+],
+[
+"136",
+"T",
+132,
+80,
+52,
+"the claim under examination"
+],
+[
+"140",
+"T",
+97,
+60,
+37,
+"high and low"
+],
+[
+"178 to 180",
+"T",
+177,
+100,
+77,
+"the three co-regencies"
+],
+[
+"188 to 190",
+"T",
+271,
+180,
+91,
+"the first fixed year"
+],
+[
+"202",
+"T",
+197,
+90,
+107,
+"why the UEE"
+],
+[
+"204",
+"N",
+36,
+0,
+36,
+"the note on EG1 and EG2 written before the convention"
+]
+],
+"listed": 2329,
+"disp": 417,
+"nd": 7,
+"tags": 18,
+"nt": 4,
+"lead": 15,
+"after": 4990
+},
+"EG4": {
+"code": "EG4",
+"body": 6548,
+"rows": [
+[
+"15",
+"T",
+128,
+30,
+98,
+"the opening note on grades and the UEE table"
+],
+[
+"17",
+"T",
+239,
+160,
+79,
+"the Fayum"
+],
+[
+"21",
+"T",
+323,
+180,
+143,
+"Merimde: the seasons two reports give differently go to the records"
+],
+[
+"57",
+"T",
+197,
+100,
+97,
+"why her years do not match the UEE table"
+],
+[
+"96 to 98",
+"T",
+433,
+280,
+153,
+"HK6"
+],
+[
+"104 to 106",
+"T",
+274,
+180,
+94,
+"Tomb 100"
+],
+[
+"112 to 114",
+"T",
+319,
+200,
+119,
+"HK29A"
+],
+[
+"118 to 120",
+"T",
+286,
+180,
+106,
+"the breweries"
+],
+[
+"152",
+"T",
+117,
+80,
+37,
+"tomb U-j"
+],
+[
+"168 to 170",
+"T",
+241,
+170,
+71,
+"the labels"
+],
+[
+"186",
+"T",
+185,
+100,
+85,
+"the claim under examination on Qustul"
+],
+[
+"194",
+"T",
+152,
+100,
+52,
+"Egyptians in the southern Levant"
+],
+[
+"200",
+"T",
+163,
+110,
+53,
+"the serekh names"
+],
+[
+"204",
+"T",
+140,
+80,
+60,
+"the claim under examination on a sudden civilisation"
+]
+],
+"listed": 1247,
+"disp": 421,
+"nd": 8,
+"tags": 59,
+"nt": 14,
+"lead": 28,
+"after": 4793
+},
+"PE1": {
+"code": "PE1",
+"body": 7513,
+"rows": [
+[
+"15",
+"T",
+95,
+25,
+70,
+"the opening note"
+],
+[
+"86 to 103",
+"R",
+665,
+160,
+505,
+"the table of outside observers (12 rows): PE18's deliverable is this table; the module keeps five lines"
+],
+[
+"29",
+"T",
+272,
+130,
+142,
+"the Fortification tablets: PE14 treats the archives"
+],
+[
+"35",
+"N",
+113,
+0,
+113,
+"dispute box on when the tablets were found and lent (two records differ)"
+],
+[
+"37",
+"T",
+135,
+30,
+105,
+"the return of tablets, the court case and the press reports (a record of custody)"
+],
+[
+"41 to 45",
+"T",
+267,
+180,
+87,
+"Babylonian documents"
+],
+[
+"49",
+"T",
+248,
+150,
+98,
+"Aramaic documents"
+],
+[
+"53",
+"T",
+158,
+100,
+58,
+"seals, reliefs and buildings"
+],
+[
+"70",
+"T",
+131,
+80,
+51,
+"Kerdir"
+],
+[
+"74",
+"T",
+127,
+80,
+47,
+"seals, bullae and silver"
+],
+[
+"80 to 82",
+"T",
+200,
+140,
+60,
+"neighbours who wrote"
+],
+[
+"111",
+"N",
+60,
+0,
+60,
+"dispute box on the Median empire: PE5 line 133 is its home; keep a pointer"
+],
+[
+"115",
+"N",
+139,
+0,
+139,
+"dispute box on the date of Justin's epitome"
+],
+[
+"119",
+"T",
+106,
+60,
+46,
+"the Bible"
+],
+[
+"129",
+"T",
+279,
+160,
+119,
+"the Avesta: PE36 treats it"
+],
+[
+"167",
+"T",
+130,
+70,
+60,
+"the Achaemenid History Workshops"
+],
+[
+"173 to 179",
+"N",
+350,
+0,
+350,
+"\"Where the open, reliable material is\": a record"
+],
+[
+"185 to 191",
+"N",
+498,
+0,
+498,
+"the seven grades as a list: the grade key table at lines 214 to 222 states each grade again with its test and example"
+],
+[
+"193",
+"T",
+174,
+80,
+94,
+"the three rules of the key"
+],
+[
+"202",
+"T",
+138,
+70,
+68,
+"the Cyrus Cylinder trap: PE8 treats it"
+]
+],
+"listed": 2770,
+"disp": 0,
+"nd": 0,
+"tags": 37,
+"nt": 9,
+"lead": 0,
+"after": 4706
+},
+"PE2": {
+"code": "PE2",
+"body": 6795,
+"rows": [
+[
+"15",
+"T",
+83,
+25,
+58,
+"the opening note"
+],
+[
+"169 to 196",
+"R",
+1084,
+260,
+824,
+"the gazetteer (20 rows): the module keeps a table of the 12 places to place"
+],
+[
+"198 to 218",
+"R",
+384,
+30,
+354,
+"the table of name forms (15 rows)"
+],
+[
+"157 to 167",
+"R",
+328,
+80,
+248,
+"the rules for writing names: a convention; the module keeps a summary"
+],
+[
+"154",
+"T",
+195,
+110,
+85,
+"the claim under examination"
+],
+[
+"108 to 109",
+"T",
+247,
+160,
+87,
+"Avestan and Median"
+],
+[
+"63",
+"T",
+154,
+90,
+64,
+"the luminescence method"
+],
+[
+"132",
+"T",
+246,
+160,
+86,
+"Iran and Eranshahr"
+]
+],
+"listed": 1806,
+"disp": 99,
+"nd": 2,
+"tags": 195,
+"nt": 23,
+"lead": 0,
+"after": 4695
+},
+"PE3": {
+"code": "PE3",
+"body": 7680,
+"rows": [
+[
+"15",
+"T",
+61,
+25,
+36,
+"the opening note"
+],
+[
+"247 to 286",
+"R",
+975,
+200,
+775,
+"the anchor-date table (32 rows) and its timeline: the module keeps the ten dates to memorise"
+],
+[
+"52 to 72",
+"R",
+618,
+60,
+558,
+"the Achaemenid king list (13 rows) and the two notes on it"
+],
+[
+"106 to 119",
+"R",
+271,
+40,
+231,
+"the list of Alexander and the Seleucids (8 rows) and its note"
+],
+[
+"131 to 152",
+"R",
+440,
+50,
+390,
+"the Arsacid king list (16 rows) and its note"
+],
+[
+"178 to 209",
+"R",
+538,
+50,
+488,
+"the Sasanian king list (26 rows) and its note"
+],
+[
+"82",
+"T",
+138,
+80,
+58,
+"the claim under examination on Xerxes"
+],
+[
+"211",
+"T",
+120,
+60,
+60,
+"Malalas on Kavad"
+]
+],
+"listed": 2596,
+"disp": 261,
+"nd": 7,
+"tags": 97,
+"nt": 20,
+"lead": 0,
+"after": 4726
+},
+"PE4": {
+"code": "PE4",
+"body": 5048,
+"rows": [
+[
+"15",
+"T",
+85,
+25,
+60,
+"the opening note"
+],
+[
+"56",
+"T",
+212,
+90,
+122,
+"the reception of the decipherment as read on one day (a record of a search)"
+],
+[
+"86",
+"N",
+84,
+0,
+84,
+"the World Heritage listing"
+],
+[
+"99",
+"T",
+108,
+30,
+78,
+"the sources of the table, written as a paragraph"
+]
+],
+"listed": 344,
+"disp": 114,
+"nd": 4,
+"tags": 185,
+"nt": 34,
+"lead": 0,
+"after": 4405
+},
+"PE5": {
+"code": "PE5",
+"body": 6993,
+"rows": [
+[
+"19",
+"T",
+147,
+100,
+47,
+"what the linguists infer"
+],
+[
+"43 to 45",
+"T",
+265,
+200,
+65,
+"the first mentions of the Medes and of Parsua"
+],
+[
+"15",
+"T",
+95,
+25,
+70,
+"the opening note"
+],
+[
+"25 to 27",
+"T",
+256,
+170,
+86,
+"what archaeology can show"
+],
+[
+"33 to 35",
+"T",
+316,
+200,
+116,
+"ancient DNA"
+],
+[
+"37",
+"T",
+111,
+70,
+41,
+"the claim under examination"
+],
+[
+"47",
+"T",
+133,
+80,
+53,
+"Parsua and the Persians: PE2 carries it"
+],
+[
+"57",
+"T",
+193,
+120,
+73,
+"provinces and horses"
+],
+[
+"61 to 63",
+"T",
+297,
+180,
+117,
+"Esarhaddon and Kashtaritu"
+],
+[
+"67 to 69",
+"T",
+332,
+200,
+132,
+"the succession treaty"
+],
+[
+"81 to 83",
+"T",
+292,
+180,
+112,
+"the chronicle year by year"
+],
+[
+"85",
+"T",
+129,
+80,
+49,
+"Umman-manda"
+],
+[
+"95",
+"T",
+270,
+150,
+120,
+"Herodotus's story retold"
+],
+[
+"111",
+"T",
+107,
+70,
+37,
+"the names"
+],
+[
+"119",
+"T",
+201,
+120,
+81,
+"where the story came from"
+],
+[
+"125",
+"T",
+91,
+50,
+41,
+"the dates of Cyaxares and Astyages: PE3 carries them"
+],
+[
+"131",
+"T",
+230,
+90,
+140,
+"the 2003 volume that was not opened (a record of what was read)"
+],
+[
+"147",
+"T",
+255,
+150,
+105,
+"Ecbatana"
+],
+[
+"151",
+"T",
+250,
+150,
+100,
+"Tepe Nush-i Jan"
+],
+[
+"155",
+"T",
+202,
+130,
+72,
+"Godin Tepe"
+]
+],
+"listed": 1657,
+"disp": 311,
+"nd": 9,
+"tags": 35,
+"nt": 9,
+"lead": 0,
+"after": 4990
+},
+"NS1": {
+"code": "NS1",
+"body": 5879,
+"rows": [
+[
+"135 to 137",
+"N",
+132,
+0,
+132,
+"\"Where the open, reliable material is\": a record"
+],
+[
+"145 to 151",
+"N",
+357,
+0,
+357,
+"the seven grades as a list: the grade key table at lines 173 to 181 states each again with its test and example"
+],
+[
+"189",
+"N",
+19,
+0,
+19,
+"the lead-in to the second timeline"
+],
+[
+"121",
+"T",
+110,
+50,
+60,
+"the archaeological turn that no opened source narrates"
+],
+[
+"159",
+"T",
+148,
+90,
+58,
+"the horned helmet: NS4 and NS53 treat it"
+],
+[
+"67",
+"T",
+229,
+150,
+79,
+"the Frankish annals"
+],
+[
+"17",
+"T",
+121,
+80,
+41,
+"the size of the gap"
+]
+],
+"listed": 746,
+"disp": 130,
+"nd": 4,
+"tags": 188,
+"nt": 26,
+"lead": 0,
+"after": 4815
+},
+"NS2": {
+"code": "NS2",
+"body": 5700,
+"rows": [
+[
+"120 to 161",
+"R",
+1048,
+250,
+798,
+"the gazetteer (28 rows) and its timeline: the module keeps a table of the 12 places to place"
+],
+[
+"163 to 193",
+"R",
+400,
+25,
+375,
+"the table of name forms (25 rows)"
+],
+[
+"105 to 114",
+"R",
+345,
+80,
+265,
+"the eight rules for names: a convention; the module keeps a summary"
+]
+],
+"listed": 1438,
+"disp": 115,
+"nd": 2,
+"tags": 247,
+"nt": 36,
+"lead": 0,
+"after": 3900
+},
+"NS3": {
+"code": "NS3",
+"body": 6156,
+"rows": [
+[
+"171 to 216",
+"R",
+980,
+200,
+780,
+"the anchor-date table (38 rows) and its timeline: the module keeps the ten dates to memorise"
+],
+[
+"105 to 148",
+"R",
+867,
+240,
+627,
+"the king lists of Denmark, Norway and Sweden (20 rows) and their notes; the Stiklestad dispute box stays"
+]
+],
+"listed": 1407,
+"disp": 23,
+"nd": 2,
+"tags": 169,
+"nt": 27,
+"lead": 0,
+"after": 4557
+},
+"NS4": {
+"code": "NS4",
+"body": 5868,
+"rows": [
+[
+"17",
+"T",
+184,
+120,
+64,
+"the periods"
+],
+[
+"50",
+"T",
+161,
+100,
+61,
+"no text names a Bronze Age god"
+],
+[
+"54",
+"T",
+189,
+100,
+89,
+"the claim under examination"
+],
+[
+"82",
+"T",
+177,
+110,
+67,
+"the Hjortspring weapons"
+],
+[
+"86 to 88",
+"T",
+285,
+190,
+95,
+"Illerup"
+],
+[
+"94 to 96",
+"T",
+373,
+230,
+143,
+"Nydam"
+],
+[
+"108",
+"T",
+201,
+130,
+71,
+"Hoby"
+],
+[
+"110 to 112",
+"T",
+316,
+200,
+116,
+"Gudme"
+],
+[
+"122",
+"T",
+155,
+100,
+55,
+"Tacitus as a witness"
+],
+[
+"136",
+"T",
+236,
+150,
+86,
+"Nerthus: three temptations"
+],
+[
+"140",
+"T",
+138,
+90,
+48,
+"the gods under Roman names"
+]
+],
+"listed": 895,
+"disp": 270,
+"nd": 5,
+"tags": 152,
+"nt": 24,
+"lead": 29,
+"after": 4522
+},
+"CE1": {
+"code": "CE1",
+"body": 7404,
+"rows": [
+[
+"166 to 180",
+"N",
+227,
+0,
+227,
+"\"Where the open, reliable material is\": a record"
+],
+[
+"188 to 194",
+"N",
+636,
+0,
+636,
+"the seven grades as a list: the grade key table at lines 285 to 293 states each again with its test and example"
+],
+[
+"196",
+"T",
+112,
+60,
+52,
+"the note on objects and practice"
+],
+[
+"252 to 257",
+"T",
+435,
+300,
+135,
+"the six traps"
+],
+[
+"259",
+"N",
+22,
+0,
+22,
+"the lead-in to the matrix"
+],
+[
+"67 to 79",
+"T",
+1178,
+700,
+478,
+"the thirteen writers: CE10's deliverable is the table of the writers; here each keeps his date and his side"
+],
+[
+"44 to 47",
+"T",
+704,
+420,
+284,
+"the four bodies of inscriptions"
+],
+[
+"38",
+"T",
+140,
+70,
+70,
+"the Melsonby announcement"
+],
+[
+"59 to 61",
+"T",
+294,
+200,
+94,
+"the laboratory"
+],
+[
+"91",
+"T",
+342,
+170,
+172,
+"the manuscripts and their scribes: CE27 treats them; the guides to saying with no source go to the records"
+],
+[
+"93",
+"T",
+126,
+80,
+46,
+"Welsh manuscripts"
+],
+[
+"97",
+"T",
+166,
+100,
+66,
+"the two dates of a text: CE3 carries it"
+],
+[
+"101 to 103",
+"T",
+250,
+170,
+80,
+"annals, laws and saints' lives"
+],
+[
+"150 to 154",
+"T",
+267,
+180,
+87,
+"from the humanists to the philologists"
+],
+[
+"162 to 164",
+"T",
+209,
+40,
+169,
+"two dispute boxes (the word Celt; where the languages arose): CE2 line 119 and CE4 are their homes"
+]
+],
+"listed": 2618,
+"disp": 49,
+"nd": 3,
+"tags": 48,
+"nt": 6,
+"lead": 27,
+"after": 4662
+},
+"CE2": {
+"code": "CE2",
+"body": 6439,
+"rows": [
+[
+"175 to 204",
+"R",
+886,
+250,
+636,
+"the gazetteer (22 rows): the module keeps a table of the 12 places to place"
+],
+[
+"206 to 222",
+"R",
+429,
+20,
+409,
+"the table of the languages (13 rows): the timeline figure shows the same order"
+],
+[
+"224 to 269",
+"R",
+789,
+30,
+759,
+"the table of name forms (40 rows) and its note"
+]
+],
+"listed": 1804,
+"disp": 392,
+"nd": 4,
+"tags": 77,
+"nt": 16,
+"lead": 9,
+"after": 4157
+},
+"CE3": {
+"code": "CE3",
+"body": 6669,
+"rows": [
+[
+"184 to 224",
+"R",
+1245,
+200,
+1045,
+"the anchor-date table (33 rows) and its timeline: the module keeps the ten dates to memorise"
+],
+[
+"169 to 182",
+"R",
+609,
+300,
+309,
+"the twelve rules of the convention: copied to the reference page; the module keeps them shortened"
+],
+[
+"23 to 26",
+"T",
+286,
+150,
+136,
+"the phase dates as a list: the figure after them shows the same"
+],
+[
+"32",
+"T",
+247,
+150,
+97,
+"the British and Irish schemes"
+],
+[
+"163",
+"T",
+236,
+120,
+116,
+"radiocarbon and the Hallstatt plateau: CE1 line 59 carries it"
+]
+],
+"listed": 1703,
+"disp": 170,
+"nd": 4,
+"tags": 245,
+"nt": 33,
+"lead": 9,
+"after": 4542
+},
+"CE4": {
+"code": "CE4",
+"body": 5791,
+"rows": [
+[
+"31",
+"T",
+205,
+130,
+75,
+"what the old model rested on"
+],
+[
+"41",
+"T",
+181,
+120,
+61,
+"Iberia"
+],
+[
+"53",
+"T",
+197,
+120,
+77,
+"Cunliffe's move west"
+],
+[
+"57",
+"T",
+176,
+110,
+66,
+"Tartessian"
+],
+[
+"61",
+"T",
+156,
+100,
+56,
+"Koch in 2025"
+],
+[
+"96 to 98",
+"T",
+283,
+190,
+93,
+"Bell Beaker ancestry and the warning from Iberia"
+],
+[
+"102 to 106",
+"T",
+374,
+250,
+124,
+"Patterson and others 2022: the list of peer reviewers goes to the records"
+],
+[
+"112 to 118",
+"T",
+551,
+380,
+171,
+"McColl and others 2026: the note on reception goes to the records"
+]
+],
+"listed": 723,
+"disp": 215,
+"nd": 4,
+"tags": 96,
+"nt": 11,
+"lead": 0,
+"after": 4757
+}
+}

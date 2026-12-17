@@ -1,0 +1,36 @@
+Clone apcanario/learning (shallow), with push access.
+RULE: record everything in the repo. This chat's changelog row goes in the same commit as its work; every report it makes is saved dated under docs/archive/; nothing stays only in the chat.
+
+Row S-HIST1 · length review of the History courses Egypt, Persia, Norse and Celts. Model: Fable, this chat only, no agents. The owner asked for this row in a Learning Project chat on 17 Dec 2026; it is not in the Queue. Add it to docs/BACKLOG.md first, then run `python3 kit/land.py start S-HIST1`. No W-EG, W-PE, W-NS or W-CE row runs before this row lands: say so in the "Next up" line.
+
+THE PROBLEM
+Greece (78 modules) has a mean of 4,165 words for each module and Rome (79) has 4,479. The 17 filed modules of the new courses are more than twice as long: Egypt EG1 to EG4, mean 10,728; Persia PE1 to PE5, mean 9,961; Norse NS1 to NS4, mean 9,118; Celts CE1 to CE4, mean 9,601 (wc -w of the full file, 17 Dec 2026). The guide in the briefs is 2,500 to 5,000. At this rate Egypt becomes about 835,000 words, against 325,000 for Greece. The reader reads on a phone. Known causes, to test and not to assume: (1) kit/AGENT-SPEC.md and kit/WRITER-BRIEF.md make length a guide and not a limit (owner's rule, 27 Oct 2026), and check.py only records it; (2) the source-credibility floor (method.md §9) adds sources, grades, dispute boxes and unsure lists; (3) the briefs are wide (EG2: nine topics and a gazetteer; PE4: eleven items). Flags that record the excess: Egypt F30, F57; Persia F53, F74, F91; find the length flags of Norse and Celts in their flags files.
+
+PART 1 · THE 17 FILED MODULES
+1. Count again. For each module give the words in: body prose, tables, figure blocks, dispute boxes, Self-test, Carry forward, Sources, unsure list. Put the result in one table.
+2. Read each module in full. For each, name what is over the brief, what is repeated from another module of its course, what is a record and not reading (gazetteers, king lists, anchor tables, lists of closed books, notes on how a source was checked), and what is necessary.
+3. Compare the opening modules across the four courses (EG1, PE1, NS1, CE1; EG2, PE2, NS2, CE2; EG3, PE3, NS3, CE3). They have almost the same titles. Say what is common method that one shared page can hold and what belongs to each course.
+4. For each module write a cut list: the passage, its destination (cut; moved to the course's notes/ or to a reference page; kept) and the words saved. A cut must not make a remaining claim false or unsourced. Nothing is deleted from the repo: text that leaves a module goes to notes/ or a reference page.
+5. Do not edit a filed module in this chat.
+
+PART 2 · THE COURSES AS A WHOLE
+Read docs/egypt-syllabus.md, docs/persia-syllabus.md, docs/norse-syllabus.md, docs/celts-syllabus.md, each course's briefs.md and course.toml, each docs/<course>-prompts.md, the Egypt, Persia, Norse and Celts sections of kit/AGENT-SPEC.md, kit/WRITER-BRIEF.md, method.md §4, §5 and §9, sourcing-standard.md Parts 1 and 12 to 15, and each course's notes/syllabus-flags.md.
+6. Decide the length rule for these four courses: one number, what it counts and what it does not, and who enforces it (writer, check.py, fresh checker). Start from this proposal and keep or replace it with reasons: a hard limit of 6,000 words of body, with Sources, the unsure list and reference tables outside the count. Greece and Rome are the reference for what a module is.
+7. Decide where the floor's records go, so that the floor stays and the reading page gets shorter: which parts stay in the module, which go to notes/, which go to a course reference page (gazetteer, king lists, chronology table, evidence key).
+8. Review each brief of the 254 unwritten modules for width (Egypt 74, Persia 60, Norse 63, Celts 57). Mark each: fits the limit; too wide (cut scope, with the new text); split (only where a cut loses something the course needs). Do not add modules unless a split is the only correct answer; state the new count for each course.
+9. Review the module count and the deep dives of each course against the owner's choice of Rome's scale (D1 in the Egypt syllabus). Say if any course must get smaller and by how much.
+10. Review the quality-review rule that put three reviews on PE1 and PE2 in one day (Persia flags F34, F58, F59, F97): say if it stays, changes or goes, with the cost in chats.
+
+WHAT THIS CHAT CHANGES
+- docs/syllabus-review-HIST-1.md: the review, in the form of docs/syllabus-review-BW-1.md, with every decision numbered and the Part 1 tables.
+- The length rule, in kit/AGENT-SPEC.md, kit/WRITER-BRIEF.md, the four prompts documents and check.py if the rule needs it. Greece, Rome and the other courses do not change.
+- The briefs marked "too wide" or "split", revised here: a design chat on Fable is the place where a brief changes. Keep each old text in the review.
+- Rows in docs/BACKLOG.md, placed before the next writing bundle of each course: one correction row for each course (C-EG-LEN, C-PE-LEN, C-NS-LEN, C-CE-LEN), each a Sonnet 5.5 thin chat with fresh Opus 5.5 agents that apply the cut lists of Part 1, with a fresh corrections check before filing and a paste-ready prompt. Then keep exactly one next prompt in the backlog.
+- A flag in each course's notes/syllabus-flags.md that points to the review, and the length flags set to resolved or carried.
+
+RULES
+- The source-credibility floor stays as it is. No claim loses its source to save words.
+- sourcing-standard.md applies. No invented citation, name or number.
+- The owner vetoes; he does not confirm. Make each decision, then list at the end every decision that changes a brief, a module count or a rule of his (the 27 Oct length rule is one).
+- Record the model that ran. Close the row by method.md §8. Land with `python3 kit/land.py land S-HIST1`, never a bare push. Publish Academy by the Project instructions only if a page changed.
+- The one reply ends with: the decisions in a table, the projected words for each course before and after, the list for veto, and the next prompt in a code block.

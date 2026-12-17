@@ -44,7 +44,7 @@ from courses import COURSES, EDITIONS, DEFAULT_EDITION
 import pack
 
 QUEUE = ('personal-brand', 'building-with-ai', 'sport-psychology', 'supply-chain-execution', 'supply-chain-planning', 'ai-in-supply-chain-execution', 'athlete-career', 'egypt', 'persia', 'norse', 'celts')   # the courses, in the order their rows run (S-SP0, 16 Nov 2026: rows W-SP1 to W-DD-SP3 come from the hub's ORDER; S-SCE0, 19 Nov 2026: rows W-SCE1 to W-SCE18, W-DD-SCE1, W-DD-SCE2)
-HOLDS = {'W-PB5': 'S-PB1', 'W-SP4': 'R-SP1'}   # a writing row that waits for a review row: while the review row is in the queue of docs/BACKLOG.md, no prompt runs past it (Pedro, 12 Nov 2026, 08:30)
+HOLDS = {'W-PB5': 'S-PB1', 'W-SP4': 'R-SP1', 'W-EG5': 'C-EG-LEN', 'W-PE6': 'C-PE-LEN', 'W-NS5': 'C-NS-LEN', 'W-CE5': 'C-CE-LEN'}   # a writing row that waits for a review row: while the review row is in the queue of docs/BACKLOG.md, no prompt runs past it (Pedro, 12 Nov 2026, 08:30)
 GATES = {'W-SCE7': 'P-SCE6'}   # S-SCE0: a gate row (a task for Pedro, under Proposed). S-PROMPT1: a bundle stops before a GATES row; Pedro pasting the course's starter line is his go, and the prompt of the gate row, printed while its gate row is still in docs/BACKLOG.md, tells that chat to close the gate row
 CLONE = 'Clone apcanario/learning (shallow, push access).'   # S-PROMPT1 (Pedro, 21 Nov 2026): the first line of everything this script prints
 SRC = ROOT / 'courses' / 'brand-ai'                      # the private source units
@@ -183,9 +183,24 @@ def quality(r):
     return mine, over
 
 
+HIST_LEN = ('egypt', 'persia', 'norse', 'celts')   # S-HIST1 (17 Dec 2026): the four History courses with the length limit and their own quality-review rule
+
+
 def quality_text(r):
     mine, over = quality(r)
     code, cid = r['code'], r['c']['id'] if 'id' in r['c'] else 'sport-psychology'
+    if cid in HIST_LEN:
+        # S-HIST1, decision D10 (docs/syllabus-review-HIST-1.md): in these courses nearly every flag is a book not opened or a
+        # need of a later module, so the count of flags measured the floor's records, not quality, and reviewed PE1 twice and PE2
+        # once in one day. The trigger is now the fresh check's own error count, once, in the row that writes the module.
+        return ("**Quality-review rule, as this course runs it** (row S-HIST1, 17 Dec 2026; `docs/syllabus-review-HIST-1.md` decision D10; for Egypt, Persia, "
+                "Norse and Celts it replaces `docs/public-courses.md` §3 rule 13): the count of flags starts no review. A module gets one quality review, in the "
+                "row that writes it, only if its fresh check at step 4 reports 3 or more errors: after step 5 and before step 8, one fresh Agent on model opus, "
+                "under step 3's agent rules, with live search, not shown the writing, the fresh check or this chat's reasoning, runs step 4's passes on the "
+                "module as corrected and lists every claim it could not verify; its report is saved verbatim as `audits/<course>/quality-review-<code>-<date>.md` "
+                "before anything is applied; its findings are applied as step 5 says, and what it could not verify is cut or marked unverified. A filed module "
+                "is not reviewed again: an error found in it later is a correction at step 1b. Record a review that ran as a flag row whose text begins "
+                "\"Quality review\", set to resolved; add no open \"Quality review\" row.")
     if mine <= 5 and not over: return ''
     s = ("**Quality-review rule** (Pedro, 17 Nov 2026, 21:38; `docs/public-courses.md` §3 rule 13): a unit named by more than 5 flags "
          "raised before it is written, or by more than 8 counting those raised before and after, is reviewed for quality, and the rule is "
