@@ -628,6 +628,10 @@ gives = "Self-test and Carry forward"
 
 # newest first
 [[pack.changelog]]
+date = '2026-12-17 20:35'
+text = "v5. CE4 filed (row W-CE4): Where the Celtic languages came from, with its deliverable, a matrix of the three models (with the Bronze Age eastern variant of 2026) and a range figure of the proposed windows; search on; fresh check fix · 1 error, 17 should-fix, 14 minor; 30 of 32 findings applied (10 with the applier's corrected text), f10 and f27 held, and 9 extra fixes applied. In the same row, first, the corrections to CE1, CE2 and CE3 (13 changes, each checked PASS before it was applied; report `audits/celts/corrections-2026-12-17-CE3-C1-C3.md`): CE1 and CE2 put on CE3's date convention, Máel Muire mac Céilechair given as one of three main scribes of Lebor na hUidre, and CE3's page for Thurneysen's date corrected (F10, F60, F62 and F65 resolved). 4 of 61 written."
+
+[[pack.changelog]]
 date = '2026-12-17 12:29'
 text = "v4. CE3 filed (row W-CE3): The timeline spine and how the dates are made, with its deliverable, the anchor-date table (thirty-three anchors, each with what it rests on and its margin) and a timeline figure drawn from it, and the course's date convention (twelve rules); fresh check fix · 2 error, 14 should-fix, 6 minor; 51 of 52 replacements applied (6 with the applier's corrected replacement), f50 held, and 7 extra fixes applied. CE1 and CE2 are to be corrected to the convention (F10, F60, F65). 3 of 61 written."
 

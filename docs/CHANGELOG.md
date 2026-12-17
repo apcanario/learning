@@ -4,6 +4,7 @@ Every chat that has run against `docs/BACKLOG.md`, newest first. One row per cha
 
 | Date | Chat | Model | Result | Commit |
 |---|---|---|---|---|
+| 17 Dec 2026 | W-CE4 · claude.ai session 17 Dec 2026 | Opus 5.5 | CE4 filed: fresh check fix (1 error, 17 should-fix, 14 minor), 30 of 32 findings and 9 extra fixes applied, f10 and f27 held; first, CE1, CE2 and CE3 corrected (13 changes, all checked PASS; F10, F60, F62, F65 resolved); flags F73 to F84 raised; F4 carried; 4 of 61 written. | this commit |
 | 17 Dec 2026 | W-CE3 · claude.ai session 17 Dec 2026 | Opus 5.5 | CE3 filed: fresh check fix (2 errors, 14 should-fix, 6 minor), 51 of 52 replacements and 7 extra fixes applied, f50 held; flags F62 to F71 raised; F10 and F60 stay open (CE1 and CE2 to be corrected to CE3's convention, F65); 3 of 61 written. | this commit |
 | 17 Dec 2026 | W-CE2 · claude.ai session 17 Dec 2026 | Opus 5.5 | CE2 filed: fresh check fix (0 error, 11 should-fix, 7 minor), 18 findings and 6 extra fixes applied, 0 held; flags F47 to F61 raised; F9 and F13 stay open; 2 of 61 written. | this commit |
 | 13 Dec 2026 | this session | Opus 5.5 writer, fresh checker, applier and filer; main chat Sonnet 5.5 | CE1 filed: fresh check fix · 2 error, 15 should-fix, 16 minor; 33 findings applied (4 with the applier's corrected replacement: f12, f14, f22, f27) and 6 extra fixes applied; 39 flag rows raised, F2 carried; 1 of 61 written. | this commit |
