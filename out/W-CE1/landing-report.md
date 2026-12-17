@@ -1,0 +1,148 @@
+## land W-CE1 · 2026-12-17T09:12:54+00:00
+
+- start: e46c1a33b (.git/land/started/W-CE1.json)
+- upstream commits absorbed: 72
+  - 03f6658 W-PE6: landing report
+  - b64f69e land W-PE6: verify record
+  - 19c5aab land W-PE6: baseline re-recorded for expected differences
+  - 2bcc3e4 W-PE6 stopped: PE5 corrections, flags F98-F102, first PE6 check
+  - 865f8ab W-PE6: PE5 quality review and corrections (38 changes)
+  - 07be70f W-PE5: close row (publish ids, landing report)
+  - 78fc12a land W-PE5: baseline re-recorded for expected differences
+  - db58bd9 W-PE5: build, docs, flags
+  - b79cb06 W-PE5: PE5 filed; PE4 quality review applied
+  - 0cac53e W-PE5: fresh-check report saved (checkpoint)
+  - 59ad816 W-PE4: publish and deploy ids, landing report
+  - a5bb27e land W-PE4: verify record
+  - 4066ea1 land W-PE4: baseline re-recorded for expected differences
+  - 6d2145b W-PE4: build, docs, flags
+  - 5427f1d W-PE4: PE4 filed; PE3 quality review and corrections
+  - 9b5c0bd W-PE4: QR flag rows set resolved
+  - 5bc0e9b W-PE3: publish and deploy ids, landing report
+  - 24d0a2d W-EG4: publish record and landing report
+  - b5bf3b3 land W-PE3: verify record
+  - f3848a5 land W-PE3: baseline re-recorded for expected differences
+  - 97ec603 W-PE3: PE3 filed, qr3 corrections, build
+  - 1c9f83d W-PE3: PE1 and PE2 quality reviews, 42 corrections applied
+  - 1e4c4ea land W-EG4: verify record
+  - 4ccae34 land W-EG4: baseline re-recorded for expected differences
+  - 56f7014 W-EG4: rebased, site-log renumbered, rebuilt
+  - 8ae4cc5 W-EG4: Predynastic Egypt filed
+  - 60a357e W-EG3: landing report
+  - 3e87887 W-NS4: record publish identifiers in the changelog
+  - 7cff8f0 W-NS4: record publish and deploy identifiers
+  - 7f6faa5 land W-NS4: verify record
+  - 188b4c3 land W-NS4: baseline re-recorded for expected differences
+  - 23b5258 W-NS4: build records
+  - 502edf7 W-NS4: NS4 filed, NS1 Viksø correction, records
+  - 8846786 W-PE2: publish and deploy ids, landing report
+  - 2e2da22 W-EG3: publish record
+  - cb02473 land W-NS3: verify record
+  - cd246d8 land W-NS3: baseline re-recorded for expected differences
+  - a5170f0 W-NS3: NS3 filed, NS1 and NS2 convention corrections, records, build
+  - 2712c2a land W-EG3: verify record
+  - 25f31d8 land W-EG3: baseline re-recorded for expected differences
+  - f232fb4 W-EG3: EG3 written, checked, filed
+  - 64b9857 W-EG3: EG2 quality review applied
+  - f9b4456 W-EG3: EG1 quality review applied
+  - 302988c land W-PE2: verify record
+  - 13d653c land W-PE2: baseline re-recorded for expected differences
+  - d9d3fda W-PE2: unit PE2 filed, records, site-log, backlog
+  - e82b7f3 W-PE2: PE1 quality review, 14 corrections applied
+  - fa4e3aa W-PE1: landing report
+  - a680516 land W-NS2: verify record
+  - 0b06415 land W-NS2: baseline re-recorded for expected differences
+  - 7192005 W-NS2: NS2 filed, NS1 corrections, records, build
+  - 6dd166d W-NS2: NS1 quality review and corrections (checkpoint)
+  - 08e3150 W-PE1: record publish and deploy identifiers
+  - 3b83428 land W-PE1: verify record
+  - ef3fa96 land W-PE1: baseline re-recorded for expected differences
+  - 4845c33 W-PE1: PE1 filed (How we know anything), records, site log, P-VER1 proposed
+  - 900d21f W-PE1 checkpoint: fresh-check report saved
+  - 3da967b W-NS1: close row (kit changelog, landing report, publish record)
+  - a4d6384 W-EG2: publish record
+  - 2037cd2 land W-NS1: verify record
+  - 0b52312 land W-NS1: baseline re-recorded for expected differences
+  - e712b51 norse NS1: SHELL_MAX gets a 2% margin (Pedro's instruction); P-SHELL1 noted
+  - 5e6fe95 norse NS1: written, fresh-checked, filed (squashed; kit/CHANGELOG.md entry follows after landing)
+  - cc73a02 land W-EG2: verify record
+  - 9b86643 land W-EG2: baseline re-recorded for expected differences
+  - b6af8ca W-EG2: range figure ticks widened for phone
+  - 86fcd38 W-EG2: EG2 The land filed (fresh check, quality review, applied, filed)
+  - ff4e66f egypt EG1: publish identifiers
+  - 7064080 land W-EG1: verify record
+  - 07a18f9 land W-EG1: baseline re-recorded for expected differences
+  - 9ee1ef4 verify: unit tiles of written units only (P-VER1)
+  - 348ce20 egypt EG1: filed
+- lines preserved: 9105 upstream-added lines in 78 files, all present
+- upstream lines a merge rule rewrote on purpose (renumbered, re-rendered, regenerated; counted as preserved): 61
+  - docs/site-log.md: | 248 | CE1 | Mythology | Write CE1, How we know anything: three kinds of evidence and the evidence key, for Celtic history and mythology. |
+  - docs/site-log.md: | 249 | CE2 | Mythology | Write CE2, The word Celt, the languages, the lands and the names, for Celtic history and mythology. |
+  - docs/site-log.md: | 250 | CE3 | Mythology | Write CE3, The timeline spine and how the dates are made, for Celtic history and mythology. |
+  - docs/site-log.md: | 251 | CE4 | Mythology | Write CE4, Where the Celtic languages came from, for Celtic history and mythology. |
+  - docs/site-log.md: | 252 | CE5 | Mythology | Write CE5, Hallstatt: salt, princes and the Mediterranean, for Celtic history and mythology. |
+  - docs/site-log.md: | 253 | CE6 | Mythology | Write CE6, La Tène: the art and the warrior, for Celtic history and mythology. |
+  - docs/site-log.md: | 254 | CE7 | Mythology | Write CE7, The migrations: Italy, Rome, Delphi and Galatia, for Celtic history and mythology. |
+  - docs/site-log.md: | 255 | CE8 | Mythology | Write CE8, The Celts of Iberia, for Celtic history and mythology. |
+  - docs/site-log.md: | 256 | CE9 | Mythology | Write CE9, Oppida, coins and the late Iron Age, for Celtic history and mythology. |
+  - docs/site-log.md: | 257 | CE10 | Mythology | Write CE10, The Greek and Roman writers on the Celts, for Celtic history and mythology. |
+  - docs/site-log.md: | 258 | CE11 | Mythology | Write CE11, Gaul before Caesar, for Celtic history and mythology. |
+  - docs/site-log.md: | 259 | CE12 | Mythology | Write CE12, Caesar's war from the Gallic side, for Celtic history and mythology. |
+  - docs/site-log.md: | 260 | CE13 | Mythology | Write CE13, Roman Gaul and the long life of Gaulish, for Celtic history and mythology. |
+  - docs/site-log.md: | 261 | CE14 | Mythology | Write CE14, The druids: the core account, for Celtic history and mythology. |
+  - docs/site-log.md: | 262 | CE15 | Mythology | Write CE15, The gods and cult of Gaul and Britain, for Celtic history and mythology. |
+  - docs/site-log.md: | 263 | CE16 | Mythology | Write CE16, Iron Age Britain, for Celtic history and mythology. |
+  - docs/site-log.md: | 264 | CE17 | Mythology | Write CE17, The Roman conquest from the British side, for Celtic history and mythology. |
+  - docs/site-log.md: | 265 | CE18 | Mythology | Write CE18, Roman Britain and what stayed British, for Celtic history and mythology. |
+  - docs/site-log.md: | 266 | CE19 | Mythology | Write CE19, Iron Age Ireland, for Celtic history and mythology. |
+  - docs/site-log.md: | 267 | CE20 | Mythology | Write CE20, The Britons after Rome, for Celtic history and mythology. |
+  - docs/site-log.md: | 268 | CE21 | Mythology | Write CE21, Patrick and the conversion of Ireland, for Celtic history and mythology. |
+  - docs/site-log.md: | 269 | CE22 | Mythology | Write CE22, Early Irish society: kings, kin and law, for Celtic history and mythology. |
+  - docs/site-log.md: | 270 | CE23 | Mythology | Write CE23, Monasteries, manuscripts and the travellers, for Celtic history and mythology. |
+  - docs/site-log.md: | 271 | CE24 | Mythology | Write CE24, Wales to 1282, for Celtic history and mythology. |
+  - docs/site-log.md: | 272 | CE25 | Mythology | Write CE25, Cornwall, Brittany, Man and the Gaelic north, for Celtic history and mythology. |
+  - docs/site-log.md: | 273 | CE26 | Mythology | Write CE26, Vikings, Normans and the end of the old order, for Celtic history and mythology. |
+  - docs/site-log.md: | 274 | CE27 | Mythology | Write CE27, The Irish texts: manuscripts, dates and the nativist quarrel, for Celtic history and mythology. |
+  - docs/site-log.md: | 275 | CE28 | Mythology | Write CE28, The cycles and the kinds of tale, for Celtic history and mythology. |
+  - docs/site-log.md: | 276 | CE29 | Mythology | Write CE29, The Book of Invasions, for Celtic history and mythology. |
+  - docs/site-log.md: | 277 | CE30 | Mythology | Write CE30, The Tuatha Dé Danann and the battles of Mag Tuired, for Celtic history and mythology. |
+  - docs/site-log.md: | 278 | CE31 | Mythology | Write CE31, The gods of Ireland: a field guide, and whether they are gods, for Celtic history and mythology. |
+  - docs/site-log.md: | 279 | CE32 | Mythology | Write CE32, The síd and the Otherworld, for Celtic history and mythology. |
+  - docs/site-log.md: | 280 | CE33 | Mythology | Write CE33, Sovereignty and the sacred king, for Celtic history and mythology. |
+  - docs/site-log.md: | 281 | CE34 | Mythology | Write CE34, The year: Samain, Imbolc, Beltaine, Lugnasad, for Celtic history and mythology. |
+  - docs/site-log.md: | 282 | CE35 | Mythology | Write CE35, The Ulster Cycle: the court of Conchobar, for Celtic history and mythology. |
+  - docs/site-log.md: | 283 | CE36 | Mythology | Write CE36, Cú Chulainn, for Celtic history and mythology. |
+  - docs/site-log.md: | 284 | CE37 | Mythology | Write CE37, The Táin Bó Cúailnge: the core account, for Celtic history and mythology. |
+  - docs/site-log.md: | 285 | CE38 | Mythology | Write CE38, Kings, fate and madness: the Cycles of the Kings, for Celtic history and mythology. |
+  - docs/site-log.md: | 286 | CE39 | Mythology | Write CE39, Finn and the fíana, for Celtic history and mythology. |
+  - docs/site-log.md: | 287 | CE40 | Mythology | Write CE40, The Welsh texts: manuscripts and dates, for Celtic history and mythology. |
+  - docs/site-log.md: | 288 | CE41 | Mythology | Write CE41, The Four Branches of the Mabinogi, for Celtic history and mythology. |
+  - docs/site-log.md: | 289 | CE42 | Mythology | Write CE42, Culhwch, the dreams and the romances, for Celtic history and mythology. |
+  - docs/site-log.md: | 290 | CE43 | Mythology | Write CE43, Are there Welsh gods? The children of Dôn and of Llŷr, for Celtic history and mythology. |
+  - docs/site-log.md: | 291 | CE44 | Mythology | Write CE44, Taliesin, Aneirin and Myrddin: the early poetry, for Celtic history and mythology. |
+  - docs/site-log.md: | 292 | CE45 | Mythology | Write CE45, Arthur in the Celtic sources, for Celtic history and mythology. |
+  - docs/site-log.md: | 293 | CE46 | Mythology | Write CE46, Folklore and survival, for Celtic history and mythology. |
+  - docs/site-log.md: | 294 | CE47 | Mythology | Write CE47, Reception: how the Celts were made, for Celtic history and mythology. |
+  - docs/site-log.md: | 295 | CE48 | Mythology | Write CE48, Reading Celtic art, a site and a museum, for Celtic history and mythology. |
+  - docs/site-log.md: | 296 | CE49 | Mythology | Write CE49, Capstone: the whole thing in one sitting, for Celtic history and mythology. |
+  - docs/site-log.md: | 297 | DD-CE1 | Mythology | Write DD-CE1, The text and its makers, for Celtic history and mythology. |
+  - docs/site-log.md: | 298 | DD-CE2 | Mythology | Write DD-CE2, The fore-tales and the reasons for the war, for Celtic history and mythology. |
+  - docs/site-log.md: | 299 | DD-CE3 | Mythology | Write DD-CE3, The boyhood deeds and the fords, for Celtic history and mythology. |
+  - docs/site-log.md: | 300 | DD-CE4 | Mythology | Write DD-CE4, Fer Diad, for Celtic history and mythology. |
+  - docs/site-log.md: | 301 | DD-CE5 | Mythology | Write DD-CE5, Medb, Fergus and the women of the Táin, for Celtic history and mythology. |
+  - docs/site-log.md: | 302 | DD-CE6 | Mythology | Write DD-CE6, What the Táin is evidence for: the synthesis, for Celtic history and mythology. |
+  - docs/site-log.md: | 303 | DD-CE7 | Mythology | Write DD-CE7, Every ancient passage, in order, for Celtic history and mythology. |
+  - docs/site-log.md: | 304 | DD-CE8 | Mythology | Write DD-CE8, Caesar's druids against Posidonius's, for Celtic history and mythology. |
+  - docs/site-log.md: | 305 | DD-CE9 | Mythology | Write DD-CE9, The archaeology of ritual, for Celtic history and mythology. |
+  - docs/site-log.md: | 306 | DD-CE10 | Mythology | Write DD-CE10, The druids of Ireland and Wales, for Celtic history and mythology. |
+  - docs/site-log.md: | 307 | DD-CE11 | Mythology | Write DD-CE11, The druids since 1500, for Celtic history and mythology. |
+  - docs/site-log.md: | 308 | DD-CE12 | Mythology | Write DD-CE12, What can be said about the druids: the synthesis, for Celtic history and mythology. |
+- saved row prompts: none re-saved; differ but hold hand edits, left for a human: W-SCP1, W-SCP2, W-SCP3, W-SCP4, W-SCP5, W-SCP6, W-SCP7, W-SCP8, W-SCP9, W-SCP10, W-SCP11, W-SCP12, W-SCP13, W-SCP14, W-SCP15, W-SCP16, W-DD-SCP1, W-DD-SCP2, W-AIE1, W-AIE2, W-AIE3, W-AIE4, W-AIE5, W-AIE6, W-AIE7, W-AIE8, W-AIE9, W-AIE10, W-AIE11, W-AIE12, W-AIE13, W-DD-AIE1, W-AC1, W-AC2, W-AC3, W-AC4, W-AC5, W-AC6, W-AC7, W-AC8, W-AC9, W-AC10, W-AC11, W-AC12, W-AC13, W-AC14, W-AC15, W-DD-AC2, W-DD-AC1, W-DD-AC3, W-EG5, W-EG6, W-EG7, W-EG8, W-EG9, W-EG10, W-EG11, W-EG12, W-EG13, W-EG14, W-EG15, W-EG16, W-EG17, W-EG18, W-EG19, W-EG20, W-EG21, W-EG22, W-EG23, W-EG24, W-EG25, W-EG26, W-EG27, W-EG28, W-EG29, W-EG30, W-EG31, W-EG32, W-EG33, W-EG34, W-EG35, W-EG36, W-EG37, W-EG38, W-EG39, W-EG40, W-EG41, W-EG42, W-EG43, W-EG44, W-EG45, W-EG46, W-EG47, W-EG48, W-EG49, W-EG50, W-EG51, W-EG52, W-EG53, W-EG54, W-EG55, W-EG56, W-EG57, W-DD-EG1, W-DD-EG2, W-DD-EG3, W-DD-EG4, W-DD-EG5, W-DD-EG6, W-DD-EG7, W-DD-EG8, W-DD-EG9, W-DD-EG10, W-DD-EG11, W-DD-EG12, W-DD-EG13, W-DD-EG14, W-DD-EG15, W-DD-EG16, W-DD-EG17, W-DD-EG18, W-DD-EG19, W-DD-EG20, W-DD-EG21, W-PE6, W-PE7, W-PE8, W-PE9, W-PE10, W-PE11, W-PE12, W-PE13, W-PE14, W-PE15, W-PE16, W-PE17, W-PE18, W-PE19, W-PE20, W-PE21, W-PE22, W-PE23, W-PE24, W-PE25, W-PE26, W-PE27, W-PE28, W-PE29, W-PE30, W-PE31, W-PE32, W-PE33, W-PE34, W-PE35, W-PE36, W-PE37, W-PE38, W-PE39, W-PE40, W-PE41, W-PE42, W-PE43, W-PE44, W-PE45, W-PE46, W-PE47, W-PE48, W-PE49, W-PE50, W-PE51, W-PE52, W-PE53, W-DD-PE1, W-DD-PE2, W-DD-PE3, W-DD-PE4, W-DD-PE5, W-DD-PE6, W-DD-PE7, W-DD-PE8, W-DD-PE9, W-DD-PE10, W-DD-PE11, W-DD-PE12, W-NS5, W-NS6, W-NS7, W-NS8, W-NS9, W-NS10, W-NS11, W-NS12, W-NS13, W-NS14, W-NS15, W-NS16, W-NS17, W-NS18, W-NS19, W-NS20, W-NS21, W-NS22, W-NS23, W-NS24, W-NS25, W-NS26, W-NS27, W-NS28, W-NS29, W-NS30, W-NS31, W-NS32, W-NS33, W-NS34, W-NS35, W-NS36, W-NS37, W-NS38, W-NS39, W-NS40, W-NS41, W-NS42, W-NS43, W-NS44, W-NS45, W-NS46, W-NS47, W-NS48, W-NS49, W-NS50, W-NS51, W-NS52, W-NS53, W-NS54, W-NS55, W-DD-NS1, W-DD-NS2, W-DD-NS3, W-DD-NS4, W-DD-NS5, W-DD-NS6, W-DD-NS7, W-DD-NS8, W-DD-NS9, W-DD-NS10, W-DD-NS11, W-DD-NS12, W-CE2, W-CE3, W-CE4, W-CE5, W-CE6, W-CE7, W-CE8, W-CE9, W-CE10, W-CE11, W-CE12, W-CE13, W-CE14, W-CE15, W-CE16, W-CE17, W-CE18, W-CE19, W-CE20, W-CE21, W-CE22, W-CE23, W-CE24, W-CE25, W-CE26, W-CE27, W-CE28, W-CE29, W-CE30, W-CE31, W-CE32, W-CE33, W-CE34, W-CE35, W-CE36, W-CE37, W-CE38, W-CE39, W-CE40, W-CE41, W-CE42, W-CE43, W-CE44, W-CE45, W-CE46, W-CE47, W-CE48, W-CE49, W-DD-CE1, W-DD-CE2, W-DD-CE3, W-DD-CE4, W-DD-CE5, W-DD-CE6, W-DD-CE7, W-DD-CE8, W-DD-CE9, W-DD-CE10, W-DD-CE11, W-DD-CE12
+- files auto-merged: docs/CHANGELOG.md (union), docs/site-log.md (Next and Done merged by code, Next renumbered), kit/README.md (regenerate), kit/academy/changelog.html (regenerate), kit/academy/index.html (regenerate), kit/academy/new.html (regenerate)
+- baseline: re-recorded (9 differences: 4 declared by a side's baseline.json, 5 by --expected), then clean
+- index_check: ok
+- verify: ALL CHECKS PASSED (first line: full: kit/build.py, kit/verify.py changed)
+- lock: released; moved onto 1 of our own lock heartbeats before the push
+- push attempts: 1
+- pushed: 262ea5b0d4252a0b9d10020de6d383c825eb391b
+
