@@ -1549,6 +1549,17 @@ if 'changelog' not in OMIT:
     (SITE / 'changelog.html').write_text(_cl_body)
     panels[_k] = '\n' + _cl_head[:-len(' hidden>')] + f' data-src="changelog.html" data-anchors="{" ".join(re.findall(r' id="([^"]+)"', _cl_body))}" hidden></section>'
 
+# P-SHELL1 (17 Dec 2026, Pedro: "Fix it. Cut on size."): the Backlog leaves the shell the same way (academy/backlog.html,
+# fetched on navigation, like the Changelog). At 145 KB it was the largest panel left in the shell, which grew about 8 KB
+# with each unit filed and had reached its size limit (1,073,939 bytes against 1,069,547)
+if 'backlog' not in OMIT:
+    _k = next(i for i, p in enumerate(panels) if re.match(r'\s*<section class="panel[^"]*" id="backlog"', p))
+    _bl = panels[_k].strip()
+    _bl_head = _bl[:_bl.index('>') + 1]
+    _bl_body = _bl[len(_bl_head):-len('</section>')].strip() + '\n'
+    (SITE / 'backlog.html').write_text(_bl_body)
+    panels[_k] = '\n' + _bl_head[:-len(' hidden>')] + f' data-src="backlog.html" data-anchors="{" ".join(re.findall(r' id="([^"]+)"', _bl_body))}" hidden></section>'
+
 # S-NAV1 step C (21 Nov 2026): the navigation is two levels, built once, each a single element with stable classes, so
 # S-NAV2 places them with CSS alone: nav.main-nav, Home and the areas (THEMES, catalog order), and nav.sub-nav, the
 # section the reader is in, one group (.sub-sec, data-navctx) per section, of which shell.js shows the current one: an
