@@ -628,6 +628,10 @@ gives = "Self-test and Carry forward"
 
 # newest first
 [[pack.changelog]]
+date = '2026-12-17 10:41'
+text = "v3. CE2 filed (row W-CE2): The word Celt, the languages, the lands and the names, with its deliverable, a gazetteer, a table of the Celtic languages with dates of attestation, and the table of name forms; fresh check fix · 0 error, 11 should-fix, 7 minor; 18 findings applied (8 with the applier's corrected replacement) and 6 extra fixes applied. CE1 corrected the same day (quality review, corrections-2026-12-17-CE1-quality.md): 30 replacements checked, 25 passed and 5 failed and were fixed first; 30 applied (20 findings and 10 extra), f14 held. 2 of 61 written."
+
+[[pack.changelog]]
 date = '2026-12-13 11:38'
 text = "v2. CE1 filed (row W-CE1): How we know anything: three kinds of evidence and the evidence key, with its deliverable, the grade key (seven grades); fresh check fix · 2 error, 15 should-fix, 16 minor; 33 findings applied (4 with the applier's corrected replacement) and 6 extra fixes applied. 1 of 61 written."
 

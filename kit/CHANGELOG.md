@@ -4,6 +4,7 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 
 ## Where things stand
 
+
 - **PE5 filed (W-PE5, 14 Dec 2026).** The Iranians arrive: Indo-Iranians and the Medes; fresh check fix (3 errors, 17 should-fix, 11 minor), 31 findings applied; flags F81 to F93 raised (three contradictions with filed PE2 and PE3, ten Needs), F2, F16, F22 carried; about 6,900 words, over the guide, stated in the intro.
 - **W-PE4 (14 Dec 2026).** PE4 filed in courses/persia/ by the thin flow (thin.py stage filer, insert); index_check and private_terms run after insert; flags F66 to F80; PE3 quality-review changes applied (10 of 11).
 - **W-PE3 (13 Dec 2026).** PE3 filed in courses/persia/ by the thin flow (thin.py stage filer, insert); index_check and private_terms run after insert; flags F39 to F65.
@@ -206,6 +207,10 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 ## 
 
 
+
+## 17 Dec 2026 · Session N · CE2 filed
+
+Row W-CE2. CE2 written by an Opus 5.5 writer, fresh-checked by an Opus 5.5 checker (verdict fix · 0 errors, 11 should-fix, 7 minor), corrected by an Opus 5.5 applier (18 findings applied, 8 with its corrected replacement; 6 extra fixes) and filed by an Opus 5.5 filer; main chat Sonnet 5.5. Search off. The CE1 quality review ran the same day (20 findings and 10 extra edits applied, f14 held). Object: none.
 
 ## 14 Dec 2026 · Session W-PE5 · W-PE5, PE5 written and filed
 

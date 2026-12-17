@@ -261,66 +261,65 @@ Rules for an entry (`docs/method.md` §8):
 | 245 | DD-NS10 | Mythology | Write DD-NS10, Laxdæla saga and Gísli's saga, read closely, for Viking and Norse history and mythology. |
 | 246 | DD-NS11 | Mythology | Write DD-NS11, The Vinland sagas and Heimskringla, read as history, for Viking and Norse history and mythology. |
 | 247 | DD-NS12 | Mythology | Write DD-NS12, What the sagas are evidence for: the synthesis, for Viking and Norse history and mythology. |
-| 248 | CE2 | Mythology | Write CE2, The word Celt, the languages, the lands and the names, for Celtic history and mythology. |
-| 249 | CE3 | Mythology | Write CE3, The timeline spine and how the dates are made, for Celtic history and mythology. |
-| 250 | CE4 | Mythology | Write CE4, Where the Celtic languages came from, for Celtic history and mythology. |
-| 251 | CE5 | Mythology | Write CE5, Hallstatt: salt, princes and the Mediterranean, for Celtic history and mythology. |
-| 252 | CE6 | Mythology | Write CE6, La Tène: the art and the warrior, for Celtic history and mythology. |
-| 253 | CE7 | Mythology | Write CE7, The migrations: Italy, Rome, Delphi and Galatia, for Celtic history and mythology. |
-| 254 | CE8 | Mythology | Write CE8, The Celts of Iberia, for Celtic history and mythology. |
-| 255 | CE9 | Mythology | Write CE9, Oppida, coins and the late Iron Age, for Celtic history and mythology. |
-| 256 | CE10 | Mythology | Write CE10, The Greek and Roman writers on the Celts, for Celtic history and mythology. |
-| 257 | CE11 | Mythology | Write CE11, Gaul before Caesar, for Celtic history and mythology. |
-| 258 | CE12 | Mythology | Write CE12, Caesar's war from the Gallic side, for Celtic history and mythology. |
-| 259 | CE13 | Mythology | Write CE13, Roman Gaul and the long life of Gaulish, for Celtic history and mythology. |
-| 260 | CE14 | Mythology | Write CE14, The druids: the core account, for Celtic history and mythology. |
-| 261 | CE15 | Mythology | Write CE15, The gods and cult of Gaul and Britain, for Celtic history and mythology. |
-| 262 | CE16 | Mythology | Write CE16, Iron Age Britain, for Celtic history and mythology. |
-| 263 | CE17 | Mythology | Write CE17, The Roman conquest from the British side, for Celtic history and mythology. |
-| 264 | CE18 | Mythology | Write CE18, Roman Britain and what stayed British, for Celtic history and mythology. |
-| 265 | CE19 | Mythology | Write CE19, Iron Age Ireland, for Celtic history and mythology. |
-| 266 | CE20 | Mythology | Write CE20, The Britons after Rome, for Celtic history and mythology. |
-| 267 | CE21 | Mythology | Write CE21, Patrick and the conversion of Ireland, for Celtic history and mythology. |
-| 268 | CE22 | Mythology | Write CE22, Early Irish society: kings, kin and law, for Celtic history and mythology. |
-| 269 | CE23 | Mythology | Write CE23, Monasteries, manuscripts and the travellers, for Celtic history and mythology. |
-| 270 | CE24 | Mythology | Write CE24, Wales to 1282, for Celtic history and mythology. |
-| 271 | CE25 | Mythology | Write CE25, Cornwall, Brittany, Man and the Gaelic north, for Celtic history and mythology. |
-| 272 | CE26 | Mythology | Write CE26, Vikings, Normans and the end of the old order, for Celtic history and mythology. |
-| 273 | CE27 | Mythology | Write CE27, The Irish texts: manuscripts, dates and the nativist quarrel, for Celtic history and mythology. |
-| 274 | CE28 | Mythology | Write CE28, The cycles and the kinds of tale, for Celtic history and mythology. |
-| 275 | CE29 | Mythology | Write CE29, The Book of Invasions, for Celtic history and mythology. |
-| 276 | CE30 | Mythology | Write CE30, The Tuatha Dé Danann and the battles of Mag Tuired, for Celtic history and mythology. |
-| 277 | CE31 | Mythology | Write CE31, The gods of Ireland: a field guide, and whether they are gods, for Celtic history and mythology. |
-| 278 | CE32 | Mythology | Write CE32, The síd and the Otherworld, for Celtic history and mythology. |
-| 279 | CE33 | Mythology | Write CE33, Sovereignty and the sacred king, for Celtic history and mythology. |
-| 280 | CE34 | Mythology | Write CE34, The year: Samain, Imbolc, Beltaine, Lugnasad, for Celtic history and mythology. |
-| 281 | CE35 | Mythology | Write CE35, The Ulster Cycle: the court of Conchobar, for Celtic history and mythology. |
-| 282 | CE36 | Mythology | Write CE36, Cú Chulainn, for Celtic history and mythology. |
-| 283 | CE37 | Mythology | Write CE37, The Táin Bó Cúailnge: the core account, for Celtic history and mythology. |
-| 284 | CE38 | Mythology | Write CE38, Kings, fate and madness: the Cycles of the Kings, for Celtic history and mythology. |
-| 285 | CE39 | Mythology | Write CE39, Finn and the fíana, for Celtic history and mythology. |
-| 286 | CE40 | Mythology | Write CE40, The Welsh texts: manuscripts and dates, for Celtic history and mythology. |
-| 287 | CE41 | Mythology | Write CE41, The Four Branches of the Mabinogi, for Celtic history and mythology. |
-| 288 | CE42 | Mythology | Write CE42, Culhwch, the dreams and the romances, for Celtic history and mythology. |
-| 289 | CE43 | Mythology | Write CE43, Are there Welsh gods? The children of Dôn and of Llŷr, for Celtic history and mythology. |
-| 290 | CE44 | Mythology | Write CE44, Taliesin, Aneirin and Myrddin: the early poetry, for Celtic history and mythology. |
-| 291 | CE45 | Mythology | Write CE45, Arthur in the Celtic sources, for Celtic history and mythology. |
-| 292 | CE46 | Mythology | Write CE46, Folklore and survival, for Celtic history and mythology. |
-| 293 | CE47 | Mythology | Write CE47, Reception: how the Celts were made, for Celtic history and mythology. |
-| 294 | CE48 | Mythology | Write CE48, Reading Celtic art, a site and a museum, for Celtic history and mythology. |
-| 295 | CE49 | Mythology | Write CE49, Capstone: the whole thing in one sitting, for Celtic history and mythology. |
-| 296 | DD-CE1 | Mythology | Write DD-CE1, The text and its makers, for Celtic history and mythology. |
-| 297 | DD-CE2 | Mythology | Write DD-CE2, The fore-tales and the reasons for the war, for Celtic history and mythology. |
-| 298 | DD-CE3 | Mythology | Write DD-CE3, The boyhood deeds and the fords, for Celtic history and mythology. |
-| 299 | DD-CE4 | Mythology | Write DD-CE4, Fer Diad, for Celtic history and mythology. |
-| 300 | DD-CE5 | Mythology | Write DD-CE5, Medb, Fergus and the women of the Táin, for Celtic history and mythology. |
-| 301 | DD-CE6 | Mythology | Write DD-CE6, What the Táin is evidence for: the synthesis, for Celtic history and mythology. |
-| 302 | DD-CE7 | Mythology | Write DD-CE7, Every ancient passage, in order, for Celtic history and mythology. |
-| 303 | DD-CE8 | Mythology | Write DD-CE8, Caesar's druids against Posidonius's, for Celtic history and mythology. |
-| 304 | DD-CE9 | Mythology | Write DD-CE9, The archaeology of ritual, for Celtic history and mythology. |
-| 305 | DD-CE10 | Mythology | Write DD-CE10, The druids of Ireland and Wales, for Celtic history and mythology. |
-| 306 | DD-CE11 | Mythology | Write DD-CE11, The druids since 1500, for Celtic history and mythology. |
-| 307 | DD-CE12 | Mythology | Write DD-CE12, What can be said about the druids: the synthesis, for Celtic history and mythology. |
+| 248 | CE3 | Mythology | Write CE3, The timeline spine and how the dates are made, for Celtic history and mythology. |
+| 249 | CE4 | Mythology | Write CE4, Where the Celtic languages came from, for Celtic history and mythology. |
+| 250 | CE5 | Mythology | Write CE5, Hallstatt: salt, princes and the Mediterranean, for Celtic history and mythology. |
+| 251 | CE6 | Mythology | Write CE6, La Tène: the art and the warrior, for Celtic history and mythology. |
+| 252 | CE7 | Mythology | Write CE7, The migrations: Italy, Rome, Delphi and Galatia, for Celtic history and mythology. |
+| 253 | CE8 | Mythology | Write CE8, The Celts of Iberia, for Celtic history and mythology. |
+| 254 | CE9 | Mythology | Write CE9, Oppida, coins and the late Iron Age, for Celtic history and mythology. |
+| 255 | CE10 | Mythology | Write CE10, The Greek and Roman writers on the Celts, for Celtic history and mythology. |
+| 256 | CE11 | Mythology | Write CE11, Gaul before Caesar, for Celtic history and mythology. |
+| 257 | CE12 | Mythology | Write CE12, Caesar's war from the Gallic side, for Celtic history and mythology. |
+| 258 | CE13 | Mythology | Write CE13, Roman Gaul and the long life of Gaulish, for Celtic history and mythology. |
+| 259 | CE14 | Mythology | Write CE14, The druids: the core account, for Celtic history and mythology. |
+| 260 | CE15 | Mythology | Write CE15, The gods and cult of Gaul and Britain, for Celtic history and mythology. |
+| 261 | CE16 | Mythology | Write CE16, Iron Age Britain, for Celtic history and mythology. |
+| 262 | CE17 | Mythology | Write CE17, The Roman conquest from the British side, for Celtic history and mythology. |
+| 263 | CE18 | Mythology | Write CE18, Roman Britain and what stayed British, for Celtic history and mythology. |
+| 264 | CE19 | Mythology | Write CE19, Iron Age Ireland, for Celtic history and mythology. |
+| 265 | CE20 | Mythology | Write CE20, The Britons after Rome, for Celtic history and mythology. |
+| 266 | CE21 | Mythology | Write CE21, Patrick and the conversion of Ireland, for Celtic history and mythology. |
+| 267 | CE22 | Mythology | Write CE22, Early Irish society: kings, kin and law, for Celtic history and mythology. |
+| 268 | CE23 | Mythology | Write CE23, Monasteries, manuscripts and the travellers, for Celtic history and mythology. |
+| 269 | CE24 | Mythology | Write CE24, Wales to 1282, for Celtic history and mythology. |
+| 270 | CE25 | Mythology | Write CE25, Cornwall, Brittany, Man and the Gaelic north, for Celtic history and mythology. |
+| 271 | CE26 | Mythology | Write CE26, Vikings, Normans and the end of the old order, for Celtic history and mythology. |
+| 272 | CE27 | Mythology | Write CE27, The Irish texts: manuscripts, dates and the nativist quarrel, for Celtic history and mythology. |
+| 273 | CE28 | Mythology | Write CE28, The cycles and the kinds of tale, for Celtic history and mythology. |
+| 274 | CE29 | Mythology | Write CE29, The Book of Invasions, for Celtic history and mythology. |
+| 275 | CE30 | Mythology | Write CE30, The Tuatha Dé Danann and the battles of Mag Tuired, for Celtic history and mythology. |
+| 276 | CE31 | Mythology | Write CE31, The gods of Ireland: a field guide, and whether they are gods, for Celtic history and mythology. |
+| 277 | CE32 | Mythology | Write CE32, The síd and the Otherworld, for Celtic history and mythology. |
+| 278 | CE33 | Mythology | Write CE33, Sovereignty and the sacred king, for Celtic history and mythology. |
+| 279 | CE34 | Mythology | Write CE34, The year: Samain, Imbolc, Beltaine, Lugnasad, for Celtic history and mythology. |
+| 280 | CE35 | Mythology | Write CE35, The Ulster Cycle: the court of Conchobar, for Celtic history and mythology. |
+| 281 | CE36 | Mythology | Write CE36, Cú Chulainn, for Celtic history and mythology. |
+| 282 | CE37 | Mythology | Write CE37, The Táin Bó Cúailnge: the core account, for Celtic history and mythology. |
+| 283 | CE38 | Mythology | Write CE38, Kings, fate and madness: the Cycles of the Kings, for Celtic history and mythology. |
+| 284 | CE39 | Mythology | Write CE39, Finn and the fíana, for Celtic history and mythology. |
+| 285 | CE40 | Mythology | Write CE40, The Welsh texts: manuscripts and dates, for Celtic history and mythology. |
+| 286 | CE41 | Mythology | Write CE41, The Four Branches of the Mabinogi, for Celtic history and mythology. |
+| 287 | CE42 | Mythology | Write CE42, Culhwch, the dreams and the romances, for Celtic history and mythology. |
+| 288 | CE43 | Mythology | Write CE43, Are there Welsh gods? The children of Dôn and of Llŷr, for Celtic history and mythology. |
+| 289 | CE44 | Mythology | Write CE44, Taliesin, Aneirin and Myrddin: the early poetry, for Celtic history and mythology. |
+| 290 | CE45 | Mythology | Write CE45, Arthur in the Celtic sources, for Celtic history and mythology. |
+| 291 | CE46 | Mythology | Write CE46, Folklore and survival, for Celtic history and mythology. |
+| 292 | CE47 | Mythology | Write CE47, Reception: how the Celts were made, for Celtic history and mythology. |
+| 293 | CE48 | Mythology | Write CE48, Reading Celtic art, a site and a museum, for Celtic history and mythology. |
+| 294 | CE49 | Mythology | Write CE49, Capstone: the whole thing in one sitting, for Celtic history and mythology. |
+| 295 | DD-CE1 | Mythology | Write DD-CE1, The text and its makers, for Celtic history and mythology. |
+| 296 | DD-CE2 | Mythology | Write DD-CE2, The fore-tales and the reasons for the war, for Celtic history and mythology. |
+| 297 | DD-CE3 | Mythology | Write DD-CE3, The boyhood deeds and the fords, for Celtic history and mythology. |
+| 298 | DD-CE4 | Mythology | Write DD-CE4, Fer Diad, for Celtic history and mythology. |
+| 299 | DD-CE5 | Mythology | Write DD-CE5, Medb, Fergus and the women of the Táin, for Celtic history and mythology. |
+| 300 | DD-CE6 | Mythology | Write DD-CE6, What the Táin is evidence for: the synthesis, for Celtic history and mythology. |
+| 301 | DD-CE7 | Mythology | Write DD-CE7, Every ancient passage, in order, for Celtic history and mythology. |
+| 302 | DD-CE8 | Mythology | Write DD-CE8, Caesar's druids against Posidonius's, for Celtic history and mythology. |
+| 303 | DD-CE9 | Mythology | Write DD-CE9, The archaeology of ritual, for Celtic history and mythology. |
+| 304 | DD-CE10 | Mythology | Write DD-CE10, The druids of Ireland and Wales, for Celtic history and mythology. |
+| 305 | DD-CE11 | Mythology | Write DD-CE11, The druids since 1500, for Celtic history and mythology. |
+| 306 | DD-CE12 | Mythology | Write DD-CE12, What can be said about the druids: the synthesis, for Celtic history and mythology. |
 
 ## Done
 
@@ -513,3 +512,4 @@ Rules for an entry (`docs/method.md` §8):
 | 2026-12-13 | NS3 | Mythology | NS3, The timeline spine and how the dates are made, written; it fixes the date convention and the anchor-date table the rest of the course takes its dates from. |
 | 2026-12-13 | NS4 | Mythology | NS4, The Bronze and early Iron Age north, written; Tacitus, the bog bodies and the weapon sacrifices as the first outside and ground evidence. |
 | 2026-12-13 | CE1 | Mythology | CE1, How we know anything: three kinds of evidence and the evidence key, written: the first Celtic module and its evidence key.
+| 2026-12-17 | CE2 | Mythology | CE2, The word Celt, the languages, the lands and the names, written: the usage of Celtic and the form of every name.
