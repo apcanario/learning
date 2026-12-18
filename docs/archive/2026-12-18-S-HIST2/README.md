@@ -129,3 +129,7 @@ Not changed: no filed module; no file name; no brief heading; no flag; no module
 ## 7 · Checks
 
 `python3 kit/build.py`; `diff -rq` of the built site against the build before the row (only the four courses' files, the shell, What's new and the two site-log pages differ); `python3 kit/index_check.py`; `python3 kit/private_terms.py`; `python3 kit/verify.py --full`; screenshots of the Egypt home, drawer, Briefs, Build order and reading page at 390 and 1280 px, looked at once. The landing and the two publishes are recorded in `docs/CHANGELOG.md`.
+
+## 8 · Landing and publishing
+
+Landed with `python3 kit/land.py land S-HIST2` as 48f29d8 (main at 3192569 after the baseline and unlock commits); the landing report is `out/S-HIST2/landing-report.md`. Academy, from a fresh build of that HEAD: the artifact https://claude.ai/artifact/WwmQpUSqAUJvrcmLczppEH read first, then updated once, version 1797568180-08c0 (version 247), 33 files patched (the shell, What's new, the two site-log pages and the 29 files of the four courses); the artifact's file list read back, 336 fetched files equal to the build by sha256 (the shell is served inside the artifact's own wrapper, so its hash is not the file's). Then `kit/deploy.sh`: apcanario/academy 5eea6b9, https://apcanario.github.io/academy/.
