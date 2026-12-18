@@ -13,6 +13,9 @@
 # (kit/pack.py needs all three beside each other), so Aim repeats the syllabus's one-line scope and Gives the brief's
 # Deliverable, as in Egypt. kit/pack.py has no part field, so the thirteen syllabus units are in pages/order-notes.md.
 # `reliefs` is not set: the outlines wait for row G-R-NS (syllabus proposal P-NS4, waived at setup as for Egypt).
+# S-HIST2 (18 Dec 2026): the syllabus units are now course data, [[pack.courses.syllabus_units]] below (kit/pack.py reads
+# them since that row), and Academy groups the modules by them on every page that lists modules; the codes are unchanged.
+# This replaces the sentence above that kit/pack.py has no part field (where the note has one).
 
 id = "norse"
 family = "markdown"
@@ -143,6 +146,75 @@ goal = "To know the Viking Age from the first raids to 1066 and the Norse gods a
 tile = "The Viking Age from the first raids to 1066 and the Norse gods as the sources preserve them, pagan-period witnesses kept apart from Christian-period writers, every claim sourced to an opened text and graded."
 intro = "The Viking Age from the first raids to 1066, west, east, across the North Atlantic and at home, and the Norse gods as the sources preserve them, with every claim sourced to an opened text and graded on the seven-grade key NS1 sets. Fifty-five core modules in eleven syllabus units, then two deep dives of six modules each: the ship, and reading the sagas. The fifth course of Personal Mythology, after Greece, Rome, Egypt and Persia; it keeps the pagan-period witnesses apart from Snorri and the sagas, written two to three centuries after the conversion, in every module."
 outcomes = "<li><strong>Outcome 1.</strong> Place any event, find or king of the Viking Age within its region and half-century, and say what the date rests on; measured by NS55's examination, sections 1 and 2, and the anchor-date table of NS3 from memory (NS2 to NS30).</li><li><strong>Outcome 2.</strong> Give the cosmos, the main gods and the main myths as the sources state them, naming for each element its earliest witness and whether Snorri stands alone; measured by NS55, section 3, and the source tables of NS37 and NS45 (NS31 to NS52).</li><li><strong>Outcome 3.</strong> Grade a claim about the Vikings or the Norse gods on the seven-grade key, and name what would change the grade; measured by NS55, section 4, and the saga table of NS34 (NS1, NS34, NS53, DD-NS1 to DD-NS12).</li><li><strong>A fourth, smaller outcome.</strong> Read a rune-stone memorial formula in transliteration and date an object by its art style (NS6, NS22, NS54).</li>"
+# S-HIST2 (18 Dec 2026): the syllabus units, from docs/norse-syllabus.md section 4, word for word: number, name, the
+# section they stand under there (Core, Deep dives) and their modules; each deep dive is one unit. kit/pack.py reads
+# them (its docstring: [[pack.courses.syllabus_units]]); with them Academy groups this course's modules by unit, in the
+# form Greece and Rome have. The module codes, the files and the briefs do not change.
+[[pack.courses.syllabus_units]]
+n = '0'
+name = 'Foundations'
+section = 'Core'
+modules = ['NS1', 'NS2', 'NS3']
+[[pack.courses.syllabus_units]]
+n = '1'
+name = 'Before the Vikings'
+section = 'Core'
+modules = ['NS4', 'NS5', 'NS6']
+[[pack.courses.syllabus_units]]
+n = '2'
+name = 'The Viking Age opens: the west'
+section = 'Core'
+modules = ['NS7', 'NS8', 'NS9', 'NS10', 'NS11', 'NS12']
+[[pack.courses.syllabus_units]]
+n = '3'
+name = 'East and far'
+section = 'Core'
+modules = ['NS13', 'NS14', 'NS15', 'NS16']
+[[pack.courses.syllabus_units]]
+n = '4'
+name = 'Society'
+section = 'Core'
+modules = ['NS17', 'NS18', 'NS19', 'NS20', 'NS21', 'NS22', 'NS23']
+[[pack.courses.syllabus_units]]
+n = '5'
+name = 'Kingdoms and conversion'
+section = 'Core'
+modules = ['NS24', 'NS25', 'NS26', 'NS27', 'NS28', 'NS29', 'NS30']
+[[pack.courses.syllabus_units]]
+n = '6'
+name = 'The texts'
+section = 'Core'
+modules = ['NS31', 'NS32', 'NS33', 'NS34', 'NS35']
+[[pack.courses.syllabus_units]]
+n = '7'
+name = 'Cosmos and gods'
+section = 'Core'
+modules = ['NS36', 'NS37', 'NS38', 'NS39', 'NS40', 'NS41', 'NS42', 'NS43', 'NS44', 'NS45', 'NS46']
+[[pack.courses.syllabus_units]]
+n = '8'
+name = 'Practice and belief'
+section = 'Core'
+modules = ['NS47', 'NS48', 'NS49', 'NS50']
+[[pack.courses.syllabus_units]]
+n = '9'
+name = 'Heroic legend'
+section = 'Core'
+modules = ['NS51', 'NS52']
+[[pack.courses.syllabus_units]]
+n = '10'
+name = 'Legacy'
+section = 'Core'
+modules = ['NS53', 'NS54', 'NS55']
+[[pack.courses.syllabus_units]]
+n = '11'
+name = 'Deep dive I: the ship'
+section = 'Deep dives'
+modules = ['DD-NS1', 'DD-NS2', 'DD-NS3', 'DD-NS4', 'DD-NS5', 'DD-NS6']
+[[pack.courses.syllabus_units]]
+n = '12'
+name = 'Deep dive II: reading the sagas'
+section = 'Deep dives'
+modules = ['DD-NS7', 'DD-NS8', 'DD-NS9', 'DD-NS10', 'DD-NS11', 'DD-NS12']
 [[pack.courses.units]]
 code = "NS1"
 title = "How we know anything: the sources and the evidence key"

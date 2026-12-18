@@ -14,6 +14,9 @@
 # repeats the syllabus's one-line scope and Gives the brief's Deliverable. kit/pack.py has no part field, so the fifteen
 # syllabus units are in pages/order-notes.md. `reliefs` is not set: the outlines wait for row G-R-EG (override 2 of row
 # S-EG0; syllabus proposal P-EG6).
+# S-HIST2 (18 Dec 2026): the syllabus units are now course data, [[pack.courses.syllabus_units]] below (kit/pack.py reads
+# them since that row), and Academy groups the modules by them on every page that lists modules; the codes are unchanged.
+# This replaces the sentence above that kit/pack.py has no part field (where the note has one).
 
 id = "egypt"
 family = "markdown"
@@ -155,6 +158,85 @@ goal = "To know ancient Egypt from the first kings to the closing of the last te
 tile = "Ancient Egypt from the first kings to the closing of the last temple: its history, its gods and its dead, told from Egyptian evidence first, every claim sourced to an opened text and graded."
 intro = "Ancient Egypt from the first kings to the closing of the last temple, told from Egyptian evidence first and from Greek and Roman observers second, with every claim sourced to an opened text and graded on the seven-grade key EG1 sets. Fifty-seven core modules in twelve syllabus units, then three deep dives of seven modules each: the pyramids, Amarna, and the afterlife books. The third course of Personal Mythology, after Greece and Rome, which it points back to."
 outcomes = "<li><strong>Outcome 1.</strong> Place any king, monument or text within its period and dynasty, and say how firm the date is; measured by EG57's examination, sections 1 and 2, and the anchor-date table of EG3 from memory (EG2 to EG35).</li><li><strong>Outcome 2.</strong> Give the main gods, the creation accounts, the Osiris cycle and the afterlife as Egyptian sources state them, naming the earliest source for each element; measured by EG57, section 3, and the source table of EG39 (EG36 to EG49, DD-EG15 to DD-EG21).</li><li><strong>Outcome 3.</strong> Grade a claim about Egypt on the seven-grade key, and name what would change the grade; measured by EG57, section 4, and the claims audit of DD-EG7 (EG1, EG31, EG56, DD-EG1 to DD-EG14).</li><li><strong>A fourth, smaller outcome.</strong> Read a royal cartouche and the offering formula on sight (EG53, EG54).</li>"
+# S-HIST2 (18 Dec 2026): the syllabus units, from docs/egypt-syllabus.md section 4, word for word: number, name, the
+# section they stand under there (Core, Deep dives) and their modules; each deep dive is one unit. kit/pack.py reads
+# them (its docstring: [[pack.courses.syllabus_units]]); with them Academy groups this course's modules by unit, in the
+# form Greece and Rome have. The module codes, the files and the briefs do not change.
+[[pack.courses.syllabus_units]]
+n = '0'
+name = 'Foundations'
+section = 'Core'
+modules = ['EG1', 'EG2', 'EG3']
+[[pack.courses.syllabus_units]]
+n = '1'
+name = 'Before the pyramids'
+section = 'Core'
+modules = ['EG4', 'EG5', 'EG6', 'EG7']
+[[pack.courses.syllabus_units]]
+n = '2'
+name = 'The Old Kingdom'
+section = 'Core'
+modules = ['EG8', 'EG9', 'EG10', 'EG11', 'EG12']
+[[pack.courses.syllabus_units]]
+n = '3'
+name = 'The Middle Kingdom'
+section = 'Core'
+modules = ['EG13', 'EG14', 'EG15', 'EG16']
+[[pack.courses.syllabus_units]]
+n = '4'
+name = 'The New Kingdom: empire'
+section = 'Core'
+modules = ['EG17', 'EG18', 'EG19', 'EG20', 'EG21']
+[[pack.courses.syllabus_units]]
+n = '5'
+name = 'The New Kingdom: Ramessides'
+section = 'Core'
+modules = ['EG22', 'EG23', 'EG24', 'EG25', 'EG26']
+[[pack.courses.syllabus_units]]
+n = '6'
+name = 'The first millennium'
+section = 'Core'
+modules = ['EG27', 'EG28', 'EG29', 'EG30', 'EG31']
+[[pack.courses.syllabus_units]]
+n = '7'
+name = 'Greek and Roman Egypt'
+section = 'Core'
+modules = ['EG32', 'EG33', 'EG34', 'EG35']
+[[pack.courses.syllabus_units]]
+n = '8'
+name = 'The gods'
+section = 'Core'
+modules = ['EG36', 'EG37', 'EG38', 'EG39', 'EG40', 'EG41']
+[[pack.courses.syllabus_units]]
+n = '9'
+name = 'Death and the afterlife'
+section = 'Core'
+modules = ['EG42', 'EG43', 'EG44', 'EG45', 'EG46']
+[[pack.courses.syllabus_units]]
+n = '10'
+name = 'Temple and society'
+section = 'Core'
+modules = ['EG47', 'EG48', 'EG49', 'EG50', 'EG51', 'EG52']
+[[pack.courses.syllabus_units]]
+n = '11'
+name = 'Writing, art, legacy'
+section = 'Core'
+modules = ['EG53', 'EG54', 'EG55', 'EG56', 'EG57']
+[[pack.courses.syllabus_units]]
+n = '12'
+name = 'Deep dive I: the pyramids'
+section = 'Deep dives'
+modules = ['DD-EG1', 'DD-EG2', 'DD-EG3', 'DD-EG4', 'DD-EG5', 'DD-EG6', 'DD-EG7']
+[[pack.courses.syllabus_units]]
+n = '13'
+name = 'Deep dive II: Amarna'
+section = 'Deep dives'
+modules = ['DD-EG8', 'DD-EG9', 'DD-EG10', 'DD-EG11', 'DD-EG12', 'DD-EG13', 'DD-EG14']
+[[pack.courses.syllabus_units]]
+n = '14'
+name = 'Deep dive III: the afterlife books'
+section = 'Deep dives'
+modules = ['DD-EG15', 'DD-EG16', 'DD-EG17', 'DD-EG18', 'DD-EG19', 'DD-EG20', 'DD-EG21']
 [[pack.courses.units]]
 code = "EG1"
 title = "How we know anything: the sources and the evidence key"

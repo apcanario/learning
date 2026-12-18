@@ -83,6 +83,9 @@ intro = '⟨Two sentences: what the course is and is not; how many core units an
 outcomes = '<li><strong>Outcome 1</strong> — ⟨measurable⟩ (A1).</li><li><strong>Outcome 2</strong> — ⟨measurable⟩ (A2).</li><li><strong>Outcome 3</strong> — ⟨measurable⟩ (DD-A1).</li>'
 # each unit: code, title, one-line scope, what it ships (its brief is the `## <code>` section of briefs.md); 8–10 core
 # units plus 2 or 3 deep dives (DD-), written last. Optional: aim, takes, gives (the brief's Aim, Takes and Gives lines)
+# Optional (S-HIST2, 18 Dec 2026): a course whose units are the modules of syllabus units (a History course) adds, before its
+# units, one [[pack.courses.syllabus_units]] table per unit: n, name, section, modules (kit/pack.py docstring). Academy then
+# groups the modules by unit, as Greece and Rome show theirs. Leave it out for a course whose units stand alone.
 [[pack.courses.units]]
 code = 'A1'
 title = '⟨Unit title⟩'

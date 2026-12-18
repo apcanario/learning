@@ -228,6 +228,7 @@ Every writing chat starts from the same two lines, the starter (prompts §6), wh
 | D13 | Budge's translations are never sources | design |
 | D14 | The seed bibliography's existence check moves to S-EG0, before EG1 is written | design, to save Fable |
 | D15 | Every pasted prompt opens with exactly "Clone apcanario/learning (shallow, push access)." and says nothing else about cloning, attaching, registering or approval | The owner |
+| D16 | Added by row S-HIST2, 18 Dec 2026 (the owner, 17 and 18 Dec 2026: "I want courses of the size and depth of Rome and Greece. Same format."): the units of section 4 are course data (`courses/egypt/course.toml`, `[[pack.courses.syllabus_units]]`, word for word) and Academy shows every module under its unit, in the form Greece and Rome have (course home, drawer, Briefs, Build order, How it was built, reading page). The module codes, the file names, the brief headings and the flags do not change: a reader sees the code with its unit beside it. The unit count and the module count do not change | The owner asked; design chose the form |
 
 ## 9 · Proposals and flags
 

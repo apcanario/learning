@@ -13,6 +13,9 @@
 # (kit/pack.py needs all three beside each other), so Aim repeats the syllabus's one-line scope and Gives the brief's
 # Deliverable, as in Egypt. kit/pack.py has no part field, so the twelve syllabus units are in pages/order-notes.md.
 # `reliefs` is not set: the outlines wait for row G-R-CE (syllabus proposal P-CE4, waived at setup as for Egypt).
+# S-HIST2 (18 Dec 2026): the syllabus units are now course data, [[pack.courses.syllabus_units]] below (kit/pack.py reads
+# them since that row), and Academy groups the modules by them on every page that lists modules; the codes are unchanged.
+# This replaces the sentence above that kit/pack.py has no part field (where the note has one).
 
 id = "celts"
 family = "markdown"
@@ -137,6 +140,70 @@ goal = "To know the Celtic-speaking peoples from the Iron Age to the medieval li
 tile = "The Celtic-speaking peoples from the Iron Age to the medieval literatures of Ireland and Wales, Iron Age evidence, Greek and Roman observers and medieval Christian writers kept apart, every claim sourced to an opened text and graded."
 intro = "The Celtic-speaking peoples from the Iron Age on the Continent and in Britain and Ireland to the medieval literatures of Ireland and Wales, with every claim sourced to an opened text and graded on the seven-grade key CE1 sets. Forty-nine core modules in ten syllabus units, then two deep dives of six modules each: the Táin, and the druids. The sixth course of Personal Mythology, after Greece, Rome, Egypt, Persia and Norse; in every module it says which of the three kinds of evidence carries a statement (Iron Age archaeology or inscription, a Greek or Roman writer, a medieval Irish or Welsh text), and it gives a medieval text the date of its oldest manuscript and the date proposed for its composition."
 outcomes = "<li><strong>Outcome 1.</strong> Place any find, people, writer or text within its region and century, and give a medieval text both its dates; measured by CE49's examination, sections 1 and 2, and the anchor-date table of CE3 from memory (CE2 to CE26).</li><li><strong>Outcome 2.</strong> Give the main figures and stories of the Irish and Welsh traditions as the texts state them, naming the text, its date and any Iron Age evidence that stands beside it; measured by CE49, section 3, and the field guide of CE31 and the table of CE43 (CE27 to CE45, DD-CE1 to DD-CE6).</li><li><strong>Outcome 3.</strong> Grade a claim about the Celts or the druids on the seven-grade key, say which of the three kinds of evidence it rests on, and name what would change the grade; measured by CE49, section 4, and the dossier of DD-CE7 (CE1, CE10, CE14, CE34, CE47, DD-CE7 to DD-CE12).</li><li><strong>A fourth, smaller outcome.</strong> Recognise La Tène ornament and name its style, and read an ogham name in transliteration (CE6, CE19, CE48).</li>"
+# S-HIST2 (18 Dec 2026): the syllabus units, from docs/celts-syllabus.md section 4, word for word: number, name, the
+# section they stand under there (Core, Deep dives) and their modules; each deep dive is one unit. kit/pack.py reads
+# them (its docstring: [[pack.courses.syllabus_units]]); with them Academy groups this course's modules by unit, in the
+# form Greece and Rome have. The module codes, the files and the briefs do not change.
+[[pack.courses.syllabus_units]]
+n = '0'
+name = 'Foundations'
+section = 'Core'
+modules = ['CE1', 'CE2', 'CE3']
+[[pack.courses.syllabus_units]]
+n = '1'
+name = 'The Iron Age on the Continent'
+section = 'Core'
+modules = ['CE4', 'CE5', 'CE6', 'CE7', 'CE8', 'CE9']
+[[pack.courses.syllabus_units]]
+n = '2'
+name = 'Gaul, Rome and the old religion'
+section = 'Core'
+modules = ['CE10', 'CE11', 'CE12', 'CE13', 'CE14', 'CE15']
+[[pack.courses.syllabus_units]]
+n = '3'
+name = 'Britain and Ireland to the end of Rome'
+section = 'Core'
+modules = ['CE16', 'CE17', 'CE18', 'CE19']
+[[pack.courses.syllabus_units]]
+n = '4'
+name = 'The early medieval Celtic world'
+section = 'Core'
+modules = ['CE20', 'CE21', 'CE22', 'CE23', 'CE24', 'CE25', 'CE26']
+[[pack.courses.syllabus_units]]
+n = '5'
+name = 'How the texts were made'
+section = 'Core'
+modules = ['CE27', 'CE28']
+[[pack.courses.syllabus_units]]
+n = '6'
+name = 'The gods and the Otherworld in Ireland'
+section = 'Core'
+modules = ['CE29', 'CE30', 'CE31', 'CE32', 'CE33', 'CE34']
+[[pack.courses.syllabus_units]]
+n = '7'
+name = 'The heroic cycles of Ireland'
+section = 'Core'
+modules = ['CE35', 'CE36', 'CE37', 'CE38', 'CE39']
+[[pack.courses.syllabus_units]]
+n = '8'
+name = 'Wales and Britain'
+section = 'Core'
+modules = ['CE40', 'CE41', 'CE42', 'CE43', 'CE44', 'CE45']
+[[pack.courses.syllabus_units]]
+n = '9'
+name = 'Legacy'
+section = 'Core'
+modules = ['CE46', 'CE47', 'CE48', 'CE49']
+[[pack.courses.syllabus_units]]
+n = '10'
+name = 'Deep dive I: the Táin'
+section = 'Deep dives'
+modules = ['DD-CE1', 'DD-CE2', 'DD-CE3', 'DD-CE4', 'DD-CE5', 'DD-CE6']
+[[pack.courses.syllabus_units]]
+n = '11'
+name = 'Deep dive II: the druids'
+section = 'Deep dives'
+modules = ['DD-CE7', 'DD-CE8', 'DD-CE9', 'DD-CE10', 'DD-CE11', 'DD-CE12']
 [[pack.courses.units]]
 code = "CE1"
 title = "How we know anything: three kinds of evidence and the evidence key"

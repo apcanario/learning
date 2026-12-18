@@ -440,6 +440,10 @@ def markdown_page(m, crumbs, theme, md_inline, md_blocks):
         return ''.join(' · ' + gh(fp) for fp in files if (REPO / fp).exists() and not pathlib.PurePosixPath(fp).name.startswith('fresh-check-'))
 
     rows, flags, models = '', [], {}
+    # S-HIST2 (18 Dec 2026): a course with syllabus units (kit/pack.py) names each module's unit in a column of its own and
+    # calls what a chat writes a module, as its other pages do (kit/mdcourse.py)
+    su_of = pack.sunit_of(sc)
+    noun = 'module' if su_of else 'unit'
     in_order = [x[0] for x in d.ORDER]
     order = [x for x in in_order if x in units] + [x for x in codes if x in units and x not in in_order]
     for code in order:
@@ -463,7 +467,8 @@ def markdown_page(m, crumbs, theme, md_inline, md_blocks):
         due = plus_months(u['written'], 6) if u.get('search') == 'on' else ''
         if due:
             ch.append(f'staleness check due {e(date_long(due))}')
-        rows += (f'<tr data-unit="{e(code)}"><td>{name}<br>{gh(rel(u["path"]), "vault file")}</td><td>{made}</td><td>{"<br>".join(ch)}</td></tr>')
+        ucell = f'<td>{e(su_of[code][0])} · {e(su_of[code][1])}</td>' if su_of else ''
+        rows += (f'<tr data-unit="{e(code)}">{ucell}<td>{name}<br>{gh(rel(u["path"]), "vault file")}</td><td>{made}</td><td>{"<br>".join(ch)}</td></tr>')
 
     stale = sorted((plus_months(units[x]['written'], 6), x) for x in order if units[x].get('search') == 'on')
     if stale:
@@ -491,16 +496,16 @@ def markdown_page(m, crumbs, theme, md_inline, md_blocks):
     body = f'''
   <header class="hero">
     {crumbs((SITE_NAME, 'home'), (f"Course {key} · {m['short']}", ctx), ('How it was built', None))}
-    <div class="eyebrow"><span class="u" style="--c:{col}">{e(label)}</span> · <span class="u" style="--c:var(--gold)">HOW IT WAS BUILT</span> · from the units' front matter and the audit log</div>
+    <div class="eyebrow"><span class="u" style="--c:{col}">{e(label)}</span> · <span class="u" style="--c:var(--gold)">HOW IT WAS BUILT</span> · from the {noun}s' front matter and the audit log</div>
     <h1>{e(m['short'])}: how it was built</h1>
-    <p class="lede">The model that wrote each of the {len(order)} written units, when, with or without search, every fresh check and audit run on it with its verdict, the flags still open, and the rules the course is written to. Units by model: {by_model or 'none yet'}.</p>
-    {stats([(len(order), f'of {len(codes)} units written'), (sum(1 for x in order if x in checks), 'fresh-checked'), (sum(1 for x in order if x in audited), 'in an audit')])}
+    <p class="lede">The model that wrote each of the {len(order)} written {noun}s, when, with or without search, every fresh check and audit run on it with its verdict, the flags still open, and the rules the course is written to. {noun.capitalize()}s by model: {by_model or 'none yet'}.</p>
+    {stats([(len(order), f'of {len(codes)} {noun}s written'), (sum(1 for x in order if x in checks), 'fresh-checked'), (sum(1 for x in order if x in audited), 'in an audit')])}
   </header>
   {PRIVATE}
   {flags_section(flags)}
   <h2 class="hsec">Who wrote what, and the checks run</h2>
-  <p class="hnote">One row per written unit, in writing order. Model, date and search flag are the unit's front matter in <code>courses/{e(slug)}/</code>; status is the data file's STATUS; fresh checks are <code>audits/{e(slug)}/fresh-check-&lt;code&gt;.md</code>{audit_clause}. Sources cited by the units are on the <a href="#{ctx}-bibliography" data-target="{ctx}-bibliography">Bibliography</a> page.</p>
-  <div class="report"><div class="tbl"><table><thead><tr><th>Unit</th><th>Written</th><th>Checks and audits</th></tr></thead><tbody>{rows}</tbody></table></div></div>
+  <p class="hnote">One row per written {noun}, in writing order. Model, date and search flag are the {noun}'s front matter in <code>courses/{e(slug)}/</code>; status is the data file's STATUS; fresh checks are <code>audits/{e(slug)}/fresh-check-&lt;code&gt;.md</code>{audit_clause}. Sources cited by the {noun}s are on the <a href="#{ctx}-bibliography" data-target="{ctx}-bibliography">Bibliography</a> page.</p>
+  <div class="report"><div class="tbl"><table><thead><tr><th>Unit</th>{'<th>Module</th>' if su_of else ''}<th>Written</th><th>Checks and audits</th></tr></thead><tbody>{rows}</tbody></table></div></div>
   {f'<section class="howto" style="--hc:var(--orange)"><h2>Earlier material</h2><ul>{earlier_html}</ul></section>' if earlier_html else ''}
   <section class="howto" style="--hc:var(--gold)"><h2>Audits and checks run</h2>{f'<div class="logrows">{arows}</div>' if arows else '<p>None yet.</p>'}</section>
   {credits_section(m.get('pages', {}), ctx)}

@@ -170,302 +170,302 @@ The public course **AC · Managing an Athlete's Career**, created 23 Nov 2026 (r
 
 ## Egypt
 
-The private course **EG · Egyptian history and mythology**, created 23 Nov 2026 (row S-EG0; syllabus designed 21 Nov 2026 on Fable 5.2, `docs/egypt-syllabus.md`): the third course of Personal Mythology, after Greece and Rome, read by the Project's own reader (`docs/reader.md`), on the History track. A markdown course (P71; syllabus decision D6), not the history family's form: its modules are EG1 to EG57 and DD-EG1 to DD-EG21 (decision D7), filed as `courses/egypt/<code>-<slug>.md`, in Personal Mythology's module anatomy (`kit/AGENT-SPEC.md`, its Egypt section). Written under the source-credibility floor (`docs/method.md` §9): no source units; a seed bibliography of 70 references, checked for existence only (of the 70 entries, checked in full 30; checked in part 40 (not counted as checked); not opened 0; struck 0; `vault/egypt/notes/bibliography.md`); no case register. Fifty-seven core modules in twelve syllabus units, and three deep dives of seven (the pyramids, Amarna, the afterlife books). 4 of 78 written. A module is written when its file is in `courses/egypt/`. Briefs: the course's Briefs page in Academy (`vault/egypt/briefs.md`, with the Takes lines in `vault/egypt/course.toml`). Build order: the Build order page, in code order (EG1 to EG57, then DD-EG1 to DD-EG21), with no gate; the search flag means a staleness check is owed, on for EG18, EG46, EG55, EG56 and DD-EG5. Sourcing: `docs/sourcing-standard.md` Parts 1 and 12. Syllabus flags: `vault/egypt/notes/syllabus-flags.md`. Decisions: the syllabus's §8. Prompts: `docs/egypt-prompts.md`, printed by `kit/next_prompt.py`, in twenty bundles of up to four modules. Fresh checks: `audits/egypt/`.
+The private course **EG · Egyptian history and mythology**, created 23 Nov 2026 (row S-EG0; syllabus designed 21 Nov 2026 on Fable 5.2, `docs/egypt-syllabus.md`): the third course of Personal Mythology, after Greece and Rome, read by the Project's own reader (`docs/reader.md`), on the History track. A markdown course (P71; syllabus decision D6), not the history family's form: its modules are EG1 to EG57 and DD-EG1 to DD-EG21 (decision D7), filed as `courses/egypt/<code>-<slug>.md`, in Personal Mythology's module anatomy (`kit/AGENT-SPEC.md`, its Egypt section). Written under the source-credibility floor (`docs/method.md` §9): no source units; a seed bibliography of 70 references, checked for existence only (of the 70 entries, checked in full 30; checked in part 40 (not counted as checked); not opened 0; struck 0; `vault/egypt/notes/bibliography.md`); no case register. Fifty-seven core modules in twelve syllabus units, and three deep dives of seven (the pyramids, Amarna, the afterlife books). 4 of 78 written. A module is written when its file is in `courses/egypt/`. Briefs: the course's Briefs page in Academy (`vault/egypt/briefs.md`, with the Takes lines in `vault/egypt/course.toml`). Build order: the Build order page, in code order (EG1 to EG57, then DD-EG1 to DD-EG21), with no gate; the search flag means a staleness check is owed, on for EG18, EG46, EG55, EG56 and DD-EG5. Sourcing: `docs/sourcing-standard.md` Parts 1 and 12. Syllabus flags: `vault/egypt/notes/syllabus-flags.md`. Decisions: the syllabus's §8. Prompts: `docs/egypt-prompts.md`, printed by `kit/next_prompt.py`, in twenty bundles of up to four modules. Fresh checks: `audits/egypt/`. Units (row S-HIST2, 18 Dec 2026): the 15 syllabus units of `docs/egypt-syllabus.md` section 4 are in `courses/egypt/course.toml` (`[[pack.courses.syllabus_units]]`); Academy groups the modules by them, and the Unit column below names each module's unit. The codes do not change.
 
-| # | Unit | Course | Title | Status | Model | Search | Path |
-|---|---|---|---|---|---|---|---|
-| 1 | EG1 | EG | How we know anything: the sources and the evidence key | written 13 Dec 2026 (fresh check: `audits/egypt/fresh-check-EG1.md`) | Opus 5.5 | off | `courses/egypt/EG1-how-we-know-anything-the-sources-and-the-evidence-key.md` |
-| 2 | EG2 | EG | The land: river, flood, desert and neighbours | written 13 Dec 2026 (fresh check: `audits/egypt/fresh-check-EG2.md`) | Opus 5.5 | off | `courses/egypt/EG2-the-land-river-flood-desert-and-neighbours.md` |
-| 3 | EG3 | EG | The timeline spine and how the dates are made | written 13 Dec 2026 (fresh check: `audits/egypt/fresh-check-EG3.md`) | Opus 5.5 | off | `courses/egypt/EG3-the-timeline-spine-and-how-the-dates-are-made.md` |
-| 4 | EG4 | EG | Predynastic Egypt | written 13 Dec 2026 (fresh check: `audits/egypt/fresh-check-EG4.md`) | Opus 5.5 | off | `courses/egypt/EG4-predynastic-egypt.md` |
-| 5 | EG5 | EG | Unification and Narmer | not written | Opus 5.5 | off | `courses/egypt/EG5-unification-and-narmer.md` |
-| 6 | EG6 | EG | The first two dynasties | not written | Opus 5.5 | off | `courses/egypt/EG6-the-first-two-dynasties.md` |
-| 7 | EG7 | EG | Kingship: the idea that held three thousand years | not written | Opus 5.5 | off | `courses/egypt/EG7-kingship-the-idea-that-held-three-thousand-years.md` |
-| 8 | EG8 | EG | Djoser and the Third Dynasty | not written | Opus 5.5 | off | `courses/egypt/EG8-djoser-and-the-third-dynasty.md` |
-| 9 | EG9 | EG | The Fourth Dynasty: Sneferu to Menkaure | not written | Opus 5.5 | off | `courses/egypt/EG9-the-fourth-dynasty-sneferu-to-menkaure.md` |
-| 10 | EG10 | EG | The Fifth and Sixth Dynasties | not written | Opus 5.5 | off | `courses/egypt/EG10-the-fifth-and-sixth-dynasties.md` |
-| 11 | EG11 | EG | How the Old Kingdom worked | not written | Opus 5.5 | off | `courses/egypt/EG11-how-the-old-kingdom-worked.md` |
-| 12 | EG12 | EG | The end of the Old Kingdom and the First Intermediate Period | not written | Opus 5.5 | off | `courses/egypt/EG12-the-end-of-the-old-kingdom-and-the-first-intermediate-period.md` |
-| 13 | EG13 | EG | Reunification and the Twelfth Dynasty | not written | Opus 5.5 | off | `courses/egypt/EG13-reunification-and-the-twelfth-dynasty.md` |
-| 14 | EG14 | EG | The Middle Kingdom state: forts, towns and foreigners | not written | Opus 5.5 | off | `courses/egypt/EG14-the-middle-kingdom-state-forts-towns-and-foreigners.md` |
-| 15 | EG15 | EG | The classical literature | not written | Opus 5.5 | off | `courses/egypt/EG15-the-classical-literature.md` |
-| 16 | EG16 | EG | The Second Intermediate Period | not written | Opus 5.5 | off | `courses/egypt/EG16-the-second-intermediate-period.md` |
-| 17 | EG17 | EG | Ahmose and the making of the New Kingdom | not written | Opus 5.5 | off | `courses/egypt/EG17-ahmose-and-the-making-of-the-new-kingdom.md` |
-| 18 | EG18 | EG | Hatshepsut | not written | Opus 5.5 | on | `courses/egypt/EG18-hatshepsut.md` |
-| 19 | EG19 | EG | Thutmose III and the empire | not written | Opus 5.5 | off | `courses/egypt/EG19-thutmose-iii-and-the-empire.md` |
-| 20 | EG20 | EG | Amenhotep III: Egypt at its height | not written | Opus 5.5 | off | `courses/egypt/EG20-amenhotep-iii-egypt-at-its-height.md` |
-| 21 | EG21 | EG | Akhenaten to Horemheb: the core account | not written | Opus 5.5 | off | `courses/egypt/EG21-akhenaten-to-horemheb-the-core-account.md` |
-| 22 | EG22 | EG | Seti I and Ramesses II | not written | Opus 5.5 | off | `courses/egypt/EG22-seti-i-and-ramesses-ii.md` |
-| 23 | EG23 | EG | Merneptah, the Libyans and the Exodus question | not written | Opus 5.5 | off | `courses/egypt/EG23-merneptah-the-libyans-and-the-exodus-question.md` |
-| 24 | EG24 | EG | Ramesses III and the Sea Peoples | not written | Opus 5.5 | off | `courses/egypt/EG24-ramesses-iii-and-the-sea-peoples.md` |
-| 25 | EG25 | EG | Deir el-Medina | not written | Opus 5.5 | off | `courses/egypt/EG25-deir-el-medina.md` |
-| 26 | EG26 | EG | The end of the New Kingdom | not written | Opus 5.5 | off | `courses/egypt/EG26-the-end-of-the-new-kingdom.md` |
-| 27 | EG27 | EG | The Third Intermediate Period | not written | Opus 5.5 | off | `courses/egypt/EG27-the-third-intermediate-period.md` |
-| 28 | EG28 | EG | Kush and the Twenty-fifth Dynasty | not written | Opus 5.5 | off | `courses/egypt/EG28-kush-and-the-twenty-fifth-dynasty.md` |
-| 29 | EG29 | EG | The Saite renaissance | not written | Opus 5.5 | off | `courses/egypt/EG29-the-saite-renaissance.md` |
-| 30 | EG30 | EG | Persian Egypt and the last native kings | not written | Opus 5.5 | off | `courses/egypt/EG30-persian-egypt-and-the-last-native-kings.md` |
-| 31 | EG31 | EG | Herodotus in Egypt: Book 2 as a source | not written | Opus 5.5 | off | `courses/egypt/EG31-herodotus-in-egypt-book-2-as-a-source.md` |
-| 32 | EG32 | EG | The Ptolemies from the Egyptian side | not written | Opus 5.5 | off | `courses/egypt/EG32-the-ptolemies-from-the-egyptian-side.md` |
-| 33 | EG33 | EG | Two cultures in one country | not written | Opus 5.5 | off | `courses/egypt/EG33-two-cultures-in-one-country.md` |
-| 34 | EG34 | EG | Cleopatra VII and the Roman conquest | not written | Opus 5.5 | off | `courses/egypt/EG34-cleopatra-vii-and-the-roman-conquest.md` |
-| 35 | EG35 | EG | Roman Egypt and the end of the old religion | not written | Opus 5.5 | off | `courses/egypt/EG35-roman-egypt-and-the-end-of-the-old-religion.md` |
-| 36 | EG36 | EG | What Egyptian religion was | not written | Opus 5.5 | off | `courses/egypt/EG36-what-egyptian-religion-was.md` |
-| 37 | EG37 | EG | The cosmogonies | not written | Opus 5.5 | off | `courses/egypt/EG37-the-cosmogonies.md` |
-| 38 | EG38 | EG | The gods: a field guide | not written | Opus 5.5 | off | `courses/egypt/EG38-the-gods-a-field-guide.md` |
-| 39 | EG39 | EG | Osiris, Isis, Seth and Horus | not written | Opus 5.5 | off | `courses/egypt/EG39-osiris-isis-seth-and-horus.md` |
-| 40 | EG40 | EG | The sun's journey and the myths of Re | not written | Opus 5.5 | off | `courses/egypt/EG40-the-suns-journey-and-the-myths-of-re.md` |
-| 41 | EG41 | EG | Ma'at | not written | Opus 5.5 | off | `courses/egypt/EG41-maat.md` |
-| 42 | EG42 | EG | The person and the dead | not written | Opus 5.5 | off | `courses/egypt/EG42-the-person-and-the-dead.md` |
-| 43 | EG43 | EG | Mummification | not written | Opus 5.5 | off | `courses/egypt/EG43-mummification.md` |
-| 44 | EG44 | EG | The afterlife: judgement and the Field of Reeds | not written | Opus 5.5 | off | `courses/egypt/EG44-the-afterlife-judgement-and-the-field-of-reeds.md` |
-| 45 | EG45 | EG | Tombs | not written | Opus 5.5 | off | `courses/egypt/EG45-tombs.md` |
-| 46 | EG46 | EG | Tutankhamun's tomb | not written | Opus 5.5 | on | `courses/egypt/EG46-tutankhamuns-tomb.md` |
-| 47 | EG47 | EG | The temple: the house of the god | not written | Opus 5.5 | off | `courses/egypt/EG47-the-temple-the-house-of-the-god.md` |
-| 48 | EG48 | EG | Priests and the god's estate | not written | Opus 5.5 | off | `courses/egypt/EG48-priests-and-the-gods-estate.md` |
-| 49 | EG49 | EG | Personal religion and magic | not written | Opus 5.5 | off | `courses/egypt/EG49-personal-religion-and-magic.md` |
-| 50 | EG50 | EG | Family, women, law and work | not written | Opus 5.5 | off | `courses/egypt/EG50-family-women-law-and-work.md` |
-| 51 | EG51 | EG | Grain, beer and the economy | not written | Opus 5.5 | off | `courses/egypt/EG51-grain-beer-and-the-economy.md` |
-| 52 | EG52 | EG | Number, sky and body: Egyptian knowledge | not written | Opus 5.5 | off | `courses/egypt/EG52-number-sky-and-body-egyptian-knowledge.md` |
-| 53 | EG53 | EG | The scripts and the decipherment | not written | Opus 5.5 | off | `courses/egypt/EG53-the-scripts-and-the-decipherment.md` |
-| 54 | EG54 | EG | Reading a cartouche | not written | Opus 5.5 | off | `courses/egypt/EG54-reading-a-cartouche.md` |
-| 55 | EG55 | EG | Reading Egyptian art, a site and a museum | not written | Opus 5.5 | on | `courses/egypt/EG55-reading-egyptian-art-a-site-and-a-museum.md` |
-| 56 | EG56 | EG | Reception: how Egypt reached you | not written | Opus 5.5 | on | `courses/egypt/EG56-reception-how-egypt-reached-you.md` |
-| 57 | EG57 | EG | Capstone: the whole thing in one sitting | not written | Opus 5.5 | off | `courses/egypt/EG57-capstone-the-whole-thing-in-one-sitting.md` |
-| 58 | DD-EG1 | EG | From mastaba to true pyramid | not written | Opus 5.5 | off | `courses/egypt/DD-EG1-from-mastaba-to-true-pyramid.md` |
-| 59 | DD-EG2 | EG | Quarry, river and harbour | not written | Opus 5.5 | off | `courses/egypt/DD-EG2-quarry-river-and-harbour.md` |
-| 60 | DD-EG3 | EG | Raising the stone: ramps and their rivals | not written | Opus 5.5 | off | `courses/egypt/DD-EG3-raising-the-stone-ramps-and-their-rivals.md` |
-| 61 | DD-EG4 | EG | Who built them: the workers' town | not written | Opus 5.5 | off | `courses/egypt/DD-EG4-who-built-them-the-workers-town.md` |
-| 62 | DD-EG5 | EG | Inside the Great Pyramid | not written | Opus 5.5 | on | `courses/egypt/DD-EG5-inside-the-great-pyramid.md` |
-| 63 | DD-EG6 | EG | The complex and its meaning | not written | Opus 5.5 | off | `courses/egypt/DD-EG6-the-complex-and-its-meaning.md` |
-| 64 | DD-EG7 | EG | After Giza, and what is still unknown | not written | Opus 5.5 | off | `courses/egypt/DD-EG7-after-giza-and-what-is-still-unknown.md` |
-| 65 | DD-EG8 | EG | Before the break: Amenhotep III and the sun | not written | Opus 5.5 | off | `courses/egypt/DD-EG8-before-the-break-amenhotep-iii-and-the-sun.md` |
-| 66 | DD-EG9 | EG | The revolution year by year | not written | Opus 5.5 | off | `courses/egypt/DD-EG9-the-revolution-year-by-year.md` |
-| 67 | DD-EG10 | EG | The theology of the Aten | not written | Opus 5.5 | off | `courses/egypt/DD-EG10-the-theology-of-the-aten.md` |
-| 68 | DD-EG11 | EG | Akhetaten: the city | not written | Opus 5.5 | off | `courses/egypt/DD-EG11-akhetaten-the-city.md` |
-| 69 | DD-EG12 | EG | The Amarna letters | not written | Opus 5.5 | off | `courses/egypt/DD-EG12-the-amarna-letters.md` |
-| 70 | DD-EG13 | EG | Art, Nefertiti and the succession puzzle | not written | Opus 5.5 | off | `courses/egypt/DD-EG13-art-nefertiti-and-the-succession-puzzle.md` |
-| 71 | DD-EG14 | EG | Aftermath and afterlives | not written | Opus 5.5 | off | `courses/egypt/DD-EG14-aftermath-and-afterlives.md` |
-| 72 | DD-EG15 | EG | The Pyramid Texts | not written | Opus 5.5 | off | `courses/egypt/DD-EG15-the-pyramid-texts.md` |
-| 73 | DD-EG16 | EG | The Coffin Texts | not written | Opus 5.5 | off | `courses/egypt/DD-EG16-the-coffin-texts.md` |
-| 74 | DD-EG17 | EG | The Book of the Dead: how it was made | not written | Opus 5.5 | off | `courses/egypt/DD-EG17-the-book-of-the-dead-how-it-was-made.md` |
-| 75 | DD-EG18 | EG | The Book of the Dead: reading it | not written | Opus 5.5 | off | `courses/egypt/DD-EG18-the-book-of-the-dead-reading-it.md` |
-| 76 | DD-EG19 | EG | The books of the netherworld | not written | Opus 5.5 | off | `courses/egypt/DD-EG19-the-books-of-the-netherworld.md` |
-| 77 | DD-EG20 | EG | The last afterlife texts | not written | Opus 5.5 | off | `courses/egypt/DD-EG20-the-last-afterlife-texts.md` |
-| 78 | DD-EG21 | EG | What the Egyptians expected of death: the synthesis | not written | Opus 5.5 | off | `courses/egypt/DD-EG21-what-the-egyptians-expected-of-death-the-synthesis.md` |
+| # | Module | Unit | Course | Title | Status | Model | Search | Path |
+|---|---|---|---|---|---|---|---|---|
+| 1 | EG1 | 0 · Foundations | EG | How we know anything: the sources and the evidence key | written 13 Dec 2026 (fresh check: `audits/egypt/fresh-check-EG1.md`) | Opus 5.5 | off | `courses/egypt/EG1-how-we-know-anything-the-sources-and-the-evidence-key.md` |
+| 2 | EG2 | 0 · Foundations | EG | The land: river, flood, desert and neighbours | written 13 Dec 2026 (fresh check: `audits/egypt/fresh-check-EG2.md`) | Opus 5.5 | off | `courses/egypt/EG2-the-land-river-flood-desert-and-neighbours.md` |
+| 3 | EG3 | 0 · Foundations | EG | The timeline spine and how the dates are made | written 13 Dec 2026 (fresh check: `audits/egypt/fresh-check-EG3.md`) | Opus 5.5 | off | `courses/egypt/EG3-the-timeline-spine-and-how-the-dates-are-made.md` |
+| 4 | EG4 | 1 · Before the pyramids | EG | Predynastic Egypt | written 13 Dec 2026 (fresh check: `audits/egypt/fresh-check-EG4.md`) | Opus 5.5 | off | `courses/egypt/EG4-predynastic-egypt.md` |
+| 5 | EG5 | 1 · Before the pyramids | EG | Unification and Narmer | not written | Opus 5.5 | off | `courses/egypt/EG5-unification-and-narmer.md` |
+| 6 | EG6 | 1 · Before the pyramids | EG | The first two dynasties | not written | Opus 5.5 | off | `courses/egypt/EG6-the-first-two-dynasties.md` |
+| 7 | EG7 | 1 · Before the pyramids | EG | Kingship: the idea that held three thousand years | not written | Opus 5.5 | off | `courses/egypt/EG7-kingship-the-idea-that-held-three-thousand-years.md` |
+| 8 | EG8 | 2 · The Old Kingdom | EG | Djoser and the Third Dynasty | not written | Opus 5.5 | off | `courses/egypt/EG8-djoser-and-the-third-dynasty.md` |
+| 9 | EG9 | 2 · The Old Kingdom | EG | The Fourth Dynasty: Sneferu to Menkaure | not written | Opus 5.5 | off | `courses/egypt/EG9-the-fourth-dynasty-sneferu-to-menkaure.md` |
+| 10 | EG10 | 2 · The Old Kingdom | EG | The Fifth and Sixth Dynasties | not written | Opus 5.5 | off | `courses/egypt/EG10-the-fifth-and-sixth-dynasties.md` |
+| 11 | EG11 | 2 · The Old Kingdom | EG | How the Old Kingdom worked | not written | Opus 5.5 | off | `courses/egypt/EG11-how-the-old-kingdom-worked.md` |
+| 12 | EG12 | 2 · The Old Kingdom | EG | The end of the Old Kingdom and the First Intermediate Period | not written | Opus 5.5 | off | `courses/egypt/EG12-the-end-of-the-old-kingdom-and-the-first-intermediate-period.md` |
+| 13 | EG13 | 3 · The Middle Kingdom | EG | Reunification and the Twelfth Dynasty | not written | Opus 5.5 | off | `courses/egypt/EG13-reunification-and-the-twelfth-dynasty.md` |
+| 14 | EG14 | 3 · The Middle Kingdom | EG | The Middle Kingdom state: forts, towns and foreigners | not written | Opus 5.5 | off | `courses/egypt/EG14-the-middle-kingdom-state-forts-towns-and-foreigners.md` |
+| 15 | EG15 | 3 · The Middle Kingdom | EG | The classical literature | not written | Opus 5.5 | off | `courses/egypt/EG15-the-classical-literature.md` |
+| 16 | EG16 | 3 · The Middle Kingdom | EG | The Second Intermediate Period | not written | Opus 5.5 | off | `courses/egypt/EG16-the-second-intermediate-period.md` |
+| 17 | EG17 | 4 · The New Kingdom: empire | EG | Ahmose and the making of the New Kingdom | not written | Opus 5.5 | off | `courses/egypt/EG17-ahmose-and-the-making-of-the-new-kingdom.md` |
+| 18 | EG18 | 4 · The New Kingdom: empire | EG | Hatshepsut | not written | Opus 5.5 | on | `courses/egypt/EG18-hatshepsut.md` |
+| 19 | EG19 | 4 · The New Kingdom: empire | EG | Thutmose III and the empire | not written | Opus 5.5 | off | `courses/egypt/EG19-thutmose-iii-and-the-empire.md` |
+| 20 | EG20 | 4 · The New Kingdom: empire | EG | Amenhotep III: Egypt at its height | not written | Opus 5.5 | off | `courses/egypt/EG20-amenhotep-iii-egypt-at-its-height.md` |
+| 21 | EG21 | 4 · The New Kingdom: empire | EG | Akhenaten to Horemheb: the core account | not written | Opus 5.5 | off | `courses/egypt/EG21-akhenaten-to-horemheb-the-core-account.md` |
+| 22 | EG22 | 5 · The New Kingdom: Ramessides | EG | Seti I and Ramesses II | not written | Opus 5.5 | off | `courses/egypt/EG22-seti-i-and-ramesses-ii.md` |
+| 23 | EG23 | 5 · The New Kingdom: Ramessides | EG | Merneptah, the Libyans and the Exodus question | not written | Opus 5.5 | off | `courses/egypt/EG23-merneptah-the-libyans-and-the-exodus-question.md` |
+| 24 | EG24 | 5 · The New Kingdom: Ramessides | EG | Ramesses III and the Sea Peoples | not written | Opus 5.5 | off | `courses/egypt/EG24-ramesses-iii-and-the-sea-peoples.md` |
+| 25 | EG25 | 5 · The New Kingdom: Ramessides | EG | Deir el-Medina | not written | Opus 5.5 | off | `courses/egypt/EG25-deir-el-medina.md` |
+| 26 | EG26 | 5 · The New Kingdom: Ramessides | EG | The end of the New Kingdom | not written | Opus 5.5 | off | `courses/egypt/EG26-the-end-of-the-new-kingdom.md` |
+| 27 | EG27 | 6 · The first millennium | EG | The Third Intermediate Period | not written | Opus 5.5 | off | `courses/egypt/EG27-the-third-intermediate-period.md` |
+| 28 | EG28 | 6 · The first millennium | EG | Kush and the Twenty-fifth Dynasty | not written | Opus 5.5 | off | `courses/egypt/EG28-kush-and-the-twenty-fifth-dynasty.md` |
+| 29 | EG29 | 6 · The first millennium | EG | The Saite renaissance | not written | Opus 5.5 | off | `courses/egypt/EG29-the-saite-renaissance.md` |
+| 30 | EG30 | 6 · The first millennium | EG | Persian Egypt and the last native kings | not written | Opus 5.5 | off | `courses/egypt/EG30-persian-egypt-and-the-last-native-kings.md` |
+| 31 | EG31 | 6 · The first millennium | EG | Herodotus in Egypt: Book 2 as a source | not written | Opus 5.5 | off | `courses/egypt/EG31-herodotus-in-egypt-book-2-as-a-source.md` |
+| 32 | EG32 | 7 · Greek and Roman Egypt | EG | The Ptolemies from the Egyptian side | not written | Opus 5.5 | off | `courses/egypt/EG32-the-ptolemies-from-the-egyptian-side.md` |
+| 33 | EG33 | 7 · Greek and Roman Egypt | EG | Two cultures in one country | not written | Opus 5.5 | off | `courses/egypt/EG33-two-cultures-in-one-country.md` |
+| 34 | EG34 | 7 · Greek and Roman Egypt | EG | Cleopatra VII and the Roman conquest | not written | Opus 5.5 | off | `courses/egypt/EG34-cleopatra-vii-and-the-roman-conquest.md` |
+| 35 | EG35 | 7 · Greek and Roman Egypt | EG | Roman Egypt and the end of the old religion | not written | Opus 5.5 | off | `courses/egypt/EG35-roman-egypt-and-the-end-of-the-old-religion.md` |
+| 36 | EG36 | 8 · The gods | EG | What Egyptian religion was | not written | Opus 5.5 | off | `courses/egypt/EG36-what-egyptian-religion-was.md` |
+| 37 | EG37 | 8 · The gods | EG | The cosmogonies | not written | Opus 5.5 | off | `courses/egypt/EG37-the-cosmogonies.md` |
+| 38 | EG38 | 8 · The gods | EG | The gods: a field guide | not written | Opus 5.5 | off | `courses/egypt/EG38-the-gods-a-field-guide.md` |
+| 39 | EG39 | 8 · The gods | EG | Osiris, Isis, Seth and Horus | not written | Opus 5.5 | off | `courses/egypt/EG39-osiris-isis-seth-and-horus.md` |
+| 40 | EG40 | 8 · The gods | EG | The sun's journey and the myths of Re | not written | Opus 5.5 | off | `courses/egypt/EG40-the-suns-journey-and-the-myths-of-re.md` |
+| 41 | EG41 | 8 · The gods | EG | Ma'at | not written | Opus 5.5 | off | `courses/egypt/EG41-maat.md` |
+| 42 | EG42 | 9 · Death and the afterlife | EG | The person and the dead | not written | Opus 5.5 | off | `courses/egypt/EG42-the-person-and-the-dead.md` |
+| 43 | EG43 | 9 · Death and the afterlife | EG | Mummification | not written | Opus 5.5 | off | `courses/egypt/EG43-mummification.md` |
+| 44 | EG44 | 9 · Death and the afterlife | EG | The afterlife: judgement and the Field of Reeds | not written | Opus 5.5 | off | `courses/egypt/EG44-the-afterlife-judgement-and-the-field-of-reeds.md` |
+| 45 | EG45 | 9 · Death and the afterlife | EG | Tombs | not written | Opus 5.5 | off | `courses/egypt/EG45-tombs.md` |
+| 46 | EG46 | 9 · Death and the afterlife | EG | Tutankhamun's tomb | not written | Opus 5.5 | on | `courses/egypt/EG46-tutankhamuns-tomb.md` |
+| 47 | EG47 | 10 · Temple and society | EG | The temple: the house of the god | not written | Opus 5.5 | off | `courses/egypt/EG47-the-temple-the-house-of-the-god.md` |
+| 48 | EG48 | 10 · Temple and society | EG | Priests and the god's estate | not written | Opus 5.5 | off | `courses/egypt/EG48-priests-and-the-gods-estate.md` |
+| 49 | EG49 | 10 · Temple and society | EG | Personal religion and magic | not written | Opus 5.5 | off | `courses/egypt/EG49-personal-religion-and-magic.md` |
+| 50 | EG50 | 10 · Temple and society | EG | Family, women, law and work | not written | Opus 5.5 | off | `courses/egypt/EG50-family-women-law-and-work.md` |
+| 51 | EG51 | 10 · Temple and society | EG | Grain, beer and the economy | not written | Opus 5.5 | off | `courses/egypt/EG51-grain-beer-and-the-economy.md` |
+| 52 | EG52 | 10 · Temple and society | EG | Number, sky and body: Egyptian knowledge | not written | Opus 5.5 | off | `courses/egypt/EG52-number-sky-and-body-egyptian-knowledge.md` |
+| 53 | EG53 | 11 · Writing, art, legacy | EG | The scripts and the decipherment | not written | Opus 5.5 | off | `courses/egypt/EG53-the-scripts-and-the-decipherment.md` |
+| 54 | EG54 | 11 · Writing, art, legacy | EG | Reading a cartouche | not written | Opus 5.5 | off | `courses/egypt/EG54-reading-a-cartouche.md` |
+| 55 | EG55 | 11 · Writing, art, legacy | EG | Reading Egyptian art, a site and a museum | not written | Opus 5.5 | on | `courses/egypt/EG55-reading-egyptian-art-a-site-and-a-museum.md` |
+| 56 | EG56 | 11 · Writing, art, legacy | EG | Reception: how Egypt reached you | not written | Opus 5.5 | on | `courses/egypt/EG56-reception-how-egypt-reached-you.md` |
+| 57 | EG57 | 11 · Writing, art, legacy | EG | Capstone: the whole thing in one sitting | not written | Opus 5.5 | off | `courses/egypt/EG57-capstone-the-whole-thing-in-one-sitting.md` |
+| 58 | DD-EG1 | 12 · Deep dive I: the pyramids | EG | From mastaba to true pyramid | not written | Opus 5.5 | off | `courses/egypt/DD-EG1-from-mastaba-to-true-pyramid.md` |
+| 59 | DD-EG2 | 12 · Deep dive I: the pyramids | EG | Quarry, river and harbour | not written | Opus 5.5 | off | `courses/egypt/DD-EG2-quarry-river-and-harbour.md` |
+| 60 | DD-EG3 | 12 · Deep dive I: the pyramids | EG | Raising the stone: ramps and their rivals | not written | Opus 5.5 | off | `courses/egypt/DD-EG3-raising-the-stone-ramps-and-their-rivals.md` |
+| 61 | DD-EG4 | 12 · Deep dive I: the pyramids | EG | Who built them: the workers' town | not written | Opus 5.5 | off | `courses/egypt/DD-EG4-who-built-them-the-workers-town.md` |
+| 62 | DD-EG5 | 12 · Deep dive I: the pyramids | EG | Inside the Great Pyramid | not written | Opus 5.5 | on | `courses/egypt/DD-EG5-inside-the-great-pyramid.md` |
+| 63 | DD-EG6 | 12 · Deep dive I: the pyramids | EG | The complex and its meaning | not written | Opus 5.5 | off | `courses/egypt/DD-EG6-the-complex-and-its-meaning.md` |
+| 64 | DD-EG7 | 12 · Deep dive I: the pyramids | EG | After Giza, and what is still unknown | not written | Opus 5.5 | off | `courses/egypt/DD-EG7-after-giza-and-what-is-still-unknown.md` |
+| 65 | DD-EG8 | 13 · Deep dive II: Amarna | EG | Before the break: Amenhotep III and the sun | not written | Opus 5.5 | off | `courses/egypt/DD-EG8-before-the-break-amenhotep-iii-and-the-sun.md` |
+| 66 | DD-EG9 | 13 · Deep dive II: Amarna | EG | The revolution year by year | not written | Opus 5.5 | off | `courses/egypt/DD-EG9-the-revolution-year-by-year.md` |
+| 67 | DD-EG10 | 13 · Deep dive II: Amarna | EG | The theology of the Aten | not written | Opus 5.5 | off | `courses/egypt/DD-EG10-the-theology-of-the-aten.md` |
+| 68 | DD-EG11 | 13 · Deep dive II: Amarna | EG | Akhetaten: the city | not written | Opus 5.5 | off | `courses/egypt/DD-EG11-akhetaten-the-city.md` |
+| 69 | DD-EG12 | 13 · Deep dive II: Amarna | EG | The Amarna letters | not written | Opus 5.5 | off | `courses/egypt/DD-EG12-the-amarna-letters.md` |
+| 70 | DD-EG13 | 13 · Deep dive II: Amarna | EG | Art, Nefertiti and the succession puzzle | not written | Opus 5.5 | off | `courses/egypt/DD-EG13-art-nefertiti-and-the-succession-puzzle.md` |
+| 71 | DD-EG14 | 13 · Deep dive II: Amarna | EG | Aftermath and afterlives | not written | Opus 5.5 | off | `courses/egypt/DD-EG14-aftermath-and-afterlives.md` |
+| 72 | DD-EG15 | 14 · Deep dive III: the afterlife books | EG | The Pyramid Texts | not written | Opus 5.5 | off | `courses/egypt/DD-EG15-the-pyramid-texts.md` |
+| 73 | DD-EG16 | 14 · Deep dive III: the afterlife books | EG | The Coffin Texts | not written | Opus 5.5 | off | `courses/egypt/DD-EG16-the-coffin-texts.md` |
+| 74 | DD-EG17 | 14 · Deep dive III: the afterlife books | EG | The Book of the Dead: how it was made | not written | Opus 5.5 | off | `courses/egypt/DD-EG17-the-book-of-the-dead-how-it-was-made.md` |
+| 75 | DD-EG18 | 14 · Deep dive III: the afterlife books | EG | The Book of the Dead: reading it | not written | Opus 5.5 | off | `courses/egypt/DD-EG18-the-book-of-the-dead-reading-it.md` |
+| 76 | DD-EG19 | 14 · Deep dive III: the afterlife books | EG | The books of the netherworld | not written | Opus 5.5 | off | `courses/egypt/DD-EG19-the-books-of-the-netherworld.md` |
+| 77 | DD-EG20 | 14 · Deep dive III: the afterlife books | EG | The last afterlife texts | not written | Opus 5.5 | off | `courses/egypt/DD-EG20-the-last-afterlife-texts.md` |
+| 78 | DD-EG21 | 14 · Deep dive III: the afterlife books | EG | What the Egyptians expected of death: the synthesis | not written | Opus 5.5 | off | `courses/egypt/DD-EG21-what-the-egyptians-expected-of-death-the-synthesis.md` |
 
 ## Persia
 
-The private course **PE · Persian history and mythology**, created 13 Dec 2026 (row S-PE0; syllabus designed 13 Dec 2026 on Fable 5.2 by row S-HIST0, `docs/persia-syllabus.md`): the fourth course of Personal Mythology, after Greece, Rome and Egypt, read by the Project's own reader (`docs/reader.md`), on the History track. A markdown course (P71; syllabus decision D5), not the history family's form: its modules are PE1 to PE53 and DD-PE1 to DD-PE12 (decision D6), filed as `courses/persia/<code>-<slug>.md`, in Personal Mythology's module anatomy (`kit/AGENT-SPEC.md`, its Persia section). Written under the source-credibility floor (`docs/method.md` §9): no source units; a seed bibliography of 49 references, checked for existence only (of the 49 entries, checked in full 17; checked in part 32 (not counted as checked); not opened 0; struck 0; `vault/persia/notes/bibliography.md`); no case register. Fifty-three core modules in ten syllabus units, and two deep dives of six (Persepolis, reading the Shahnameh). 5 of 65 written. A module is written when its file is in `courses/persia/`. Briefs: the course's Briefs page in Academy (`vault/persia/briefs.md`, with the Takes lines in `vault/persia/course.toml`). Build order: the Build order page, in code order (PE1 to PE53, then DD-PE1 to DD-PE12), with no gate; the search flag means a staleness check is owed, on for PE14, PE51, PE52, DD-PE4, DD-PE6 and DD-PE12. Sourcing: `docs/sourcing-standard.md` Parts 1 and 13. Syllabus flags: `vault/persia/notes/syllabus-flags.md`. Decisions: the syllabus's §8. Prompts: `docs/persia-prompts.md`, printed by `kit/next_prompt.py`, in seventeen bundles of up to four modules. Fresh checks: `audits/persia/`.
+The private course **PE · Persian history and mythology**, created 13 Dec 2026 (row S-PE0; syllabus designed 13 Dec 2026 on Fable 5.2 by row S-HIST0, `docs/persia-syllabus.md`): the fourth course of Personal Mythology, after Greece, Rome and Egypt, read by the Project's own reader (`docs/reader.md`), on the History track. A markdown course (P71; syllabus decision D5), not the history family's form: its modules are PE1 to PE53 and DD-PE1 to DD-PE12 (decision D6), filed as `courses/persia/<code>-<slug>.md`, in Personal Mythology's module anatomy (`kit/AGENT-SPEC.md`, its Persia section). Written under the source-credibility floor (`docs/method.md` §9): no source units; a seed bibliography of 49 references, checked for existence only (of the 49 entries, checked in full 17; checked in part 32 (not counted as checked); not opened 0; struck 0; `vault/persia/notes/bibliography.md`); no case register. Fifty-three core modules in ten syllabus units, and two deep dives of six (Persepolis, reading the Shahnameh). 5 of 65 written. A module is written when its file is in `courses/persia/`. Briefs: the course's Briefs page in Academy (`vault/persia/briefs.md`, with the Takes lines in `vault/persia/course.toml`). Build order: the Build order page, in code order (PE1 to PE53, then DD-PE1 to DD-PE12), with no gate; the search flag means a staleness check is owed, on for PE14, PE51, PE52, DD-PE4, DD-PE6 and DD-PE12. Sourcing: `docs/sourcing-standard.md` Parts 1 and 13. Syllabus flags: `vault/persia/notes/syllabus-flags.md`. Decisions: the syllabus's §8. Prompts: `docs/persia-prompts.md`, printed by `kit/next_prompt.py`, in seventeen bundles of up to four modules. Fresh checks: `audits/persia/`. Units (row S-HIST2, 18 Dec 2026): the 12 syllabus units of `docs/persia-syllabus.md` section 4 are in `courses/persia/course.toml` (`[[pack.courses.syllabus_units]]`); Academy groups the modules by them, and the Unit column below names each module's unit. The codes do not change.
 
-| # | Unit | Course | Title | Status | Model | Search | Path |
-|---|---|---|---|---|---|---|---|
-| 1 | PE1 | PE | How we know anything: the sources and the evidence key | written 13 Dec 2026; fresh check `audits/persia/fresh-check-PE1.md` | Opus 5.5 | off | `courses/persia/PE1-how-we-know-anything-the-sources-and-the-evidence-key.md` |
-| 2 | PE2 | PE | The land, the peoples and the names | written 13 Dec 2026; fresh check `audits/persia/fresh-check-PE2.md` | Opus 5.5 | off | `courses/persia/PE2-the-land-the-peoples-and-the-names.md` |
-| 3 | PE3 | PE | The timeline spine and how the dates are made | written 13 Dec 2026; fresh check `audits/persia/fresh-check-PE3.md` | Opus 5.5 | off | `courses/persia/PE3-the-timeline-spine-and-how-the-dates-are-made.md` |
-| 4 | PE4 | PE | Elam | written 14 Dec 2026; fresh check `audits/persia/fresh-check-PE4.md` | Opus 5.5 | off | `courses/persia/PE4-elam.md` |
-| 5 | PE5 | PE | The Iranians arrive: Indo-Iranians and the Medes | written 14 Dec 2026; fresh check `audits/persia/fresh-check-PE5.md` | Opus 5.5 | off | `courses/persia/PE5-the-iranians-arrive-indo-iranians-and-the-medes.md` |
-| 6 | PE6 | PE | Anshan, the Teispids and the young Cyrus | not written | Opus 5.5 | off | `courses/persia/PE6-anshan-the-teispids-and-the-young-cyrus.md` |
-| 7 | PE7 | PE | Cyrus: Media, Lydia and Babylon | not written | Opus 5.5 | off | `courses/persia/PE7-cyrus-media-lydia-and-babylon.md` |
-| 8 | PE8 | PE | The Cyrus Cylinder and the Cyrus of tradition | not written | Opus 5.5 | off | `courses/persia/PE8-the-cyrus-cylinder-and-the-cyrus-of-tradition.md` |
-| 9 | PE9 | PE | Cambyses and Egypt | not written | Opus 5.5 | off | `courses/persia/PE9-cambyses-and-egypt.md` |
-| 10 | PE10 | PE | Darius and Bisotun | not written | Opus 5.5 | off | `courses/persia/PE10-darius-and-bisotun.md` |
-| 11 | PE11 | PE | Darius's empire in action | not written | Opus 5.5 | off | `courses/persia/PE11-dariuss-empire-in-action.md` |
-| 12 | PE12 | PE | Kingship and royal ideology | not written | Opus 5.5 | off | `courses/persia/PE12-kingship-and-royal-ideology.md` |
-| 13 | PE13 | PE | The royal cities: Pasargadae, Susa, Persepolis, Ecbatana, Babylon | not written | Opus 5.5 | off | `courses/persia/PE13-the-royal-cities-pasargadae-susa-persepolis-ecbatana-babylon.md` |
-| 14 | PE14 | PE | The Persepolis archives: an empire in rations | not written | Opus 5.5 | on | `courses/persia/PE14-the-persepolis-archives-an-empire-in-rations.md` |
-| 15 | PE15 | PE | Satraps, roads, tribute and the army | not written | Opus 5.5 | off | `courses/persia/PE15-satraps-roads-tribute-and-the-army.md` |
-| 16 | PE16 | PE | The peoples of the empire | not written | Opus 5.5 | off | `courses/persia/PE16-the-peoples-of-the-empire.md` |
-| 17 | PE17 | PE | Court, women and household | not written | Opus 5.5 | off | `courses/persia/PE17-court-women-and-household.md` |
-| 18 | PE18 | PE | The Greek writers on Persia | not written | Opus 5.5 | off | `courses/persia/PE18-the-greek-writers-on-persia.md` |
-| 19 | PE19 | PE | The Greek wars from the Persian side | not written | Opus 5.5 | off | `courses/persia/PE19-the-greek-wars-from-the-persian-side.md` |
-| 20 | PE20 | PE | Xerxes | not written | Opus 5.5 | off | `courses/persia/PE20-xerxes.md` |
-| 21 | PE21 | PE | Artaxerxes I to Artaxerxes II | not written | Opus 5.5 | off | `courses/persia/PE21-artaxerxes-i-to-artaxerxes-ii.md` |
-| 22 | PE22 | PE | The last Achaemenids and Alexander | not written | Opus 5.5 | off | `courses/persia/PE22-the-last-achaemenids-and-alexander.md` |
-| 23 | PE23 | PE | Seleucid Iran and the kings of Persis | not written | Opus 5.5 | off | `courses/persia/PE23-seleucid-iran-and-the-kings-of-persis.md` |
-| 24 | PE24 | PE | The rise of the Arsacids | not written | Opus 5.5 | off | `courses/persia/PE24-the-rise-of-the-arsacids.md` |
-| 25 | PE25 | PE | Parthia and Rome | not written | Opus 5.5 | off | `courses/persia/PE25-parthia-and-rome.md` |
-| 26 | PE26 | PE | The Parthian state and its culture | not written | Opus 5.5 | off | `courses/persia/PE26-the-parthian-state-and-its-culture.md` |
-| 27 | PE27 | PE | Ardashir and the making of the Sasanian state | not written | Opus 5.5 | off | `courses/persia/PE27-ardashir-and-the-making-of-the-sasanian-state.md` |
-| 28 | PE28 | PE | Shapur I: Rome, the captives and the great inscription | not written | Opus 5.5 | off | `courses/persia/PE28-shapur-i-rome-the-captives-and-the-great-inscription.md` |
-| 29 | PE29 | PE | Kerdir, Mani and the religion of the state | not written | Opus 5.5 | off | `courses/persia/PE29-kerdir-mani-and-the-religion-of-the-state.md` |
-| 30 | PE30 | PE | The fourth and fifth centuries: Shapur II to Peroz | not written | Opus 5.5 | off | `courses/persia/PE30-the-fourth-and-fifth-centuries-shapur-ii-to-peroz.md` |
-| 31 | PE31 | PE | Kavad, Mazdak and Khosrow I | not written | Opus 5.5 | off | `courses/persia/PE31-kavad-mazdak-and-khosrow-i.md` |
-| 32 | PE32 | PE | Khosrow II and the last great war | not written | Opus 5.5 | off | `courses/persia/PE32-khosrow-ii-and-the-last-great-war.md` |
-| 33 | PE33 | PE | The Arab conquest and the end of the empire | not written | Opus 5.5 | off | `courses/persia/PE33-the-arab-conquest-and-the-end-of-the-empire.md` |
-| 34 | PE34 | PE | Sasanian society and court culture | not written | Opus 5.5 | off | `courses/persia/PE34-sasanian-society-and-court-culture.md` |
-| 35 | PE35 | PE | Zarathustra: the man and the problem of his date | not written | Opus 5.5 | off | `courses/persia/PE35-zarathustra-the-man-and-the-problem-of-his-date.md` |
-| 36 | PE36 | PE | The Avesta: what it is and how it reached us | not written | Opus 5.5 | off | `courses/persia/PE36-the-avesta-what-it-is-and-how-it-reached-us.md` |
-| 37 | PE37 | PE | The Gathas | not written | Opus 5.5 | off | `courses/persia/PE37-the-gathas.md` |
-| 38 | PE38 | PE | The divine beings: Ahura Mazda, the Amesha Spentas and the yazatas | not written | Opus 5.5 | off | `courses/persia/PE38-the-divine-beings-ahura-mazda-the-amesha-spentas-and-the-yazatas.md` |
-| 39 | PE39 | PE | Cosmos: creation, the two spirits and the world-year | not written | Opus 5.5 | off | `courses/persia/PE39-cosmos-creation-the-two-spirits-and-the-world-year.md` |
-| 40 | PE40 | PE | Death, judgement and the end of the world | not written | Opus 5.5 | off | `courses/persia/PE40-death-judgement-and-the-end-of-the-world.md` |
-| 41 | PE41 | PE | Practice: fire, purity, priests and the dead | not written | Opus 5.5 | off | `courses/persia/PE41-practice-fire-purity-priests-and-the-dead.md` |
-| 42 | PE42 | PE | Were the Achaemenids Zoroastrians? | not written | Opus 5.5 | off | `courses/persia/PE42-were-the-achaemenids-zoroastrians.md` |
-| 43 | PE43 | PE | The rivals: Zurvan, Mani and Mazdak | not written | Opus 5.5 | off | `courses/persia/PE43-the-rivals-zurvan-mani-and-mazdak.md` |
-| 44 | PE44 | PE | The Pahlavi books and the survival of the religion | not written | Opus 5.5 | off | `courses/persia/PE44-the-pahlavi-books-and-the-survival-of-the-religion.md` |
-| 45 | PE45 | PE | The first kings: Gayomart to Jamshid, Zahhak and Feridun | not written | Opus 5.5 | off | `courses/persia/PE45-the-first-kings-gayomart-to-jamshid-zahhak-and-feridun.md` |
-| 46 | PE46 | PE | The Kayanians and the wars with Turan | not written | Opus 5.5 | off | `courses/persia/PE46-the-kayanians-and-the-wars-with-turan.md` |
-| 47 | PE47 | PE | Rostam and the Sistan cycle | not written | Opus 5.5 | off | `courses/persia/PE47-rostam-and-the-sistan-cycle.md` |
-| 48 | PE48 | PE | From the Book of Lords to Ferdowsi | not written | Opus 5.5 | off | `courses/persia/PE48-from-the-book-of-lords-to-ferdowsi.md` |
-| 49 | PE49 | PE | The Shahnameh as history | not written | Opus 5.5 | off | `courses/persia/PE49-the-shahnameh-as-history.md` |
-| 50 | PE50 | PE | The scripts and the decipherment | not written | Opus 5.5 | off | `courses/persia/PE50-the-scripts-and-the-decipherment.md` |
-| 51 | PE51 | PE | Reading Persian art, a site and a museum | not written | Opus 5.5 | on | `courses/persia/PE51-reading-persian-art-a-site-and-a-museum.md` |
-| 52 | PE52 | PE | Reception: how Persia reached you | not written | Opus 5.5 | on | `courses/persia/PE52-reception-how-persia-reached-you.md` |
-| 53 | PE53 | PE | Capstone: the whole thing in one sitting | not written | Opus 5.5 | off | `courses/persia/PE53-capstone-the-whole-thing-in-one-sitting.md` |
-| 54 | DD-PE1 | PE | The terrace and how it was built | not written | Opus 5.5 | off | `courses/persia/DD-PE1-the-terrace-and-how-it-was-built.md` |
-| 55 | DD-PE2 | PE | The Apadana and its reliefs | not written | Opus 5.5 | off | `courses/persia/DD-PE2-the-apadana-and-its-reliefs.md` |
-| 56 | DD-PE3 | PE | The palaces, the Treasury and the tombs | not written | Opus 5.5 | off | `courses/persia/DD-PE3-the-palaces-the-treasury-and-the-tombs.md` |
-| 57 | DD-PE4 | PE | The archives in depth | not written | Opus 5.5 | on | `courses/persia/DD-PE4-the-archives-in-depth.md` |
-| 58 | DD-PE5 | PE | The burning | not written | Opus 5.5 | off | `courses/persia/DD-PE5-the-burning.md` |
-| 59 | DD-PE6 | PE | Rediscovery, excavation and what is still unknown: the synthesis | not written | Opus 5.5 | on | `courses/persia/DD-PE6-rediscovery-excavation-and-what-is-still-unknown-the-synthesis.md` |
-| 60 | DD-PE7 | PE | The poem as a made thing | not written | Opus 5.5 | off | `courses/persia/DD-PE7-the-poem-as-a-made-thing.md` |
-| 61 | DD-PE8 | PE | Zahhak, Kaveh and Feridun, read closely | not written | Opus 5.5 | off | `courses/persia/DD-PE8-zahhak-kaveh-and-feridun-read-closely.md` |
-| 62 | DD-PE9 | PE | Rostam and Sohrab, read closely | not written | Opus 5.5 | off | `courses/persia/DD-PE9-rostam-and-sohrab-read-closely.md` |
-| 63 | DD-PE10 | PE | Siyavash, read closely | not written | Opus 5.5 | off | `courses/persia/DD-PE10-siyavash-read-closely.md` |
-| 64 | DD-PE11 | PE | Rostam and Esfandiyar, read closely | not written | Opus 5.5 | off | `courses/persia/DD-PE11-rostam-and-esfandiyar-read-closely.md` |
-| 65 | DD-PE12 | PE | The Shahnameh after Ferdowsi: the synthesis | not written | Opus 5.5 | on | `courses/persia/DD-PE12-the-shahnameh-after-ferdowsi-the-synthesis.md` |
+| # | Module | Unit | Course | Title | Status | Model | Search | Path |
+|---|---|---|---|---|---|---|---|---|
+| 1 | PE1 | 0 · Foundations | PE | How we know anything: the sources and the evidence key | written 13 Dec 2026; fresh check `audits/persia/fresh-check-PE1.md` | Opus 5.5 | off | `courses/persia/PE1-how-we-know-anything-the-sources-and-the-evidence-key.md` |
+| 2 | PE2 | 0 · Foundations | PE | The land, the peoples and the names | written 13 Dec 2026; fresh check `audits/persia/fresh-check-PE2.md` | Opus 5.5 | off | `courses/persia/PE2-the-land-the-peoples-and-the-names.md` |
+| 3 | PE3 | 0 · Foundations | PE | The timeline spine and how the dates are made | written 13 Dec 2026; fresh check `audits/persia/fresh-check-PE3.md` | Opus 5.5 | off | `courses/persia/PE3-the-timeline-spine-and-how-the-dates-are-made.md` |
+| 4 | PE4 | 1 · Before the empire | PE | Elam | written 14 Dec 2026; fresh check `audits/persia/fresh-check-PE4.md` | Opus 5.5 | off | `courses/persia/PE4-elam.md` |
+| 5 | PE5 | 1 · Before the empire | PE | The Iranians arrive: Indo-Iranians and the Medes | written 14 Dec 2026; fresh check `audits/persia/fresh-check-PE5.md` | Opus 5.5 | off | `courses/persia/PE5-the-iranians-arrive-indo-iranians-and-the-medes.md` |
+| 6 | PE6 | 1 · Before the empire | PE | Anshan, the Teispids and the young Cyrus | not written | Opus 5.5 | off | `courses/persia/PE6-anshan-the-teispids-and-the-young-cyrus.md` |
+| 7 | PE7 | 2 · The conquest | PE | Cyrus: Media, Lydia and Babylon | not written | Opus 5.5 | off | `courses/persia/PE7-cyrus-media-lydia-and-babylon.md` |
+| 8 | PE8 | 2 · The conquest | PE | The Cyrus Cylinder and the Cyrus of tradition | not written | Opus 5.5 | off | `courses/persia/PE8-the-cyrus-cylinder-and-the-cyrus-of-tradition.md` |
+| 9 | PE9 | 2 · The conquest | PE | Cambyses and Egypt | not written | Opus 5.5 | off | `courses/persia/PE9-cambyses-and-egypt.md` |
+| 10 | PE10 | 2 · The conquest | PE | Darius and Bisotun | not written | Opus 5.5 | off | `courses/persia/PE10-darius-and-bisotun.md` |
+| 11 | PE11 | 2 · The conquest | PE | Darius's empire in action | not written | Opus 5.5 | off | `courses/persia/PE11-dariuss-empire-in-action.md` |
+| 12 | PE12 | 3 · How the empire worked | PE | Kingship and royal ideology | not written | Opus 5.5 | off | `courses/persia/PE12-kingship-and-royal-ideology.md` |
+| 13 | PE13 | 3 · How the empire worked | PE | The royal cities: Pasargadae, Susa, Persepolis, Ecbatana, Babylon | not written | Opus 5.5 | off | `courses/persia/PE13-the-royal-cities-pasargadae-susa-persepolis-ecbatana-babylon.md` |
+| 14 | PE14 | 3 · How the empire worked | PE | The Persepolis archives: an empire in rations | not written | Opus 5.5 | on | `courses/persia/PE14-the-persepolis-archives-an-empire-in-rations.md` |
+| 15 | PE15 | 3 · How the empire worked | PE | Satraps, roads, tribute and the army | not written | Opus 5.5 | off | `courses/persia/PE15-satraps-roads-tribute-and-the-army.md` |
+| 16 | PE16 | 3 · How the empire worked | PE | The peoples of the empire | not written | Opus 5.5 | off | `courses/persia/PE16-the-peoples-of-the-empire.md` |
+| 17 | PE17 | 3 · How the empire worked | PE | Court, women and household | not written | Opus 5.5 | off | `courses/persia/PE17-court-women-and-household.md` |
+| 18 | PE18 | 4 · Persia and the Greeks | PE | The Greek writers on Persia | not written | Opus 5.5 | off | `courses/persia/PE18-the-greek-writers-on-persia.md` |
+| 19 | PE19 | 4 · Persia and the Greeks | PE | The Greek wars from the Persian side | not written | Opus 5.5 | off | `courses/persia/PE19-the-greek-wars-from-the-persian-side.md` |
+| 20 | PE20 | 4 · Persia and the Greeks | PE | Xerxes | not written | Opus 5.5 | off | `courses/persia/PE20-xerxes.md` |
+| 21 | PE21 | 4 · Persia and the Greeks | PE | Artaxerxes I to Artaxerxes II | not written | Opus 5.5 | off | `courses/persia/PE21-artaxerxes-i-to-artaxerxes-ii.md` |
+| 22 | PE22 | 4 · Persia and the Greeks | PE | The last Achaemenids and Alexander | not written | Opus 5.5 | off | `courses/persia/PE22-the-last-achaemenids-and-alexander.md` |
+| 23 | PE23 | 5 · Seleucids and Parthians | PE | Seleucid Iran and the kings of Persis | not written | Opus 5.5 | off | `courses/persia/PE23-seleucid-iran-and-the-kings-of-persis.md` |
+| 24 | PE24 | 5 · Seleucids and Parthians | PE | The rise of the Arsacids | not written | Opus 5.5 | off | `courses/persia/PE24-the-rise-of-the-arsacids.md` |
+| 25 | PE25 | 5 · Seleucids and Parthians | PE | Parthia and Rome | not written | Opus 5.5 | off | `courses/persia/PE25-parthia-and-rome.md` |
+| 26 | PE26 | 5 · Seleucids and Parthians | PE | The Parthian state and its culture | not written | Opus 5.5 | off | `courses/persia/PE26-the-parthian-state-and-its-culture.md` |
+| 27 | PE27 | 6 · The Sasanians | PE | Ardashir and the making of the Sasanian state | not written | Opus 5.5 | off | `courses/persia/PE27-ardashir-and-the-making-of-the-sasanian-state.md` |
+| 28 | PE28 | 6 · The Sasanians | PE | Shapur I: Rome, the captives and the great inscription | not written | Opus 5.5 | off | `courses/persia/PE28-shapur-i-rome-the-captives-and-the-great-inscription.md` |
+| 29 | PE29 | 6 · The Sasanians | PE | Kerdir, Mani and the religion of the state | not written | Opus 5.5 | off | `courses/persia/PE29-kerdir-mani-and-the-religion-of-the-state.md` |
+| 30 | PE30 | 6 · The Sasanians | PE | The fourth and fifth centuries: Shapur II to Peroz | not written | Opus 5.5 | off | `courses/persia/PE30-the-fourth-and-fifth-centuries-shapur-ii-to-peroz.md` |
+| 31 | PE31 | 6 · The Sasanians | PE | Kavad, Mazdak and Khosrow I | not written | Opus 5.5 | off | `courses/persia/PE31-kavad-mazdak-and-khosrow-i.md` |
+| 32 | PE32 | 6 · The Sasanians | PE | Khosrow II and the last great war | not written | Opus 5.5 | off | `courses/persia/PE32-khosrow-ii-and-the-last-great-war.md` |
+| 33 | PE33 | 6 · The Sasanians | PE | The Arab conquest and the end of the empire | not written | Opus 5.5 | off | `courses/persia/PE33-the-arab-conquest-and-the-end-of-the-empire.md` |
+| 34 | PE34 | 6 · The Sasanians | PE | Sasanian society and court culture | not written | Opus 5.5 | off | `courses/persia/PE34-sasanian-society-and-court-culture.md` |
+| 35 | PE35 | 7 · The religion | PE | Zarathustra: the man and the problem of his date | not written | Opus 5.5 | off | `courses/persia/PE35-zarathustra-the-man-and-the-problem-of-his-date.md` |
+| 36 | PE36 | 7 · The religion | PE | The Avesta: what it is and how it reached us | not written | Opus 5.5 | off | `courses/persia/PE36-the-avesta-what-it-is-and-how-it-reached-us.md` |
+| 37 | PE37 | 7 · The religion | PE | The Gathas | not written | Opus 5.5 | off | `courses/persia/PE37-the-gathas.md` |
+| 38 | PE38 | 7 · The religion | PE | The divine beings: Ahura Mazda, the Amesha Spentas and the yazatas | not written | Opus 5.5 | off | `courses/persia/PE38-the-divine-beings-ahura-mazda-the-amesha-spentas-and-the-yazatas.md` |
+| 39 | PE39 | 7 · The religion | PE | Cosmos: creation, the two spirits and the world-year | not written | Opus 5.5 | off | `courses/persia/PE39-cosmos-creation-the-two-spirits-and-the-world-year.md` |
+| 40 | PE40 | 7 · The religion | PE | Death, judgement and the end of the world | not written | Opus 5.5 | off | `courses/persia/PE40-death-judgement-and-the-end-of-the-world.md` |
+| 41 | PE41 | 7 · The religion | PE | Practice: fire, purity, priests and the dead | not written | Opus 5.5 | off | `courses/persia/PE41-practice-fire-purity-priests-and-the-dead.md` |
+| 42 | PE42 | 7 · The religion | PE | Were the Achaemenids Zoroastrians? | not written | Opus 5.5 | off | `courses/persia/PE42-were-the-achaemenids-zoroastrians.md` |
+| 43 | PE43 | 7 · The religion | PE | The rivals: Zurvan, Mani and Mazdak | not written | Opus 5.5 | off | `courses/persia/PE43-the-rivals-zurvan-mani-and-mazdak.md` |
+| 44 | PE44 | 7 · The religion | PE | The Pahlavi books and the survival of the religion | not written | Opus 5.5 | off | `courses/persia/PE44-the-pahlavi-books-and-the-survival-of-the-religion.md` |
+| 45 | PE45 | 8 · Myth and epic | PE | The first kings: Gayomart to Jamshid, Zahhak and Feridun | not written | Opus 5.5 | off | `courses/persia/PE45-the-first-kings-gayomart-to-jamshid-zahhak-and-feridun.md` |
+| 46 | PE46 | 8 · Myth and epic | PE | The Kayanians and the wars with Turan | not written | Opus 5.5 | off | `courses/persia/PE46-the-kayanians-and-the-wars-with-turan.md` |
+| 47 | PE47 | 8 · Myth and epic | PE | Rostam and the Sistan cycle | not written | Opus 5.5 | off | `courses/persia/PE47-rostam-and-the-sistan-cycle.md` |
+| 48 | PE48 | 8 · Myth and epic | PE | From the Book of Lords to Ferdowsi | not written | Opus 5.5 | off | `courses/persia/PE48-from-the-book-of-lords-to-ferdowsi.md` |
+| 49 | PE49 | 8 · Myth and epic | PE | The Shahnameh as history | not written | Opus 5.5 | off | `courses/persia/PE49-the-shahnameh-as-history.md` |
+| 50 | PE50 | 9 · Writing, art and legacy | PE | The scripts and the decipherment | not written | Opus 5.5 | off | `courses/persia/PE50-the-scripts-and-the-decipherment.md` |
+| 51 | PE51 | 9 · Writing, art and legacy | PE | Reading Persian art, a site and a museum | not written | Opus 5.5 | on | `courses/persia/PE51-reading-persian-art-a-site-and-a-museum.md` |
+| 52 | PE52 | 9 · Writing, art and legacy | PE | Reception: how Persia reached you | not written | Opus 5.5 | on | `courses/persia/PE52-reception-how-persia-reached-you.md` |
+| 53 | PE53 | 9 · Writing, art and legacy | PE | Capstone: the whole thing in one sitting | not written | Opus 5.5 | off | `courses/persia/PE53-capstone-the-whole-thing-in-one-sitting.md` |
+| 54 | DD-PE1 | 10 · Deep dive I: Persepolis | PE | The terrace and how it was built | not written | Opus 5.5 | off | `courses/persia/DD-PE1-the-terrace-and-how-it-was-built.md` |
+| 55 | DD-PE2 | 10 · Deep dive I: Persepolis | PE | The Apadana and its reliefs | not written | Opus 5.5 | off | `courses/persia/DD-PE2-the-apadana-and-its-reliefs.md` |
+| 56 | DD-PE3 | 10 · Deep dive I: Persepolis | PE | The palaces, the Treasury and the tombs | not written | Opus 5.5 | off | `courses/persia/DD-PE3-the-palaces-the-treasury-and-the-tombs.md` |
+| 57 | DD-PE4 | 10 · Deep dive I: Persepolis | PE | The archives in depth | not written | Opus 5.5 | on | `courses/persia/DD-PE4-the-archives-in-depth.md` |
+| 58 | DD-PE5 | 10 · Deep dive I: Persepolis | PE | The burning | not written | Opus 5.5 | off | `courses/persia/DD-PE5-the-burning.md` |
+| 59 | DD-PE6 | 10 · Deep dive I: Persepolis | PE | Rediscovery, excavation and what is still unknown: the synthesis | not written | Opus 5.5 | on | `courses/persia/DD-PE6-rediscovery-excavation-and-what-is-still-unknown-the-synthesis.md` |
+| 60 | DD-PE7 | 11 · Deep dive II: reading the Shahnameh | PE | The poem as a made thing | not written | Opus 5.5 | off | `courses/persia/DD-PE7-the-poem-as-a-made-thing.md` |
+| 61 | DD-PE8 | 11 · Deep dive II: reading the Shahnameh | PE | Zahhak, Kaveh and Feridun, read closely | not written | Opus 5.5 | off | `courses/persia/DD-PE8-zahhak-kaveh-and-feridun-read-closely.md` |
+| 62 | DD-PE9 | 11 · Deep dive II: reading the Shahnameh | PE | Rostam and Sohrab, read closely | not written | Opus 5.5 | off | `courses/persia/DD-PE9-rostam-and-sohrab-read-closely.md` |
+| 63 | DD-PE10 | 11 · Deep dive II: reading the Shahnameh | PE | Siyavash, read closely | not written | Opus 5.5 | off | `courses/persia/DD-PE10-siyavash-read-closely.md` |
+| 64 | DD-PE11 | 11 · Deep dive II: reading the Shahnameh | PE | Rostam and Esfandiyar, read closely | not written | Opus 5.5 | off | `courses/persia/DD-PE11-rostam-and-esfandiyar-read-closely.md` |
+| 65 | DD-PE12 | 11 · Deep dive II: reading the Shahnameh | PE | The Shahnameh after Ferdowsi: the synthesis | not written | Opus 5.5 | on | `courses/persia/DD-PE12-the-shahnameh-after-ferdowsi-the-synthesis.md` |
 
 ## Norse
 
-The private course **NS · Viking and Norse history and mythology**, created 13 Dec 2026 (row S-NS0; syllabus designed 13 Dec 2026 on Fable 5.2 by row S-HIST0, `docs/norse-syllabus.md`): the fifth course of Personal Mythology, after Greece, Rome, Egypt and Persia, read by the Project's own reader (`docs/reader.md`), on the History track. A markdown course (P71; syllabus decision D5), not the history family's form: its modules are NS1 to NS55 and DD-NS1 to DD-NS12 (decision D6), filed as `courses/norse/<code>-<slug>.md`, in Personal Mythology's module anatomy (`kit/AGENT-SPEC.md`, its Norse section). Written under the source-credibility floor (`docs/method.md` §9): no source units; a seed bibliography of 55 references, checked for existence only (of the 55 entries, checked in full 30; checked in part 23 (not counted as checked); not opened 2; struck 0; `vault/norse/notes/bibliography.md`); no case register. Fifty-five core modules in eleven syllabus units, and two deep dives of six (the ship, reading the sagas). 4 of 67 written. A module is written when its file is in `courses/norse/`. Briefs: the course's Briefs page in Academy (`vault/norse/briefs.md`, with the Takes lines in `vault/norse/course.toml`). Build order: the Build order page, in code order (NS1 to NS55, then DD-NS1 to DD-NS12), with no gate; the search flag means a staleness check is owed, on for NS5, NS6, NS16, NS19, NS24, NS53, NS54, DD-NS3 and DD-NS4. Sourcing: `docs/sourcing-standard.md` Parts 1 and 14. Syllabus flags: `vault/norse/notes/syllabus-flags.md`. Decisions: the syllabus's §8. Prompts: `docs/norse-prompts.md`, printed by `kit/next_prompt.py`, in seventeen bundles of up to four modules. Fresh checks: `audits/norse/`.
+The private course **NS · Viking and Norse history and mythology**, created 13 Dec 2026 (row S-NS0; syllabus designed 13 Dec 2026 on Fable 5.2 by row S-HIST0, `docs/norse-syllabus.md`): the fifth course of Personal Mythology, after Greece, Rome, Egypt and Persia, read by the Project's own reader (`docs/reader.md`), on the History track. A markdown course (P71; syllabus decision D5), not the history family's form: its modules are NS1 to NS55 and DD-NS1 to DD-NS12 (decision D6), filed as `courses/norse/<code>-<slug>.md`, in Personal Mythology's module anatomy (`kit/AGENT-SPEC.md`, its Norse section). Written under the source-credibility floor (`docs/method.md` §9): no source units; a seed bibliography of 55 references, checked for existence only (of the 55 entries, checked in full 30; checked in part 23 (not counted as checked); not opened 2; struck 0; `vault/norse/notes/bibliography.md`); no case register. Fifty-five core modules in eleven syllabus units, and two deep dives of six (the ship, reading the sagas). 4 of 67 written. A module is written when its file is in `courses/norse/`. Briefs: the course's Briefs page in Academy (`vault/norse/briefs.md`, with the Takes lines in `vault/norse/course.toml`). Build order: the Build order page, in code order (NS1 to NS55, then DD-NS1 to DD-NS12), with no gate; the search flag means a staleness check is owed, on for NS5, NS6, NS16, NS19, NS24, NS53, NS54, DD-NS3 and DD-NS4. Sourcing: `docs/sourcing-standard.md` Parts 1 and 14. Syllabus flags: `vault/norse/notes/syllabus-flags.md`. Decisions: the syllabus's §8. Prompts: `docs/norse-prompts.md`, printed by `kit/next_prompt.py`, in seventeen bundles of up to four modules. Fresh checks: `audits/norse/`. Units (row S-HIST2, 18 Dec 2026): the 13 syllabus units of `docs/norse-syllabus.md` section 4 are in `courses/norse/course.toml` (`[[pack.courses.syllabus_units]]`); Academy groups the modules by them, and the Unit column below names each module's unit. The codes do not change.
 
-| # | Unit | Course | Title | Status | Model | Search | Path |
-|---|---|---|---|---|---|---|---|
-| 1 | NS1 | NS | How we know anything: the sources and the evidence key | written 13 Dec 2026 (fresh check: fix, `audits/norse/fresh-check-NS1.md`) | Opus 5.5 | off | `courses/norse/NS1-how-we-know-anything-the-sources-and-the-evidence-key.md` |
-| 2 | NS2 | NS | The lands, the sea, the peoples and the names | written 13 Dec 2026 (fresh check: fix, `audits/norse/fresh-check-NS2.md`) | Opus 5.5 | off | `courses/norse/NS2-the-lands-the-sea-the-peoples-and-the-names.md` |
-| 3 | NS3 | NS | The timeline spine and how the dates are made | written 13 Dec 2026 (fresh check: fix, `audits/norse/fresh-check-NS3.md`) | Opus 5.5 | off | `courses/norse/NS3-the-timeline-spine-and-how-the-dates-are-made.md` |
-| 4 | NS4 | NS | The Bronze and early Iron Age north | written 13 Dec 2026 (fresh check: fix, `audits/norse/fresh-check-NS4.md`) | Opus 5.5 | off | `courses/norse/NS4-the-bronze-and-early-iron-age-north.md` |
-| 5 | NS5 | NS | The Migration and Vendel periods | not written | Opus 5.5 | on | `courses/norse/NS5-the-migration-and-vendel-periods.md` |
-| 6 | NS6 | NS | Runes | not written | Opus 5.5 | on | `courses/norse/NS6-runes.md` |
-| 7 | NS7 | NS | Why the Viking Age happened | not written | Opus 5.5 | off | `courses/norse/NS7-why-the-viking-age-happened.md` |
-| 8 | NS8 | NS | Ships and seafaring | not written | Opus 5.5 | off | `courses/norse/NS8-ships-and-seafaring.md` |
-| 9 | NS9 | NS | The first raids: Britain and Ireland to 850 | not written | Opus 5.5 | off | `courses/norse/NS9-the-first-raids-britain-and-ireland-to-850.md` |
-| 10 | NS10 | NS | Francia and the Continent | not written | Opus 5.5 | off | `courses/norse/NS10-francia-and-the-continent.md` |
-| 11 | NS11 | NS | The Great Army and the Danelaw | not written | Opus 5.5 | off | `courses/norse/NS11-the-great-army-and-the-danelaw.md` |
-| 12 | NS12 | NS | Ireland, Scotland and the Isles | not written | Opus 5.5 | off | `courses/norse/NS12-ireland-scotland-and-the-isles.md` |
-| 13 | NS13 | NS | The Rus and the eastern roads | not written | Opus 5.5 | off | `courses/norse/NS13-the-rus-and-the-eastern-roads.md` |
-| 14 | NS14 | NS | Byzantium, the Caliphate and the silver | not written | Opus 5.5 | off | `courses/norse/NS14-byzantium-the-caliphate-and-the-silver.md` |
-| 15 | NS15 | NS | The North Atlantic: Faroe and Iceland | not written | Opus 5.5 | off | `courses/norse/NS15-the-north-atlantic-faroe-and-iceland.md` |
-| 16 | NS16 | NS | Greenland and Vinland | not written | Opus 5.5 | on | `courses/norse/NS16-greenland-and-vinland.md` |
-| 17 | NS17 | NS | Kings, chieftains and the thing | not written | Opus 5.5 | off | `courses/norse/NS17-kings-chieftains-and-the-thing.md` |
-| 18 | NS18 | NS | Farm, household and slavery | not written | Opus 5.5 | off | `courses/norse/NS18-farm-household-and-slavery.md` |
-| 19 | NS19 | NS | Women and gender | not written | Opus 5.5 | on | `courses/norse/NS19-women-and-gender.md` |
-| 20 | NS20 | NS | Towns and trade | not written | Opus 5.5 | off | `courses/norse/NS20-towns-and-trade.md` |
-| 21 | NS21 | NS | War: weapons, warriors and fortresses | not written | Opus 5.5 | off | `courses/norse/NS21-war-weapons-warriors-and-fortresses.md` |
-| 22 | NS22 | NS | Art and craft | not written | Opus 5.5 | off | `courses/norse/NS22-art-and-craft.md` |
-| 23 | NS23 | NS | Death and burial | not written | Opus 5.5 | off | `courses/norse/NS23-death-and-burial.md` |
-| 24 | NS24 | NS | Denmark: Jelling and Harald Bluetooth | not written | Opus 5.5 | on | `courses/norse/NS24-denmark-jelling-and-harald-bluetooth.md` |
-| 25 | NS25 | NS | Norway: from Harald Fairhair to Saint Olaf | not written | Opus 5.5 | off | `courses/norse/NS25-norway-from-harald-fairhair-to-saint-olaf.md` |
-| 26 | NS26 | NS | Sweden: Svear, Götar and the rune stones | not written | Opus 5.5 | off | `courses/norse/NS26-sweden-svear-gotar-and-the-rune-stones.md` |
-| 27 | NS27 | NS | The conversion | not written | Opus 5.5 | off | `courses/norse/NS27-the-conversion.md` |
-| 28 | NS28 | NS | Cnut and the North Sea empire | not written | Opus 5.5 | off | `courses/norse/NS28-cnut-and-the-north-sea-empire.md` |
-| 29 | NS29 | NS | 1066 and the ends of the Viking Age | not written | Opus 5.5 | off | `courses/norse/NS29-1066-and-the-ends-of-the-viking-age.md` |
-| 30 | NS30 | NS | Iceland: the commonwealth that wrote it down | not written | Opus 5.5 | off | `courses/norse/NS30-iceland-the-commonwealth-that-wrote-it-down.md` |
-| 31 | NS31 | NS | The Poetic Edda | not written | Opus 5.5 | off | `courses/norse/NS31-the-poetic-edda.md` |
-| 32 | NS32 | NS | Skaldic poetry and the kenning | not written | Opus 5.5 | off | `courses/norse/NS32-skaldic-poetry-and-the-kenning.md` |
-| 33 | NS33 | NS | Snorri Sturluson and the Prose Edda | not written | Opus 5.5 | off | `courses/norse/NS33-snorri-sturluson-and-the-prose-edda.md` |
-| 34 | NS34 | NS | The sagas as sources | not written | Opus 5.5 | off | `courses/norse/NS34-the-sagas-as-sources.md` |
-| 35 | NS35 | NS | The outside witnesses | not written | Opus 5.5 | off | `courses/norse/NS35-the-outside-witnesses.md` |
-| 36 | NS36 | NS | What Norse religion was | not written | Opus 5.5 | off | `courses/norse/NS36-what-norse-religion-was.md` |
-| 37 | NS37 | NS | Creation: Ginnungagap, Ymir and the first people | not written | Opus 5.5 | off | `courses/norse/NS37-creation-ginnungagap-ymir-and-the-first-people.md` |
-| 38 | NS38 | NS | Yggdrasil and the shape of the world | not written | Opus 5.5 | off | `courses/norse/NS38-yggdrasil-and-the-shape-of-the-world.md` |
-| 39 | NS39 | NS | Odin | not written | Opus 5.5 | off | `courses/norse/NS39-odin.md` |
-| 40 | NS40 | NS | Thor | not written | Opus 5.5 | off | `courses/norse/NS40-thor.md` |
-| 41 | NS41 | NS | Loki | not written | Opus 5.5 | off | `courses/norse/NS41-loki.md` |
-| 42 | NS42 | NS | Freyr, Freyja, Njord and the Vanir | not written | Opus 5.5 | off | `courses/norse/NS42-freyr-freyja-njord-and-the-vanir.md` |
-| 43 | NS43 | NS | The other gods and goddesses: a field guide | not written | Opus 5.5 | off | `courses/norse/NS43-the-other-gods-and-goddesses-a-field-guide.md` |
-| 44 | NS44 | NS | Giants, dwarfs, elves, dísir, norns and valkyries | not written | Opus 5.5 | off | `courses/norse/NS44-giants-dwarfs-elves-disir-norns-and-valkyries.md` |
-| 45 | NS45 | NS | The death of Baldr | not written | Opus 5.5 | off | `courses/norse/NS45-the-death-of-baldr.md` |
-| 46 | NS46 | NS | Ragnarok | not written | Opus 5.5 | off | `courses/norse/NS46-ragnarok.md` |
-| 47 | NS47 | NS | Cult: sacrifice, halls and sacred places | not written | Opus 5.5 | off | `courses/norse/NS47-cult-sacrifice-halls-and-sacred-places.md` |
-| 48 | NS48 | NS | Seiðr, magic and the Sámi neighbours | not written | Opus 5.5 | off | `courses/norse/NS48-seir-magic-and-the-sami-neighbours.md` |
-| 49 | NS49 | NS | Death and the afterlife | not written | Opus 5.5 | off | `courses/norse/NS49-death-and-the-afterlife.md` |
-| 50 | NS50 | NS | Fate, honour and wisdom: the Hávamál and the heroic ethic | not written | Opus 5.5 | off | `courses/norse/NS50-fate-honour-and-wisdom-the-havamal-and-the-heroic-ethic.md` |
-| 51 | NS51 | NS | Sigurd and the Volsungs | not written | Opus 5.5 | off | `courses/norse/NS51-sigurd-and-the-volsungs.md` |
-| 52 | NS52 | NS | The other heroes: Helgi, Völund, Starkad and Ragnar | not written | Opus 5.5 | off | `courses/norse/NS52-the-other-heroes-helgi-volund-starkad-and-ragnar.md` |
-| 53 | NS53 | NS | Reception: how the Vikings reached you | not written | Opus 5.5 | on | `courses/norse/NS53-reception-how-the-vikings-reached-you.md` |
-| 54 | NS54 | NS | Reading a rune stone, a site and a museum | not written | Opus 5.5 | on | `courses/norse/NS54-reading-a-rune-stone-a-site-and-a-museum.md` |
-| 55 | NS55 | NS | Capstone: the whole thing in one sitting | not written | Opus 5.5 | off | `courses/norse/NS55-capstone-the-whole-thing-in-one-sitting.md` |
-| 56 | DD-NS1 | NS | Building a Viking ship | not written | Opus 5.5 | off | `courses/norse/DD-NS1-building-a-viking-ship.md` |
-| 57 | DD-NS2 | NS | Sailing and navigating | not written | Opus 5.5 | off | `courses/norse/DD-NS2-sailing-and-navigating.md` |
-| 58 | DD-NS3 | NS | Oseberg | not written | Opus 5.5 | on | `courses/norse/DD-NS3-oseberg.md` |
-| 59 | DD-NS4 | NS | Gokstad, Tune, Ladby and the wider family | not written | Opus 5.5 | on | `courses/norse/DD-NS4-gokstad-tune-ladby-and-the-wider-family.md` |
-| 60 | DD-NS5 | NS | Skuldelev, Roskilde and the ships that worked | not written | Opus 5.5 | off | `courses/norse/DD-NS5-skuldelev-roskilde-and-the-ships-that-worked.md` |
-| 61 | DD-NS6 | NS | The ship in the mind: the synthesis | not written | Opus 5.5 | off | `courses/norse/DD-NS6-the-ship-in-the-mind-the-synthesis.md` |
-| 62 | DD-NS7 | NS | How a saga works | not written | Opus 5.5 | off | `courses/norse/DD-NS7-how-a-saga-works.md` |
-| 63 | DD-NS8 | NS | Egil's saga, read closely | not written | Opus 5.5 | off | `courses/norse/DD-NS8-egils-saga-read-closely.md` |
-| 64 | DD-NS9 | NS | Njál's saga, read closely | not written | Opus 5.5 | off | `courses/norse/DD-NS9-njals-saga-read-closely.md` |
-| 65 | DD-NS10 | NS | Laxdæla saga and Gísli's saga, read closely | not written | Opus 5.5 | off | `courses/norse/DD-NS10-laxdla-saga-and-gislis-saga-read-closely.md` |
-| 66 | DD-NS11 | NS | The Vinland sagas and Heimskringla, read as history | not written | Opus 5.5 | off | `courses/norse/DD-NS11-the-vinland-sagas-and-heimskringla-read-as-history.md` |
-| 67 | DD-NS12 | NS | What the sagas are evidence for: the synthesis | not written | Opus 5.5 | off | `courses/norse/DD-NS12-what-the-sagas-are-evidence-for-the-synthesis.md` |
+| # | Module | Unit | Course | Title | Status | Model | Search | Path |
+|---|---|---|---|---|---|---|---|---|
+| 1 | NS1 | 0 · Foundations | NS | How we know anything: the sources and the evidence key | written 13 Dec 2026 (fresh check: fix, `audits/norse/fresh-check-NS1.md`) | Opus 5.5 | off | `courses/norse/NS1-how-we-know-anything-the-sources-and-the-evidence-key.md` |
+| 2 | NS2 | 0 · Foundations | NS | The lands, the sea, the peoples and the names | written 13 Dec 2026 (fresh check: fix, `audits/norse/fresh-check-NS2.md`) | Opus 5.5 | off | `courses/norse/NS2-the-lands-the-sea-the-peoples-and-the-names.md` |
+| 3 | NS3 | 0 · Foundations | NS | The timeline spine and how the dates are made | written 13 Dec 2026 (fresh check: fix, `audits/norse/fresh-check-NS3.md`) | Opus 5.5 | off | `courses/norse/NS3-the-timeline-spine-and-how-the-dates-are-made.md` |
+| 4 | NS4 | 1 · Before the Vikings | NS | The Bronze and early Iron Age north | written 13 Dec 2026 (fresh check: fix, `audits/norse/fresh-check-NS4.md`) | Opus 5.5 | off | `courses/norse/NS4-the-bronze-and-early-iron-age-north.md` |
+| 5 | NS5 | 1 · Before the Vikings | NS | The Migration and Vendel periods | not written | Opus 5.5 | on | `courses/norse/NS5-the-migration-and-vendel-periods.md` |
+| 6 | NS6 | 1 · Before the Vikings | NS | Runes | not written | Opus 5.5 | on | `courses/norse/NS6-runes.md` |
+| 7 | NS7 | 2 · The Viking Age opens: the west | NS | Why the Viking Age happened | not written | Opus 5.5 | off | `courses/norse/NS7-why-the-viking-age-happened.md` |
+| 8 | NS8 | 2 · The Viking Age opens: the west | NS | Ships and seafaring | not written | Opus 5.5 | off | `courses/norse/NS8-ships-and-seafaring.md` |
+| 9 | NS9 | 2 · The Viking Age opens: the west | NS | The first raids: Britain and Ireland to 850 | not written | Opus 5.5 | off | `courses/norse/NS9-the-first-raids-britain-and-ireland-to-850.md` |
+| 10 | NS10 | 2 · The Viking Age opens: the west | NS | Francia and the Continent | not written | Opus 5.5 | off | `courses/norse/NS10-francia-and-the-continent.md` |
+| 11 | NS11 | 2 · The Viking Age opens: the west | NS | The Great Army and the Danelaw | not written | Opus 5.5 | off | `courses/norse/NS11-the-great-army-and-the-danelaw.md` |
+| 12 | NS12 | 2 · The Viking Age opens: the west | NS | Ireland, Scotland and the Isles | not written | Opus 5.5 | off | `courses/norse/NS12-ireland-scotland-and-the-isles.md` |
+| 13 | NS13 | 3 · East and far | NS | The Rus and the eastern roads | not written | Opus 5.5 | off | `courses/norse/NS13-the-rus-and-the-eastern-roads.md` |
+| 14 | NS14 | 3 · East and far | NS | Byzantium, the Caliphate and the silver | not written | Opus 5.5 | off | `courses/norse/NS14-byzantium-the-caliphate-and-the-silver.md` |
+| 15 | NS15 | 3 · East and far | NS | The North Atlantic: Faroe and Iceland | not written | Opus 5.5 | off | `courses/norse/NS15-the-north-atlantic-faroe-and-iceland.md` |
+| 16 | NS16 | 3 · East and far | NS | Greenland and Vinland | not written | Opus 5.5 | on | `courses/norse/NS16-greenland-and-vinland.md` |
+| 17 | NS17 | 4 · Society | NS | Kings, chieftains and the thing | not written | Opus 5.5 | off | `courses/norse/NS17-kings-chieftains-and-the-thing.md` |
+| 18 | NS18 | 4 · Society | NS | Farm, household and slavery | not written | Opus 5.5 | off | `courses/norse/NS18-farm-household-and-slavery.md` |
+| 19 | NS19 | 4 · Society | NS | Women and gender | not written | Opus 5.5 | on | `courses/norse/NS19-women-and-gender.md` |
+| 20 | NS20 | 4 · Society | NS | Towns and trade | not written | Opus 5.5 | off | `courses/norse/NS20-towns-and-trade.md` |
+| 21 | NS21 | 4 · Society | NS | War: weapons, warriors and fortresses | not written | Opus 5.5 | off | `courses/norse/NS21-war-weapons-warriors-and-fortresses.md` |
+| 22 | NS22 | 4 · Society | NS | Art and craft | not written | Opus 5.5 | off | `courses/norse/NS22-art-and-craft.md` |
+| 23 | NS23 | 4 · Society | NS | Death and burial | not written | Opus 5.5 | off | `courses/norse/NS23-death-and-burial.md` |
+| 24 | NS24 | 5 · Kingdoms and conversion | NS | Denmark: Jelling and Harald Bluetooth | not written | Opus 5.5 | on | `courses/norse/NS24-denmark-jelling-and-harald-bluetooth.md` |
+| 25 | NS25 | 5 · Kingdoms and conversion | NS | Norway: from Harald Fairhair to Saint Olaf | not written | Opus 5.5 | off | `courses/norse/NS25-norway-from-harald-fairhair-to-saint-olaf.md` |
+| 26 | NS26 | 5 · Kingdoms and conversion | NS | Sweden: Svear, Götar and the rune stones | not written | Opus 5.5 | off | `courses/norse/NS26-sweden-svear-gotar-and-the-rune-stones.md` |
+| 27 | NS27 | 5 · Kingdoms and conversion | NS | The conversion | not written | Opus 5.5 | off | `courses/norse/NS27-the-conversion.md` |
+| 28 | NS28 | 5 · Kingdoms and conversion | NS | Cnut and the North Sea empire | not written | Opus 5.5 | off | `courses/norse/NS28-cnut-and-the-north-sea-empire.md` |
+| 29 | NS29 | 5 · Kingdoms and conversion | NS | 1066 and the ends of the Viking Age | not written | Opus 5.5 | off | `courses/norse/NS29-1066-and-the-ends-of-the-viking-age.md` |
+| 30 | NS30 | 5 · Kingdoms and conversion | NS | Iceland: the commonwealth that wrote it down | not written | Opus 5.5 | off | `courses/norse/NS30-iceland-the-commonwealth-that-wrote-it-down.md` |
+| 31 | NS31 | 6 · The texts | NS | The Poetic Edda | not written | Opus 5.5 | off | `courses/norse/NS31-the-poetic-edda.md` |
+| 32 | NS32 | 6 · The texts | NS | Skaldic poetry and the kenning | not written | Opus 5.5 | off | `courses/norse/NS32-skaldic-poetry-and-the-kenning.md` |
+| 33 | NS33 | 6 · The texts | NS | Snorri Sturluson and the Prose Edda | not written | Opus 5.5 | off | `courses/norse/NS33-snorri-sturluson-and-the-prose-edda.md` |
+| 34 | NS34 | 6 · The texts | NS | The sagas as sources | not written | Opus 5.5 | off | `courses/norse/NS34-the-sagas-as-sources.md` |
+| 35 | NS35 | 6 · The texts | NS | The outside witnesses | not written | Opus 5.5 | off | `courses/norse/NS35-the-outside-witnesses.md` |
+| 36 | NS36 | 7 · Cosmos and gods | NS | What Norse religion was | not written | Opus 5.5 | off | `courses/norse/NS36-what-norse-religion-was.md` |
+| 37 | NS37 | 7 · Cosmos and gods | NS | Creation: Ginnungagap, Ymir and the first people | not written | Opus 5.5 | off | `courses/norse/NS37-creation-ginnungagap-ymir-and-the-first-people.md` |
+| 38 | NS38 | 7 · Cosmos and gods | NS | Yggdrasil and the shape of the world | not written | Opus 5.5 | off | `courses/norse/NS38-yggdrasil-and-the-shape-of-the-world.md` |
+| 39 | NS39 | 7 · Cosmos and gods | NS | Odin | not written | Opus 5.5 | off | `courses/norse/NS39-odin.md` |
+| 40 | NS40 | 7 · Cosmos and gods | NS | Thor | not written | Opus 5.5 | off | `courses/norse/NS40-thor.md` |
+| 41 | NS41 | 7 · Cosmos and gods | NS | Loki | not written | Opus 5.5 | off | `courses/norse/NS41-loki.md` |
+| 42 | NS42 | 7 · Cosmos and gods | NS | Freyr, Freyja, Njord and the Vanir | not written | Opus 5.5 | off | `courses/norse/NS42-freyr-freyja-njord-and-the-vanir.md` |
+| 43 | NS43 | 7 · Cosmos and gods | NS | The other gods and goddesses: a field guide | not written | Opus 5.5 | off | `courses/norse/NS43-the-other-gods-and-goddesses-a-field-guide.md` |
+| 44 | NS44 | 7 · Cosmos and gods | NS | Giants, dwarfs, elves, dísir, norns and valkyries | not written | Opus 5.5 | off | `courses/norse/NS44-giants-dwarfs-elves-disir-norns-and-valkyries.md` |
+| 45 | NS45 | 7 · Cosmos and gods | NS | The death of Baldr | not written | Opus 5.5 | off | `courses/norse/NS45-the-death-of-baldr.md` |
+| 46 | NS46 | 7 · Cosmos and gods | NS | Ragnarok | not written | Opus 5.5 | off | `courses/norse/NS46-ragnarok.md` |
+| 47 | NS47 | 8 · Practice and belief | NS | Cult: sacrifice, halls and sacred places | not written | Opus 5.5 | off | `courses/norse/NS47-cult-sacrifice-halls-and-sacred-places.md` |
+| 48 | NS48 | 8 · Practice and belief | NS | Seiðr, magic and the Sámi neighbours | not written | Opus 5.5 | off | `courses/norse/NS48-seir-magic-and-the-sami-neighbours.md` |
+| 49 | NS49 | 8 · Practice and belief | NS | Death and the afterlife | not written | Opus 5.5 | off | `courses/norse/NS49-death-and-the-afterlife.md` |
+| 50 | NS50 | 8 · Practice and belief | NS | Fate, honour and wisdom: the Hávamál and the heroic ethic | not written | Opus 5.5 | off | `courses/norse/NS50-fate-honour-and-wisdom-the-havamal-and-the-heroic-ethic.md` |
+| 51 | NS51 | 9 · Heroic legend | NS | Sigurd and the Volsungs | not written | Opus 5.5 | off | `courses/norse/NS51-sigurd-and-the-volsungs.md` |
+| 52 | NS52 | 9 · Heroic legend | NS | The other heroes: Helgi, Völund, Starkad and Ragnar | not written | Opus 5.5 | off | `courses/norse/NS52-the-other-heroes-helgi-volund-starkad-and-ragnar.md` |
+| 53 | NS53 | 10 · Legacy | NS | Reception: how the Vikings reached you | not written | Opus 5.5 | on | `courses/norse/NS53-reception-how-the-vikings-reached-you.md` |
+| 54 | NS54 | 10 · Legacy | NS | Reading a rune stone, a site and a museum | not written | Opus 5.5 | on | `courses/norse/NS54-reading-a-rune-stone-a-site-and-a-museum.md` |
+| 55 | NS55 | 10 · Legacy | NS | Capstone: the whole thing in one sitting | not written | Opus 5.5 | off | `courses/norse/NS55-capstone-the-whole-thing-in-one-sitting.md` |
+| 56 | DD-NS1 | 11 · Deep dive I: the ship | NS | Building a Viking ship | not written | Opus 5.5 | off | `courses/norse/DD-NS1-building-a-viking-ship.md` |
+| 57 | DD-NS2 | 11 · Deep dive I: the ship | NS | Sailing and navigating | not written | Opus 5.5 | off | `courses/norse/DD-NS2-sailing-and-navigating.md` |
+| 58 | DD-NS3 | 11 · Deep dive I: the ship | NS | Oseberg | not written | Opus 5.5 | on | `courses/norse/DD-NS3-oseberg.md` |
+| 59 | DD-NS4 | 11 · Deep dive I: the ship | NS | Gokstad, Tune, Ladby and the wider family | not written | Opus 5.5 | on | `courses/norse/DD-NS4-gokstad-tune-ladby-and-the-wider-family.md` |
+| 60 | DD-NS5 | 11 · Deep dive I: the ship | NS | Skuldelev, Roskilde and the ships that worked | not written | Opus 5.5 | off | `courses/norse/DD-NS5-skuldelev-roskilde-and-the-ships-that-worked.md` |
+| 61 | DD-NS6 | 11 · Deep dive I: the ship | NS | The ship in the mind: the synthesis | not written | Opus 5.5 | off | `courses/norse/DD-NS6-the-ship-in-the-mind-the-synthesis.md` |
+| 62 | DD-NS7 | 12 · Deep dive II: reading the sagas | NS | How a saga works | not written | Opus 5.5 | off | `courses/norse/DD-NS7-how-a-saga-works.md` |
+| 63 | DD-NS8 | 12 · Deep dive II: reading the sagas | NS | Egil's saga, read closely | not written | Opus 5.5 | off | `courses/norse/DD-NS8-egils-saga-read-closely.md` |
+| 64 | DD-NS9 | 12 · Deep dive II: reading the sagas | NS | Njál's saga, read closely | not written | Opus 5.5 | off | `courses/norse/DD-NS9-njals-saga-read-closely.md` |
+| 65 | DD-NS10 | 12 · Deep dive II: reading the sagas | NS | Laxdæla saga and Gísli's saga, read closely | not written | Opus 5.5 | off | `courses/norse/DD-NS10-laxdla-saga-and-gislis-saga-read-closely.md` |
+| 66 | DD-NS11 | 12 · Deep dive II: reading the sagas | NS | The Vinland sagas and Heimskringla, read as history | not written | Opus 5.5 | off | `courses/norse/DD-NS11-the-vinland-sagas-and-heimskringla-read-as-history.md` |
+| 67 | DD-NS12 | 12 · Deep dive II: reading the sagas | NS | What the sagas are evidence for: the synthesis | not written | Opus 5.5 | off | `courses/norse/DD-NS12-what-the-sagas-are-evidence-for-the-synthesis.md` |
 
 ## Celts
 
-The private course **CE · Celtic history and mythology**, created 13 Dec 2026 (row S-CE0; syllabus designed 13 Dec 2026 on Fable 5.2 by row S-HIST0, `docs/celts-syllabus.md`): the sixth course of Personal Mythology, after Greece, Rome, Egypt, Persia and Norse, read by the Project's own reader (`docs/reader.md`), on the History track. A markdown course (P71; syllabus decision D5), not the history family's form: its modules are CE1 to CE49 and DD-CE1 to DD-CE12 (decision D6), filed as `courses/celts/<code>-<slug>.md`, in Personal Mythology's module anatomy (`kit/AGENT-SPEC.md`, its Celts section). Written under the source-credibility floor (`docs/method.md` §9): no source units; a seed bibliography of 48 references, checked for existence only (of the 48 entries, checked in full 11; checked in part 35 (not counted as checked); not opened 2; struck 0; `vault/celts/notes/bibliography.md`); no case register. Forty-nine core modules in ten syllabus units, and two deep dives of six (the Táin, the druids). 4 of 61 written. A module is written when its file is in `courses/celts/`. Briefs: the course's Briefs page in Academy (`vault/celts/briefs.md`, with the Takes lines in `vault/celts/course.toml`). Build order: the Build order page, in code order (CE1 to CE49, then DD-CE1 to DD-CE12), with no gate; the search flag means a staleness check is owed, on for CE4, CE16, CE34, CE47, CE48 and DD-CE11. Sourcing: `docs/sourcing-standard.md` Parts 1 and 15. Syllabus flags: `vault/celts/notes/syllabus-flags.md`. Decisions: the syllabus's §8. Prompts: `docs/celts-prompts.md`, printed by `kit/next_prompt.py`, in sixteen bundles of up to four modules. Fresh checks: `audits/celts/`.
+The private course **CE · Celtic history and mythology**, created 13 Dec 2026 (row S-CE0; syllabus designed 13 Dec 2026 on Fable 5.2 by row S-HIST0, `docs/celts-syllabus.md`): the sixth course of Personal Mythology, after Greece, Rome, Egypt, Persia and Norse, read by the Project's own reader (`docs/reader.md`), on the History track. A markdown course (P71; syllabus decision D5), not the history family's form: its modules are CE1 to CE49 and DD-CE1 to DD-CE12 (decision D6), filed as `courses/celts/<code>-<slug>.md`, in Personal Mythology's module anatomy (`kit/AGENT-SPEC.md`, its Celts section). Written under the source-credibility floor (`docs/method.md` §9): no source units; a seed bibliography of 48 references, checked for existence only (of the 48 entries, checked in full 11; checked in part 35 (not counted as checked); not opened 2; struck 0; `vault/celts/notes/bibliography.md`); no case register. Forty-nine core modules in ten syllabus units, and two deep dives of six (the Táin, the druids). 4 of 61 written. A module is written when its file is in `courses/celts/`. Briefs: the course's Briefs page in Academy (`vault/celts/briefs.md`, with the Takes lines in `vault/celts/course.toml`). Build order: the Build order page, in code order (CE1 to CE49, then DD-CE1 to DD-CE12), with no gate; the search flag means a staleness check is owed, on for CE4, CE16, CE34, CE47, CE48 and DD-CE11. Sourcing: `docs/sourcing-standard.md` Parts 1 and 15. Syllabus flags: `vault/celts/notes/syllabus-flags.md`. Decisions: the syllabus's §8. Prompts: `docs/celts-prompts.md`, printed by `kit/next_prompt.py`, in sixteen bundles of up to four modules. Fresh checks: `audits/celts/`. Units (row S-HIST2, 18 Dec 2026): the 12 syllabus units of `docs/celts-syllabus.md` section 4 are in `courses/celts/course.toml` (`[[pack.courses.syllabus_units]]`); Academy groups the modules by them, and the Unit column below names each module's unit. The codes do not change.
 
-| # | Unit | Course | Title | Status | Model | Search | Path |
-|---|---|---|---|---|---|---|---|
-| 1 | CE1 | CE | How we know anything: three kinds of evidence and the evidence key | written 13 Dec 2026 (W-CE1; fresh check `audits/celts/fresh-check-CE1.md`, fix: 39 edits applied, 0 held) | Opus 5.5 | off | `courses/celts/CE1-how-we-know-anything-three-kinds-of-evidence-and-the-evidence-key.md` |
-| 2 | CE2 | CE | The word Celt, the languages, the lands and the names | written 17 Dec 2026 (W-CE2; fresh check `audits/celts/fresh-check-CE2.md`, fix: 24 edits applied, 0 held) | Opus 5.5 | off | `courses/celts/CE2-the-word-celt-the-languages-the-lands-and-the-names.md` |
-| 3 | CE3 | CE | The timeline spine and how the dates are made | written 17 Dec 2026 (W-CE3; fresh check `audits/celts/fresh-check-CE3.md`, fix: 58 edits applied, 1 held) | Opus 5.5 | off | `courses/celts/CE3-the-timeline-spine-and-how-the-dates-are-made.md` |
-| 4 | CE4 | CE | Where the Celtic languages came from | written 17 Dec 2026 (W-CE4; fresh check `audits/celts/fresh-check-CE4.md`, fix: 39 edits applied, 2 held) | Opus 5.5 | on | `courses/celts/CE4-where-the-celtic-languages-came-from.md` |
-| 5 | CE5 | CE | Hallstatt: salt, princes and the Mediterranean | not written | Opus 5.5 | off | `courses/celts/CE5-hallstatt-salt-princes-and-the-mediterranean.md` |
-| 6 | CE6 | CE | La Tène: the art and the warrior | not written | Opus 5.5 | off | `courses/celts/CE6-la-tene-the-art-and-the-warrior.md` |
-| 7 | CE7 | CE | The migrations: Italy, Rome, Delphi and Galatia | not written | Opus 5.5 | off | `courses/celts/CE7-the-migrations-italy-rome-delphi-and-galatia.md` |
-| 8 | CE8 | CE | The Celts of Iberia | not written | Opus 5.5 | off | `courses/celts/CE8-the-celts-of-iberia.md` |
-| 9 | CE9 | CE | Oppida, coins and the late Iron Age | not written | Opus 5.5 | off | `courses/celts/CE9-oppida-coins-and-the-late-iron-age.md` |
-| 10 | CE10 | CE | The Greek and Roman writers on the Celts | not written | Opus 5.5 | off | `courses/celts/CE10-the-greek-and-roman-writers-on-the-celts.md` |
-| 11 | CE11 | CE | Gaul before Caesar | not written | Opus 5.5 | off | `courses/celts/CE11-gaul-before-caesar.md` |
-| 12 | CE12 | CE | Caesar's war from the Gallic side | not written | Opus 5.5 | off | `courses/celts/CE12-caesars-war-from-the-gallic-side.md` |
-| 13 | CE13 | CE | Roman Gaul and the long life of Gaulish | not written | Opus 5.5 | off | `courses/celts/CE13-roman-gaul-and-the-long-life-of-gaulish.md` |
-| 14 | CE14 | CE | The druids: the core account | not written | Opus 5.5 | off | `courses/celts/CE14-the-druids-the-core-account.md` |
-| 15 | CE15 | CE | The gods and cult of Gaul and Britain | not written | Opus 5.5 | off | `courses/celts/CE15-the-gods-and-cult-of-gaul-and-britain.md` |
-| 16 | CE16 | CE | Iron Age Britain | not written | Opus 5.5 | on | `courses/celts/CE16-iron-age-britain.md` |
-| 17 | CE17 | CE | The Roman conquest from the British side | not written | Opus 5.5 | off | `courses/celts/CE17-the-roman-conquest-from-the-british-side.md` |
-| 18 | CE18 | CE | Roman Britain and what stayed British | not written | Opus 5.5 | off | `courses/celts/CE18-roman-britain-and-what-stayed-british.md` |
-| 19 | CE19 | CE | Iron Age Ireland | not written | Opus 5.5 | off | `courses/celts/CE19-iron-age-ireland.md` |
-| 20 | CE20 | CE | The Britons after Rome | not written | Opus 5.5 | off | `courses/celts/CE20-the-britons-after-rome.md` |
-| 21 | CE21 | CE | Patrick and the conversion of Ireland | not written | Opus 5.5 | off | `courses/celts/CE21-patrick-and-the-conversion-of-ireland.md` |
-| 22 | CE22 | CE | Early Irish society: kings, kin and law | not written | Opus 5.5 | off | `courses/celts/CE22-early-irish-society-kings-kin-and-law.md` |
-| 23 | CE23 | CE | Monasteries, manuscripts and the travellers | not written | Opus 5.5 | off | `courses/celts/CE23-monasteries-manuscripts-and-the-travellers.md` |
-| 24 | CE24 | CE | Wales to 1282 | not written | Opus 5.5 | off | `courses/celts/CE24-wales-to-1282.md` |
-| 25 | CE25 | CE | Cornwall, Brittany, Man and the Gaelic north | not written | Opus 5.5 | off | `courses/celts/CE25-cornwall-brittany-man-and-the-gaelic-north.md` |
-| 26 | CE26 | CE | Vikings, Normans and the end of the old order | not written | Opus 5.5 | off | `courses/celts/CE26-vikings-normans-and-the-end-of-the-old-order.md` |
-| 27 | CE27 | CE | The Irish texts: manuscripts, dates and the nativist quarrel | not written | Opus 5.5 | off | `courses/celts/CE27-the-irish-texts-manuscripts-dates-and-the-nativist-quarrel.md` |
-| 28 | CE28 | CE | The cycles and the kinds of tale | not written | Opus 5.5 | off | `courses/celts/CE28-the-cycles-and-the-kinds-of-tale.md` |
-| 29 | CE29 | CE | The Book of Invasions | not written | Opus 5.5 | off | `courses/celts/CE29-the-book-of-invasions.md` |
-| 30 | CE30 | CE | The Tuatha Dé Danann and the battles of Mag Tuired | not written | Opus 5.5 | off | `courses/celts/CE30-the-tuatha-de-danann-and-the-battles-of-mag-tuired.md` |
-| 31 | CE31 | CE | The gods of Ireland: a field guide, and whether they are gods | not written | Opus 5.5 | off | `courses/celts/CE31-the-gods-of-ireland-a-field-guide-and-whether-they-are-gods.md` |
-| 32 | CE32 | CE | The síd and the Otherworld | not written | Opus 5.5 | off | `courses/celts/CE32-the-sid-and-the-otherworld.md` |
-| 33 | CE33 | CE | Sovereignty and the sacred king | not written | Opus 5.5 | off | `courses/celts/CE33-sovereignty-and-the-sacred-king.md` |
-| 34 | CE34 | CE | The year: Samain, Imbolc, Beltaine, Lugnasad | not written | Opus 5.5 | on | `courses/celts/CE34-the-year-samain-imbolc-beltaine-lugnasad.md` |
-| 35 | CE35 | CE | The Ulster Cycle: the court of Conchobar | not written | Opus 5.5 | off | `courses/celts/CE35-the-ulster-cycle-the-court-of-conchobar.md` |
-| 36 | CE36 | CE | Cú Chulainn | not written | Opus 5.5 | off | `courses/celts/CE36-cu-chulainn.md` |
-| 37 | CE37 | CE | The Táin Bó Cúailnge: the core account | not written | Opus 5.5 | off | `courses/celts/CE37-the-tain-bo-cuailnge-the-core-account.md` |
-| 38 | CE38 | CE | Kings, fate and madness: the Cycles of the Kings | not written | Opus 5.5 | off | `courses/celts/CE38-kings-fate-and-madness-the-cycles-of-the-kings.md` |
-| 39 | CE39 | CE | Finn and the fíana | not written | Opus 5.5 | off | `courses/celts/CE39-finn-and-the-fiana.md` |
-| 40 | CE40 | CE | The Welsh texts: manuscripts and dates | not written | Opus 5.5 | off | `courses/celts/CE40-the-welsh-texts-manuscripts-and-dates.md` |
-| 41 | CE41 | CE | The Four Branches of the Mabinogi | not written | Opus 5.5 | off | `courses/celts/CE41-the-four-branches-of-the-mabinogi.md` |
-| 42 | CE42 | CE | Culhwch, the dreams and the romances | not written | Opus 5.5 | off | `courses/celts/CE42-culhwch-the-dreams-and-the-romances.md` |
-| 43 | CE43 | CE | Are there Welsh gods? The children of Dôn and of Llŷr | not written | Opus 5.5 | off | `courses/celts/CE43-are-there-welsh-gods-the-children-of-don-and-of-llyr.md` |
-| 44 | CE44 | CE | Taliesin, Aneirin and Myrddin: the early poetry | not written | Opus 5.5 | off | `courses/celts/CE44-taliesin-aneirin-and-myrddin-the-early-poetry.md` |
-| 45 | CE45 | CE | Arthur in the Celtic sources | not written | Opus 5.5 | off | `courses/celts/CE45-arthur-in-the-celtic-sources.md` |
-| 46 | CE46 | CE | Folklore and survival | not written | Opus 5.5 | off | `courses/celts/CE46-folklore-and-survival.md` |
-| 47 | CE47 | CE | Reception: how the Celts were made | not written | Opus 5.5 | on | `courses/celts/CE47-reception-how-the-celts-were-made.md` |
-| 48 | CE48 | CE | Reading Celtic art, a site and a museum | not written | Opus 5.5 | on | `courses/celts/CE48-reading-celtic-art-a-site-and-a-museum.md` |
-| 49 | CE49 | CE | Capstone: the whole thing in one sitting | not written | Opus 5.5 | off | `courses/celts/CE49-capstone-the-whole-thing-in-one-sitting.md` |
-| 50 | DD-CE1 | CE | The text and its makers | not written | Opus 5.5 | off | `courses/celts/DD-CE1-the-text-and-its-makers.md` |
-| 51 | DD-CE2 | CE | The fore-tales and the reasons for the war | not written | Opus 5.5 | off | `courses/celts/DD-CE2-the-fore-tales-and-the-reasons-for-the-war.md` |
-| 52 | DD-CE3 | CE | The boyhood deeds and the fords | not written | Opus 5.5 | off | `courses/celts/DD-CE3-the-boyhood-deeds-and-the-fords.md` |
-| 53 | DD-CE4 | CE | Fer Diad | not written | Opus 5.5 | off | `courses/celts/DD-CE4-fer-diad.md` |
-| 54 | DD-CE5 | CE | Medb, Fergus and the women of the Táin | not written | Opus 5.5 | off | `courses/celts/DD-CE5-medb-fergus-and-the-women-of-the-tain.md` |
-| 55 | DD-CE6 | CE | What the Táin is evidence for: the synthesis | not written | Opus 5.5 | off | `courses/celts/DD-CE6-what-the-tain-is-evidence-for-the-synthesis.md` |
-| 56 | DD-CE7 | CE | Every ancient passage, in order | not written | Opus 5.5 | off | `courses/celts/DD-CE7-every-ancient-passage-in-order.md` |
-| 57 | DD-CE8 | CE | Caesar's druids against Posidonius's | not written | Opus 5.5 | off | `courses/celts/DD-CE8-caesars-druids-against-posidoniuss.md` |
-| 58 | DD-CE9 | CE | The archaeology of ritual | not written | Opus 5.5 | off | `courses/celts/DD-CE9-the-archaeology-of-ritual.md` |
-| 59 | DD-CE10 | CE | The druids of Ireland and Wales | not written | Opus 5.5 | off | `courses/celts/DD-CE10-the-druids-of-ireland-and-wales.md` |
-| 60 | DD-CE11 | CE | The druids since 1500 | not written | Opus 5.5 | on | `courses/celts/DD-CE11-the-druids-since-1500.md` |
-| 61 | DD-CE12 | CE | What can be said about the druids: the synthesis | not written | Opus 5.5 | off | `courses/celts/DD-CE12-what-can-be-said-about-the-druids-the-synthesis.md` |
+| # | Module | Unit | Course | Title | Status | Model | Search | Path |
+|---|---|---|---|---|---|---|---|---|
+| 1 | CE1 | 0 · Foundations | CE | How we know anything: three kinds of evidence and the evidence key | written 13 Dec 2026 (W-CE1; fresh check `audits/celts/fresh-check-CE1.md`, fix: 39 edits applied, 0 held) | Opus 5.5 | off | `courses/celts/CE1-how-we-know-anything-three-kinds-of-evidence-and-the-evidence-key.md` |
+| 2 | CE2 | 0 · Foundations | CE | The word Celt, the languages, the lands and the names | written 17 Dec 2026 (W-CE2; fresh check `audits/celts/fresh-check-CE2.md`, fix: 24 edits applied, 0 held) | Opus 5.5 | off | `courses/celts/CE2-the-word-celt-the-languages-the-lands-and-the-names.md` |
+| 3 | CE3 | 0 · Foundations | CE | The timeline spine and how the dates are made | written 17 Dec 2026 (W-CE3; fresh check `audits/celts/fresh-check-CE3.md`, fix: 58 edits applied, 1 held) | Opus 5.5 | off | `courses/celts/CE3-the-timeline-spine-and-how-the-dates-are-made.md` |
+| 4 | CE4 | 1 · The Iron Age on the Continent | CE | Where the Celtic languages came from | written 17 Dec 2026 (W-CE4; fresh check `audits/celts/fresh-check-CE4.md`, fix: 39 edits applied, 2 held) | Opus 5.5 | on | `courses/celts/CE4-where-the-celtic-languages-came-from.md` |
+| 5 | CE5 | 1 · The Iron Age on the Continent | CE | Hallstatt: salt, princes and the Mediterranean | not written | Opus 5.5 | off | `courses/celts/CE5-hallstatt-salt-princes-and-the-mediterranean.md` |
+| 6 | CE6 | 1 · The Iron Age on the Continent | CE | La Tène: the art and the warrior | not written | Opus 5.5 | off | `courses/celts/CE6-la-tene-the-art-and-the-warrior.md` |
+| 7 | CE7 | 1 · The Iron Age on the Continent | CE | The migrations: Italy, Rome, Delphi and Galatia | not written | Opus 5.5 | off | `courses/celts/CE7-the-migrations-italy-rome-delphi-and-galatia.md` |
+| 8 | CE8 | 1 · The Iron Age on the Continent | CE | The Celts of Iberia | not written | Opus 5.5 | off | `courses/celts/CE8-the-celts-of-iberia.md` |
+| 9 | CE9 | 1 · The Iron Age on the Continent | CE | Oppida, coins and the late Iron Age | not written | Opus 5.5 | off | `courses/celts/CE9-oppida-coins-and-the-late-iron-age.md` |
+| 10 | CE10 | 2 · Gaul, Rome and the old religion | CE | The Greek and Roman writers on the Celts | not written | Opus 5.5 | off | `courses/celts/CE10-the-greek-and-roman-writers-on-the-celts.md` |
+| 11 | CE11 | 2 · Gaul, Rome and the old religion | CE | Gaul before Caesar | not written | Opus 5.5 | off | `courses/celts/CE11-gaul-before-caesar.md` |
+| 12 | CE12 | 2 · Gaul, Rome and the old religion | CE | Caesar's war from the Gallic side | not written | Opus 5.5 | off | `courses/celts/CE12-caesars-war-from-the-gallic-side.md` |
+| 13 | CE13 | 2 · Gaul, Rome and the old religion | CE | Roman Gaul and the long life of Gaulish | not written | Opus 5.5 | off | `courses/celts/CE13-roman-gaul-and-the-long-life-of-gaulish.md` |
+| 14 | CE14 | 2 · Gaul, Rome and the old religion | CE | The druids: the core account | not written | Opus 5.5 | off | `courses/celts/CE14-the-druids-the-core-account.md` |
+| 15 | CE15 | 2 · Gaul, Rome and the old religion | CE | The gods and cult of Gaul and Britain | not written | Opus 5.5 | off | `courses/celts/CE15-the-gods-and-cult-of-gaul-and-britain.md` |
+| 16 | CE16 | 3 · Britain and Ireland to the end of Rome | CE | Iron Age Britain | not written | Opus 5.5 | on | `courses/celts/CE16-iron-age-britain.md` |
+| 17 | CE17 | 3 · Britain and Ireland to the end of Rome | CE | The Roman conquest from the British side | not written | Opus 5.5 | off | `courses/celts/CE17-the-roman-conquest-from-the-british-side.md` |
+| 18 | CE18 | 3 · Britain and Ireland to the end of Rome | CE | Roman Britain and what stayed British | not written | Opus 5.5 | off | `courses/celts/CE18-roman-britain-and-what-stayed-british.md` |
+| 19 | CE19 | 3 · Britain and Ireland to the end of Rome | CE | Iron Age Ireland | not written | Opus 5.5 | off | `courses/celts/CE19-iron-age-ireland.md` |
+| 20 | CE20 | 4 · The early medieval Celtic world | CE | The Britons after Rome | not written | Opus 5.5 | off | `courses/celts/CE20-the-britons-after-rome.md` |
+| 21 | CE21 | 4 · The early medieval Celtic world | CE | Patrick and the conversion of Ireland | not written | Opus 5.5 | off | `courses/celts/CE21-patrick-and-the-conversion-of-ireland.md` |
+| 22 | CE22 | 4 · The early medieval Celtic world | CE | Early Irish society: kings, kin and law | not written | Opus 5.5 | off | `courses/celts/CE22-early-irish-society-kings-kin-and-law.md` |
+| 23 | CE23 | 4 · The early medieval Celtic world | CE | Monasteries, manuscripts and the travellers | not written | Opus 5.5 | off | `courses/celts/CE23-monasteries-manuscripts-and-the-travellers.md` |
+| 24 | CE24 | 4 · The early medieval Celtic world | CE | Wales to 1282 | not written | Opus 5.5 | off | `courses/celts/CE24-wales-to-1282.md` |
+| 25 | CE25 | 4 · The early medieval Celtic world | CE | Cornwall, Brittany, Man and the Gaelic north | not written | Opus 5.5 | off | `courses/celts/CE25-cornwall-brittany-man-and-the-gaelic-north.md` |
+| 26 | CE26 | 4 · The early medieval Celtic world | CE | Vikings, Normans and the end of the old order | not written | Opus 5.5 | off | `courses/celts/CE26-vikings-normans-and-the-end-of-the-old-order.md` |
+| 27 | CE27 | 5 · How the texts were made | CE | The Irish texts: manuscripts, dates and the nativist quarrel | not written | Opus 5.5 | off | `courses/celts/CE27-the-irish-texts-manuscripts-dates-and-the-nativist-quarrel.md` |
+| 28 | CE28 | 5 · How the texts were made | CE | The cycles and the kinds of tale | not written | Opus 5.5 | off | `courses/celts/CE28-the-cycles-and-the-kinds-of-tale.md` |
+| 29 | CE29 | 6 · The gods and the Otherworld in Ireland | CE | The Book of Invasions | not written | Opus 5.5 | off | `courses/celts/CE29-the-book-of-invasions.md` |
+| 30 | CE30 | 6 · The gods and the Otherworld in Ireland | CE | The Tuatha Dé Danann and the battles of Mag Tuired | not written | Opus 5.5 | off | `courses/celts/CE30-the-tuatha-de-danann-and-the-battles-of-mag-tuired.md` |
+| 31 | CE31 | 6 · The gods and the Otherworld in Ireland | CE | The gods of Ireland: a field guide, and whether they are gods | not written | Opus 5.5 | off | `courses/celts/CE31-the-gods-of-ireland-a-field-guide-and-whether-they-are-gods.md` |
+| 32 | CE32 | 6 · The gods and the Otherworld in Ireland | CE | The síd and the Otherworld | not written | Opus 5.5 | off | `courses/celts/CE32-the-sid-and-the-otherworld.md` |
+| 33 | CE33 | 6 · The gods and the Otherworld in Ireland | CE | Sovereignty and the sacred king | not written | Opus 5.5 | off | `courses/celts/CE33-sovereignty-and-the-sacred-king.md` |
+| 34 | CE34 | 6 · The gods and the Otherworld in Ireland | CE | The year: Samain, Imbolc, Beltaine, Lugnasad | not written | Opus 5.5 | on | `courses/celts/CE34-the-year-samain-imbolc-beltaine-lugnasad.md` |
+| 35 | CE35 | 7 · The heroic cycles of Ireland | CE | The Ulster Cycle: the court of Conchobar | not written | Opus 5.5 | off | `courses/celts/CE35-the-ulster-cycle-the-court-of-conchobar.md` |
+| 36 | CE36 | 7 · The heroic cycles of Ireland | CE | Cú Chulainn | not written | Opus 5.5 | off | `courses/celts/CE36-cu-chulainn.md` |
+| 37 | CE37 | 7 · The heroic cycles of Ireland | CE | The Táin Bó Cúailnge: the core account | not written | Opus 5.5 | off | `courses/celts/CE37-the-tain-bo-cuailnge-the-core-account.md` |
+| 38 | CE38 | 7 · The heroic cycles of Ireland | CE | Kings, fate and madness: the Cycles of the Kings | not written | Opus 5.5 | off | `courses/celts/CE38-kings-fate-and-madness-the-cycles-of-the-kings.md` |
+| 39 | CE39 | 7 · The heroic cycles of Ireland | CE | Finn and the fíana | not written | Opus 5.5 | off | `courses/celts/CE39-finn-and-the-fiana.md` |
+| 40 | CE40 | 8 · Wales and Britain | CE | The Welsh texts: manuscripts and dates | not written | Opus 5.5 | off | `courses/celts/CE40-the-welsh-texts-manuscripts-and-dates.md` |
+| 41 | CE41 | 8 · Wales and Britain | CE | The Four Branches of the Mabinogi | not written | Opus 5.5 | off | `courses/celts/CE41-the-four-branches-of-the-mabinogi.md` |
+| 42 | CE42 | 8 · Wales and Britain | CE | Culhwch, the dreams and the romances | not written | Opus 5.5 | off | `courses/celts/CE42-culhwch-the-dreams-and-the-romances.md` |
+| 43 | CE43 | 8 · Wales and Britain | CE | Are there Welsh gods? The children of Dôn and of Llŷr | not written | Opus 5.5 | off | `courses/celts/CE43-are-there-welsh-gods-the-children-of-don-and-of-llyr.md` |
+| 44 | CE44 | 8 · Wales and Britain | CE | Taliesin, Aneirin and Myrddin: the early poetry | not written | Opus 5.5 | off | `courses/celts/CE44-taliesin-aneirin-and-myrddin-the-early-poetry.md` |
+| 45 | CE45 | 8 · Wales and Britain | CE | Arthur in the Celtic sources | not written | Opus 5.5 | off | `courses/celts/CE45-arthur-in-the-celtic-sources.md` |
+| 46 | CE46 | 9 · Legacy | CE | Folklore and survival | not written | Opus 5.5 | off | `courses/celts/CE46-folklore-and-survival.md` |
+| 47 | CE47 | 9 · Legacy | CE | Reception: how the Celts were made | not written | Opus 5.5 | on | `courses/celts/CE47-reception-how-the-celts-were-made.md` |
+| 48 | CE48 | 9 · Legacy | CE | Reading Celtic art, a site and a museum | not written | Opus 5.5 | on | `courses/celts/CE48-reading-celtic-art-a-site-and-a-museum.md` |
+| 49 | CE49 | 9 · Legacy | CE | Capstone: the whole thing in one sitting | not written | Opus 5.5 | off | `courses/celts/CE49-capstone-the-whole-thing-in-one-sitting.md` |
+| 50 | DD-CE1 | 10 · Deep dive I: the Táin | CE | The text and its makers | not written | Opus 5.5 | off | `courses/celts/DD-CE1-the-text-and-its-makers.md` |
+| 51 | DD-CE2 | 10 · Deep dive I: the Táin | CE | The fore-tales and the reasons for the war | not written | Opus 5.5 | off | `courses/celts/DD-CE2-the-fore-tales-and-the-reasons-for-the-war.md` |
+| 52 | DD-CE3 | 10 · Deep dive I: the Táin | CE | The boyhood deeds and the fords | not written | Opus 5.5 | off | `courses/celts/DD-CE3-the-boyhood-deeds-and-the-fords.md` |
+| 53 | DD-CE4 | 10 · Deep dive I: the Táin | CE | Fer Diad | not written | Opus 5.5 | off | `courses/celts/DD-CE4-fer-diad.md` |
+| 54 | DD-CE5 | 10 · Deep dive I: the Táin | CE | Medb, Fergus and the women of the Táin | not written | Opus 5.5 | off | `courses/celts/DD-CE5-medb-fergus-and-the-women-of-the-tain.md` |
+| 55 | DD-CE6 | 10 · Deep dive I: the Táin | CE | What the Táin is evidence for: the synthesis | not written | Opus 5.5 | off | `courses/celts/DD-CE6-what-the-tain-is-evidence-for-the-synthesis.md` |
+| 56 | DD-CE7 | 11 · Deep dive II: the druids | CE | Every ancient passage, in order | not written | Opus 5.5 | off | `courses/celts/DD-CE7-every-ancient-passage-in-order.md` |
+| 57 | DD-CE8 | 11 · Deep dive II: the druids | CE | Caesar's druids against Posidonius's | not written | Opus 5.5 | off | `courses/celts/DD-CE8-caesars-druids-against-posidoniuss.md` |
+| 58 | DD-CE9 | 11 · Deep dive II: the druids | CE | The archaeology of ritual | not written | Opus 5.5 | off | `courses/celts/DD-CE9-the-archaeology-of-ritual.md` |
+| 59 | DD-CE10 | 11 · Deep dive II: the druids | CE | The druids of Ireland and Wales | not written | Opus 5.5 | off | `courses/celts/DD-CE10-the-druids-of-ireland-and-wales.md` |
+| 60 | DD-CE11 | 11 · Deep dive II: the druids | CE | The druids since 1500 | not written | Opus 5.5 | on | `courses/celts/DD-CE11-the-druids-since-1500.md` |
+| 61 | DD-CE12 | 11 · Deep dive II: the druids | CE | What can be said about the druids: the synthesis | not written | Opus 5.5 | off | `courses/celts/DD-CE12-what-can-be-said-about-the-druids-the-synthesis.md` |
 
 ## Courses to come (Personal Mythology)
 

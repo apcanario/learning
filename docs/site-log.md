@@ -323,6 +323,7 @@ Rules for an entry (`docs/method.md` §8):
 
 | Date | Code | Area | What happened |
 |---|---|---|---|
+| 2026-12-18 | S-HIST2 | Mythology | Egypt, Persia, Norse and Celts now show their modules grouped under their units, as Greece and Rome do. |
 | 2026-12-13 | PE1 | Mythology | PE1, How we know anything: the sources and the evidence key, written. |
 | 2026-12-13 | PE2 | Mythology | PE2, The land, the peoples and the names, written. |
 | 2026-12-13 | PE3 | Mythology | PE3, The timeline spine and how the dates are made, written. |

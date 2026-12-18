@@ -13,6 +13,9 @@
 # other), so Aim repeats the syllabus's one-line scope and Gives the brief's Deliverable, as in Egypt. kit/pack.py has no
 # part field, so the twelve syllabus units are in pages/order-notes.md. `reliefs` is not set: the outlines wait for row
 # G-R-PE (syllabus proposal P-PE4, waived at setup as for Egypt).
+# S-HIST2 (18 Dec 2026): the syllabus units are now course data, [[pack.courses.syllabus_units]] below (kit/pack.py reads
+# them since that row), and Academy groups the modules by them on every page that lists modules; the codes are unchanged.
+# This replaces the sentence above that kit/pack.py has no part field (where the note has one).
 
 id = "persia"
 family = "markdown"
@@ -141,6 +144,70 @@ goal = "To know ancient Iran from Elam to the Arab conquest, its kings, its reli
 tile = "Ancient Iran from Elam to the Arab conquest: its kings, its religion and its epic, told from Iranian evidence first, every claim sourced to an opened text and graded."
 intro = "Ancient Iran from Elam to the Arab conquest, told from Iranian evidence first and from Greek, Roman, Babylonian, biblical and Arabic observers second, with every claim sourced to an opened text and graded on the seven-grade key PE1 sets. Fifty-three core modules in ten syllabus units, then two deep dives of six modules each: Persepolis, and reading the Shahnameh. The fourth course of Personal Mythology, after Greece, Rome and Egypt, and the other side of the Greek and Roman wars with Persia, which it points back to."
 outcomes = "<li><strong>Outcome 1.</strong> Place any king, monument or text within its dynasty and century, and say how firm the date is; measured by PE53's examination, sections 1 and 2, and the anchor-date table of PE3 from memory (PE2 to PE34).</li><li><strong>Outcome 2.</strong> Give the main beings, the creation, the afterlife and the end of the world of Zoroastrianism, and the main figures of the epic, naming the layer (Old Avesta, Young Avesta, Pahlavi books, Shahnameh) each element rests on; measured by PE53, section 3, and the three-layer table of PE45 (PE35 to PE49, DD-PE7 to DD-PE12).</li><li><strong>Outcome 3.</strong> Grade a claim about ancient Persia on the seven-grade key, say whose side its source stood on, and name what would change the grade; measured by PE53, section 4, and the evidence matrix of PE42 (PE1, PE8, PE18, PE42, PE52, DD-PE1 to DD-PE6).</li><li><strong>A fourth, smaller outcome.</strong> Recognise an Achaemenid audience relief and a Sasanian investiture relief on sight, and read one royal name in Old Persian transcription (PE50, PE51).</li>"
+# S-HIST2 (18 Dec 2026): the syllabus units, from docs/persia-syllabus.md section 4, word for word: number, name, the
+# section they stand under there (Core, Deep dives) and their modules; each deep dive is one unit. kit/pack.py reads
+# them (its docstring: [[pack.courses.syllabus_units]]); with them Academy groups this course's modules by unit, in the
+# form Greece and Rome have. The module codes, the files and the briefs do not change.
+[[pack.courses.syllabus_units]]
+n = '0'
+name = 'Foundations'
+section = 'Core'
+modules = ['PE1', 'PE2', 'PE3']
+[[pack.courses.syllabus_units]]
+n = '1'
+name = 'Before the empire'
+section = 'Core'
+modules = ['PE4', 'PE5', 'PE6']
+[[pack.courses.syllabus_units]]
+n = '2'
+name = 'The conquest'
+section = 'Core'
+modules = ['PE7', 'PE8', 'PE9', 'PE10', 'PE11']
+[[pack.courses.syllabus_units]]
+n = '3'
+name = 'How the empire worked'
+section = 'Core'
+modules = ['PE12', 'PE13', 'PE14', 'PE15', 'PE16', 'PE17']
+[[pack.courses.syllabus_units]]
+n = '4'
+name = 'Persia and the Greeks'
+section = 'Core'
+modules = ['PE18', 'PE19', 'PE20', 'PE21', 'PE22']
+[[pack.courses.syllabus_units]]
+n = '5'
+name = 'Seleucids and Parthians'
+section = 'Core'
+modules = ['PE23', 'PE24', 'PE25', 'PE26']
+[[pack.courses.syllabus_units]]
+n = '6'
+name = 'The Sasanians'
+section = 'Core'
+modules = ['PE27', 'PE28', 'PE29', 'PE30', 'PE31', 'PE32', 'PE33', 'PE34']
+[[pack.courses.syllabus_units]]
+n = '7'
+name = 'The religion'
+section = 'Core'
+modules = ['PE35', 'PE36', 'PE37', 'PE38', 'PE39', 'PE40', 'PE41', 'PE42', 'PE43', 'PE44']
+[[pack.courses.syllabus_units]]
+n = '8'
+name = 'Myth and epic'
+section = 'Core'
+modules = ['PE45', 'PE46', 'PE47', 'PE48', 'PE49']
+[[pack.courses.syllabus_units]]
+n = '9'
+name = 'Writing, art and legacy'
+section = 'Core'
+modules = ['PE50', 'PE51', 'PE52', 'PE53']
+[[pack.courses.syllabus_units]]
+n = '10'
+name = 'Deep dive I: Persepolis'
+section = 'Deep dives'
+modules = ['DD-PE1', 'DD-PE2', 'DD-PE3', 'DD-PE4', 'DD-PE5', 'DD-PE6']
+[[pack.courses.syllabus_units]]
+n = '11'
+name = 'Deep dive II: reading the Shahnameh'
+section = 'Deep dives'
+modules = ['DD-PE7', 'DD-PE8', 'DD-PE9', 'DD-PE10', 'DD-PE11', 'DD-PE12']
 [[pack.courses.units]]
 code = "PE1"
 title = "How we know anything: the sources and the evidence key"

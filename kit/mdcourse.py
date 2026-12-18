@@ -453,6 +453,14 @@ def build(m, crumbs, theme, pill_next, chev, kit):
     titles = {u[0]: u[1] for x in courses for u in x['units']}
     course_of = {u[0]: x for x in courses for u in x['units']}
     ulabel = m['short'].upper()
+    # S-HIST2 (18 Dec 2026): a course with syllabus units (kit/pack.py [[pack.courses.syllabus_units]]: Egypt, Persia,
+    # Norse, Celts) shows its modules grouped by unit on every page that lists them, in the form a history course has
+    # (build.py's course_home, unit_tile, drawer and syllabus): SU its units, su_of each module's (n, name). The codes,
+    # the ids of the pages and the brief anchors are the ones a course without units has. NOUN names what one chat writes.
+    SU = sc.get('sunits') or []
+    su_of = {x: (n, name) for n, name, _, ms in SU for x in ms}
+    NOUN = 'module' if SU else 'unit'
+    SOON = '<span class="pill">soon</span>'
     BR, BP = m['briefs_id'], m['brief_anchor']        # briefs-a and b-a2 for Brand + AI; <id>-briefs and <id>-b-a1 otherwise
 
     def panel(pid, kind, body, t=None, u=None, cls='stack', split=None):
@@ -529,10 +537,17 @@ def build(m, crumbs, theme, pill_next, chev, kit):
             m.setdefault('wby', {})[code] = sum(m['secw'][code])
         if src_id:            # the Sources heading's old id still lands, on the accordion's title
             end = end.replace('<span class="at">Sources</span>', f'<span class="at" id="{src_id}">Sources</span>', 1)
+        if code in su_of:   # S-HIST2: the unit in the breadcrumbs (to its tile on the course home) and the eyebrow, as a history report has it
+            un, uname = su_of[code]
+            cr = crumbs((SITE_NAME, 'home'), course_crumb, (f'Unit {un}', f'{ctx}-u{un}'), (code, None))
+            eb = eyebrow((ulabel, col), (f'UNIT {un}', col), (uname, None), (code, None))
+        else:
+            cr = crumbs((SITE_NAME, 'home'), course_crumb, (code or r['name'], None))
+            eb = eyebrow((ulabel, col), (code, None)) if code else eyebrow((ulabel, col))
         P.append(panel(r['id'], 'report', f'''
   <header class="phead">
-    {crumbs((SITE_NAME, 'home'), course_crumb, (code or r['name'], None))}
-    {(eyebrow((ulabel, col), (code, None)) if code else eyebrow((ulabel, col))).replace('</div>', ' ' + pills + '</div>') if pills else (eyebrow((ulabel, col), (code, None)) if code else eyebrow((ulabel, col)))}
+    {cr}
+    {eb.replace('</div>', ' ' + pills + '</div>') if pills else eb}
     <h1>{e(r['title'])}</h1>
     {head}
   </header>
@@ -546,12 +561,14 @@ def build(m, crumbs, theme, pill_next, chev, kit):
     # and its patch (its sections as rises by their words; a unit not yet written one flat ring), the whole tile the
     # link to its reading page (a unit not yet written: to its brief); the hero's topography, one rise per unit
     pt = lambda col: kit['tone'].get(col, 4)
-    ph = kit['phases'](1 + len(sc['units']))
+    ph = kit['phases'](1 + (len(SU) or len(sc['units'])))
     hero_rises = [(code, m['wby'].get(code)) for code, *_ in sc['units']]
+    if SU:   # one rise per unit, a unit by its words once every module of it is written (build.py's unit_rises)
+        hero_rises = [(f'U{n}', sum(m['wby'][x] for x in ms) if all(x in read_of for x in ms) else None) for n, _, _, ms in SU]
     top = max((w for _, w in hero_rises if w), default=0)
     layer = kit['hero'](hero_rises, pt(col), top / 5.5, kit['topo'], ph[0]) if top else ''
     tiles = ''
-    for k, (code, title, scope, *_) in enumerate(sc['units']):
+    for k, (code, title, scope, *_) in enumerate([] if SU else sc['units']):
         if code in read_of:
             sw = m['secw'][code]
             tiles += kit['tile']([m['short'], code], col, title, e(scope), stats=[(len(sw), 'sections'), (f'{sum(sw):,}', 'words'), (kit['hours'](sum(sw)), 'h of reading')],
@@ -562,8 +579,52 @@ def build(m, crumbs, theme, pill_next, chev, kit):
                                  pill=pill_next if code == d.NEXT_UNIT else '<span class="pill">soon</span>',
                                  patch=kit['patch']([(code, None)], pt(col), ph[k + 1]), href=f'#{BP}{code.lower()}', cls=' pending')
     pct = round(100 * m['nwritten'] / m['nunits'])
+    stats = f'<div class="stats" data-n="3"><div><b>{m["nwritten"]}</b><span>of {m["nunits"]} units written</span></div><div><b>{pct}%</b><span>of the course</span></div><div><b>{e(d.NEXT_UNIT)}</b><span>next unit to write</span></div></div>'
+    listing = f'<h2 class="hsec">Units, in writing order</h2>\n  <div class="cgrid">{tiles}</div>'
+    if SU:
+        # each unit a tile, the summary of a disclosure that opens to its module rows (build.py's unit_tile): the chip
+        # (the course and the unit) with its status pill, the unit's name, its modules' codes, three stats (modules
+        # written, in all, hours of reading) and its patch (its modules as rises by their words, one not yet written
+        # flat). A written module's row opens its reading page, another's its brief. The units stand under the
+        # syllabus's own headings (Core, Deep dives), each a part as a history course home has them.
+        urow = {u[0]: u for u in sc['units']}
+        parts, secs = '', []
+        for n, name, sec, ms in SU:
+            if not secs or secs[-1][0] != sec:
+                secs.append((sec, []))
+            secs[-1][1].append((n, name, ms))
+        k = 1
+        for sec, us in secs:
+            ut = ''
+            for n, name, ms in us:
+                have = [x for x in ms if x in read_of]
+                status = 'complete' if len(have) == len(ms) else ('in progress' if have else ('next' if d.NEXT_UNIT in ms else 'coming soon'))
+                rows = ''
+                for x in ms:
+                    _, title, scope, *_ = urow[x]
+                    if x in read_of:
+                        rows += f'<a class="hrow" href="#{read_of[x]["id"]}" data-target="{read_of[x]["id"]}"><span class="n">{x}</span><span class="t">{e(title)}<small>{e(scope)}</small></span></a>'
+                    else:
+                        rows += f'<a class="hrow soon" href="#{BP}{x.lower()}" data-target="{BP}{x.lower()}"><span class="n">{x}</span><span class="t">{e(title)}<small>{e(scope)}</small></span>{pill_next if x == d.NEXT_UNIT else SOON}</a>'
+                words = sum(m['wby'][x] for x in have)
+                span = ms[0] if len(ms) == 1 else f'{ms[0]} to {ms[-1]}'
+                ut += kit['tile']([m['short'], f'Unit {n}'], col, name, e(f'Module{"" if len(ms) == 1 else "s"} {span}'),
+                                  stats=[(len(have), 'modules written'), (len(ms), 'in all'), (kit['hours'](words), 'h of reading')],
+                                  pill=kit['pill'](status), patch=kit['patch']([(x, m['wby'].get(x) if x in read_of else None) for x in ms], pt(col), ph[k]),
+                                  disclosure=f'<div class="hrows">{rows}</div>', cls='' if have else ' pending',
+                                  attrs=f' id="{ctx}-u{n}" data-mods="{" ".join(read_of[x]["id"] for x in have)}"')
+                k += 1
+            nm = sum(len(ms) for _, _, ms in us)
+            span = f'Unit {us[0][0]}' if len(us) == 1 else f'Units {us[0][0]}–{us[-1][0]}'
+            parts += (f'<section class="part{" deep" if sec.lower().startswith("deep") else ""}"><header class="phd"><div class="ptx"><div class="pmeta"><span>{span}</span>'
+                      f'<span>{nm} modules</span></div><h2>{e(sec)}</h2></div></header><div class="cgrid">{ut}</div></section>')
+        listing = parts
+        done_u = sum(1 for _, _, _, ms in SU if all(x in read_of for x in ms))
+        words = sum(m['wby'].values())
+        stats = (f'<div class="stats" data-n="4"><div><b>{m["nwritten"]}</b><span>of {m["nunits"]} modules written</span></div><div><b>{done_u}</b><span>of {len(SU)} units complete</span></div>'
+                 f'<div><b>{words // 1000}k</b><span>words so far</span></div><div><b>{kit["hours"](words)}</b><span>hours of reading</span></div></div>')
     start = (f'<a class="hbtn start" href="#{read_of[first[0]]["id"]}" data-target="{read_of[first[0]]["id"]}"><span>Start the course</span><b>{e(first[0] + " " + first[1])}</b></a>' if first
-             else f'<a class="hbtn start" href="#{BR}" data-target="{BR}"><span>Open the course</span><b>No unit written yet · the briefs</b></a>')
+             else f'<a class="hbtn start" href="#{BR}" data-target="{BR}"><span>Open the course</span><b>No {NOUN} written yet · the briefs</b></a>')
     frame = getattr(d, 'FRAME', '') if sc is courses[0] else ''      # the frame is shown on the data file's first course
     P.insert(0, panel(ctx, 'course', f'''
   <header class="hero has-topo">
@@ -572,21 +633,20 @@ def build(m, crumbs, theme, pill_next, chev, kit):
     {eyebrow((f'COURSE {key}', col), (c['short'], None), (('COMPLETE', 'var(--teal)') if m['status'] == 'available' else (m['status'].upper(), 'var(--gold)')))}
     <h1>{e(m['name'])}</h1>
     <p class="lede">{sc['intro']}</p>
-    <div class="stats" data-n="3"><div><b>{m['nwritten']}</b><span>of {m['nunits']} units written</span></div><div><b>{pct}%</b><span>of the course</span></div><div><b>{e(d.NEXT_UNIT)}</b><span>next unit to write</span></div></div>
-    <div class="hlinks"><a class="hbtn cont" href="#{ctx}" data-course="{ctx}" hidden><span>Continue</span><b></b></a>{start}<a class="hbtn alt" href="#{BR}" data-target="{BR}"><span>Briefs</span><b>Every unit's brief, copyable</b></a></div>
+    {stats}
+    <div class="hlinks"><a class="hbtn cont" href="#{ctx}" data-course="{ctx}" hidden><span>Continue</span><b></b></a>{start}<a class="hbtn alt" href="#{BR}" data-target="{BR}"><span>Briefs</span><b>Every {NOUN}'s brief, copyable</b></a></div>
   </header>
   <section class="howto edge" style="--hc:var(--blue)"><h2>What you will be able to do</h2><p>{e(sc['goal'][0].upper() + sc['goal'][1:])}</p><ul>{sc['outcomes']}</ul><p class="over">{d.COURSE_NOTE}</p></section>
-  <h2 class="hsec">Units, in writing order</h2>
-  <div class="cgrid">{tiles}</div>
+  {listing}
   {frame}
   <a class="hbtn alt wide" href="#{ctx}-build" data-target="{ctx}-build"><span>How it is built</span><b>Method, build order, briefs, sources, changelog.</b></a>
-  <a class="hbtn alt wide" href="#{ctx}-built" data-target="{ctx}-built"><span>How it was built</span><b>The model behind each unit, every check with its verdict, the flags still open.</b></a>
+  <a class="hbtn alt wide" href="#{ctx}-built" data-target="{ctx}-built"><span>How it was built</span><b>The model behind each {NOUN}, every check with its verdict, the flags still open.</b></a>
   <a class="hbtn alt wide" href="#home" data-target="home"><span>{H.escape(SITE_NAME)}</span><b>Back to every course.</b></a>''', t=m['short'], u=f'COURSE {key}', cls='home', split='home'))   # P93: fetched, as a history course home is (P22), so its tiles and topography never weigh on the shell
 
 
     # ---- How it is built ----------------------------------------------------------------------
     bid = f'{ctx}-build'
-    pages = [(bid, 'M', 'How we build', 'procedure, models, review rule'), (f'{ctx}-order', '1·2', 'Build order with models', f'{total - written} units to go'),
+    pages = [(bid, 'M', 'How we build', 'procedure, models, review rule'), (f'{ctx}-order', '1·2', 'Build order with models', f'{total - written} {NOUN}s to go'),
              (BR, f'P·{key}', f'Briefs · course {key}', f'{len(sc["units"]) - C_DONE[key]} open'),
              (f'{ctx}-bibliography', 'BIB', 'Bibliography', f'{len(biblio)} sources'), (f'{ctx}-changelog', 'LOG', 'Changelog', d.VERSION.split(' · ')[0]),
              (f'{ctx}-built', '✓', 'How it was built', 'models, checks, flags')]   # the page itself is howbuilt.py's (A4)
@@ -601,21 +661,22 @@ def build(m, crumbs, theme, pill_next, chev, kit):
     filed = sum(1 for cc, _, _ in d.ORDER if cc in d.STATUS)
     start_n = written - filed
     remaining = len(d.ORDER) - filed   # derived from ORDER and STATUS; never typed in the data file (P15)
-    order_lede = f'{_words(remaining).capitalize()} {"unit remains" if remaining == 1 else "units remain"}. {d.ORDER_LEDE}'
+    order_lede = f'{_words(remaining).capitalize()} {NOUN}{" remains" if remaining == 1 else "s remain"}. {d.ORDER_LEDE}'
     trs, n = [], start_n
     for row in d.DONE_ROWS:
         trs.append('<tr class="done">' + ''.join(f'<td>{x}</td>' for x in row) + '</tr>')
     for code, model, search in d.ORDER:   # no audit rows since S-NOAUDIT (15 Nov 2026)
         n += 1
         st = d.STATUS.get(code, '')
-        trs.append(f'<tr{" class=\"done\"" if st else ""}><td>{n}</td><td class="code" style="--c:{course_of[code]["color"]}">{code}</td><td>{e(titles[code])}</td><td>{model}</td><td>{search}</td><td>{e(st)}</td></tr>')
-    table = ('<div class="report"><div class="tbl"><table class="order"><thead><tr><th>#</th><th>Unit</th><th>Title</th><th>Model</th><th>Search</th><th>Status</th></tr></thead><tbody>' + ''.join(trs) + '</tbody></table></div></div>')
+        ucell = f'<td>{su_of[code][0]} · {e(su_of[code][1])}</td>' if SU else ''   # S-HIST2: the module's unit beside its code
+        trs.append(f'<tr{" class=\"done\"" if st else ""}><td>{n}</td>{ucell}<td class="code" style="--c:{course_of[code]["color"]}">{code}</td><td>{e(titles[code])}</td><td>{model}</td><td>{search}</td><td>{e(st)}</td></tr>')
+    table = ('<div class="report"><div class="tbl"><table class="order"><thead><tr><th>#</th><th>Unit</th>' + ('<th>Module</th>' if SU else '') + '<th>Title</th><th>Model</th><th>Search</th><th>Status</th></tr></thead><tbody>' + ''.join(trs) + '</tbody></table></div></div>')
     P.append(panel(f'{ctx}-order', 'build', f'''
   <header class="hero">{crumbs(*bc, ('Build order', None))}{eyebrow((ulabel, col), ('BUILD ORDER', None))}<h1>Building order, with models</h1><p class="lede">{order_lede}</p></header>
   {d.ORDER_NOTES}{table}<p class="hnote">{d.ORDER_FOOT.format(start=start_n + 1)}</p>''', t='Build order', u=ulabel))
 
     # briefs (this course)
-    cards = ''
+    cards, cards_of = '', {}
     for u in sc['units']:
         code, title, scope, ships, brief = u
         is_done = done(u); deep = code.startswith('DD')
@@ -626,10 +687,18 @@ def build(m, crumbs, theme, pill_next, chev, kit):
         cards += (f'<article class="smod{" deep" if deep else ""}" id="{BP}{code.lower()}" style="--c:{ucol}"><div class="smod-top"><span class="code">{code}</span><h3>{e(title)}</h3>{pill}</div>'
                   f'<p class="why">{e(scope)}</p>{aims_html(d, code)}<p class="ships"><b>Ships</b>{e(ships)}</p>{read}'
                   f'<details class="prompt"><summary>{e(d.BRIEF_LABEL)}</summary><div class="pbox"><pre>{e(full)}</pre><div class="pbar"><button class="copy" type="button">Copy brief</button></div></div></details></article>')
+        if SU:
+            cards_of.setdefault(su_of[code][0], []).append(cards); cards = ''
+    briefs_body = f'<div class="smods">{cards}</div>'
+    if SU:   # S-HIST2: the briefs under their units, in the form of a history course's syllabus page (build.py's syllabus): the jump links, then each unit's head and its modules' cards
+        toc = ''.join(f'<a href="#{BR}-u{n}">{n} · {e(name)}</a>' for n, name, _, _ in SU)
+        briefs_body = (f'<nav class="toc" aria-label="Units">{toc}</nav>'
+                       + ''.join(f'<section class="sunit" id="{BR}-u{n}" style="--c:{"var(--gold)" if ms[0].startswith("DD") else col}"><div class="unit-head"><span class="n">UNIT {n}</span><h2>{e(name)}</h2></div>'
+                                 f'<div class="smods">{"".join(cards_of[n])}</div></section>' for n, name, _, ms in SU))
     lede = d.BRIEFS_LEDE.format(k=k, K=key).replace(f'Learn · Course {key}', f'Course {key}').replace(f'href="#course-{k}" data-target="course-{k}"', f'href="#{ctx}" data-target="{ctx}"')
     P.append(panel(BR, 'build', f'''
   <header class="hero">{crumbs(*bc, ('Briefs', None))}{eyebrow((ulabel, col), ('BRIEFS', None))}<h1>{e(sc['name'])}: the briefs</h1><p class="lede">{lede}</p></header>
-  <div class="smods">{cards}</div>''', t='Briefs', u=ulabel, split='briefs'))
+  {briefs_body}''', t='Briefs', u=ulabel, split='briefs'))
 
     # bibliography
     bib = ''.join(f'<a class="hrow" target="_blank" rel="noopener" href="{e(u)}"><span class="t">{e(tt)}<small class="url">{e(u.split("//")[1].split("/")[0])}</small></span></a>' for u, tt in biblio)
@@ -660,8 +729,26 @@ def build(m, crumbs, theme, pill_next, chev, kit):
     def group(gid, name, cnt, body, open_):
         return (f'<div class="dunit closed" data-unit="{ctx}:{gid}"{" data-open" if open_ else ""} data-ulabel="{ulabel}" style="--c:{col}"><button class="duh" type="button" aria-expanded="false"><span class="ut">{name}</span><span class="cnt">{cnt}</span>{chev}</button><div class="ditems">{body}</div></div>')
     # S-NAV1 step C: the course's group of the shell's sub-nav (build.py puts it in nav.sub-nav); the main nav holds Home
-    nav = (f'<div class="sub-sec" data-navctx="{ctx}" role="group" aria-label="{e(m["short"])} course" hidden>'
+    ugroups = group('units', 'Units', f'{m["nwritten"]}/{m["nunits"]}', units, True)
+    if SU:
+        # S-HIST2: one group per unit under the syllabus's headings, an accordion, as a history course's drawer (build.py's
+        # drawer): UNIT n, the unit's name, its modules written of its modules; a written module opens its page
+        ugroups, sec0 = '', None
+        for n, name, sec, ms in SU:
+            if sec != sec0:
+                ugroups += f'<div class="dsec">{e(sec)}</div>'; sec0 = sec
+            have = sum(1 for x in ms if x in read_of)
+            body = ''
+            for x in ms:
+                if x in read_of:
+                    body += f'<a class="ditem" href="#{read_of[x]["id"]}" data-target="{read_of[x]["id"]}"><span class="n">{x}</span><span class="t">{e(titles[x])}</span></a>'
+                else:
+                    body += f'<div class="dsoon"><span class="n">{x}</span><span class="t">{e(titles[x])}</span>{pill_next if x == d.NEXT_UNIT else SOON}</div>'
+            ugroups += (f'<div class="dunit closed" data-unit="{ctx}:u{n}" data-ulabel="{ulabel} · UNIT {n}" style="--c:{col}"><button class="duh" type="button" aria-expanded="false">'
+                        f'<span class="un">UNIT {n}</span><span class="ut">{e(name)}</span><span class="cnt">{f"{have}/{len(ms)}" if have < len(ms) else len(ms)}</span>{chev}</button><div class="ditems">{body}</div></div>')
+        ugroups += '<div class="dsec">Build</div>'
+    nav = (f'<div class="sub-sec" data-navctx="{ctx}"{" data-accordion" if SU else ""} role="group" aria-label="{e(m["short"])} course" hidden>'
            f'<div class="dtop"><a class="ditem dhome" href="#{ctx}" data-target="{ctx}"><span class="n">⌂</span><span class="t">{e(m["short"])}: course home</span></a></div>'
-           + group('units', 'Units', f'{m["nwritten"]}/{m["nunits"]}', units, True)
+           + ugroups
            + group('build', 'How it is built', str(len(pages)), bitems, False) + '</div>')
     return P, nav, len(biblio)

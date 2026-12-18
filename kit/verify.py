@@ -284,7 +284,17 @@ LEAD = next((c for c in HIST if all(rid(c, m) in SHELL_IDS for m in SPLIT_MODS))
 SECOND = next((c for c in HIST if c is not LEAD and rid(c, '1.2') in SHELL_IDS), None) if LEAD else None
 # the markdown navigation block runs on the edition's first markdown course with a unit filed, each of its live
 # sub-courses: (page id, short name, key, briefs page id, brief anchor prefix), as build.py md_courses names them
-MDNAV = next((c for c in COURSES if c['family'] == 'markdown' and any(_live(c, k) for k in c.get('tracks', {}))), None)
+# S-HIST2 (18 Dec 2026): MDNAV is the first such course without syllabus units (the flat form: a Units group, each unit a
+# tile that links to its page); MDSU the first with them (kit/pack.py [[pack.courses.syllabus_units]]; Egypt in Academy),
+# whose drawer and home have a history course's form; the block runs on both, SUSUBS as MDSUBS
+def _has_su(c):
+    return any('syllabus_units' in sc for sc in pack.toml_of(c).get('pack', {}).get('courses', []))
+_mdlive = [c for c in COURSES if c['family'] == 'markdown' and any(_live(c, k) for k in c.get('tracks', {}))]
+MDNAV = next((c for c in _mdlive if not _has_su(c)), None)
+MDSU = next((c for c in _mdlive if _has_su(c)), None)
+SUSUBS = [(f"{MDSU.get('prefix', MDSU['id'])}-{k.lower()}", short, k, f"{MDSU.get('prefix', MDSU['id'])}-{k.lower()}-briefs", f"{MDSU.get('prefix', MDSU['id'])}-{k.lower()}-b-")
+          for k, (tr, short) in MDSU['tracks'].items() if _live(MDSU, k)] if MDSU else []
+SU_NAMES = {f"{MDSU.get('prefix', MDSU['id'])}-{sc['key'].lower()}": [u[1] for u in sc.get('sunits', [])] for sc in pack.load(MDSU).COURSES} if MDSU else {}
 MDSUBS = [(f"{MDNAV.get('prefix', MDNAV['id'])}-{k.lower()}", short, k,
            f'briefs-{k.lower()}' if MDNAV.get('legacy_ids') else f"{MDNAV.get('prefix', MDNAV['id'])}-{k.lower()}-briefs",
            'b-' if MDNAV.get('legacy_ids') else f"{MDNAV.get('prefix', MDNAV['id'])}-{k.lower()}-b-")
@@ -496,6 +506,14 @@ def home_expect():
                 lives.append((pid, short, sum(w for _, w in us if w) or None))
                 courses[pid] = dict(short=short, units=us, tiles=[(u[0], sw.get(u[0])) for u in sc['units']], family='markdown', tone=sc['color'],
                                     pages={u[0]: read(u[0]) for u in sc['units'] if u[0] in vlt}, briefs={u[0]: (f'{pid}-b-' if not c.get('legacy_ids') else 'b-') + u[0].lower() for u in sc['units']})
+                if sc.get('sunits'):
+                    # S-HIST2 (18 Dec 2026): a course with syllabus units (kit/pack.py) is shown by them, as a history course:
+                    # one rise per unit on its card and its hero (written when every module of it is filed), each unit a
+                    # tile that opens to its module rows, its patch its modules by their words
+                    wd = {code: sum(x) for code, x in sw.items()}
+                    courses[pid].update(family='history',
+                                        units=[(f'U{n}', sum(wd[x] for x in ms) if all(x in vlt for x in ms) else None) for n, _, _, ms in sc['sunits']],
+                                        tiles=[(f'U{n}', [(x, wd.get(x)) for x in ms]) for n, _, _, ms in sc['sunits']])
                 for k, u in enumerate(sc['units']):
                     if u[0] in vlt and vlt[u[0]].get('written'):
                         dated.append(dict(date=str(vlt[u[0]]['written']), rank=order.index(u[0]) if u[0] in order else len(order) + k, home=pid,
@@ -3019,7 +3037,10 @@ def coming_expect():
             for sc in d.COURSES:
                 tr, _ = c['tracks'][sc['key']]
                 n, N = sum(1 for u in sc['units'] if u[0] in codes), len(sc['units'])
-                reg.append(('complete' if n == N else 'progress' if n else 'ready', sc['name'], tr, f"{c.get('prefix', c['id'])}-{sc['key'].lower()}", n, N))
+                state = 'complete' if n == N else 'progress' if n else 'ready'
+                if sc.get('sunits'):   # S-HIST2: counted by its syllabus units, complete of all, as a history course
+                    n, N = sum(1 for _, _, _, ms in sc['sunits'] if all(x in codes for x in ms)), len(sc['sunits'])
+                reg.append((state, sc['name'], tr, f"{c.get('prefix', c['id'])}-{sc['key'].lower()}", n, N))
     plan = [] if 'planned' in OMIT else [(row[1], t['id'], t.get('planned_anchor', 'planned-' + t['id'])) for t in THEMES for row in t.get('planned', [])]
     return reg, plan
 
@@ -4002,22 +4023,25 @@ def main():
         # page is a report (prev/next, continue); the briefs, build order, bibliography and changelog are pages too
         if not MDSUBS: print('nav: no markdown course with a unit filed in this edition; the markdown course steps are left out')
         md_read = None   # the first reading page visited, the tablet pass's report in an edition without a history course
-        for bid, short, key, briefs_id, _ in MDSUBS:   # S-DEC4: the edition's first markdown course with a unit filed (Brand + AI in Academy)
+        for bid, short, key, briefs_id, _ in MDSUBS + SUSUBS:   # S-DEC4: the edition's first markdown course with a unit filed (Brand + AI in Academy)
             pg.click('#homeB'); pg.wait_for_timeout(80)
             tap_course(bid)
             step(f'{bid} home', dict(id=bid, nav=bid, u=f'COURSE {key}', t=short, arrows=True, prev=False))
             pg.click('#menuB'); pg.wait_for_timeout(250)
             gr = pg.evaluate("[...document.querySelectorAll('[data-navctx]:not([hidden]) .dunit')].map(u => u.querySelector('.ut').textContent + (u.classList.contains('closed') ? ':closed' : ':open'))")
-            if gr != ['Units:open', 'How it is built:closed']: fails.append(f'{bid} drawer groups on arrival: {gr}')
+            su = bid in SU_NAMES   # S-HIST2: one closed group per syllabus unit, then How it is built; each unit a tile that opens to its module rows
+            if gr != ([n + ':closed' for n in SU_NAMES[bid]] + ['How it is built:closed'] if su else ['Units:open', 'How it is built:closed']): fails.append(f'{bid} drawer groups on arrival: {gr}')
+            if su and not pg.evaluate(f"document.querySelector('[data-navctx=\"{bid}\"]').hasAttribute('data-accordion') && [...document.querySelectorAll('[data-navctx=\"{bid}\"] .dunit .un')].every((u, k) => /^UNIT \\d+$/.test(u.textContent))"): fails.append(f'{bid} drawer: not an accordion of UNIT groups')
             pg.click('#closeB'); pg.wait_for_timeout(200)
-            ba = pg.evaluate(f"[...document.querySelectorAll('#{bid} a.course.live:not(.pending)')].map(a => a.getAttribute('href'))")   # P93: the unit tiles
+            if su: pg.evaluate(f"document.querySelectorAll('#{bid} details[data-mods]').forEach(d => d.open = true)")
+            ba = pg.evaluate(f"[...document.querySelectorAll('#{bid} " + ("details.course.live a.hrow:not(.soon)" if su else "a.course.live:not(.pending)") + "')].map(a => a.getAttribute('href'))")   # P93: the unit tiles
             if not ba or not all(h.startswith('#read-') for h in ba): fails.append(f'{bid} written units do not open reading pages: {ba[:3]}')
             # navigation never leaves the site: no artifact link in a hero, a button row or the drawer (a unit's own citations may cite one)
             ext = pg.evaluate(f"[...document.querySelectorAll('.panel[data-ctx=\"{bid}\"] .hero a, .panel[data-ctx=\"{bid}\"] .hlinks a, .panel[data-ctx=\"{bid}\"] .hrows a.hrow:not([target]), [data-navctx=\"{bid}\"] a')].filter(a => a.getAttribute('href').startsWith('http')).map(a => a.href)")
             if ext: fails.append(f'{bid} navigation links out of the site: {ext[:3]}')
             md_read = md_read or ba[0][1:]
-            pg.click(f'#{bid} a.course.live[href="{ba[0]}"]'); pg.wait_for_timeout(80)
-            step(f'{bid} reading', dict(id=ba[0][1:], nav=bid, u=lambda u: u.startswith(short.upper() + ' · '), arrows=True, prev=True))
+            pg.click(f'#{bid} ' + ('a.hrow' if su else 'a.course.live') + f'[href="{ba[0]}"]'); pg.wait_for_timeout(80)
+            step(f'{bid} reading', dict(id=ba[0][1:], nav=bid, u=lambda u: u.startswith(short.upper() + (' · UNIT ' if su else ' · ')), arrows=True, prev=True))
             for pid, t in ((f'{bid}-build', 'How it is built'), (f'{bid}-order', 'Build order'), (briefs_id, 'Briefs'), (f'{bid}-bibliography', 'Bibliography'), (f'{bid}-changelog', 'Changelog')):
                 pg.evaluate(f"location.hash = '{pid}'"); pg.wait_for_timeout(50)
                 step(f'{bid} {t}', dict(id=pid, nav=bid, t=t))

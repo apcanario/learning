@@ -173,10 +173,18 @@ def markdown(c, secs, fails, stale_want):
     hdr, rows = table(secs[head])
     col = {h: i for i, h in enumerate(hdr)}
     numbering(head, rows, fails)
+    # S-HIST2 (18 Dec 2026): a course with syllabus units (kit/pack.py [[pack.courses.syllabus_units]]) has its codes in a
+    # Module column and each module's unit, "<n> · <name>", in the Unit column
+    su = {m: f'{n} · {name}' for sc in d.COURSES for n, name, _, ms in sc.get('sunits', []) for m in ms}
+    ccol = 'Module' if su else 'Unit'
+    if ccol not in col or 'Unit' not in col:
+        return fails.append(f'{head}: the table needs the columns {"Module and Unit" if su else "Unit"}')
     seen = {}
     for r in rows:
-        code = r[col['Unit']]
+        code = r[col[ccol]]
         L = f'{head} {code}'
+        if code in su and r[col['Unit']] != su[code]:
+            fails.append(f'{L}: unit "{r[col["Unit"]]}", the course data has "{su[code]}"')
         if code not in units:
             check_paths(L, r[col['Path']], fails)
             continue

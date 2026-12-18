@@ -47,6 +47,14 @@ The `[pack]` table (every key optional unless marked):
   key = "A"  ...
   [[pack.courses.units]]                    the course's units, in order: code, title, scope, deliverable, and aim,
   code = "A1"  title = "..."  ...           takes, gives where the course has Aim lines (AIMS); the brief is briefs.md's
+  [[pack.courses.syllabus_units]]           optional (S-HIST2, 18 Dec 2026): the course's syllabus units, in order, where
+  n = "0"  name = "Foundations"             its units are the modules of a History course (Egypt, Persia, Norse, Celts):
+  section = "Core"                          n (the unit's number), name, section (the heading it stands under: Core,
+  modules = ["EG1", "EG2", "EG3"]           Deep dives) and modules (unit codes). Every unit of the course is in exactly
+                                            one, in the units' order, or the build stops. With them the course dict has
+                                            `sunits` [(n, name, section, (codes))] and Academy groups the course's
+                                            modules by unit, as a history course's are (kit/mdcourse.py, kit/build.py);
+                                            without them nothing changes
   [[pack.readings]]                         READINGS that are not a unit's: id, md (relative to notes/), course, title,
   id = "read-..."  md = "..."  ...          covers = [], name, intro
   [[pack.changelog]]                        CHANGELOG, newest first: date, text ({A}, {B} = course names); read by
@@ -210,6 +218,31 @@ def _value(v):
     return v
 
 
+def _sunits(c, sc, codes):
+    """S-HIST2: [[pack.courses.syllabus_units]] as [(n, name, section, (codes))]; every unit of the course in exactly
+    one syllabus unit, in the units' order, each number once."""
+    out = []
+    for i, r in enumerate(sc['syllabus_units'], 1):
+        if not isinstance(r, dict) or set(r) != {'n', 'name', 'section', 'modules'}:
+            got = ', '.join(r) if isinstance(r, dict) else type(r).__name__
+            raise SystemExit(f'{c["data"]}: [[pack.courses.syllabus_units]] row {i} needs exactly the keys n, name, section and modules, not {got}')
+        if not r['modules']:
+            raise SystemExit(f'{c["data"]}: syllabus unit {r["n"]} has no module')
+        out.append((str(r['n']), r['name'], r['section'], tuple(r['modules'])))
+    ns = [u[0] for u in out]
+    if len(set(ns)) != len(ns):
+        raise SystemExit(f'{c["data"]}: a syllabus unit number is given twice ({", ".join(ns)})')
+    if [m for u in out for m in u[3]] != codes:
+        raise SystemExit(f'{c["data"]}: [[pack.courses.syllabus_units]] must hold every unit of [[pack.courses.units]] once, in '
+                         'their order')
+    return out
+
+
+def sunit_of(sc):
+    """S-HIST2: {module code: (n, name)} for a course with syllabus units; {} for any other."""
+    return {m: (n, name) for n, name, _, mods in sc.get('sunits', []) for m in mods}
+
+
 def load(c):
     """The course's data as an object with hub.py's attribute names (a fresh object on every call)."""
     path = _path(c)
@@ -237,7 +270,10 @@ def load(c):
             units.append((u['code'], u['title'], u['scope'], u['deliverable'], bf[u['code']]))
             if 'aim' in u:
                 d.AIMS[u['code']] = (u['aim'], u['takes'], u['gives'])
-        d.COURSES.append(dict({k: v for k, v in sc.items() if k != 'units'}, units=units))
+        row = dict({k: v for k, v in sc.items() if k not in ('units', 'syllabus_units')}, units=units)
+        if 'syllabus_units' in sc:
+            row['sunits'] = _sunits(c, sc, [u[0] for u in units])
+        d.COURSES.append(row)
     codes = [u[0] for sc in d.COURSES for u in sc['units']]
     extra = [n for n in bf if n != 'Preamble' and n not in codes]
     if extra:

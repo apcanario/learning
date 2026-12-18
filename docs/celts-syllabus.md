@@ -208,6 +208,7 @@ Every writing chat starts from the same two lines, the starter (prompts §6), wh
 | D11 | Faith, people and identity questions are treated as evidence with named positions (flag F5) | design |
 | D12 | The seed bibliography's existence check is the setup row's work, before the first module is written; this chat saw only the entries marked "seen" | design, to save Fable |
 | D13 | The design is filed in the repo under `inbox/`, not kept in a chat artifact (the record rule, 6 Dec 2026) | design |
+| D14 | Added by row S-HIST2, 18 Dec 2026 (the owner, 17 and 18 Dec 2026: "I want courses of the size and depth of Rome and Greece. Same format."): the units of section 4 are course data (`courses/celts/course.toml`, `[[pack.courses.syllabus_units]]`, word for word) and Academy shows every module under its unit, in the form Greece and Rome have (course home, drawer, Briefs, Build order, How it was built, reading page). The module codes, the file names, the brief headings and the flags do not change: a reader sees the code with its unit beside it. The unit count and the module count do not change | The owner asked; design chose the form |
 
 ## 9 · Proposals and flags
 

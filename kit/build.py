@@ -770,7 +770,14 @@ def md_courses(c):
                         brief_anchor='b-' if legacy else f'{pid}-b-', parent=c, sc=sc, theme=theme, short=short, key=sc['key'],
                         name=sc['name'], color=sc['color'], units=sc['units'], done=done, nunits=len(sc['units']), nwritten=len(done),
                         status=('available' if len(done) == len(sc['units']) else 'in progress') if done else 'coming soon',
-                        tile=c.get('tiles', {}).get(sc['key'], sc['tile'])))   # P90: course.toml's `tiles` sentence for the home card   # a course with no unit filed is coming soon; every unit filed is complete ('available', as a finished history course is; A-5, 3 Nov 2026)
+                        tile=c.get('tiles', {}).get(sc['key'], sc['tile'])))
+        # S-HIST2 (18 Dec 2026): a course whose pack has syllabus units (kit/pack.py, [[pack.courses.syllabus_units]]:
+        # Egypt, Persia, Norse, Celts) is counted and shown by them, as a history course is: its card, its area's
+        # counts and Coming next read units complete of its units (md_count), its patch one rise per unit (unit_rises)
+        if sc.get('sunits'):
+            su = sc['sunits']
+            out[-1].update(sunits=su, card_units=len(su), units_complete=sum(1 for _, _, _, ms in su if all(x in c['written'] for x in ms)))
+    # P90: course.toml's `tiles` sentence for the home card   # a course with no unit filed is coming soon; every unit filed is complete ('available', as a finished history course is; A-5, 3 Nov 2026)
     return out
 
 
@@ -838,7 +845,7 @@ def dated_units():
                 if fm.get('written'):
                     rank = order.index(u[0]) if u[0] in order else len(order) + k
                     out.append(dict(date=str(fm['written']), rank=rank, course=m['short'], cname=m['name'], color=m['color'], code=u[0],
-                                    title=fm.get('title', u[1]), pid=m['parent']['written'][u[0]], model=fm.get('model', ''), approx=False, home=m['home_id'], hist=False,
+                                    title=fm.get('title', u[1]), pid=m['parent']['written'][u[0]], model=fm.get('model', ''), approx=False, home=m['home_id'], hist=False, noun='module' if m.get('sunits') else 'unit',   # S-HIST2: a course with syllabus units files modules
                                     words=m['wby'].get(u[0], 0)))   # P93: for What's new's topography, as the cards count them
     for c in HISTORY:
         pos = list(c['index'])
@@ -846,7 +853,7 @@ def dated_units():
         for i, d in PROV.get('written', {}).get(c['id'], {}).items():
             if i in c['index']:
                 out.append(dict(date=d, rank=pos.index(i), course=c['short'], cname=c['name'], color=c['color'], code=i, title=c['index'][i]['title'],
-                                pid=c['slug'](i), model=c['prov'].get(i, c['default_model']), approx=i in ap, home=c['home_id'], hist=True, words=c['wby'].get(i, 0)))
+                                pid=c['slug'](i), model=c['prov'].get(i, c['default_model']), approx=i in ap, home=c['home_id'], hist=True, noun='report', words=c['wby'].get(i, 0)))
     return sorted(out, key=lambda x: (x['date'], x['rank']), reverse=True)
 
 
@@ -1085,6 +1092,12 @@ HERO_TOPO = dict(kind='contours', interval=None,   # hero_interval(), once the p
                           dict(name='wide', width=1000, height=571, spread=.095, at=HERO_AT['wide'])])
 
 
+def md_count(m):
+    """A markdown course's count as its card, its area and Coming next show it: (units written, units in all); with
+    syllabus units (S-HIST2), (units complete, units), as a history course's units_complete of card_units."""
+    return (m['units_complete'], m['card_units']) if m.get('sunits') else (m['nwritten'], m['nunits'])
+
+
 def unit_rises(c):
     """A course's units in order for its tile's patch: (code, words or None when the unit is not written)."""
     if 'units' in c and 'umap' in c:                    # a history course: its syllabus units, the audit unit left out
@@ -1095,6 +1108,9 @@ def unit_rises(c):
             done = all(m[0] in c['done'] for m in mods)
             out.append((f'U{u}', sum(c['wby'].get(m[0], 0) for m in mods) if done else None))
         return out
+    if c.get('sunits'):                                 # S-HIST2: a markdown course with syllabus units, as a history course
+        w = c['parent']['written']
+        return [(f'U{n}', sum(c['wby'].get(x, 0) for x in ms) if all(x in w for x in ms) else None) for n, _, _, ms in c['sunits']]
     return [(u[0], m_w) for u in c['units'] for m_w in [c['wby'].get(u[0]) if u[0] in c['parent']['written'] else None]]
 
 
@@ -1115,7 +1131,7 @@ def ghost_tile(theme, short, name, col, scope, spine, phase=None, label='Spine')
 
 
 def md_card(m, phase=None):
-    return card(THEME[m['theme']]['name'], m['color'], f'Course {m["key"]}', m['name'], html.escape(m['tile']), m['nwritten'], m['nunits'], m['words'], m['status'], f'#{m["home_id"]}', patch=tile_patch(m, phase))
+    return card(THEME[m['theme']]['name'], m['color'], f'Course {m["key"]}', m['name'], html.escape(m['tile']), *md_count(m), m['words'], m['status'], f'#{m["home_id"]}', patch=tile_patch(m, phase))
 
 
 # P93: the home's drawings in page order (the hero, each live course's tile, each track's planned courses), each
@@ -1203,7 +1219,7 @@ def track_body(t, ph):
     n = len(hist) + len(mds) - len(soon)
     count = f'{n} course{"s" if n != 1 else ""}' if n else f'{len(soon)} course{"s" if len(soon) != 1 else ""} coming soon'
     if hist: count += f' · {sum(c["nrep"] for c in hist)} reports'
-    if mds: count += f' · {sum(m["nwritten"] for m in mds)} of {sum(m["nunits"] for m in mds)} units'
+    if mds: count += f' · {sum(md_count(m)[0] for m in mds)} of {sum(md_count(m)[1] for m in mds)} units'
     if soon and n: count += f' · {len(soon)} coming soon'
     if PLANNED[t['id']]: count += f' · {len(PLANNED[t["id"]])} ' + (f'more {t["planned_heading"].lower()}' if t.get('planned_heading') else 'planned')   # S-SCE0: a track may call its planned courses "coming soon"
     # P-DEC12: a track's own copy is the page its catalog.toml `extra` names (raw HTML, the file's text less its final
@@ -1219,7 +1235,7 @@ def track_body(t, ph):
     live = [m for m in mds if m not in soon]
     rises = ([(c['short'], c['words'] or None) for c in hist] + [(m['short'], m['words'] or None) for m in live]
              + [(m['short'], None) for m in soon] + [(short, None) for short, *_ in PLANNED[t['id']]])
-    units = (sum(c['units_complete'] for c in hist) + sum(m['nwritten'] for m in live), sum(c['card_units'] for c in hist) + sum(m['nunits'] for m in live))
+    units = (sum(c['units_complete'] for c in hist) + sum(md_count(m)[0] for m in live), sum(c['card_units'] for c in hist) + sum(md_count(m)[1] for m in live))
     return cards, extra, count, rises, dict(n=n, units=units, words=sum(c['words'] for c in hist) + sum(m['words'] for m in live),
                                             status='complete' if all(c['status'] == 'available' for c in hist) and all(m['status'] == 'available' for m in live) and not soon and not PLANNED[t['id']] else 'in progress')
 
@@ -1291,7 +1307,7 @@ def coming_rows():
             for m in MD:
                 if m['parent'] is c:
                     st = {'available': 'complete', 'in progress': 'progress', 'coming soon': 'ready'}[m['status']]
-                    reg.append((st, m['name'], m['theme'], m['home_id'], m['tile'], m['nwritten'], m['nunits']))
+                    reg.append((st, m['name'], m['theme'], m['home_id'], m['tile'], *md_count(m)))
     plan = [(name, t['id'], t.get('planned_anchor', 'planned-' + t['id']), scope) for t in THEMES for short, name, col, scope, spine in PLANNED[t['id']]]
     return reg, plan
 
@@ -1356,13 +1372,13 @@ def new_row(x, home=False):
     day = ('≈ ' if x['approx'] else '') + short_date(x['date']).rsplit(' ', 1)[0]
     if x['kind'] == 'course':
         tgt, n = x['home'], (day if home else 'Start')
-        t = f'{html.escape(x["title"])}<small>Course started · first {"report" if x["hist"] else "unit"} {html.escape(x["first"])}{" · " + _model(x["model"]) if x["model"] else ""}{ap}</small>'
+        t = f'{html.escape(x["title"])}<small>Course started · first {x["noun"]} {html.escape(x["first"])}{" · " + _model(x["model"]) if x["model"] else ""}{ap}</small>'
         pill = '<span class="pill prog">course</span>'
     else:
         tgt, n = x['pid'], (day if home else html.escape(x['code']))
         t = (f'{html.escape(x["code"]) + " · " if home else ""}{html.escape(x["title"])}'
              f'<small>{html.escape(x["course"])}{" · " + _model(x["model"]) if x["model"] else ""}{ap}</small>')
-        pill = f'<span class="pill live">{"report" if x["hist"] else "unit"}</span>'   # P91 check: a history course's units hold reports
+        pill = f'<span class="pill live">{x["noun"]}</span>'   # P91 check: a history course's units hold reports
     return (f'<a class="hrow" href="#{tgt}" data-target="{tgt}" data-kind="{x["kind"]}" data-date="{x["date"]}"{" data-approx" if x["approx"] else ""} '
             f'style="--c:{x["color"]}"><span class="n">{n}</span><span class="t">{t}</span>{pill}</a>')
 recent_rows = ''.join(new_row(x, True) for x in RECENT)
@@ -1371,7 +1387,8 @@ for x in WHATSNEW:
     if not _days or _days[-1][0] != x['date']:
         _days.append((x['date'], []))
     _days[-1][1].append(x)
-nu = sum(1 for x in WHATSNEW if x['kind'] == 'unit' and not x['hist'])
+nu = sum(1 for x in WHATSNEW if x['kind'] == 'unit' and x['noun'] == 'unit')
+nmod = sum(1 for x in WHATSNEW if x['kind'] == 'unit' and x['noun'] == 'module')   # S-HIST2
 nr = sum(1 for x in WHATSNEW if x['kind'] == 'unit' and x['hist'])
 nc = sum(1 for x in WHATSNEW if x['kind'] == 'course')
 # P93: What's new's topography (Pedro: "expand that to other pages"): one rise per day it lists, oldest at the left,
@@ -1419,7 +1436,7 @@ whatsnew = f"""
   <header class="hero has-topo">
     {new_layer}
     {crumbs((SITE_NAME, 'home'), ("What's new", None))}
-    <div class="eyebrow">{eyebrow_segs(*['<span class="u" style="--c:var(--gold)">WHAT\'S NEW</span>', f'{nr} history reports', f'{nu} units', f'{nc} courses'] + ([f'since {howbuilt.date_long(WHATSNEW[-1]["date"])}'] if WHATSNEW else []))}</div>
+    <div class="eyebrow">{eyebrow_segs(*['<span class="u" style="--c:var(--gold)">WHAT\'S NEW</span>', f'{nr} history reports'] + ([f'{nmod} history modules'] if nmod else []) + [f'{nu} units', f'{nc} courses'] + ([f'since {howbuilt.date_long(WHATSNEW[-1]["date"])}'] if WHATSNEW else []))}</div>
     <h1>What's new</h1>
     <p class="lede">Every unit and every history report filed, and every course started, newest first, by the day it was filed. A history report is dated by the work session that filed it; where that session ran over several days, by its first day, marked ≈. What else was done is in the Changelog.</p>
   </header>
@@ -1575,7 +1592,7 @@ def area_courses(t):
     hist = [c for c in HISTORY if c['theme'] == t['id']]
     mds = [m for m in MD if m['theme'] == t['id']]
     out = ''.join(f'<a class="ditem dcourse" href="#{c["home_id"]}" data-target="{c["home_id"]}" style="--c:{c["color"]}"><span class="n">{c["num"]}</span><span class="t">{c["short"]}<small>{c["card_units"]} units · {c["nrep"]} {"reports" if c["status"] == "available" else "of " + str(c["content_mods"]) + " reports"}</small></span></a>' for c in hist)
-    out += ''.join(f'<a class="ditem dcourse" href="#{m["home_id"]}" data-target="{m["home_id"]}" style="--c:{m["color"]}"><span class="n">{m["key"]}</span><span class="t">{html.escape(m["short"])}<small>{m["nwritten"]} of {m["nunits"]} units</small></span></a>' for m in mds)
+    out += ''.join(f'<a class="ditem dcourse" href="#{m["home_id"]}" data-target="{m["home_id"]}" style="--c:{m["color"]}"><span class="n">{m["key"]}</span><span class="t">{html.escape(m["short"])}<small>{(str(m["card_units"]) + " units · " + str(m["nwritten"]) + " of " + str(m["nunits"]) + " modules") if m.get("sunits") else (str(m["nwritten"]) + " of " + str(m["nunits"]) + " units")}</small></span></a>' for m in mds)
     n = len(hist) + len(mds)
     if t.get('planned_drawer') and PLANNED[t['id']]:
         # P-DEC12: a track's planned courses (catalog.toml `planned_drawer`, History's) fold into one row, numbered on
@@ -1693,7 +1710,7 @@ if EDITION == DEFAULT_EDITION:
 else:
     print(f'edition {EDITION}: {SITE.relative_to(R)}')
 print(' · '.join(f"{c['short']}: {c['nrep']}/{c['content_mods']} reports, {c['words']:,} words" for c in HISTORY)
-      + ''.join(f" · {c['short']}: {c['nwritten']}/{c['nunits']} units" for c in MARKDOWN), f'· shell {kb(len(page.encode()))}, {len(REPORTS)} fetched files, site {kb(allb)}')
+      + ''.join(f" · {c['short']}: {c['nwritten']}/{c['nunits']} {'modules' if any(sc.get('sunits') for sc in c['subcourses']) else 'units'}" for c in MARKDOWN), f'· shell {kb(len(page.encode()))}, {len(REPORTS)} fetched files, site {kb(allb)}')
 if '--epub' in sys.argv:
     import epub
     _mdu = []
