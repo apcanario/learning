@@ -46,7 +46,7 @@
    "kit/fonts/space-mono-latin-ext-700-normal.woff2": "c822ded5d310e015bc5a57ed446447519679b73f7ad45259002c845187f7f0ac",
    "kit/howbuilt.py": "f77c8dba37346940a721d6a7edd9558737ba0365edf5acbb946dd766320edba9",
    "kit/index_check.py": "b825c0fb0881de525af2b83446a42e686374d87a53ced74e36324189695541f4",
-   "kit/land.py": "e268febd76536f66757a92e0752dec500051f3c648cdd24f4e6e55699383eb2c",
+   "kit/land.py": "b896808e5aa1cb57aa31ef912c27021ddf74f618b1a00a44f6871b97aa229b49",
    "kit/length_check.py": "7291327198e0885bfcffa4de79589f91462630d9d3504be815ad905275107d98",
    "kit/mdcourse.py": "113aafbc9ba99f246909cc703f12c16ad476e8f91408ed2651d64a5e8fd38cc2",
    "kit/nav_diff_check.py": "3d6fe15e326b71d0f35cec3b1fd5d6eb10f0a175e8b62516dc23dfb790ce2131",

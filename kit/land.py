@@ -1578,12 +1578,50 @@ def after_push(a, start, src, rep, ctx, lock, rel, pushed, late):
         f.parent.mkdir(parents=True, exist_ok=True)
         with f.open('a', encoding='utf-8') as fh:
             fh.write('\n'.join(lines) + '\n')
-        say(f'landed {pushed[:9]}; report appended to {f.relative_to(ROOT)} (commit it with your next landing)')
+        # 20 Dec 2026 (the owner: "Can we make it not stay dirty?"): the report names the pushed commit, so it cannot be
+        # in that commit; land files it itself, with the row's land-notes.md, in a commit of its own after the push
+        filed = file_records(a.row)
+        say(f'landed {pushed[:9]}; report appended to {f.relative_to(ROOT)} '
+            + (f'and filed on main as {filed[:9]}: the clone is clean' if filed else '(not filed: commit it with your next landing)'))
     except Exception as e:
         say(f'landed {pushed[:9]}; the report could not be written ({e.__class__.__name__}: {e})')
     for w in warnings:
         say('WARNING (landed anyway): ' + w)
     return EXIT_OK
+
+
+def file_records(row):
+    """File what land writes after its push (out/<row>/landing-report.md, out/<row>/land-notes.md) in a commit of its own
+    on main, `land <row>: report`, made as the unlock commit is (commit_on: those files only, on the upstream tip), and
+    bring the clone to it, so a landing leaves a clean clone. Returns the commit, or None when there was nothing to file
+    or the push did not go through; the files then stay in the clone for the next landing, as before 20 Dec 2026."""
+    files = {}
+    for name in ('landing-report.md', 'land-notes.md'):
+        f = rowdir(row) / name
+        rel = str(f.relative_to(ROOT))
+        if f.exists() and git('status', '--porcelain', '--', rel).stdout.strip():
+            files[rel] = f.read_bytes()
+    if not files:
+        return None
+    for _ in range(4):
+        try:
+            fetch()
+            tip = upstream()
+            sha = commit_on(tip, files, f'land {row}: report')
+            ok, err = push(sha)
+            if ok:
+                # the clone: its copies are the commit's, so move the branch and the index to it and touch no file
+                if out('rev-parse', 'HEAD') == tip:
+                    git('update-ref', 'HEAD', sha)
+                    git('reset', '-q', '--', *files)
+                else:
+                    say(f'the report is on main ({sha[:9]}) but this clone is not at its parent: run `git pull --ff-only`')
+                return sha
+        except Exception as e:
+            err = f'{e.__class__.__name__}: {e}'
+        time.sleep(random.uniform(1, 3))
+    say(f'the report was not filed ({err})')
+    return None
 
 
 def report(a, start, src, rep, ctx, lock, rel, pushed):
