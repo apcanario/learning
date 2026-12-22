@@ -8,11 +8,12 @@
 On GitHub (CI is set) a missing package is a failure, and the npm packages and Chromium are installed here: kit/ has its
 own package.json. On a machine: `npm ci` and `npx playwright install chromium` in kit/, once.
 """
-import importlib.util, os, pathlib, shutil, subprocess, sys
+import importlib.util, json, os, pathlib, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KIT = ROOT / 'kit'
 CI = bool(os.environ.get('CI'))
+HOME_PARTS = ('home', 'motion', 'topo', 'swell')
 
 
 def run(*cmd, cwd=ROOT):
@@ -56,6 +57,18 @@ def build():
         sys.exit('FAILED: the committed site is not what kit/build.py builds:\n' + changed)
 
 
+def routes(part):
+    """kit/.verify-routes.json. On GitHub the parts of one run share one checkout, which no part changes: the first part
+    writes the file with everything in it, the next ones read it (C5 S5: the home's values take 11 s from the sources).
+    On a machine each part writes its own, without those values where it does not read them."""
+    f = KIT / '.verify-routes.json'
+    if CI and f.is_file():
+        r = json.loads(f.read_text(encoding='utf-8'))
+        if r['mode'] == 'full' and r['expect']['home']:
+            return print('$ kit/.verify-routes.json: written by an earlier part of this run', flush=True)
+    need(sys.executable, 'kit/verify_scope.py', '--routes', '--full', *([] if CI or part in HOME_PARTS else ['--no-home']))
+
+
 def browser(part):
     if not (KIT / 'tests' / f'{part}.spec.ts').is_file():
         sys.exit(f'FAILED: no kit/tests/{part}.spec.ts')
@@ -65,7 +78,7 @@ def browser(part):
         need('npm', 'ci', cwd=KIT)
         # no --with-deps: the runner has the libraries, and apt took 5 of the 11 minutes of the first run (22 Dec 2026)
         need('npx', 'playwright', 'install', '--only-shell', 'chromium', cwd=KIT)
-    need(sys.executable, 'kit/verify_scope.py', '--routes', '--full')
+    routes(part)
     need('npx', 'playwright', 'test', f'tests/{part}.spec.ts', '--trace', 'off', cwd=KIT)
 
 

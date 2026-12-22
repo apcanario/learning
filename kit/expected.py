@@ -5,7 +5,7 @@ import datetime, json, pathlib, re
 import pack   # S-DEC2: a markdown course's data (its pack)
 import viz
 import viz_examples
-from courses import brand, path as cpath
+from courses import brand, path as cpath, provenance
 import site_check
 from site_check import EDITION, SITE_NAME, THEME_KEY, COURSES, THEMES, OMIT, R, SITE, VX_KINDS, VX_FIGS, SL_AREAS, site_log_rows, sub_pages, relief_pages
 
@@ -202,6 +202,154 @@ def reading_expect():
             'contexts': [p for c in COURSES for p in sub_pages(c)]}
 
 
+
+# restructure C5 (S5): the home, What's new, the topography, the tiles and the motion. home_expect() moved from verify.py,
+# which imports it back for --shots; home_values() is what kit/tests/{home,topo,motion,swell,perf}.spec.ts read
+# P91 (4 Nov 2026); P92 (4 Nov 2026): what the home and What's new must show, read here from the sources, not from the
+# build: each live course's units in order (a history course's syllabus units, the audit unit left out, written when
+# every module is in its prompts index; a markdown course's units from its data file, written when its vault file is
+# filed) with their words (a history unit's: its reports' words, each counted from its vault file as build.py counts
+# a report, before the Self-test, figures left out; a markdown unit's: its reading page as published, from its first
+# section to the end of its text), each area's words (its live courses' units), every dated unit (vault front matter
+# `written`; provenance.json's `written` map for a history report, `written_approx` marking an approximate one) and
+# each course's start (its first dated unit), newest first, ties on a day by build order.
+FIGBLOCK = re.compile(r'<figure class="viz[ "].*?</figure>', re.S)
+def _wc(frag):
+    body = re.split(r'<h2>\s*Self-test', FIGBLOCK.sub(' ', frag))[0]
+    return len(re.sub(r'<[^>]+>', ' ', body).split())
+def home_expect():
+    import importlib.util, vault
+    prov = provenance()
+    from howbuilt import front
+    courses, dated, areas, area_pages = {}, [], [], {}
+    for t in THEMES:
+        aw = 0
+        crs, lives, soon = [], [], []   # S-NAV1 step B: the track's courses for its area page and its home tile: [(short, words)], live markdown ones, markdown ones coming soon
+        for c in COURSES:
+            if c['family'] == 'history' and c['theme'] == t['id']:
+                syl = cpath(c, 'syllabus').read_text()
+                idx = json.load(open(cpath(c, 'prompts')))
+                units = [(u, re.findall(r'data-id="([\d.]+)">', body)) for u, body in re.findall(r'<section class="unit" id="u(\d+)"[^>]*>(.*?)</section>', syl, re.S)]
+                order = [m for _, ms in units for m in ms]
+                def rw(m):
+                    f = vault.report_html(c, m, draw=False)
+                    f = re.sub(r'<(/?)(html|head|body|!doctype[^>]*)>', '', f, flags=re.I)
+                    f = re.sub(r'<style.*?</style>|<script.*?</script>', '', f, flags=re.S | re.I)
+                    return _wc(re.sub(r'\sstyle="[^"]*"', '', f))
+                us, tiles = [], []
+                for u, ms in units:
+                    tiles.append((f'U{u}', [(m, rw(m) if m in idx else None) for m in ms]))   # P93: every unit's tile, the audit unit's too
+                    if u == c['audit_unit']:
+                        continue
+                    done = all(m in idx for m in ms)
+                    us.append((f'U{u}', sum(rw(m) for m in ms) if done else None))
+                aw += sum(rw(m) for m in idx if m in order)
+                crs.append((c['home_id'], c['short'], sum(rw(m) for m in idx if m in order) or None))
+                courses[c['home_id']] = dict(short=c['short'], units=us, tiles=tiles, family='history', tone=c['color'])
+                ap = set(prov.get('written_approx', {}).get(c['id'], []))
+                for m, d in prov.get('written', {}).get(c['id'], {}).items():
+                    if m in idx:
+                        dated.append(dict(date=d, rank=order.index(m), home=c['home_id'], code=m, pid=c['prefix'] + m.replace('.', ''), approx=m in ap, course=c['short'], words=rw(m)))
+        for c in COURSES:
+            if c['family'] != 'markdown':
+                continue
+            d = pack.load(c)                                   # S-DEC2: the course's pack
+            vlt = {}
+            for f in (sorted((R.parent / c['vault']).glob('*.md')) if (R.parent / c['vault']).is_dir() else []):
+                fm = front(f)
+                if fm.get('code'): vlt[fm['code']] = fm
+            rid = {r['covers'][0]: r['id'] for r in d.READINGS if 'md' not in r and r.get('covers')}
+            order = [o[0] if isinstance(o, (tuple, list)) else o for o in getattr(d, 'ORDER', [])]
+            for sc in d.COURSES:
+                tr, short = c['tracks'][sc['key']]
+                if tr != t['id']:
+                    continue
+                if not any(u[0] in vlt for u in sc['units']):
+                    soon.append(short)
+                    continue                                   # a course with nothing filed is not live: no tile
+                pid = f'{c.get("prefix", c["id"])}-{sc["key"].lower()}'
+                read = lambda code: rid.get(code, f'read-{c["id"]}-{code.lower()}')
+                def secs(code):   # P93: each section's own text (not its next and previous buttons or its band's numeral)
+                    page = (SITE / pid / f'{read(code)}.html')
+                    page = page if page.exists() else next(SITE.glob(f'*/{read(code)}.html'))
+                    body = page.read_text(encoding='utf-8').split('<div class="report steps">', 1)[1].split('<div class="process"', 1)[0]
+                    parts = re.findall(r'<section class="sec" data-step="\d+">(.*?)</section>(?=<section class="sec"|</div>)', body, re.S)
+                    return [_wc(re.sub(r'<span class="bn"[^>]*>.*?</span>', ' ', re.sub(r'<nav class="secnav".*?</nav>', ' ', x, flags=re.S), flags=re.S)) for x in parts]
+                sw = {u[0]: secs(u[0]) for u in sc['units'] if u[0] in vlt}
+                us = [(u[0], sum(sw[u[0]]) if u[0] in vlt else None) for u in sc['units']]
+                aw += sum(w for _, w in us if w)
+                lives.append((pid, short, sum(w for _, w in us if w) or None))
+                courses[pid] = dict(short=short, units=us, tiles=[(u[0], sw.get(u[0])) for u in sc['units']], family='markdown', tone=sc['color'],
+                                    pages={u[0]: read(u[0]) for u in sc['units'] if u[0] in vlt}, briefs={u[0]: (f'{pid}-b-' if not c.get('legacy_ids') else 'b-') + u[0].lower() for u in sc['units']})
+                if sc.get('sunits'):
+                    # S-HIST2 (18 Dec 2026): a course with syllabus units (kit/pack.py) is shown by them, as a history course:
+                    # one rise per unit on its card and its hero (written when every module of it is filed), each unit a
+                    # tile that opens to its module rows, its patch its modules by their words
+                    wd = {code: sum(x) for code, x in sw.items()}
+                    courses[pid].update(family='history',
+                                        units=[(f'U{n}', sum(wd[x] for x in ms) if all(x in vlt for x in ms) else None) for n, _, _, ms in sc['sunits']],
+                                        tiles=[(f'U{n}', [(x, wd.get(x)) for x in ms]) for n, _, _, ms in sc['sunits']])
+                for k, u in enumerate(sc['units']):
+                    if u[0] in vlt and vlt[u[0]].get('written'):
+                        dated.append(dict(date=str(vlt[u[0]]['written']), rank=order.index(u[0]) if u[0] in order else len(order) + k, home=pid,
+                                          code=u[0], pid=read(u[0]), approx=False, course=short, words=sum(sw[u[0]])))
+        areas.append(dict(name=t['name'], color=t['color'], words=aw))
+        plan = [] if 'planned' in OMIT else t.get('planned', [])
+        area_pages['track-' + t['id']] = dict(name=t['name'], color=t['color'], lede=t['lede'], courses=[h for h, _, _ in crs + lives], plans=[x[1] for x in plan],
+                                              rises=[(l, w) for _, l, w in crs + lives] + [(l, None) for l in soon] + [(x[0], None) for x in plan])
+    dated.sort(key=lambda x: (x['date'], x['rank']), reverse=True)
+    rows = [dict(x, kind='unit') for x in dated]
+    for home in dict.fromkeys(x['home'] for x in dated):
+        f = min((x for x in dated if x['home'] == home), key=lambda x: (x['date'], x['rank']))
+        k = next(i for i, r in enumerate(rows) if r['kind'] == 'unit' and r['home'] == home and r['code'] == f['code'])
+        rows.insert(k + 1, dict(f, kind='course', pid=home))   # below its first unit
+    days, dom = {}, {}
+    tone_of = {h: e['tone'] for h, e in courses.items()}
+    for x in dated:
+        days[x['date']] = days.get(x['date'], 0) + x['words']
+        dom.setdefault(x['date'], {}); dom[x['date']][tone_of[x['home']]] = dom[x['date']].get(tone_of[x['home']], 0) + x['words']
+    return dict(courses=courses, areas=areas, area_pages=area_pages if MULTI else {}, newest=dated[0] if dated else None, rows=rows, days=sorted(days.items()),
+                day_tones=[max(dom[d], key=dom[d].get) for d in sorted(days)])
+
+
+def _build_const(name):
+    """S-DEC4: a constant of kit/build.py, read from its source (importing build.py would build the site)."""
+    import ast
+    for n in ast.parse((R / 'build.py').read_text(encoding='utf-8')).body:
+        if isinstance(n, ast.Assign) and any(getattr(t, 'id', None) == name for t in n.targets): return ast.literal_eval(n.value)
+    raise SystemExit(f'expected.py: no {name} in kit/build.py')
+
+
+def home_values():
+    """The `home` part of the routes file."""
+    import mdcourse
+    viz.set_metrics(brand(EDITION))
+    ex = home_expect()
+    topo_all = [x for x in SAMPLE if x in HIST_HOMES or x in ex['courses']] + AREA_IDS + ['new']   # S-DEC4: course.toml `verify_sample`; S-NAV1 step B: every area page
+    courses = topo_all[:-1 - len(AREA_IDS)]
+    hist, md = [x for x in courses if x in HIST_HOMES], [x for x in courses if x not in HIST_HOMES]
+    # the plan of C5: the full matrix on the home, What's new, one history home, one markdown home and one area page
+    matrix = ['home', 'new'] + hist[:1] + md[-1:] + AREA_IDS[:1]
+    shell = (SITE / 'index.html').read_text(encoding='utf-8')
+    reads = re.findall(r'<section class="panel[^"]*" id="([^"]+)"[^>]*data-kind="report"', shell)
+    course = next((x for x in SAMPLE if x in HIST_HOMES or x in ex['courses']), None)
+    hs, ms = [x for x in SAMPLE if x in HIST_HOMES], [x for x in SAMPLE if x not in HIST_HOMES]
+    # S-NAV1 step B: with area pages a course's tile is tapped on its area page, and the home's first area tile too
+    taps = [('track-' + AREA_OF[x] if MULTI else 'home', f'a.course.live[data-target="{x}"]') for x in dict.fromkeys(hs[:1] + ms[:1] + ms[-1:])] + [('home', 'a.hnew')]
+    if MULTI: taps.insert(0, ('home', f'a.course.live[data-target="{AREA_IDS[0]}"]'))
+    return {'expect': ex, 'lede': brand(EDITION)['lede'], 'siteName': SITE_NAME, 'interval': _build_const('NEW_INTERVAL'),
+            'themes': [{'id': t['id'], 'color': t['color'], 'lede': t['lede'], 'extra': t.get('extra'), 'anchor': t.get('planned_anchor'),
+                        'planned': [n[1] for n in t.get('planned', [])]} for t in THEMES],
+            # the folded planned lists the topography/tile passes open: each track's own `planned_anchor` (catalog.toml; N1, DEC-A checker)
+            'plannedSel': ', '.join('#' + t['planned_anchor'] for t in THEMES if t.get('planned_anchor')) or '[data-none]',
+            'areaIds': AREA_IDS, 'multi': MULTI, 'topoAll': topo_all, 'fullMatrix': matrix,
+            'nonePages': [x for x in ('changelog', 'backlog', 'coming', 'viz-examples') if (x != 'viz-examples' or 'figures' not in OMIT) and (x not in ('changelog', 'backlog', 'coming') or x not in OMIT)],   # S-NEXT1: Coming next
+            'taps': taps,
+            'swellPages': [x for x in ['home'] + AREA_IDS[:1] + [course, 'new', next((p for p in reads if p in mdcourse.USES), None)] if x],   # S-NAV1 step D
+            'perfPages': ['home'] + topo_all[:1] + ['new'],   # S-DEC4: a course home the edition holds (Greece in Academy), never one it lacks
+            'grow': GROW, 'btime': BTIME, 'poses': list(POSES)}
+
+
 def phone_figure_pages():
     """The pages kit/tests/phone-figures.spec.ts measures (C5 S3), from the built files: every panel of the shell whose
     fetched file holds the figure kind. No sampling; a scoped run takes those of its own pages."""
@@ -213,11 +361,11 @@ def phone_figure_pages():
     return {k: [pid for pid, text in pages if re.search(p, text)] for k, p in pats.items()}
 
 
-def expected():
+def expected(home=True):
     """The `expect` and `omit` parts of kit/.verify-routes.json: what kit/tests/*.spec.ts hold the pages against."""
     out = {'edition': EDITION, 'themeKey': THEME_KEY, 'omit': sorted(OMIT), 'fontCss': FONT_CSS,
            'figures': {'kinds': VX_KINDS, 'figures': VX_FIGS}, 'siteLog': None, 'coming': {'empty': bool(COMING_EMPTY)},
-           'reading': reading_expect(), 'phoneFigures': phone_figure_pages(), 'nav': nav_values()}
+           'reading': reading_expect(), 'phoneFigures': phone_figure_pages(), 'nav': nav_values(), 'home': home_values() if home else None}
     # the drawer's contexts (the sweep): the area pages, and every course's own (a history course's home, each markdown
     # sub-course's)
     out['areas'] = ['track-' + t['id'] for t in THEMES] if len(THEMES) > 1 else []

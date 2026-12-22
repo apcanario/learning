@@ -225,7 +225,7 @@ def write_routes(scope, expect, path=ROUTES):
               'drawers': list(dict.fromkeys(['home'] + expect['areas'] + (expect['coursePages'] if scope.full else [
                   scope.ctx[p] for p in scope.changed if scope.ctx.get(p, 'root') != 'root']))),
               'omit': expect['omit'], 'fontCss': expect['fontCss'],
-              'expect': {k: expect[k] for k in ('figures', 'siteLog', 'coming', 'reading', 'phoneFigures', 'nav')}}
+              'expect': {k: expect[k] for k in ('figures', 'siteLog', 'coming', 'reading', 'phoneFigures', 'nav', 'home')}}
     path.write_text(json.dumps(routes, indent=1) + '\n', encoding='utf-8')
     return routes
 
@@ -237,7 +237,7 @@ def main():
     from courses import sub_pages
     ed = site_check.EDITIONS[site_check.EDITION]
     scope = Scope(site_check.SITE, site_check.EDITION, ed['brand'], site_check.COURSES, sub_pages, full='--full' in sys.argv)
-    r = write_routes(scope, expected.expected())
+    r = write_routes(scope, expected.expected(home='--no-home' not in sys.argv))
     print(f'{scope.mode}\n{ROUTES.name}: edition {r["edition"]}, {len(r["all"])} pages, {len(r["changed"])} changed')
 
 
