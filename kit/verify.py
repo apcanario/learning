@@ -3292,6 +3292,14 @@ def main():
         # ---- desktop: persistent sidebar ----------------------------------------------------------------------
         ctx, pg, lay = new_page(p, br, errors, 'desktop', 1280, 800, False)
         if lay[0] != 1280: fails.append(f'desktop layout {lay}: expected width 1280')
+        # the font check below holds after the run's pages were read whole, as it did when the desktop sweep ran here
+        # (C5 S1: kit/tests/sweep.spec.ts sweeps them in its own browser): a face loads only where a page draws with it
+        missing_js = json.dumps(THEME_FONTS) + ".some(n => ![...document.fonts].some(f => f.family.replace(/\"/g, '') === n && f.status === 'loaded'))"
+        for pid in SCOPE.only(pg.eval_on_selector_all('.panel', 'ps => ps.map(p => p.id)')):
+            if not pg.evaluate(missing_js): break
+            pg.evaluate(f"location.hash = '{pid}'"); ready(pg)
+            pg.evaluate("document.querySelectorAll('.panel:not([hidden]) .stepbar .whole[aria-pressed=\"false\"]').forEach(b => b.click())")
+            pg.evaluate("document.querySelectorAll('.panel:not([hidden]) details').forEach(d => d.open = true)"); pg.wait_for_timeout(30)
         if DESK:   # S-DEC4: None only in an edition the guard above already fails
             pg.evaluate(f"location.hash = '{DESK}'"); ready(pg); pg.wait_for_timeout(80)
             s = pg.evaluate('''() => { const d = document.getElementById('drawer'), r = d.getBoundingClientRect();
