@@ -145,11 +145,22 @@ def reading_expect():
             'contexts': [p for c in COURSES for p in sub_pages(c)]}
 
 
+def phone_figure_pages():
+    """The pages kit/tests/phone-figures.spec.ts measures (C5 S3), from the built files: every panel of the shell whose
+    fetched file holds the figure kind. No sampling; a scoped run takes those of its own pages."""
+    shell = (SITE / 'index.html').read_text(encoding='utf-8')
+    pages = [(pid, (SITE / src).read_text(encoding='utf-8'))
+             for pid, src in re.findall(r'<section class="panel" id="([^"]+)"[^>]*data-src="([^"]+)"', shell)
+             if (SITE / src).exists()]
+    pats = {'compare': r'viz-(compare|bars)\b', 'matrix': 'viz-matrix', 'line': r'viz-linechart\b', 'scatter': r'viz-scatter\b'}
+    return {k: [pid for pid, text in pages if re.search(p, text)] for k, p in pats.items()}
+
+
 def expected():
     """The `expect` and `omit` parts of kit/.verify-routes.json: what kit/tests/*.spec.ts hold the pages against."""
     out = {'edition': EDITION, 'themeKey': THEME_KEY, 'omit': sorted(OMIT), 'fontCss': FONT_CSS,
            'figures': {'kinds': VX_KINDS, 'figures': VX_FIGS}, 'siteLog': None, 'coming': {'empty': bool(COMING_EMPTY)},
-           'reading': reading_expect()}
+           'reading': reading_expect(), 'phoneFigures': phone_figure_pages()}
     # the drawer's contexts (the sweep): the area pages, and every course's own (a history course's home, each markdown
     # sub-course's)
     out['areas'] = ['track-' + t['id'] for t in THEMES] if len(THEMES) > 1 else []
