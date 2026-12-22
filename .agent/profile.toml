@@ -5,6 +5,7 @@ modules = ["case-refresh", "tokens"]   # portfolio/ holds the case folder; desig
 
 [commands]
 # The fast check: three scripts, no build, no browser, a few seconds. It reads the committed build.
+# With the Python package markdown, `python3 kit/check.py --site` adds every other no-browser check of the built site (4 s).
 check = "python3 kit/index_check.py && python3 kit/rot_check.py && python3 kit/private_terms.py"
 # The slow run is the build and the browser checks (needs the Python packages markdown and playwright):
 #   cd kit && python3 build.py && python3 verify.py

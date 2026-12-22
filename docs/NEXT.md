@@ -1,12 +1,12 @@
-D3 and G2 (restructure, lane learning): the standard set and the token file
+C5 (restructure, lane learning): verify.py, classes C and D
 Ran in: C-cloud, Sonnet
-Did: the shared process, the four skills from the vault, design/tokens.json and its report, in one pull request. No change to what ships.
-Evidence: docs/CHANGELOG.md, 2026-12-22.
-Not verified: the SessionStart hook on a Windows machine.
-Rulings: in docs/CHANGELOG.md.
-For Pedro: nothing.
-NEXT: work the next row of the Queue in docs/BACKLOG.md.
+Did: the no-browser checks are in kit/site_check.py (python3 kit/check.py --site, 4 s); check_phone_identity is removed. One pull request, not merged.
+Evidence: docs/archive/2026-12-22-C5-agreement.md (62 of 62 planted faults found by old and new).
+Not verified: WebKit (not installed in the cloud session).
+Rulings: the moved checks still run inside verify.py, so no caller and no skill changes command.
+For Pedro: nothing until a fresh review reads the pull request.
+NEXT: C5 slice S0 of docs/archive/2026-12-22-C5-plan.md (the harness and check_coming, check_site_log, check_figures). One slice, one session, one pull request.
 Where: C-cloud | Model: Sonnet | Other place: none
 Paste:
-  Read AGENTS.md. Work the next row of the Queue in docs/BACKLOG.md.
+  Read AGENTS.md. Run C5 slice S0 in apcanario/learning, as docs/archive/2026-12-22-C5-plan.md says.
 Notes:

@@ -2,6 +2,10 @@
 
 python3 verify.py [--edition NAME] [--full] [--shots DIR] [--page ID ...]
 python3 verify.py [--edition NAME] --layout-shots DIR   (S-NAV2 step E: only the shot layouts, no check, nothing recorded)
+The checks that need no browser (the split on disk, figure keys and rules, opening notes, the outline library, the plain
+words of the Backlog and Changelog pages, private terms, index_check, the rot check) are in kit/site_check.py since
+restructure C5; this file runs them too, and `python3 check.py --site` runs them alone in seconds. The phone byte
+identity check is gone with them (C5: a one-off S-NAV2 guard pinned to commit 445b0c4).
 S-DEC4 (20 Nov 2026), verify by scope (kit/verify_scope.py): the default run checks only the pages whose sources changed
 since the edition's last passed run, recorded in kit/verify-hashes.json, plus the home, What's new, the Changelog and
 the Backlog, and runs every edition-wide check (files and the shell, figure keys, opening notes, figure rules, the
@@ -182,13 +186,12 @@ The area line's cycle (S-NAV2 step A, Fix 1; check_harea): at every viewport of 
 3, 4 and 8 words, sampled every 50 ms over two cycles: each word runs harea and harea-y over n x 3 s; at every sample at
 most one word above opacity .5 (exactly one but at a cross-fade's middle), never three drawn, two drawn together for
 at most the .36 s cross-fade plus a sample, each word shown three seconds a cycle in turn, at rest while fully shown.
-PHONE_EXPECTED lists the phone's expected differences from S-NAV2's start (the theme CSS and this line).
 The history readout (S-NAV2 step B, Fix 2; check_debug): without ?debug no element, listener or storage key of it
 exists and the body is the built shell's; with ?debug at 390 px the panel shows inside the screen, the walk home ->
 area -> course -> unit is the same as without it, the log names each go() (pushState, length rising by one) and the
 popstate of a history.back(); with pushState refused it names the replaceState fallback on each level; in a sandboxed
 iframe it says so; at 1280 x 800 the panel sits inside the screen.
-The tablet and desktop layouts (S-NAV2 step D, theme 6.22; check_layouts, check_frames, check_phone_identity,
+The tablet and desktop layouts (S-NAV2 step D, theme 6.22; check_layouts, check_frames,
 check_webkit): at 390 x 844, 800 x 1100, 1024 x 768, 1280 x 800, 1440 x 900 and 1920 x 1080, on the home, What's new, the
 Changelog, an area page, two course homes and the first reading page of every course, the sidebar, the top bar and the
 outline where the spec puts them and nowhere else (a desktop, 1100 px and 860 px tall or more: the top bar across the
@@ -203,9 +206,7 @@ does not scroll, no item of it is cut or past its edge, and it ends left of the 
 The shot layouts (S-NAV2 step E, layout_shots): --shots DIR, and --layout-shots DIR alone, write the first screen of
 the home, an area page, a course home and a unit page at 1440 x 900 (desktop), 1280 x 800 (tablet-landscape) and
 800 x 1100 (tablet-portrait), dark and light, as <page>-<layout>-<theme>.png.
-The phone byte identity: at 320, 360 and 390 px, under reduced motion, the current shell laid out and drawn exactly as
-with the start build's theme (PHONE_REF) in its <style>, every element's box and computed style and the screenshot;
-PHONE_EXPECTED lists what is expected to differ. WebKit (P-NAV3): check_history and check_pause again in Playwright's
+WebKit (P-NAV3): check_history and check_pause again in Playwright's
 WebKit, or one line saying it is not installed. The home, What's new, topography, tile, area and navigation passes run
 at 1024 x 768 and 1920 x 1080 as well, and the panel checks at 1920 x 1080. A subset runs from a script that imports
 this file and calls the checks (each takes the browser and the fails list): out/S-NAV2/step-D-probe.py runs step D's
@@ -214,30 +215,15 @@ Last, index_check.py: docs/courses-index.md against the syllabi, provenance, the
 Then rot_check.py (P30-F11, P30-F16): kit/shell.css is design/theme.css, no live instruction names a retired thing, and
 every staleness date past or due within 30 days is printed as a warning.
 """
-import sys, json, pathlib, re, threading, functools, math, html as H
+import sys, json, pathlib, re, threading, functools
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 import pack   # S-DEC2: a markdown course's data (its pack)
-import index_check   # (P39: the browser gets the theme fonts from fonts/, never the network)
-import private_terms   # G-0: the public courses carry no private term
-import rot_check   # P30-F11, P30-F16: the theme copy, retired instructions, staleness dates due
-from courses import COURSES, THEMES, EDITIONS, DEFAULT_EDITION, LOG_AREAS, brand, path as cpath, provenance, sub_pages as _sub_pages
-ALL_COURSES = list(COURSES)   # S-DEC4: every course of the repo, before the edition's filter below (the relief library serves them all)
-# P70: --edition checks an edition's folder the same way, over the courses and pages it holds (default: the full site,
-# the first edition in catalog.toml `edition_order`)
-EDITION = sys.argv[sys.argv.index('--edition') + 1] if '--edition' in sys.argv else DEFAULT_EDITION
-if EDITION not in EDITIONS:
-    raise SystemExit(f'no edition {EDITION!r} in courses.py EDITIONS: {", ".join(EDITIONS)}')
-ED = EDITIONS[EDITION]
-# S-DEC3: the edition's brand (brands/<name>.toml): the site name the pages carry and the theme's localStorage key
-SITE_NAME = brand(EDITION)['name']
-THEME_KEY = brand(EDITION)['storage']['theme']
-SITE_JSON = json.dumps(SITE_NAME)
-OMIT = set(ED['omit'])
-if ED['courses'] is not None:
-    COURSES = [c for c in COURSES if c['id'] in ED['courses']]
-    _tracks = {c.get('theme') for c in COURSES} | {tr for c in COURSES for tr, _ in c.get('tracks', {}).values()}
-    THEMES = [t for t in THEMES if t['id'] in _tracks]
+# (P39: the browser gets the theme fonts from fonts/, never the network)
+from courses import brand, path as cpath, provenance
+import site_check   # the checks that need no browser (restructure C5), and the edition's config
+from site_check import (EDITION, SITE_NAME, THEME_KEY, SITE_JSON, COURSES, THEMES, OMIT, R, SITE, VX_KINDS, VX_FIGS, SL_AREAS, site_log_rows, relief_pages, sub_pages)
+ED = site_check.EDITIONS[EDITION]
 HAS = {c['id'] for c in COURSES}
 # the folded planned lists the topography/tile passes open: each track's own `planned_anchor` (catalog.toml; N1, DEC-A checker); an empty match list is a selector that finds nothing
 PLANNED_SEL = ', '.join('#' + t['planned_anchor'] for t in THEMES if t.get('planned_anchor')) or '[data-none]'
@@ -255,22 +241,7 @@ HOME_TRACKS = [t['name'] + ':' + ','.join(
     + ['#' + f"{c.get('prefix', c['id'])}-{k.lower()}" for c in COURSES if c['family'] == 'markdown'
        for k, (tr, _) in c['tracks'].items() if tr == t['id'] and _live(c, k)]) for t in THEMES]
 
-R = pathlib.Path(__file__).resolve().parent
-SITE = R / ED['site']
-SHELL_MAX = round(1024 * 1024 * 1.02)   # A2: the shell stays under 1 MB, with a 2% margin (Pedro, 13 Dec 2026: 2,186 bytes over the bare limit stopped a landing)
 
-# S-DEC4 (20 Nov 2026): no course is named in this file. The checks that open a given course's pages read them from the
-# edition's own courses (courses/<id>/course.toml): its family, prefix, home and syllabus ids, number, short name and
-# label, its tracks (a markdown course's sub-courses), `unit_key`, and three keys kept for the checks: `private` (a
-# course of the owner's own, not public: its pages are left out of an edition's private-terms check, P-DEC13),
-# `reliefs` (its pages draw object reliefs from design/outlines; was REL_COURSES) and `verify_sample` (its homes are the
-# ones the per-page passes sample: topography, motion, shots; an edition holding none samples every course; a full run
-# checks every course's drawer, P-DEC14).
-# A check that needs a property the edition's courses lack prints what it leaves out and why.
-def sub_pages(c):
-    """A course's home pages: a history course's one home; a markdown course's one per sub-course (its tracks key),
-    <prefix or id>-<key> (build.py md_courses)."""
-    return _sub_pages(c)
 def rid(c, mod):
     """A history course's report id for a module code ('2.3' -> m23 in a course with prefix m)."""
     return c['prefix'] + mod.replace('.', '')
@@ -335,9 +306,7 @@ def ready(pg):
 SHOTS = pathlib.Path(sys.argv[sys.argv.index('--shots') + 1]) if '--shots' in sys.argv else None
 PAGES = [a for i, a in enumerate(sys.argv) if i > 0 and sys.argv[i - 1] == '--page']   # extra panels to screenshot
 GAP = 6
-VX_KINDS = 16  # the examples page carries one figure per kind: four from A8, seven for the IA course (V1), four data kinds
                # and the numeric matrix (P44)
-VX_FIGS = VX_KINDS + len(viz_examples.CASES)   # then one hard case per drawing fault P55 fixed
 VIEWPORTS = [('phone', 390, 844, True), ('tablet', 768, 1024, True), ('desktop', 1280, 800, False)]
 HOME_WIDTHS = [('phone320', 320, 640, True), ('phone360', 360, 780, True), ('phone430', 430, 932, True)]   # P91: the home only
 # P91: where a tapped link landed (P92: a tile, the What's new link): [visible panel, its target inside it, the target's top, a <details> target open, the viewport height]
@@ -753,13 +722,8 @@ def _hero_contrast(pg, label, fails, only=None):
 # fully shown; each word runs harea (opacity) and harea-y (transform) over n x 3 s. The real line (its --n the number
 # of its words, the number of tracks), then a probe: a copy of the line beside it with 3, 4 and 8 words (HAREA_PROBES),
 # its --n set to match, measured and removed (the catalog untouched).
-# The phone byte-identity check (S-NAV2) expects this one difference on the phone besides the inlined theme CSS:
-# PHONE_EXPECTED lists it.
 HAREA_STEP, HAREA_WORD, HAREA_CROSS = 50, 3000, 360   # ms: the sampling step; a word's share of the cycle; the cross-fade
 HAREA_PROBES = (3, 4, 8)
-PHONE_EXPECTED = ('the inlined theme CSS (design/theme.css = kit/shell.css)',
-                  'the home hero\'s area line (S-NAV2 Fix 1): style="--n:<number of areas>" on p.harea, and its animation '
-                  '(harea and harea-y over n x 3 s, each word 100/n percent of it); every other phone pixel and byte the same')
 HAREA_JS = r"""([probe, step, word, cross]) => {
   const real = document.querySelector('#home .harea'), bad = [];
   if (!real) return {bad: ['no area line (p.harea)']};
@@ -1510,253 +1474,9 @@ def new_page(p, br, errors, name, w, h, mobile, motion=False):
     lay = pg.evaluate('[document.documentElement.clientWidth, visualViewport.scale]')
     return ctx, pg, lay
 
-def check_files(fails):
-    """The split on disk: every stub's file exists, nothing in academy/ is unreferenced, the shell is under 1 MB, and
-    README.md's size table is the one build.py would write for these files."""
-    shell = (SITE / 'index.html').read_text()
-    heads = re.findall(r'<section class="panel[^"]*"[^>]*>', shell)
-    srcs = [m.group(1) for h in heads for m in [re.search(r' data-src="([^"]+)"', h)] if m]
-    # every report and syllabus panel, a markdown course's briefs and bibliography pages, every course home (P22 the
-    # history homes; P93 the markdown ones, whose unit tiles and topography would have filled the shell) and every
-    # course's "How it was built" page leave the shell (A2, P20, P22, A4, P93)
-    must = [h for h in heads if ' data-kind="report"' in h or ' data-kind="syllabus"' in h or re.search(r' id="(briefs-[a-z]+|[a-z-]+-briefs|[a-z-]+-bibliography|[a-z-]+-built)"', h)
-            or ' data-kind="course"' in h or ' id="viz-examples"' in h or ' id="new"' in h or ' id="changelog"' in h or ' id="backlog"' in h]   # G-0: the changelog too; P-SHELL1: the backlog too   # P91: What's new is fetched too; P93: every course home, a markdown course's too
-    kept = [h[:80] for h in must if ' data-src="' not in h]
-    if kept: fails.append(f'split: {len(kept)} panels should be fetched but are in the shell: {kept[:2]}')
-    if len(srcs) != len(must): fails.append(f'split: {len(must)} panels should be fetched but {len(srcs)} carry data-src')
-    noanch = [h[:80] for h in must if ' data-src="' in h and ' data-kind="report"' not in h and ' data-anchors="' not in h]
-    if noanch: fails.append(f'split: fetched panels without data-anchors: {noanch[:2]}')
-    stubs = re.findall(r'(<section class="panel[^"]*"[^>]* data-src="[^"]+"[^>]*>)(.*?)</section>', shell, re.S)
-    for h in heads:                                          # P24 (16 Nov 2026): every How-it-was-built page says its audit files are private
-        m = re.search(r' id="([a-z0-9-]+-built)"[^>]* data-src="([^"]+)"', h)
-        if m and (SITE / m.group(2)).exists():
-            pg = (SITE / m.group(2)).read_text(); i, j = pg.find('data-private=""'), pg.find(brand(EDITION)['repo'] + '/')   # S-DEC3: the brand's repo link base
-            if i < 0 or (j >= 0 and j < i):
-                fails.append(f'{m.group(1)}: no line saying its audit files are private above its first file link (P24)')
-    full = [h for h, body in stubs if body.strip()]
-    if full: fails.append(f'split: {len(full)} stubs still hold content: {full[0][:80]}')
-    on_disk = sorted(str(f.relative_to(SITE)) for f in SITE.rglob('*.html') if f.name != 'index.html')
-    missing = sorted(set(srcs) - set(on_disk)); orphans = sorted(set(on_disk) - set(srcs))
-    if missing: fails.append(f'split: {len(missing)} fetched files missing: {missing[:3]}')
-    if orphans: fails.append(f'split: {len(orphans)} files in academy/ no stub fetches: {orphans[:3]}')
-    if any(re.search(r'<(style|script|html|body)\b', (SITE / x).read_text(), re.I) for x in on_disk): fails.append('split: a fetched file carries a style, script or document tag')
-    size = len(shell.encode())
-    if size >= SHELL_MAX: fails.append(f'split: shell is {size:,} bytes, over the 1 MB limit')
-    by = {}
-    for x in on_disk:
-        by.setdefault(x.split('/')[0] if '/' in x else '.', []).append((len((SITE / x).read_bytes()), x))   # V1: root pages under ./
-    table = re.search(r'<!-- sizes:start -->\n(.*?)<!-- sizes:end -->', (R / 'README.md').read_text(), re.S) if EDITION == DEFAULT_EDITION else True
-    kb = lambda n: f'{n / 1024:,.0f} KB' if n < 1024 * 1024 else f'{n / 1024 / 1024:.2f} MB'
-    if not table: fails.append('README.md has no size table (sizes:start/sizes:end)')
-    elif table is True: print(f'edition {EDITION}: no size table (README.md keeps the default edition\'s)')
-    else:
-        rows = {r.split(' | ')[0].strip('| '): r for r in table.group(1).splitlines()}
-        want = {'Shell (`index.html`)': f'| 1 | {kb(size)} | {kb(size)} |'}
-        for ctx, fs in by.items():
-            want[next((k for k in rows if f'(`{ctx}/`)' in k), ctx)] = f'| {len(fs)} | {kb(sum(n for n, _ in fs))} | {kb(max(fs)[0])} | largest `{max(fs)[1]}`'
-        bad = [k for k, v in want.items() if k not in rows or v not in rows[k]]
-        if bad: fails.append(f'README.md size table does not match the files: {bad} (rebuild)')
-    vx = SITE / 'viz-examples.html'   # V1: the figure examples page, one figure of every kind in viz.py
-    if 'figures' in OMIT:
-        if vx.exists(): fails.append(f'edition {EDITION}: viz-examples.html is built though the edition leaves it out')
-    elif not vx.exists(): fails.append('viz-examples.html: missing (viz_examples.py, run from build.py)')
-    else:
-        nfig = len(re.findall(r'<figure class="viz ', vx.read_text()))
-        if nfig != VX_FIGS: fails.append(f'viz-examples.html: {nfig} figures, expected {VX_FIGS}')
-        print(f'viz-examples.html: {nfig} figures')
-    big = max((n, x) for fs in by.values() for n, x in fs)
-    print(f'split: shell {size / 1024:,.0f} KB (limit 1,024 KB), {len(on_disk)} fetched files in {len(by)} folders, largest {big[1]} {big[0] / 1024:,.0f} KB')
-    for ctx, fs in by.items():
-        print(f'  {ctx + "/":10} {len(fs):3} files {sum(n for n, _ in fs) / 1024:7,.0f} KB, largest {max(fs)[1]} {max(fs)[0] / 1024:,.0f} KB')
 
-# P58 (30 Oct 2026): the drawing faults the Greek retrofit's checkers met, read from every built figure on every page
-# (the shell and each fetched file), so a figure that would show one fails the build. See viz.py's P58 contract.
-QUAL = re.compile(r'(?:^|[\s(\[])(c\.|ca\.|by|after|before|from|until)$', re.I)
-TEXT_RE = re.compile(r'<text class="([\w-]+)" x="([-\d.]+)" y="([-\d.]+)"[^>]*>(.*?)</text>', re.S)
-def _texts(svg):
-    import html as H
-    return [(m.group(1), float(m.group(2)), float(m.group(3)), H.unescape(re.sub(r'<[^>]+>', '', m.group(4)))) for m in TEXT_RE.finditer(svg)]
-def _year(t):
-    """A tick label as a signed year (P63): 750 BC or 750 BCE is -750, AD 14 or 14 CE is 14, 1453 is 1453."""
-    m = re.fullmatch(r'(\d+) (BC|BCE)', t.strip()) or re.fullmatch(r'(?:AD )?(\d+)(?: CE)?', t.strip())
-    return None if not m else -int(m.group(1)) if m.re.pattern.endswith('BCE)') else int(m.group(1))
-PHONE_FRAME = 358                                      # P79: a 390 px phone's figure frame (16 px gutters)
-def figure_rules(page, name):
-    """The P58 faults (and P63's date lines) in one built page's figures, as messages (empty when it has none)."""
-    import html as H
-    bad, n = [], 0
-    prose = re.sub(r'<figure class="viz.*?</figure>', '', page, flags=re.S)
-    prose = re.sub(r'<div class="process">.*?<div class="pager">', '', prose, flags=re.S)   # P68: the text, not its sources
-    bce = len(re.findall(r'\bBCE\b', prose)) > len(re.findall(r'\bBC\b', prose))
-    for m in re.finditer(r'<figure class="viz viz-([\w-]+)[^"]*">(.*?)</figure>', page, re.S):
-        kind, svg = m.group(1), m.group(2); n += 1
-        where, tx = f'{name} figure {n} ({kind})', _texts(svg)
-        if kind == 'timeline':
-            for (c1, x1, y1, t1), (c2, x2, y2, t2) in zip(tx, tx[1:]):
-                if c1 == c2 == 'viz-label' and x1 == x2 and 0 < y2 - y1 < 20 and QUAL.search(t1) and re.match(r'[(\[]?\d', t2):
-                    bad.append(f'{where}: a wrapped event label parts "{t1.split()[-1]}" from its number ("{t1}" / "{t2}")')
-            for i, (c, x, y, t) in enumerate(tx):
-                if c != 'viz-date':
-                    continue
-                lab = ' '.join(t2 for c2, x2, y2, t2 in tx[i + 1:i + 8] if c2 == 'viz-label' and x2 == x and 0 < y2 - y < 100)
-                if any(g.group(1) in t and 'c.' not in t for g in re.finditer(r'\bc\.\s?(\d+)', lab)):
-                    bad.append(f'{where}: the date line "{t}" drops the "c." its label keeps ("{lab}"): give the event "date"')
-                if re.search(r'\(c\.\)|\(date approx', lab) and 'c.' not in t:
-                    bad.append(f'{where}: the label "{lab}" marks its date approximate because the date line cannot: give the event "date"')
-                if any(g.group(1) in t and '/' not in t for g in re.finditer(r'\b(\d+)/(\d+)', lab)):
-                    bad.append(f'{where}: the date line "{t}" drops the split year its label keeps ("{lab}"): give the event "date"')
-            # P63 (1 Nov 2026): a date line names the year its dot stands at (read from the tick labels), or a century or
-            # span of years that contains it; the year is never printed where the text gives only a century.
-            ticks = [(x, _year(t)) for c, x, y, t in tx if c == 'viz-ticklabel' and _year(t) is not None]
-            if len({x for x, _ in ticks}) >= 2:
-                (xa, ya), (xb, yb) = ticks[0], ticks[-1]
-                for cx, t in re.findall(r'<circle class="viz-dot[^"]*" cx="([-\d.]+)"[^>]*/>\s*<text class="viz-date"[^>]*>(.*?)</text>', svg):
-                    at = ya + (float(cx) - xa) * (yb - ya) / (xb - xa)
-                    t = H.unescape(re.sub(r'<[^>]+>', '', t))
-                    if not any(viz.date_names(t, round(at) + k) for k in (-1, 0, 1) if round(at) + k):
-                        bad.append(f'{where}: the date line "{t}" names neither the year its dot stands at ({round(at)}) nor a century or span that contains it')
-        if kind == 'timeline' and 'viz-span ' in svg:         # P84 (16 Nov 2026): a span is a period on the axis, not a key
-            ax = re.search(r'<line class="viz-axis" x1="[-\d.]+" y1="([-\d.]+)"', svg)
-            guides = [(float(a), float(b)) for a, b in re.findall(r'<line class="viz-spanend" x1="([-\d.]+)" y1="[-\d.]+" x2="[-\d.]+" y2="([-\d.]+)"', svg)]
-            groups = re.findall(r'<g data-span="(-?\d+) (-?\d+)" data-text="([^"]*)">(.*?)</g></g>', svg, re.S)
-            if len(groups) != svg.count('class="viz-span '):
-                bad.append(f'{where}: a span drawn without its data-span group (rebuild with the P84 viz.py)')
-            for a, b, want, inner in groups:
-                got = ' '.join(t for c, x, y, t in _texts(inner) if c in ('viz-spanlabel', 'viz-spanside'))
-                if got != H.unescape(want):
-                    bad.append(f'{where}: the span {a} to {b} is labelled {got!r}, not {H.unescape(want)!r}')
-                if not viz.span_names(got, a, b):
-                    bad.append(f'{where}: the span label {got!r} does not carry its years ({a} to {b})')
-                r = re.search(r'<rect class="viz-span[^"]*" x="([-\d.]+)" y="[-\d.]+" width="([-\d.]+)"', inner)
-                x1, x2 = float(r.group(1)), float(r.group(1)) + float(r.group(2))
-                for gx in (x1, x2):
-                    if not ax or not any(abs(g - gx) < 2 and abs(y2 - float(ax.group(1))) < 0.2 for g, y2 in guides):   # round 2: an abutting bar stops 1.5 short of its guide
-                        bad.append(f'{where}: the span {got!r} has no guide from its end at {gx:.0f} to the axis')
-        if kind == 'timeline':                               # P58 (by eye): no stem runs through another event's text
-            import viz as V
-            stems = [(float(a), float(b), float(c)) for a, b, c in re.findall(r'<line class="viz-stem" x1="([-\d.]+)" y1="([-\d.]+)" x2="[-\d.]+" y2="([-\d.]+)"', svg)]
-            for c, x, y, a, t in re.findall(r'<text class="viz-(label|date)" x="([-\d.]+)" y="([-\d.]+)" text-anchor="(\w+)">(.*?)</text>', svg):
-                x, y, t = float(x), float(y), H.unescape(re.sub(r'<[^>]+>', '', t))
-                w = V._tw(t, 12, 'sans') if c == 'label' else V._tw(t, 10.5, 'mono')
-                x0 = {'start': x, 'middle': x - w / 2, 'end': x - w}[a]
-                if any(x0 + 1 < sx < x0 + w - 1 and y1 < y - 4 < y2 for sx, y1, y2 in stems):
-                    bad.append(f'{where}: a stem runs through the text "{t}"')
-        if kind == 'tree':                                   # P79: a tree wider than its phone frame opens on its root
-            wv = float(re.search(r'viewBox="0 0 ([\d.]+)', svg).group(1))
-            if wv > PHONE_FRAME:
-                nodes = [tuple(map(float, r)) for r in re.findall(r'<rect class="viz-node[^"]*" x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)"', svg)]
-                rx, ry, rw = min(nodes, key=lambda r: (r[1], r[0]))
-                x0 = re.search(r'<svg [^>]*?data-x0="([\d.]+)"', svg); xr = re.search(r'<svg [^>]*?data-xr="([\d.]+)"', svg)
-                at = min(wv - PHONE_FRAME, max(0, float(x0.group(1)) - 12 if x0 else 0, float(xr.group(1)) - PHONE_FRAME if xr else 0))
-                if not (at - 0.5 <= rx and rx + rw <= at + PHONE_FRAME + 0.5):
-                    bad.append(f'{where}: a {wv:.0f}-unit tree opens its {PHONE_FRAME}-unit phone frame at {at:.0f}, but its root box spans '
-                               f'{rx:.0f} to {rx + rw:.0f}: the first screen shows no root (P79: data-xr)')
-                elif not any(at < x + w and x < at + PHONE_FRAME for x, y, w in nodes if y > ry):
-                    bad.append(f'{where}: the phone frame opens on the root alone, with no box of a lower level in view')
-        if kind in viz.X0_KINDS:                             # P50: a centred drawing names where it starts
-            lft, x0 = viz._left(svg), re.search(r'<svg [^>]*?data-x0="([\d.]+)"', svg)
-            if lft is not None and lft - 8 > 12 and (not x0 or abs(float(x0.group(1)) - (lft - 8)) > 2):
-                bad.append(f'{where}: the drawing starts at {lft:.0f} but the svg ' + (f'names data-x0="{x0.group(1)}"' if x0 else 'carries no data-x0') + ', so a phone frame opens on the margin')
-        if bce and kind in ('timeline', 'range') and any(c in ('viz-date', 'viz-ticklabel', 'viz-value') and re.search(r'\b(BC|AD)\b', t) for c, x, y, t in tx):
-            bad.append(f'{where}: BC/AD in a figure on a page whose prose writes BCE/CE: set "era": "BCE"')
-        if kind == 'range':
-            rows = re.split(r'<g data-row="\d+">', svg)[1:]
-            if not rows:
-                bad.append(f'{where}: a range drawn without its rows (rebuild with the P58 viz.py)')
-            for r in rows:
-                vals = [t.split(' · ')[0] for c, x, y, t in _texts(r) if c == 'viz-value']
-                dup = sorted({v for v in vals if vals.count(v) > 1})
-                if dup:
-                    bad.append(f'{where}: one range row prints {dup[0]!r} {vals.count(dup[0])} times')
-            for e in re.finditer(r'<g data-end="([-\d.]+)"><g data-box=""><rect class="viz-lblbg" x="([-\d.]+)" y="[-\d.]+" width="([-\d.]+)"', svg):
-                ex, px, pw = map(float, e.groups())
-                if not px - 0.6 <= ex <= px + pw + 0.6:
-                    bad.append(f'{where}: a range end label ({px:.0f} to {px + pw:.0f}) does not sit under its end at {ex:.0f}')
-            bad += [f'{where}: "{t}": a word unit takes the singular for 1' for c, x, y, t in tx if c == 'viz-value' and re.match(r'1 [a-z]*[^s]s\b', t)]
-        if kind == 'objects':
-            if svg.count('class="viz-lblbg"') != len(re.findall(r'<g data-box="" data-text=', svg)):
-                bad.append(f'{where}: a link label drawn without its data-text, so its lines cannot be checked (rebuild with the P58 viz.py)')
-            for g in re.finditer(r'<g data-box="" data-text="([^"]*)">(.*?)</g>', svg, re.S):
-                want = ' '.join(H.unescape(g.group(1)).split())
-                got = ' '.join(t for c, x, y, t in _texts(g.group(2)) if c == 'viz-linklabel')
-                if ' '.join(got.split()) != want:
-                    bad.append(f'{where}: the link label {want!r} is cut across lines as {got!r}')
-        if kind == 'tree':
-            vb = re.search(r'viewBox="0 0 ([\d.]+) ', svg)
-            xs = [(float(a), float(w)) for a, w in re.findall(r'<rect class="viz-node[^"]*" x="([-\d.]+)" y="[-\d.]+" width="([\d.]+)"', svg)]
-            if vb and xs:
-                W_, lo, hi = float(vb.group(1)), min(a for a, w in xs), max(a + w for a, w in xs)
-                if hi - lo < W_ - 24 and abs(lo - (W_ - hi)) > 1.5:
-                    bad.append(f'{where}: a narrow tree is not centred (margins {lo:.0f} and {W_ - hi:.0f})')
-    return bad, n
-def check_viz_keys(fails):
-    """P52 (1 Nov 2026): every ```viz block in the vault of each markdown course, every figure declaration in a history
-    report, every course home figure in courses.py and every block on the examples page carries only the keys
-    viz.VIZ_KEYS documents for its kind (a typo or an undocumented key is a figure that does not draw what it says),
-    and rendering a block leaves it as it was (viz.render works on a copy)."""
-    bad, n = [], 0
-    def one(where, d, kind=None):
-        nonlocal n
-        n += 1
-        if kind: d.setdefault('kind', kind)
-        bad.extend(f'{where}: {b}' for b in viz.check_keys(d))
-    for c in COURSES:
-        if (R.parent / c['vault']).is_dir():     # P71-3: a history course's reports are vault Markdown too
-            for f in sorted((R.parent / c['vault']).glob('*.md')):
-                for i, m in enumerate(viz._FENCE.finditer(f.read_text()), 1):
-                    one(f'{c["vault"]}/{f.name} block {i}', json.loads(m.group(1)))
-        if c.get('figure'): one(f'courses.py {c["id"]} figure', json.loads(json.dumps(c['figure'])))
-    for key, *_, block in viz_examples.EXAMPLES + [(k, w, b) for k, w, b in viz_examples.CASES]:
-        before = json.dumps(block, sort_keys=True)
-        one(f'viz-examples {key}', json.loads(before)); viz.render(block)
-        if json.dumps(block, sort_keys=True) != before: bad.append(f'viz-examples {key}: viz.render changed the block it was given')
-    fails += ['figure keys: ' + b for b in bad[:20]]
-    print(f'figure keys (P52): {n} blocks read, {len(bad)} undocumented keys')
 
-def check_notes(fails):
-    """P73 (1 Nov 2026): a markdown unit's text before its first heading is read at the end, in its own closed accordion,
-    "The writer's opening note" (#<pid>-note), between Sources and "How this unit was made": present, closed and
-    holding that text on every unit that has an opening, absent on one that has none; section 1 no longer carries it."""
-    import mdcourse
-    bad, have, none = [], 0, 0
-    for c in COURSES:
-        if c['family'] != 'markdown' or not (R.parent / c['vault']).is_dir(): continue
-        for f in sorted((R.parent / c['vault']).glob('*.md')):
-            src = f.read_text()
-            m = re.match(r'---\n(.*?)\n---\n', src, re.S)
-            if not m: continue
-            code = re.search(r'^code:\s*(\S+)', m.group(1), re.M)
-            if not code: continue
-            built = list(SITE.glob(f'*/read-{code.group(1).lower()}.html'))
-            if not built: continue
-            pid, page = 'read-' + code.group(1).lower(), built[0].read_text()
-            opening = re.sub(r'^#\s.*$', '', src[m.end():].split('\n## ', 1)[0], flags=re.M).strip()
-            words = ' '.join(re.sub(r'[*_`\[\]()]', '', opening).split()[:6])
-            note = re.search(rf'<details class="acc note"( open)? id="{pid}-note">(.*?)</details>', page, re.S)
-            order = [x for x in re.findall(r'<details class="acc (src|note|made)"', page)]
-            if opening:
-                have += 1
-                if not note: bad.append(f'{pid}: the opening note is missing'); continue
-                if note.group(1): bad.append(f'{pid}: the opening note is open by default')
-                if order != ['src', 'note', 'made']: bad.append(f'{pid}: the accordions run {order}, expected Sources, the note, How this unit was made')
-                body = re.sub(r'<[^>]+>', '', note.group(2))
-                if words and ' '.join(re.sub(r'[*_`\[\]()]', '', H.unescape(body)).split()).find(words.split()[0]) < 0:
-                    bad.append(f'{pid}: the opening note does not hold the unit\'s opening ("{words}…")')
-                sec0 = re.search(r'<section class="sec" data-step="0">(.*?)</section>', page, re.S)
-                if sec0 and not sec0.group(1).lstrip().startswith('<h2'):
-                    bad.append(f'{pid}: section 1 still opens on text before its heading')
-            else:
-                none += 1
-                if note: bad.append(f'{pid}: an opening note on a unit with no opening')
-    fails += ['opening note: ' + b for b in bad]
-    print(f'opening notes (P73): {have} units with an opening, each with its closed note after Sources; {none} without, none shown')
 
-def check_figure_rules(fails):
-    bad, n = [], 0
-    for f in [SITE / 'index.html'] + sorted(x for x in SITE.rglob('*.html') if x.name != 'index.html'):
-        b, k = figure_rules(f.read_text(), str(f.relative_to(SITE))); bad += b; n += k
-    fails += ["figure rules: " + b for b in bad[:20]]
-    print(f'figure rules (P58): {n} built figures read, {len(bad)} faults')
 
 # P56 (30 Oct 2026): a link into an unopened panel lands once the fetch is in and the shell has scrolled to the anchor,
 # which can take longer than a fixed wait (#s-m23 once measured at top 7319, then passed on a re-run). SETTLE_JS waits,
@@ -1983,10 +1703,6 @@ def check_seps(br, fails):
           f'checked at {", ".join(str(x[1]) for x in SEP_WIDTHS)} px, dark and light, with and without motion; {tot["poses"]:,} separator poses with motion allowed, the closest line {low:.1f} px from its frame')
     return tot, per_page
 
-# P95 (8 Nov 2026) · the object reliefs: the library (design/outlines/) and every page uses.json maps
-OUTL = R.parent / 'design' / 'outlines'
-REL_FIELDS = ('id', 'file', 'depicts', 'courses', 'keywords', 'source', 'author', 'licence', 'licence_url', 'credit', 'texts')
-REL_COURSES = tuple(p for c in ALL_COURSES if c.get('reliefs') for p in sub_pages(c))   # S-DEC4: course.toml `reliefs`, every course of the repo (the library serves them all)
 REL_WIDTHS = [('phone320', 320, 640, True), ('phone', 390, 844, True), ('tablet', 768, 1024, True), ('desktop', 1280, 800, False)]
 REL_JS = r"""([pid, poses, bt, motion, want]) => { """ + SWELL_AT_JS + r"""
   const P = document.getElementById(pid), out = {bad: [], bytes: 0, poses: 0};
@@ -2068,56 +1784,8 @@ def check_reliefs(br, fails):
     lines inside the frame at the five poses of the swell, still under reduced motion, the page's text naming
     the object, no sideways scroll); and no other reading page holding a relief."""
     import mdcourse
-    lib = json.loads((OUTL / 'outlines.json').read_text())
-    allowed = set(lib['allowed_licences'])
-    bad, per = [], {c: 0 for c in REL_COURSES}
-    for o in lib['outlines']:
-        miss = [k for k in REL_FIELDS if not o.get(k)] + [k for k in ('repository', 'path', 'commit') if not o.get('source', {}).get(k)]
-        if miss: bad.append(f'{o.get("id")}: no {", ".join(miss)}')
-        if o.get('licence') not in allowed: bad.append(f'{o.get("id")}: licence {o.get("licence")!r} not in {sorted(allowed)}')
-        if o.get('licence') not in o.get('credit', ''): bad.append(f'{o.get("id")}: the credit does not name its licence')
-        for f in (o['file'], f'{o["id"]}.json'):
-            if not (OUTL / f).exists(): bad.append(f'{o["id"]}: {f} missing')
-        for c in o['courses']:
-            per[c] = per.get(c, 0) + 1
-            if not o['texts'].get(c): bad.append(f'{o["id"]}: no text of {c} names it')
-    thin = {c: n for c, n in per.items() if n < 10}
-    if thin: bad.append(f'the library holds fewer than ten outlines for {thin}')
-    print(f'reliefs: the library holds {len(lib["outlines"])} outlines ({", ".join(f"{c} {n}" for c, n in per.items())}), {len(lib["rejected"])} rejected; licences {sorted({o["licence"] for o in lib["outlines"]})}')
-    # every reading page on disk: a relief where uses.json maps one, none elsewhere
-    pages = {}
-    shell = (SITE / 'index.html').read_text()
-    for m in re.finditer(r'<section class="panel[^"]*" id="([^"]+)"[^>]*data-kind="report"[^>]*data-src="([^"]+)"', shell):
-        pages[m.group(1)] = (SITE / m.group(2)).read_text()
-    mapped = {pid: oid for pid, oid in mdcourse.USES.items() if pid in pages}
-    # P96: the roll-out. Every course keeps at least ten outlines in use (a course with fewer than ten reading pages, as
-    # many as it has pages with a relief, each its own); every outline is in use or marked spare, not both; every
-    # mapped page has its deciding sentence in uses-why.md
-    if len(mapped) == len(mdcourse.USES):   # the full site, not an edition
-        crs = {}
-        for pid in pages:
-            c = next((h['home_id'] for h in ALL_COURSES if h['family'] == 'history' and re.match(re.escape(h['prefix']) + r'\d', pid)), None) or next((k for k in REL_COURSES if (SITE / k / f'{pid}.html').exists()), None)   # a history report by its course's prefix
-            crs.setdefault(c, []).append(pid)
-        inuse = {}
-        for c, pids in crs.items():
-            if c is None:   # a course without `reliefs` (REL_COURSES) (Sport Psychology for Coaches until row G-R-SP, public-courses.md rule 10) shows no relief
-                continue
-            ids = {mapped[p] for p in pids if p in mapped}
-            need = 10 if len(pids) >= 10 else sum(1 for p in pids if p in mapped)
-            inuse[c] = len(ids)
-            if len(ids) < need: bad.append(f'{c}: {len(ids)} outlines in use, fewer than {need}')
-        used = set(mapped.values())
-        for o in lib['outlines']:
-            if o['id'] not in used and not o.get('spare'): bad.append(f'{o["id"]}: neither in use nor marked spare')
-            if o['id'] in used and o.get('spare'): bad.append(f'{o["id"]}: in use and marked spare')
-        why = (OUTL / 'uses-why.md').read_text()
-        for pid, oid in mapped.items():
-            if not re.search(r'\(`' + re.escape(pid) + r'`\) \| ' + re.escape(oid) + r' \| \d+ \| \S', why): bad.append(f'{pid}: no deciding sentence for {oid} in uses-why.md')
-        print(f'reliefs: outlines in use per course {", ".join(f"{c} {n}" for c, n in inuse.items())}; {len(used)} of {len(lib["outlines"])} in use, '
-              f'{sum(1 for o in lib["outlines"] if o.get("spare"))} spare; {len(mapped)} deciding sentences in uses-why.md')
-    for pid, h in pages.items():
-        n = h.count('<figure class="relief-fig"')
-        if n != (1 if pid in mapped else 0): bad.append(f'{pid}: {n} reliefs, {"1" if pid in mapped else "none"} mapped')
+    lib, pages, mapped = relief_pages()   # the library and the mapping themselves: site_check.check_relief_library
+    bad = []
     errs, low, phs = [], 1e9, []
     sizes = {}
     lb = {o['id']: o for o in lib['outlines']}
@@ -2280,13 +1948,6 @@ def check_swell(br, fails, pages=None):
     errs, bad, rows = [], [], {}
     # S-NAV1 step G (the fresh check's finding 5): every relief outline (level 0) in the library moves, d > 0 as the page
     # carries it (two decimals), a piece with no level inside its outline too (trireme, toga, bough)
-    lib, still = json.loads((OUTL / 'outlines.json').read_text())['outlines'], []
-    for o in lib:
-        ls = viz.rel_lines(json.loads((OUTL / f'{o["id"]}.json').read_text())['lines'])
-        n = sum(1 for ln, dl, _ in ls if ln['lv'] == 0 and not round(dl, 2) > 0)
-        if n: still.append(f'{o["id"]} ({n})')
-    if still: fails.append(f'swell: relief outlines that do not move (--d 0): {", ".join(still)}')
-    print(f'swell: every outline of the {len(lib)} in the library moves (its outline rings at --d > 0)' if not still else f'swell: outlines held still: {still}')
     for name, w, h, mobile in SWELL_WIDTHS:
         for motion in (True, False):
             ctx, pg, _ = new_page(None, br, errs, f'swell {name}', w, h, mobile, motion=motion)
@@ -2904,25 +2565,13 @@ def check_figures(br, fails):
     res = pg.evaluate(FIG_JS, '#viz-examples')
     if res['n'] != VX_FIGS: fails.append(f'viz-examples: {res["n"]} figures in the panel, expected {VX_FIGS}')
     if len(set(res['kinds'][:VX_KINDS])) != VX_KINDS: fails.append(f'viz-examples: a kind appears twice among the kinds: {res["kinds"][:VX_KINDS]}')
-    # P55: every block the renderer cannot draw honestly stops the build, with a message that says what to change
-    for what, block, want in viz_examples.RAISES:
-        try:
-            viz.render(json.loads(json.dumps(block))); fails.append(f'viz-examples: {what!r} drew; it must stop the build')
-        except SystemExit as e:
-            if want not in str(e): fails.append(f'viz-examples: {what!r} stopped with {e!s}, which does not say {want!r}')
     fails += ['viz-examples: ' + b for b in res['bad'][:12]]
     if errs: fails.append('viz-examples: console errors: ' + ' | '.join(errs[:3]))
     print(f'figures: {VX_KINDS} kinds and {res["n"] - VX_KINDS} hard cases on the examples page ({", ".join(res["kinds"])}); {len(res["bad"])} geometry faults; '
           f'{len(viz_examples.RAISES)} blocks stop the build as they should')
     ctx.close()
 
-# S-PAGES (15 Nov 2026) · the Backlog and Changelog pages: a plain overview by area, rendered from docs/site-log.md alone
-SL_AREAS = [a[0] for a in LOG_AREAS] + [brand(EDITION)['log_area'][0]]   # S-DEC4: catalog.toml `log_areas` (courses.LOG_AREAS), as build.py reads them   # S-DEC3: the site's own area from the brand   # S-SP0: course SP; S-SPORTS (19 Nov 2026): Coaching renamed Sports; S-SCE0: course SCE
 SL_WIDTHS = [('phone320', 320, 640, True), ('phone', 390, 844, True), ('desktop', 1280, 800, False)]
-# the engine's words, which the two pages leave out (a unit's own title, such as "Agents" or "Prompting", is content)
-SL_PLAIN = re.compile(r'\b(Opus|Fable|Sonnet|Haiku|subagents?|(?:fresh|isolated|writer|checker|filer|applier|correction) agents?|'
-                      r'agent contexts?|audit\w*|tokens?|chats?|backlog rows?|mirrors?|Corrections section|next prompt)\b'
-                      r'|\b[\w/-]+\.(?:py|md|json|css|js|sh|txt)\b', re.I)
 SL_JS = """(pid) => { const p = document.getElementById(pid), w = el => el.getBoundingClientRect().width;
   const areas = [...p.querySelectorAll('section.slarea')];
   return {sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
@@ -2933,44 +2582,18 @@ SL_JS = """(pid) => { const p = document.getElementById(pid), w = el => el.getBo
     code: Math.max(0, ...[...p.querySelectorAll('td.c-code')].map(w)),
     text: Math.min(9999, ...[...p.querySelectorAll('td.c-text')].map(w)),
     nowrap: [...p.querySelectorAll('td.c-text')].filter(t => getComputedStyle(t).whiteSpace === 'nowrap').length}; }"""
-def site_log_rows():
-    """docs/site-log.md's two tables, as build.py reads them: Next [(n, code, area, text)], Done [(iso, code, area, text)]."""
-    nxt, done, sec = [], [], None
-    for ln in (R.parent / 'docs' / 'site-log.md').read_text(encoding='utf-8').split('\n'):
-        if ln.startswith('## '):
-            sec = ln[3:].strip(); continue
-        if sec in ('Next', 'Done') and ln.startswith('|') and not ln.startswith('|---'):
-            c = [x.strip() for x in ln.strip().strip('|').split('|')]
-            if c[0] not in ('#', 'Date'):
-                (nxt if sec == 'Next' else done).append(tuple(c))
-    return nxt, done
 
 def check_site_log(br, fails):
     """S-PAGES (15 Nov 2026): the Backlog page holds the overall order (#, code, area, sentence: one row per entry of the
     site log's Next, in its order) and one section per area (code, sentence); the Changelog page one section per area
-    (date, code, sentence), newest first, every Done entry once. Both in plain words: no model name, no engine word
-    (SL_PLAIN), no file name and no private term (kit/private-terms.txt). At 320, 390 and 1280 px, dark and light: no
+    (date, code, sentence), newest first, every Done entry once. Their plain words and private terms are read by
+    site_check.check_site_log_words. At 320, 390 and 1280 px, dark and light: no
     sideways scroll of the page, a table or a cell; the sentence wraps; on a phone the code column at most 72 px and the
     sentence column at least 110 px."""
     if 'backlog' in OMIT and 'changelog' in OMIT:
         print(f'site log: edition {EDITION} leaves out the Backlog and Changelog pages'); return
     nxt, done = site_log_rows()
     bad = []
-    # the words, on disk: the backlog panel in the shell and the changelog page beside it
-    shell = (SITE / 'index.html').read_text()
-    texts = {}
-    if 'backlog' not in OMIT:
-        m = re.search(r'<section class="panel log slog" id="backlog".*?</section>\s*(?=<section class="panel|$)', shell, re.S)
-        texts['backlog'] = m.group(0) if m else ''
-        if not m: bad.append('site log: the Backlog panel (.panel.log.slog#backlog) is not in the shell')
-    if 'changelog' not in OMIT:
-        texts['changelog'] = (SITE / 'changelog.html').read_text() if (SITE / 'changelog.html').exists() else ''
-    ft, _ = private_terms.terms()
-    PT = private_terms.rx(ft)
-    for pid, t in texts.items():
-        plain = H.unescape(re.sub(r'<[^>]+>', ' ', t))
-        for m in SL_PLAIN.finditer(plain): bad.append(f'site log: the {pid} page says "{m.group(0)}" (not plain)')
-        for m in PT.finditer(plain): bad.append(f'site log: the {pid} page carries the private term "{m.group(0)}"')
     seen = 0
     for name, w, h, mobile in SL_WIDTHS:
         for theme in ('dark', 'light'):
@@ -3006,7 +2629,7 @@ def check_site_log(br, fails):
             ctx.close()
     fails += bad
     print(f'site log (S-PAGES): {len(nxt)} next and {len(done)} done in docs/site-log.md; Backlog and Changelog checked {seen} times at '
-          f'{", ".join(str(x[1]) for x in SL_WIDTHS)} px, dark and light (plain words, private terms, order, areas, no sideways scroll); {len(bad)} faults')
+          f'{", ".join(str(x[1]) for x in SL_WIDTHS)} px, dark and light (order, areas, no sideways scroll); {len(bad)} faults')
 
 # S-NEXT1 (23 Nov 2026) · the Coming next page (#coming, in the shell beside the Backlog): every course not yet complete,
 # from the sources as build.py reads them. In progress: a registered course with some units written ("n of N", a history
@@ -3761,84 +3384,6 @@ def check_frames(br, fails, w=1280, h=800):
         if errs: fails.append(f'frames #{pid}: console errors ' + ' | '.join(errs[:3]))
     print(f'frames {w}x{h}, 4x CPU throttle, motion, 5 s: ' + '; '.join(out))
 
-# The phone byte identity (S-NAV2 spec: "a byte-for-byte check that nothing at 390 px or below changes (computed layout
-# and screenshots, and nav_diff_check.py classes: the only differences are theme CSS)"). A stored fixture of computed
-# layout would not survive the next unit filed (every page it touches moves), so the start build's phone is derived:
-# nav_diff_check proved S-NAV2's every built difference is the theme CSS, the shell JS (the ?debug readout, inert
-# without ?debug) and the home's --n on p.harea (inert under the start's CSS); so the current shell served with the
-# start's theme in its <style> (PHONE_REF's kit/shell.css, the brand's tokens and comment strip applied as build.py
-# applies them) is the start build's phone. Both are loaded at 320 x 640 and 360 x 780 (dark) and 390 x 844 (dark and
-# light), under reduced motion, on the home, the first area page, a course home, a reading page (its drawer open too)
-# and What's new: every element's box and 35 computed properties of the bar, the drawer and the shown panel, and the
-# full-page screenshot, must be identical (a difference must persist in three tries). Expected and not measured here:
-# PHONE_EXPECTED (the theme CSS itself; the area line's motion, which reduced motion does not run: check_harea). A row
-# that changes the phone on purpose sets PHONE_REF to its own start.
-# The phone CSS is frozen at this commit for the byte-identity check: re-pin PHONE_REF deliberately when a row changes the phone's design.
-PHONE_REF = '445b0c4ddac9a034074ee05c06ea7166eff50209'   # S-NAV2's start (land.py start, 22 Nov 2026), theme 6.19
-PHONE_ID_AT = [(320, 640, 'dark'), (360, 780, 'dark'), (390, 844, 'dark'), (390, 844, 'light')]
-DUMP_JS = r"""() => { const props = ['display','position','width','height','margin-top','margin-bottom','margin-left','margin-right','padding-top','padding-left','padding-right','padding-bottom','font-size','line-height','color','background-color','grid-template-columns','min-height','max-width','visibility','opacity','transform','border-left-width','box-shadow','content-visibility','overflow-x','overflow-y','top','left','right','bottom','flex-direction','justify-content','column-gap','row-gap','z-index'];
-  const out = [], els = [document.documentElement, document.body, ...document.querySelectorAll('.top, .top *, #drawer, #drawer *, #backdrop, main, main > .panel:not([hidden]), main > .panel:not([hidden]) *')];
-  for (const e of els) { const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
-    out.push([e.tagName, e.id, e.getAttribute('class'), Math.round(r.left * 10) / 10, Math.round(r.top * 10) / 10, Math.round(r.width * 10) / 10, Math.round(r.height * 10) / 10, props.map(p => cs.getPropertyValue(p)).join('|')]); }
-  return [document.documentElement.scrollWidth, document.documentElement.scrollHeight, out]; }"""
-def _ref_css():
-    """PHONE_REF's kit/shell.css as build.py inlines it for this edition (its tokens appended, its comments stripped
-    where the brand strips them), and the current shell.css the same way; None and the reason if PHONE_REF cannot be read
-    (a shallow clone fetches the one commit first)."""
-    import subprocess
-    def show():
-        return subprocess.run(['git', 'show', f'{PHONE_REF}:kit/shell.css'], cwd=R.parent, capture_output=True, text=True)
-    g = show()
-    if g.returncode:
-        subprocess.run(['git', 'fetch', '-q', '--depth', '1', 'origin', PHONE_REF], cwd=R.parent, capture_output=True, text=True, timeout=300)
-        g = show()
-    if g.returncode: return None, None, (g.stderr.strip().splitlines() or ['git show failed'])[0]
-    strip = brand(EDITION).get('strip_comments', True)
-    t = (lambda c: re.sub(r'/\*.*?\*/', '', c, flags=re.S)) if strip else (lambda c: c)
-    return t((R / 'shell.css').read_text()), t(g.stdout), None
-def check_phone_identity(br, fails):
-    import hashlib
-    cur, ref, why = _ref_css()
-    if why: fails.append(f'phone identity: the reference theme ({PHONE_REF[:7]}) cannot be read: {why}'); return
-    shell = (SITE / 'index.html').read_text()
-    if cur not in shell: fails.append('phone identity: the built shell does not inline kit/shell.css as build.py does (rebuild first)'); return
-    old = shell.replace(cur, ref, 1).encode()
-    hs, ms = [x for x in SAMPLE if x in HIST_HOMES], [x for x in SAMPLE if x not in HIST_HOMES]
-    reads = [rid(LEAD, '2.3')] if LEAD else []
-    pages = ['home'] + AREA_IDS[:1] + (hs[:1] or ms[:1]) + (reads or [])
-    if not reads:   # an edition without a history course: the first markdown reading page in the shell
-        m = re.search(r'<section class="panel[^"]*" id="(read-[^"]+)"', shell); pages += [m.group(1)] if m else []
-    pages += ['new']
-    def measure(start, w, h, th):
-        ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, is_mobile=True, has_touch=True, color_scheme=th, reduced_motion='reduce')
-        ctx.route('**/fonts.googleapis.com/**', lambda r: r.fulfill(status=200, content_type='text/css', body=FONT_CSS))
-        ctx.route('**/fonts.gstatic.com/**', font_file)
-        if start: ctx.route(URL, lambda r: r.fulfill(status=200, content_type='text/html', body=old))
-        pg = ctx.new_page(); pg.goto(URL + '#home'); pg.wait_for_timeout(200)
-        pg.evaluate(f"localStorage.setItem('{THEME_KEY}', '{th}')")
-        res = {}
-        for pid in pages:
-            pg.goto(URL + '#' + pid); pg.reload(); ready(pg); pg.wait_for_timeout(500)
-            res[pid] = (pg.evaluate(DUMP_JS), hashlib.sha256(pg.screenshot(full_page=True)).hexdigest())
-            if pid in reads or pid.startswith('read-'):
-                pg.evaluate("document.getElementById('menuB').click()"); pg.wait_for_timeout(500)
-                res[pid + ' drawer'] = (pg.evaluate(DUMP_JS), hashlib.sha256(pg.screenshot()).hexdigest())
-        ctx.close()
-        return res
-    n = retried = nd = 0
-    for w, h, th in PHONE_ID_AT:
-        for k in range(3):
-            a, b = measure(True, w, h, th), measure(False, w, h, th)
-            diff = [pid for pid in a if a[pid] != b.get(pid)]
-            if not diff: break
-            retried += 1
-        n += len(a); nd += len(diff)
-        for pid in diff:
-            la, lb = a[pid][0], b[pid][0]
-            first = next((f'{x} -> {y}' for x, y in zip(la[2], lb[2]) if x != y), f'{len(la[2])} -> {len(lb[2])} elements' if len(la[2]) != len(lb[2]) else f'the page {la[:2]} -> {lb[:2]}' if la[:2] != lb[:2] else 'pixels only')
-            fails.append(f'phone identity {w}x{h} {th} #{pid}: the layout differs from the start build ({PHONE_REF[:7]}) in three tries: layout {la == lb}, pixels {a[pid][1] == b[pid][1]}; first: {str(first)[:300]}')
-    print(f'phone identity: {n} views ({", ".join(pages)}, a reading page\'s drawer open; {", ".join(f"{w}x{h} {th}" for w, h, th in PHONE_ID_AT)}, reduced motion) '
-          + (f'{nd} differ from' if nd else 'laid out and drawn byte for byte as') + f' the start build ({PHONE_REF[:7]}, its theme in the current shell); {retried} retries; expected and not measured here: ' + '; '.join(PHONE_EXPECTED))
 
 def check_webkit(p, fails):
     """P-NAV3 (S-NAV2 step D): check_history (go()'s pushes, popstate on back and forward, each entry's scroll kept, the
@@ -3870,10 +3415,7 @@ def main():
             br = p.chromium.launch(); layout_shots(br, LAYOUT_SHOTS_DIR); br.close()
         return
     errors, fails = [], []
-    check_files(fails)
-    check_viz_keys(fails)
-    check_notes(fails)
-    check_figure_rules(fails)
+    site_check.check_built(fails)   # no browser
     with sync_playwright() as p:
         br = p.chromium.launch()
         check_split(br, fails)
@@ -3899,7 +3441,6 @@ def main():
         check_topbar(br, fails)   # S-NAV2 step E: no main nav item cut in the desktop top bar, 1100 to 1920 px
         check_layouts(br, fails)   # S-NAV2 step D: the sidebar, top bar and outline where the spec puts them; the fold; the hero bound (P-HK1)
         check_frames(br, fails)   # S-NAV2 step D: S-NAV1's 4x CPU throttle frame test, at 1280 x 800
-        check_phone_identity(br, fails)   # S-NAV2 step D: the phone as the start build's, byte for byte
         check_webkit(p, fails)   # S-NAV2 step D (P-NAV3): history, the scroll save and the pause observer in WebKit, if installed
 
         # ---- phone ------------------------------------------------------------------------------------------
@@ -4421,34 +3962,7 @@ def main():
         br.close()
     errs = [e for e in errors if 'fonts.g' not in e]
     if errs: fails.append('console errors: ' + ' | '.join(errs[:5]))
-    ix = index_check.check()   # A5: docs/courses-index.md against the sources it summarises
-    fails += ['courses-index.md: ' + x for x in ix]
-    print('courses-index.md: ' + (f'{len(ix)} mismatches' if ix else 'matches the sources'))
-    # G-0 (11 Nov 2026): no private term in a public course's vault, data folder or built pages. S-DEC4: the default
-    # edition (Academy) as before, its public courses (private_terms.py with no argument); another edition over its own
-    # built files (private_terms.py --edition; a `dated_lists` course's pages as academy's, P-DEC10). An edition holding
-    # only courses marked `private` in their course.toml (the owner's own courses, which name him) is left out and said
-    # so; a mixed edition (P-DEC13) is checked over every file but the private courses' folders, which it names, and
-    # (P-DEC24) less the private courses' own text in the shell files (private_terms.private_text)
-    if EDITION == DEFAULT_EDITION:
-        pt = private_terms.check()
-        fails += ['private term in a public course: ' + x for x in pt]
-        print('private terms in the public courses: ' + (f'{len(pt)} found' if pt else 'none'))
-    elif PRIVATE and len(PRIVATE) == len(COURSES):
-        print(f'private terms: edition {EDITION} holds a private course ({", ".join(PRIVATE)}), which names its owner; its files are not checked (the public courses are, in the default edition)')
-    else:
-        fs = private_terms.text_only(private_terms.edition_files(EDITION, skip=PRIVATE))
-        pt = private_terms.scan(fs)[0]
-        fails += ['private term in the edition: ' + x for x in pt]
-        if PRIVATE:
-            print(f'private terms: edition {EDITION} holds a private course ({", ".join(PRIVATE)}), which names its owner; its pages are not checked ('
-                  + ', '.join(d + '/' for c in COURSES if c['id'] in PRIVATE for d in private_terms.folders(c)) + '), nor its own text in the shell (P-DEC24: its panels, '
-                  'its drawer section and every link to one of its pages: its drawer entries, its home and area tiles, its What\'s new rows, which may name '
-                  'it as its course.toml and units do); every other file of the edition is, and the shell\'s own text and every public course\'s in it')
-        print(f'private terms in edition {EDITION}: {len(fs)} files, ' + (f'{len(pt)} found' if pt else 'none'))
-    rf, rw = rot_check.check()   # P30-F11, P30-F16 (17 Nov 2026)
-    fails += ['rot: ' + x for x in rf]
-    print('rot check: ' + (f'{len(rf)} failures' if rf else 'none') + ''.join('\n  warn ' + x for x in rw))
+    site_check.check_repo(fails)
     if fails: print(f'{SCOPE.mode}\nverify-hashes.json: not written (a failed run marks no page as checked)')
     else:   # S-DEC4: only a passed run records the pages' sources as checked
         SCOPE.save(); print(f'{SCOPE.mode}\nverify-hashes.json: edition {EDITION} recorded, {len(SCOPE.pages_now)} pages')
