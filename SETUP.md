@@ -1,6 +1,6 @@
 # Setup
 
-**28 October 2026:** the repository is https://github.com/apcanario/learning. Every session clones it and ends with a commit and push; nothing travels as a zip. `kit/` is Academy's builder with the history courses, `courses/` the vault (since A5 the source of the markdown courses' units; since S-DEC2 also their data, each course's pack), `docs/` the method layer, `.claude/skills/` the copies of the four account skills.
+**28 October 2026:** the repository is https://github.com/apcanario/learning. Every session clones it and ends with a commit on a branch and a pull request; nothing travels as a zip. `kit/` is Academy's builder with the history courses, `courses/` the vault (since A5 the source of the markdown courses' units; since S-DEC2 also their data, each course's pack), `docs/` the method layer, `.claude/skills/` the copies of the four account skills.
 
 Exact steps to stand up the Learning Project and run it.
 

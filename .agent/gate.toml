@@ -1,0 +1,122 @@
+# Gate config. Format: toolkit gate/README.md. First version by toolkit `template/adopt.py`; the parts by hand (step P12).
+# Each check is a part (tools/gate_part.py). `fast` has no browser and takes seconds; each other part is one file of
+# kit/tests/, on every page of the committed site. A change of a course text runs `fast`; a change of the built site, of
+# the kit or of the theme also runs the browser parts that it can break. `build` has no glob: only the nightly run has it.
+[gate]
+# Records and process. A Markdown file that the site or a check reads has a line in the table smoke.map below: it is no doc.
+docs = ["*.md", "docs/**", "design/*.md", "portfolio/**", "backlog/**", "marketing/**", "out/**", ".agent/**", ".agents/**", ".claude/**", "scripts/guard/**", ".copier-answers.yml", ".gitignore", ".gitleaks.toml", "kit/CHANGELOG.md", "kit/AGENT-SPEC.md", "kit/WRITER-BRIEF.md", "kit/SYLLABUS-CHANGES.md", "kit/archive/**"]
+force = []                       # a forced file would also start `build`
+source = []
+shared = ["tools/gate_part.py", "requirements.txt"]
+
+[unit]
+slow = []
+
+[smoke]
+command = "python3 tools/gate_part.py"
+parts_env = "GATE_PART"
+parts = ["fast", "harness", "site-log", "coming", "figures", "pause", "split", "reading", "reliefs", "seps", "sweep", "build"]
+# a file in no list: every part of the row gate
+default = ["fast", "harness", "site-log", "coming", "figures", "pause", "split", "reading", "reliefs", "seps", "sweep"]
+default_for = [
+  # what every page is made of, and what the tests hold it against
+  "kit/academy/**", "kit/shell.js", "kit/shell.css", "design/theme.css", "kit/fonts/**",
+  "kit/build.py", "kit/check.py", "kit/mdcourse.py", "kit/courses.py", "kit/pack.py", "kit/vault.py", "kit/viz.py", "kit/viz_examples.py", "kit/relief.py",
+  "kit/howbuilt.py", "kit/biblio.py", "kit/font_metrics.py", "kit/expected.py", "kit/site_check.py", "kit/verify_scope.py",
+  "catalog.toml", "editions/academy.toml", "brands/academy.toml",
+  "kit/package.json", "kit/package-lock.json", "kit/playwright.config.ts", "kit/tests/lib/site.ts", "kit/tests/lib/ready.js",
+  "tools/gate_part.py", "requirements.txt",
+]
+
+[smoke.map]
+# The product and what the checks read, with no browser part.
+"courses/**" = ["fast"]
+"pages/**" = ["fast"]
+"audits/**" = ["fast"]
+"brands/workbench.toml" = ["fast"]
+"editions/greece.toml" = ["fast"]
+"editions/marketing-ai.toml" = ["fast"]
+"docs/courses-index.md" = ["fast"]
+"docs/courses-index-archive.md" = ["fast"]
+"docs/method.md" = ["fast"]
+"docs/project-instructions.md" = ["fast"]
+"docs/public-courses.md" = ["fast"]
+"docs/sport-psychology-prompts.md" = ["fast"]
+"docs/sourcing-standard.md" = ["fast"]
+"README.md" = ["fast"]
+"SETUP.md" = ["fast"]
+"design/README.md" = ["fast"]
+".claude/skills/**" = ["fast"]
+"kit/README.md" = ["fast"]
+"kit/bibliography/**" = ["fast"]
+"kit/reviews/**" = ["fast"]
+"kit/audits/**" = ["fast"]
+"kit/*.txt" = ["fast"]
+"kit/*.sh" = ["fast"]
+"kit/provenance.json" = ["fast"]
+"kit/baseline.json" = ["fast"]
+"kit/verify-hashes.json" = ["fast"]
+"design/tokens.json" = ["fast"]
+"tools/tokens.mjs" = ["fast"]
+".github/**" = ["fast"]
+"kit/baseline.py" = ["fast"]
+"kit/contrast.py" = ["fast"]
+"kit/crosscheck.py" = ["fast"]
+"kit/epub.py" = ["fast"]
+"kit/index_check.py" = ["fast"]
+"kit/land.py" = ["fast"]
+"kit/length_check.py" = ["fast"]
+"kit/nav_diff_check.py" = ["fast"]
+"kit/next_prompt.py" = ["fast"]
+"kit/p71_compare.py" = ["fast"]
+"kit/p71_convert.py" = ["fast"]
+"kit/p91_dates.py" = ["fast"]
+"kit/p94_extract.py" = ["fast"]
+"kit/p94_shots.py" = ["fast"]
+"kit/p95_extract.py" = ["fast"]
+"kit/p95_library.py" = ["fast"]
+"kit/p95_sheet.py" = ["fast"]
+"kit/p95_shots.py" = ["fast"]
+"kit/p95_transcripts.py" = ["fast"]
+"kit/p96_extract.py" = ["fast"]
+"kit/p96_uses.py" = ["fast"]
+"kit/private_terms.py" = ["fast"]
+"kit/publish_files.py" = ["fast"]
+"kit/register.py" = ["fast"]
+"kit/rot_check.py" = ["fast"]
+"kit/thin.py" = ["fast"]
+"kit/verify.py" = ["fast"]
+"docs/site-log.md" = ["fast", "site-log"]
+"design/outlines/**" = ["fast", "reliefs"]
+# The tests: each file starts the parts that read it.
+"kit/tests/harness.spec.ts" = ["harness"]
+"kit/tests/site-log.spec.ts" = ["site-log"]
+"kit/tests/coming.spec.ts" = ["coming"]
+"kit/tests/figures.spec.ts" = ["figures"]
+"kit/tests/pause.spec.ts" = ["pause"]
+"kit/tests/split.spec.ts" = ["split"]
+"kit/tests/reading.spec.ts" = ["reading"]
+"kit/tests/reliefs.spec.ts" = ["reliefs"]
+"kit/tests/seps.spec.ts" = ["seps"]
+"kit/tests/sweep.spec.ts" = ["sweep"]
+"kit/tests/lib/reading.ts" = ["pause", "split", "reading", "reliefs", "seps"]
+"kit/tests/lib/box.js" = ["sweep"]
+"kit/tests/lib/target.js" = ["sweep"]
+"kit/tests/lib/frame.js" = ["sweep"]
+"kit/tests/lib/contrast.js" = ["sweep"]
+"kit/tests/lib/fig.js" = ["figures", "sweep"]
+"kit/tests/lib/step.js" = ["reading"]
+"kit/tests/lib/src.js" = ["reading"]
+"kit/tests/lib/settle.js" = ["reading", "split"]
+"kit/tests/lib/relief.js" = ["reliefs"]
+"kit/tests/lib/swell_at.js" = ["reliefs", "seps"]
+"kit/tests/lib/sep.js" = ["seps"]
+"kit/tests/lib/pause.js" = ["pause"]
+"kit/tests/lib/pause_last.js" = ["pause"]
+
+[seed]
+small = {}
+
+[quarantine]
+parts = []
+tests = []

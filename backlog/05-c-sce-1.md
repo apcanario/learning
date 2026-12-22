@@ -1,0 +1,17 @@
+---
+id: 05-c-sce-1
+type: text
+size: M
+state: ready
+blocked_by: []
+touches:
+needs_pedro:
+place:
+model:
+done_when: each flag of group (1) is resolved, or open with its reason, in courses/supply-chain-execution/notes/syllabus-flags.md
+claim:
+---
+
+# C-SCE, group 1 · Supply Chain Execution, corrections to filed units
+
+Group (1) of the prompt in row `C-SCE` of the Queue of `docs/BACKLOG.md`. The row holds four groups, too much for one chat, so each is an item. The last one done also moves the row to `docs/CHANGELOG.md`.
