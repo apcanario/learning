@@ -1445,10 +1445,6 @@ Why: Reliefs wait for a later row, as for PB, BW and SP; until then the course's
 
 Place: After W-DD-SCE2; Opus 5.5
 
-### 50-c5-next-slice · C5 · verify.py, the next slice (M)
-
-Slice A0 or S3 of `docs/archive/2026-12-22-C5-plan.md` (S3: figures on phones). S0 to S2 are merged. One slice, one session, one pull request. After it, add the item for the slice that follows, up to S6.
-
 ### 52-seps-fails-with-one-reading-page · The separator test fails on a correct site when an area has one reading page (S)
 
 `kit/tests/seps.spec.ts:43` wants two sample pages for each area. An area with one reading page can give only one. Found in the review of slice S2.
@@ -1472,6 +1468,10 @@ The nightly run has the fast check and every file of `kit/tests/`. `kit/verify.p
 ### 57-newer-markdown · A newer Markdown package draws the blanks right (S)
 
 `requirements.txt` pins `markdown==3.11`: it gives the committed pages byte for byte. 3.11.4 draws a line with two blanks (`______ ... ______`) as blanks; 3.11 reads the underscores as bold and italic, so those lines are wrong on the site today (SCE1 and DD-SCE1, among others). Take the new version with the next build that is published.
+
+### 61-c5-verify-py-slice-s4-navigation-and-layouts · C5 · verify.py, slice S4: navigation and layouts (M)
+
+Slice S4 of `docs/archive/2026-12-22-C5-plan.md` (navigation and layouts; or A0, in the toolkit, another lane). S0 to S3 are merged when this pull request is. One slice, one session, one pull request. After it, add the item for S5.
 
 ## Inbox
 
@@ -1606,6 +1606,10 @@ Place: After W-DD-CE12; Opus 5.5
 ### 51-relief-comment-swallows-a-check · A comment swallows one check of the drawings (S · closed 2026-12-22)
 
 `kit/tests/lib/relief.js` line 18: the comment `// S-NAV1 step G: ...` stands before `out.bad.push(...)` on the same line, so the check of the class and of aria-hidden never reports, and the `if` takes the next line in its place. The repair is one line break before `out.bad.push`. Proof from the review of slice S2: with the break, 8 of 8 pass on the clean site.
+
+### 50-c5-next-slice · C5 · verify.py, the next slice (M · closed 2026-12-22)
+
+Slice A0 or S3 of `docs/archive/2026-12-22-C5-plan.md` (S3: figures on phones). S0 to S2 are merged. One slice, one session, one pull request. After it, add the item for the slice that follows, up to S6.
 
 ### 17-p-ver1 · P-VER1 · the navigation walk counts written units only (closed 2026-12-13)
 
