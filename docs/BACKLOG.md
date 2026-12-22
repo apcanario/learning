@@ -1449,10 +1449,6 @@ Place: After W-DD-SCE2; Opus 5.5
 
 Slice A0 or S3 of `docs/archive/2026-12-22-C5-plan.md` (S3: figures on phones). S0 to S2 are merged. One slice, one session, one pull request. After it, add the item for the slice that follows, up to S6.
 
-### 51-relief-comment-swallows-a-check · A comment swallows one check of the drawings (S)
-
-`kit/tests/lib/relief.js` line 18: the comment `// S-NAV1 step G: ...` stands before `out.bad.push(...)` on the same line, so the check of the class and of aria-hidden never reports, and the `if` takes the next line in its place. The repair is one line break before `out.bad.push`. Proof from the review of slice S2: with the break, 8 of 8 pass on the clean site.
-
 ### 52-seps-fails-with-one-reading-page · The separator test fails on a correct site when an area has one reading page (S)
 
 `kit/tests/seps.spec.ts:43` wants two sample pages for each area. An area with one reading page can give only one. Found in the review of slice S2.
@@ -1606,6 +1602,10 @@ Place: After W-DD-CE12; Opus 5.5
 `design/tokens.json` was read from `design/theme.css` (step G2). `tools/tokens.mjs` compares a token file with a CSS that it built itself, so it cannot check a hand-written theme. The tool that can is `tokens/extract.py --check` of the toolkit.
 
 ## Done
+
+### 51-relief-comment-swallows-a-check · A comment swallows one check of the drawings (S · closed 2026-12-22)
+
+`kit/tests/lib/relief.js` line 18: the comment `// S-NAV1 step G: ...` stands before `out.bad.push(...)` on the same line, so the check of the class and of aria-hidden never reports, and the `if` takes the next line in its place. The repair is one line break before `out.bad.push`. Proof from the review of slice S2: with the break, 8 of 8 pass on the clean site.
 
 ### 17-p-ver1 · P-VER1 · the navigation walk counts written units only (closed 2026-12-13)
 

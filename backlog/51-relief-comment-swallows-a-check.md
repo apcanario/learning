@@ -2,7 +2,7 @@
 id: 51-relief-comment-swallows-a-check
 type: code
 size: S
-state: ready
+state: done
 blocked_by: []
 touches:
 needs_pedro:
@@ -10,6 +10,7 @@ place:
 model:
 done_when: 8 of 8 tests of kit/tests/reliefs.spec.ts pass on the clean site, and a relief with a wrong class fails
 claim:
+closed: 2026-12-22
 ---
 
 # A comment swallows one check of the drawings
