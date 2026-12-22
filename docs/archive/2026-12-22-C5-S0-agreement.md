@@ -33,11 +33,19 @@ One fault at a time, the same one in two clones of the repo, on the committed bu
 
 The first try at rows 6 and 7 changed nothing on screen (the table has a fixed layout); both sides found nothing. The rows above are the second try.
 
+## After the review of the pull request
+
+A fresh review said `fix`: four faults of the harness and one nit. `kit/tests/harness.spec.ts` holds one test for each fault; all four failed on the code before the fix (18 tests now). The 22 rows above were run again on the fixed code (36706d0): old yes, new yes on every row.
+
+## The proof run
+
+`python3 verify.py`, scoped to one changed page (`viz-examples`): exit 0, 804 s, ALL CHECKS PASSED, the 18 tests in 4 s. No record matched the new `kit/` files, so the run was made in a scratch clone with a record seeded from the current sources and that one page marked as changed. That record is not committed. No full run was finished for this slice (ruling of the restructure run: the full run with its record comes after S1 and after S6).
+
 ## Times
 
-| | Old (three functions) | New (14 tests, 4 workers) |
+| | Old (three functions) | New (18 tests, 4 workers) |
 |---|---|---|
-| Clean tree, with the browser start | 8.2 to 8.6 s | 3.9 to 4.4 s |
+| Clean tree, with the browser start | 8.2 to 8.6 s | 3.9 to 5.3 s |
 
 Target of the plan: 10 s.
 
