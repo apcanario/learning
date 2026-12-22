@@ -6,7 +6,8 @@ import pack   # S-DEC2: a markdown course's data (its pack)
 import viz
 import viz_examples
 from courses import brand, path as cpath
-from site_check import EDITION, THEME_KEY, COURSES, THEMES, OMIT, R, SITE, VX_KINDS, VX_FIGS, SL_AREAS, site_log_rows, sub_pages, relief_pages
+import site_check
+from site_check import EDITION, SITE_NAME, THEME_KEY, COURSES, THEMES, OMIT, R, SITE, VX_KINDS, VX_FIGS, SL_AREAS, site_log_rows, sub_pages, relief_pages
 
 FONTS = R / 'fonts'
 # S-DEC4: the vendored faces the edition's theme uses: design/theme.css --sans, --mono and --serif, as the brand's [tokens]
@@ -63,6 +64,62 @@ SAMPLE = [p for c in _samp for p in sub_pages(c)]   # the course homes the per-p
 _TM = re.search(r'--topo-grow:\s*([\d.]+);\s*--topo-breath:\s*([\d.]+)s', (R / 'shell.css').read_text())
 GROW, BTIME = float(_TM.group(1)), float(_TM.group(2)) * 1000   # S-NAV1 step D: the swell, from the theme: the outermost line's growth (1 + GROW at the top) and the time of one sweep
 POSES = (0, .25, .5, .75, 1)   # the two ends of the swell (at rest, at its top), its quarters and its middle
+
+
+# restructure C5 (S4): the navigation and layouts. What kit/tests/{nav,history,debug,topbar,layouts,walk,columns,frames,
+# smoke}.spec.ts visit and hold the pages against; verify.py imports what it still reads.
+HOME_TRACKS = [t['name'] + ':' + ','.join(
+    ['#' + c['home_id'] for c in COURSES if c['family'] == 'history' and c['theme'] == t['id']]
+    + ['#' + f"{c.get('prefix', c['id'])}-{k.lower()}" for c in COURSES if c['family'] == 'markdown'
+       for k, (tr, _) in c['tracks'].items() if tr == t['id'] and _live(c, k)]) for t in THEMES]
+SU_NAMES = {f"{MDSU.get('prefix', MDSU['id'])}-{sc['key'].lower()}": [u[1] for u in sc.get('sunits', [])] for sc in pack.load(MDSU).COURSES} if MDSU else {}
+HIST_HOMES = {c['home_id'] for c in HIST}
+# S-NAV1 step B (21 Nov 2026): an edition of two or more tracks has an area page per track, track-<id> (build.py
+# area pages), between the home and its courses: the home shows one tile per track, each area page its courses' tiles,
+# its own copy and its planned courses. An edition of one track has none and its home lists the track's courses, as
+# before. AREA_OF: each course page (a history course's home, a markdown sub-course's) to its track.
+AREA_IDS = ['track-' + t['id'] for t in THEMES] if len(THEMES) > 1 else []
+MULTI = bool(AREA_IDS)
+AREA_OF = {c['home_id']: c['theme'] for c in HIST} | {f"{c.get('prefix', c['id'])}-{k.lower()}": tr for c in COURSES if c['family'] == 'markdown' for k, (tr, _) in c['tracks'].items()}
+HOME_GRID = '#home > .cgrid.areas' if MULTI else '#home .track .cgrid'   # the home's tile grid the tablet and desktop passes measure
+
+
+def nav_expect():
+    """What the navigation holds, from courses.py (the edition's courses and tracks, catalog order): the main nav's
+    entries; each area's courses (its group of the sub-nav: history courses, then markdown sub-courses, as build.py
+    lists them); each course section (its data-ctx) to its track and its home."""
+    main = [['home', 'Home']] + [['track-' + t['id'], t['name']] for t in THEMES]
+    area = {'track-' + t['id']: [c['home_id'] for c in HIST if c['theme'] == t['id']]
+            + [f"{c.get('prefix', c['id'])}-{k.lower()}" for c in COURSES if c['family'] == 'markdown' for k, (tr, _) in c['tracks'].items() if tr == t['id']]
+            for t in THEMES}
+    sec = {c['id']: (c['theme'], c['home_id']) for c in HIST}
+    sec |= {f"{c.get('prefix', c['id'])}-{k.lower()}": (tr, f"{c.get('prefix', c['id'])}-{k.lower()}") for c in COURSES if c['family'] == 'markdown' for k, (tr, _) in c['tracks'].items()}
+    return main, area, sec
+
+
+def nav_values():
+    """The `nav` part of the routes file."""
+    viz.set_metrics(brand(EDITION))
+    main, area, sec = nav_expect()
+    vendored = list(dict.fromkeys(_FAM(FONT_CSS)))
+    hs, ms = [x for x in SAMPLE if x in HIST_HOMES], [x for x in SAMPLE if x not in HIST_HOMES]
+    def course(c):
+        return None if c is None else {'id': c['id'], 'home': c['home_id'], 'syl': c['syl_id'], 'num': c['num'], 'short': c['short'],
+                                       'label': c['label'], 'prefix': c['prefix'], 'unitKey': c.get('unit_key', '{id}:{unit}'),
+                                       'r': {m: rid(c, m) for m in SPLIT_MODS}}
+    return {'main': main, 'area': area, 'sec': sec, 'areaIds': AREA_IDS, 'multi': MULTI, 'areaOf': AREA_OF, 'homeGrid': HOME_GRID,
+            'homeTracks': HOME_TRACKS, 'suNames': SU_NAMES, 'siteName': SITE_NAME, 'title': site_check.EDITIONS[EDITION]['title'],
+            'themes': [[t['id'], t['name']] for t in THEMES], 'hist': [course(c) for c in HIST], 'lead': course(LEAD), 'second': course(SECOND),
+            'splitMods': list(SPLIT_MODS), 'mdsubs': MDSUBS, 'susubs': SUSUBS, 'syls': {c['id']: c['syl_id'] for c in HIST},
+            # the fonts the desktop pass asks for by name; a brand's face that is not vendored; and the floor of the
+            # reading measure, 560 px in DM Sans scaled by the brand's "0" (P-DEC5)
+            'themeFonts': [f for f in vendored if any(f in v for v in TOK.values())],
+            'unserved': [v.split(',')[0].strip().strip('"\'') for v in TOK.values() if not any(f in v for f in vendored)],
+            'vendored': vendored,
+            'measureFloor': 560 * (viz._ADV['sans'].get('0') or viz._DEFAULT[0]['sans']['0']) / viz._DEFAULT[0]['sans']['0'],
+            'layoutPages': ['home', 'new'] + [x for x in ('changelog',) if x not in OMIT] + AREA_IDS[:1] + hs[:1] + ms[:1],
+            'heroPages': ['home', 'new'] + AREA_IDS + SAMPLE,
+            'framePages': ['home'] + AREA_IDS[:1] + hs[:1] + ms[:1]}
 
 
 def short(iso):
@@ -160,7 +217,7 @@ def expected():
     """The `expect` and `omit` parts of kit/.verify-routes.json: what kit/tests/*.spec.ts hold the pages against."""
     out = {'edition': EDITION, 'themeKey': THEME_KEY, 'omit': sorted(OMIT), 'fontCss': FONT_CSS,
            'figures': {'kinds': VX_KINDS, 'figures': VX_FIGS}, 'siteLog': None, 'coming': {'empty': bool(COMING_EMPTY)},
-           'reading': reading_expect(), 'phoneFigures': phone_figure_pages()}
+           'reading': reading_expect(), 'phoneFigures': phone_figure_pages(), 'nav': nav_values()}
     # the drawer's contexts (the sweep): the area pages, and every course's own (a history course's home, each markdown
     # sub-course's)
     out['areas'] = ['track-' + t['id'] for t in THEMES] if len(THEMES) > 1 else []

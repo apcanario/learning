@@ -1,12 +1,15 @@
 // A drawing out of view holds still (S-NAV1 step G; check_pause of verify.py, restructure C5, S2): at 390 px with motion
 // allowed, on the home and a course home (top and foot), back through history, top level and in a sandboxed iframe; and
 // under reduced motion no swell at all. It runs in every run, as it did. lib/pause.js and pause_last.js moved as they
-// were; verify.py still reads them for its WebKit rerun.
+// were.
 import type { Frame, Page } from '@playwright/test';
 import { test, expect, routes, ready } from './lib/site';
 import { js, call, reading, consoleErrors } from './lib/reading';
+import { needsWebkit } from './lib/nav';
 
 const PAUSE_JS = js('pause'), PAUSE_LAST_JS = js('pause_last');
+needsWebkit();   // it runs again in WebKit (project `webkit`) where WebKit is installed
+
 const W = 390, H = 844;
 const course: string = reading.pause;
 

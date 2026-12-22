@@ -1469,9 +1469,9 @@ The nightly run has the fast check and every file of `kit/tests/`. `kit/verify.p
 
 `requirements.txt` pins `markdown==3.11`: it gives the committed pages byte for byte. 3.11.4 draws a line with two blanks (`______ ... ______`) as blanks; 3.11 reads the underscores as bold and italic, so those lines are wrong on the site today (SCE1 and DD-SCE1, among others). Take the new version with the next build that is published.
 
-### 61-c5-verify-py-slice-s4-navigation-and-layouts · C5 · verify.py, slice S4: navigation and layouts (M)
+### 62-c5-verify-py-slice-s5-home-what-s-new-topography · C5 · verify.py, slice S5: home, What's new, topography, tiles, motion (M)
 
-Slice S4 of `docs/archive/2026-12-22-C5-plan.md` (navigation and layouts; or A0, in the toolkit, another lane). S0 to S3 are merged when this pull request is. One slice, one session, one pull request. After it, add the item for S5.
+Slice S5 of `docs/archive/2026-12-22-C5-plan.md` (home, What's new, topography, tiles, motion). S0 to S4 are merged when this pull request is. One slice, one session, one pull request. After it, add the item for S6.
 
 ## Inbox
 
@@ -1602,6 +1602,10 @@ Place: After W-DD-CE12; Opus 5.5
 `design/tokens.json` was read from `design/theme.css` (step G2). `tools/tokens.mjs` compares a token file with a CSS that it built itself, so it cannot check a hand-written theme. The tool that can is `tokens/extract.py --check` of the toolkit.
 
 ## Done
+
+### 61-c5-verify-py-slice-s4-navigation-and-layouts · C5 · verify.py, slice S4: navigation and layouts (M · closed 2026-12-22)
+
+Slice S4 of `docs/archive/2026-12-22-C5-plan.md` (navigation and layouts; or A0, in the toolkit, another lane). S0 to S3 are merged when this pull request is. One slice, one session, one pull request. After it, add the item for S5.
 
 ### 51-relief-comment-swallows-a-check · A comment swallows one check of the drawings (S · closed 2026-12-22)
 

@@ -20,8 +20,9 @@ A page of no course (the home, What's new, Changelog, Backlog, Figure kinds, an 
 S-NAV1 step B (21 Nov 2026): an area page (data-kind="area", track-<id>, in an edition of two or more tracks) runs in
 every run, as the home does: it shows its track's course tiles, which every filing in the track changes.
 S-NAV1 step C (21 Nov 2026): the navigation, nav.main-nav and nav.sub-nav, sits in the shell's drawer outside every
-panel, so it reaches no page's hash; its checks (verify.py check_nav, the drawer boxes on the home, every area page and
-each changed page's course) are edition-wide and run in every run. A page's context (data-ctx) names its section's group
+panel, so it reaches no page's hash; its checks (kit/tests/nav.spec.ts, walk.spec.ts) run in a full run only, and every
+run walks home to unit and back (smoke.spec.ts, restructure C5 S4); the drawer boxes (sweep.spec.ts) run in every run on
+the home, every area page and each changed page's course. A page's context (data-ctx) names its section's group
 of the sub-nav: a course's id, or "root" for the home, its site pages and the area pages (whose group is their own id).
 S-NAV1 step D (22 Nov 2026): the swell check (verify.py check_swell) visits a fixed sample, the home, the first area
 page, the first sampled course home, What's new and the first reading page with a relief, in every run: the motion is
@@ -224,7 +225,7 @@ def write_routes(scope, expect, path=ROUTES):
               'drawers': list(dict.fromkeys(['home'] + expect['areas'] + (expect['coursePages'] if scope.full else [
                   scope.ctx[p] for p in scope.changed if scope.ctx.get(p, 'root') != 'root']))),
               'omit': expect['omit'], 'fontCss': expect['fontCss'],
-              'expect': {k: expect[k] for k in ('figures', 'siteLog', 'coming', 'reading', 'phoneFigures')}}
+              'expect': {k: expect[k] for k in ('figures', 'siteLog', 'coming', 'reading', 'phoneFigures', 'nav')}}
     path.write_text(json.dumps(routes, indent=1) + '\n', encoding='utf-8')
     return routes
 
