@@ -37,12 +37,15 @@ Rows 2 and 16: the first plant changed nothing on screen and both sides found no
 | `kit/tests/` in the scoped run | 13 s |
 | Whole scoped `verify.py`, one changed page, before S1 (S0 code) | 804 s |
 | Whole scoped `verify.py`, the same, after S1 | 824 s |
+| Whole full `verify.py`, after S1 and the review | 2762 s (46 min), `kit/tests/` 142 s of it |
 
 One run each. A scoped run is no faster: its time is in the checks not yet moved. The old sweep was not timed alone here; the plan's figures for it sum to about 6 minutes. The plan's target was 2 minutes full and 15 s scoped.
 
 ## Proof run
 
 The first scoped run failed: `desktop: theme fonts not loaded from fonts/: ['Gentium Book Plus']`. That check had relied on the desktop sweep, which loaded the pages that draw with the face. It now reads the run's pages first, until the theme fonts are loaded. The second run: exit 0, ALL CHECKS PASSED. It ran in a scratch clone with a seeded record and `viz-examples` marked as changed; that record is not committed.
+
+The full run on the reviewed head (07828ae): exit 0, ALL CHECKS PASSED, 62 tests; its record is in `kit/verify-hashes.json`.
 
 ## What is the same and what differs
 
