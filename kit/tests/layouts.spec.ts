@@ -18,10 +18,8 @@ for (const [w, h] of LAYOUTS) test(`layout ${w}x${h}`, async ({ open, siteUrl })
   guardList('layoutPages', pages); guardList('heroPages', heroes);
   fullOnly(`layout ${w}x${h}`);
   const kind = layoutOf(w, h), sp = sidePx(w, h);
-  const { page } = await newPage(open, siteUrl, { width: w, height: h, mobile: w < 900 });
-  const errs: string[] = [], fails = faultList();
-  page.on('console', m => { if (m.type() === 'error') errs.push(`layout ${w}x${h}: ${m.text()}`); });
-  page.on('pageerror', e => errs.push(`layout ${w}x${h}: ${e}`));
+  const { page, errs } = await newPage(open, siteUrl, { width: w, height: h, mobile: w < 900 });
+  const fails = faultList();
   if (academy) await guardDom(page, 'the layout and hero pages', [...pages, ...heroes]);
   const reads: string[] = await page.evaluate(() => { const seen: Record<string, number> = {}, out: string[] = []; document.querySelectorAll('.panel[data-kind="report"]').forEach(p => { const c = p.getAttribute('data-ctx')!; if (!seen[c]) { seen[c] = 1; out.push(p.id); } }); return out; });
   expect(reads.length, 'the shell holds no reading page').toBeGreaterThan(0);
@@ -102,6 +100,6 @@ for (const [w, h] of LAYOUTS) test(`layout ${w}x${h}`, async ({ open, siteUrl })
     console.log(`hero bound ${w}x${h}: ` + hb.join(', '));
   }
   console.log(`layout ${w}x${h} (${kind}): ${withReads.length} pages, ${nclip} headings, figures and tables inside the column` + (sp ? `, sidebar ${sp.toFixed(0)} px` : ''));
-  if (errs.length) fails.push('layout: console errors: ' + errs.slice(0, 3).join(' | '));
+  if (errs.length) fails.push('layout: console errors: ' + errs.slice(0, 3).map(e => `layout ${w}x${h}: ${e}`).join(' | '));
   expect(fails.slice(0, 40), `${fails.length} faults`).toEqual([]);
 });

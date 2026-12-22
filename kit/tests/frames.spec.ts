@@ -17,10 +17,7 @@ test('frames: 4x CPU throttle, motion, 5 s a page', async ({ open, siteUrl }) =>
   fullOnly('frames');
   const fails = faultList(), out: string[] = [];
   for (const pid of pages) {
-    const { page } = await newPage(open, siteUrl, { width: W, height: H, mobile: false, motion: true });
-    const errs: string[] = [];
-    page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-    page.on('pageerror', e => errs.push(String(e)));
+    const { page, errs } = await newPage(open, siteUrl, { width: W, height: H, mobile: false, motion: true });
     expect(await page.evaluate((i) => !!document.getElementById(i), pid), `${pid} is no panel of the shell`).toBe(true);
     await hash(page, pid, 800);
     const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); await page.waitForTimeout(300);

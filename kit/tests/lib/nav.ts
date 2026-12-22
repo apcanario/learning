@@ -48,11 +48,15 @@ export async function guardDom(page: Page, name: string, ids: string[]): Promise
   expect(ids.filter(id => !dom.includes(id)), `${name}: ids that are no panel of the shell`).toEqual([]);
 }
 
-/** verify.py's new_page: the home loaded, 300 ms, then [clientWidth, scale]. */
-export async function newPage(open: (s: Size) => Promise<Page>, url: string, size: Size): Promise<{ page: Page; lay: number[] }> {
+/** verify.py's new_page: the home loaded, 300 ms, then [clientWidth, scale]; every console and page error from before
+ * the load on, none filtered. */
+export async function newPage(open: (s: Size) => Promise<Page>, url: string, size: Size): Promise<{ page: Page; lay: number[]; errs: string[] }> {
   const page = await open({ ...size, start: false });
+  const errs: string[] = [];
+  page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  page.on('pageerror', e => errs.push(String(e)));
   await page.goto(url + '#home'); await page.waitForTimeout(300);
-  return { page, lay: await page.evaluate(() => [document.documentElement.clientWidth, visualViewport!.scale]) };
+  return { page, errs, lay: await page.evaluate(() => [document.documentElement.clientWidth, visualViewport!.scale]) };
 }
 
 /** verify.py's way to a panel in these checks: the hash, READY_JS, then its own wait. */
