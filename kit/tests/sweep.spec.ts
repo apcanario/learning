@@ -51,6 +51,9 @@ async function unfold(page: Page): Promise<void> {
 }
 
 test('sweep: the pages of the run are the panels of the shell', async ({ open }) => {
+  // a run that names nothing would make no sweep test at all, and pass
+  expect(ids.length, 'the run names no panel of the shell').toBeGreaterThan(0);
+  expect(routes.run.filter((id: string) => !ids.includes(id)), 'run ids that are no panel').toEqual([]);
   const page = await open(PHONE);
   const dom = await page.$$eval('.panel', ps => ps.map(p => p.id));
   expect(dom, 'a panel the routes file does not name would never be swept').toEqual(routes.all.map((r: any) => r.id));
@@ -105,6 +108,7 @@ async function drawer(page: Page, open: boolean): Promise<void> {
 }
 
 test('sweep: the drawer in each context', async ({ open }) => {
+  expect(routes.drawers).toContain('home');
   test.setTimeout(300_000);
   const page = await open(PHONE);
   const bad: string[] = [];

@@ -51,6 +51,10 @@ The first scoped run failed: `desktop: theme fonts not loaded from fonts/: ['Gen
 - No fixed waits: the named panel, `READY_JS`, two frames; for colours and the drawer, the end of running animations.
 - A test holds that the pages of the routes file are the panels of the shell, so no panel is left out of the sweep in silence.
 
+## After the review of the pull request
+
+A fresh review said `FIX FIRST`, one finding: with `run: []` (or ids that are no panel) in the routes file no sweep test was made and the result was "4 passed"; with `drawers: []` the drawer test passed on nothing. Both were reproduced. The first test now holds that the run names panels and nothing else, and the drawer test that the list holds `home`; the three made-up cases now fail. The reviewer planted six further faults: old and new both find all six.
+
 ## The built site
 
 `python3 build.py` at 254880d and at this branch give equal folders (`diff -r`). The committed build is not changed.
