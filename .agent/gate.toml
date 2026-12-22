@@ -15,9 +15,9 @@ slow = []
 [smoke]
 command = "python3 tools/gate_part.py"
 parts_env = "GATE_PART"
-parts = ["fast", "harness", "site-log", "coming", "figures", "pause", "split", "reading", "reliefs", "seps", "sweep", "build"]
+parts = ["fast", "harness", "site-log", "coming", "figures", "phone-figures", "pause", "split", "reading", "reliefs", "seps", "sweep", "build"]
 # a file in no list: every part of the row gate
-default = ["fast", "harness", "site-log", "coming", "figures", "pause", "split", "reading", "reliefs", "seps", "sweep"]
+default = ["fast", "harness", "site-log", "coming", "figures", "phone-figures", "pause", "split", "reading", "reliefs", "seps", "sweep"]
 default_for = [
   # what every page is made of, and what the tests hold it against
   "kit/academy/**", "kit/shell.js", "kit/shell.css", "design/theme.css", "design/tokens.css", "kit/theme_css.py", "kit/fonts/**",
@@ -93,13 +93,14 @@ default_for = [
 "kit/tests/site-log.spec.ts" = ["site-log"]
 "kit/tests/coming.spec.ts" = ["coming"]
 "kit/tests/figures.spec.ts" = ["figures"]
+"kit/tests/phone-figures.spec.ts" = ["phone-figures"]
 "kit/tests/pause.spec.ts" = ["pause"]
 "kit/tests/split.spec.ts" = ["split"]
 "kit/tests/reading.spec.ts" = ["reading"]
 "kit/tests/reliefs.spec.ts" = ["reliefs"]
 "kit/tests/seps.spec.ts" = ["seps"]
 "kit/tests/sweep.spec.ts" = ["sweep"]
-"kit/tests/lib/reading.ts" = ["pause", "split", "reading", "reliefs", "seps"]
+"kit/tests/lib/reading.ts" = ["phone-figures", "pause", "split", "reading", "reliefs", "seps"]
 "kit/tests/lib/box.js" = ["sweep"]
 "kit/tests/lib/target.js" = ["sweep"]
 "kit/tests/lib/frame.js" = ["sweep"]
@@ -111,6 +112,10 @@ default_for = [
 "kit/tests/lib/relief.js" = ["reliefs"]
 "kit/tests/lib/swell_at.js" = ["reliefs", "seps"]
 "kit/tests/lib/sep.js" = ["seps"]
+"kit/tests/lib/cmp.js" = ["phone-figures"]
+"kit/tests/lib/mtx.js" = ["phone-figures"]
+"kit/tests/lib/line.js" = ["phone-figures"]
+"kit/tests/lib/scatter.js" = ["phone-figures"]
 "kit/tests/lib/pause.js" = ["pause"]
 "kit/tests/lib/pause_last.js" = ["pause"]
 

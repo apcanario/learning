@@ -148,11 +148,11 @@ the renderer cannot draw honestly stops the build with a message that says what 
   line        P123 (15 Nov 2026): it also carries a phone drawing (svg.viz-alt, PHONE_NARROW = 258 units, shown below 768 px),
               drawn from the same data, so its y-axis, legend, title and point labels open whole in a 320 px phone's frame
               and it never scrolls; a label with no room at that width falls back to "labels": "ends" in that drawing only.
-              verify.py's check_phone_lines checks every line figure at 320 and 390 px.
+              kit/tests/phone-figures.spec.ts checks every line figure at 320 and 390 px.
   scatter     P124 (15 Nov 2026): it also carries a phone drawing (svg.viz-alt, PHONE_NARROW = 258 units, shown below 768 px),
               drawn from the same data, so its y-axis, title and point labels open whole in a 320 px phone's frame and it never
               scrolls; in that drawing x ticks are thinned, labels wrap at half the width and the plot is retried taller (up
-              to 3 times its "height", in steps of an eighth) when a label has no room. verify.py's check_phone_scatters checks every scatter at 320 and 390 px.
+              to 3 times its "height", in steps of an eighth) when a label has no room. kit/tests/phone-figures.spec.ts checks every scatter at 320 and 390 px.
   bars        the same label column as compare (it wrapped at 160 inside a 172 column). P98 (12 Nov 2026): its phone
               drawing is PHONE_NARROW (258) units wide, as a compare's, so every bar and its value open whole on a
               320 px phone. Bars draw no track, so P98's value rule (below) does not apply to them.

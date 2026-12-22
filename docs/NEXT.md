@@ -1,13 +1,12 @@
-G4 (restructure): the CSS from the token file: DONE, pull request open
+C5 slice S3 (restructure): the figures on phones: DONE, pull request open
 Ran in: C-cloud
-Did: `design/tokens.css` is made from `design/tokens.json`; the build joins it into `design/theme.css` (`kit/theme_css.py`). No visible change.
-Evidence: computed styles of 10 pages, 2 widths, 2 themes equal before and after; all CSS rules equal with the values put in; a planted 1 px found by both; `verify.py` full run ALL CHECKS PASSED. docs/CHANGELOG.md, 22 Dec 2026, G4.
-Not verified: the `data-theme` toggle, hover, focus and print in the dumps (the rules proof covers the toggle); Windows; WebKit; the publish of Academy.
-Rulings: the CSS names do not change, the semantic names are recorded in the token file; component variables stay in theme.css; the dead `--side:300px` is removed.
-Follow-up, in the vault (the skills are generated from it): `file-unit` and `new-course` still say to copy `design/theme.css` over `kit/shell.css`. The copy is now wrong: `rot_check.py` fails on it and `build.py` repairs it.
-For Pedro: (1) merge the pull request. (2) Publish Academy after the merge (docs/method.md section 10, step 6).
-NEXT: C5 slice S3 of docs/archive/2026-12-22-C5-plan.md (figures on phones), after this pull request is merged.
+Did: the four phone figure checks moved from `kit/verify.py` to `kit/tests/phone-figures.spec.ts`; the two relief checks that a comment held (class and aria-hidden; no text in the drawing) report again. No visible change.
+Evidence: `docs/archive/2026-12-22-C5-S3-agreement.md`: 11 planted faults, old and new equal; `kit/tests/` 110 passed; `check.py --site` passed; scoped `verify.py` passed; the built site equal to main.
+Not verified: a full `verify.py` run (it comes after S6); other editions; Windows; WebKit.
+Rulings: an empty figure list fails in academy only; another edition may hold none of a kind.
+For Pedro: merge the pull request. Nothing to publish.
+NEXT: C5 slice S4 of docs/archive/2026-12-22-C5-plan.md (navigation and layouts), after this pull request is merged.
 Where: C-cloud | Model: Sonnet | Other place: none
 Paste:
-  Read AGENTS.md. Run C5 slice S3 in apcanario/learning, as docs/archive/2026-12-22-C5-plan.md says.
+  Read AGENTS.md. Run C5 slice S4 in apcanario/learning, as docs/archive/2026-12-22-C5-plan.md says.
 Notes:

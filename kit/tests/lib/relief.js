@@ -15,7 +15,8 @@
   if (!cap.textContent.includes(want.credit)) out.bad.push('the credit is not printed exactly');
   const la = cap.querySelectorAll('a');
   if (la.length !== 1 || la[0].getAttribute('href') !== want.lic || la[0].textContent !== want.licence) out.bad.push('the licence is not linked to its text');
-  if ([...t.classList].filter(x => x !== 'off').join(' ') !== 'topo relief' || t.getAttribute('aria-hidden') !== 'true')   // S-NAV1 step G: shell.js's runtime .off aside out.bad.push(`the drawing is ${t.className}, aria-hidden ${t.getAttribute('aria-hidden')}`);
+  if ([...t.classList].filter(x => x !== 'off').join(' ') !== 'topo relief' || t.getAttribute('aria-hidden') !== 'true')   // S-NAV1 step G: shell.js's runtime .off aside
+    out.bad.push(`the drawing is ${t.className}, aria-hidden ${t.getAttribute('aria-hidden')}`);
   if (t.textContent.trim() || t.querySelector('text, title, desc')) out.bad.push('the drawing holds text');
   const svgs = t.querySelectorAll('svg'), sv = svgs[0];
   if (svgs.length !== 1 || !sv.classList.contains('topo-l')) out.bad.push(`${svgs.length} svgs, or not svg.topo-l`);
