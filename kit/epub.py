@@ -21,7 +21,7 @@ import vault
 from courses import path as cpath   # S-DEC5: a history course's bibliography folder
 
 R = pathlib.Path(__file__).resolve().parent
-THEME = R.parent / 'design' / 'theme.css'
+THEME = R / 'shell.css'   # design/theme.css with the generated design/tokens.css in it
 
 # the theme rules a report's text and figures use, and the properties a reading system honours
 KEEP_SEL = re.compile(r'^(\.report (h2|h3|p|ul|ol|li|blockquote|strong|table|th|td|tr:last-child td)|\.tbl|pre\.tree|\.dispute( strong| p)?|\.quiz li|\.mono|\.viz|\.viz figcaption|\.viz-title)$')
@@ -34,7 +34,7 @@ def tokens():
     """The light palette's tokens from theme.css (:root[data-theme="light"] over :root), with var() resolved."""
     css = THEME.read_text()
     tok = {}
-    for block in (re.search(r'^:root\{(.*?)\}', css, re.S | re.M).group(1), re.search(r':root\[data-theme="light"\]\{(.*?)\}', css, re.S).group(1)):
+    for block in (re.search(r'^:root\s*\{(.*?)\}', css, re.S | re.M).group(1), re.search(r':root\[data-theme="light"\]\s*\{(.*?)\}', css, re.S).group(1)):
         for k, v in re.findall(r'(--[\w-]+):([^;]+);', block):
             tok[k] = v.strip()
     for k, v in re.findall(r'(--viz-\d):([^;}]+)', css):

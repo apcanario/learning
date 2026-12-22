@@ -3,13 +3,14 @@
 python3 kit/rot_check.py     prints every failure and warning; exit 1 on a failure, "rot check: OK" otherwise
 
 verify.py runs check() and fails the build on any failure; warnings are printed and never fail. Needs no browser.
-  1. the theme copy: kit/shell.css is design/theme.css, byte for byte (the build inlines shell.css)
+  1. the theme copy: kit/shell.css is design/theme.css with design/tokens.css in it (kit/theme_css.py; the build inlines shell.css)
   2. no live instruction names a retired thing (RETIRED below), in the files a chat is told to follow (LIVE below);
      records (changelogs, the backlog, audits, the vault, kit/archive, docs/archive) are not read
   3. staleness: every date in the index's "Staleness checks due" table that is past or within 30 days is a warning
 The size of the Project's knowledge cannot be read from the repo; method.md §8 step 4 names the set that is kept.
 """
 import pathlib, re, sys, datetime
+import theme_css
 
 R = pathlib.Path(__file__).resolve().parent
 ROOT = R.parent
@@ -34,8 +35,8 @@ def live_files():
 def check(today=None):
     """(failures, warnings)."""
     fails, warns = [], []
-    if (ROOT / 'design' / 'theme.css').read_bytes() != (R / 'shell.css').read_bytes():
-        fails.append('kit/shell.css differs from design/theme.css: cp design/theme.css kit/shell.css, then rebuild')
+    if theme_css.joined().encode('utf-8') != (R / 'shell.css').read_bytes():
+        fails.append('kit/shell.css is not design/theme.css with design/tokens.css: python3 kit/theme_css.py, then rebuild')
     for f in live_files():
         for n, ln in enumerate(f.read_text(encoding='utf-8').splitlines(), 1):
             if any(a in ln for a in ALLOW):

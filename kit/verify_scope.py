@@ -61,7 +61,7 @@ def _sha(*parts):
 def global_files(edition, brand_name):
     """The files every page depends on, repo-relative, sorted."""
     fs = [p for p in (ROOT / 'kit').glob('*.py')]
-    fs += [ROOT / 'kit' / 'shell.js', ROOT / 'kit' / 'shell.css', ROOT / 'design' / 'theme.css', ROOT / 'catalog.toml',
+    fs += [ROOT / 'kit' / 'shell.js', ROOT / 'kit' / 'shell.css', ROOT / 'design' / 'theme.css', ROOT / 'design' / 'tokens.css', ROOT / 'catalog.toml',
            ROOT / 'editions' / f'{edition}.toml', ROOT / 'brands' / f'{brand_name}.toml']
     fs += [p for p in (ROOT / 'kit' / 'fonts').rglob('*') if p.is_file()]
     # restructure C5: the checks that moved to kit/tests/ force a full run when they change, as verify.py does

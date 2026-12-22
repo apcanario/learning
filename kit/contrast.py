@@ -1,6 +1,6 @@
 """WCAG 2.x contrast of the theme's light accent tokens against the two light surfaces (P90, 4 Nov 2026).
 
-python3 contrast.py [theme.css]  (default ../design/theme.css)
+python3 contrast.py [theme.css]  (default shell.css, the theme with design/tokens.css in it)
 Reads the light block of section 1 and prints, for every accent token and --dim / --muted / --fg: its contrast on --bg
 (the paper) and on --card, and for the accents the contrast of --on-accent text on the accent (a filled button), plus
 the eyebrow's .u (the accent mixed 78% with --fg, theme 4a) on both surfaces, and the accent on its own track band
@@ -45,15 +45,15 @@ def mix(a, b, p):   # color-mix(in srgb, a p, b)
     return tuple(round(x * p + y * (1 - p)) for x, y in zip(a, b))
 
 def dark_tokens(css):
-    blk = re.search(r'\n:root\{(.*?)\}', css, re.S).group(1)
-    return dict(re.findall(r'--([\w-]+):(#[0-9a-fA-F]{3,6})', blk))
+    blk = re.search(r'\n:root\s*\{(.*?)\}', css, re.S).group(1)
+    return dict(re.findall(r'--([\w-]+):\s*(#[0-9a-fA-F]{3,6})', blk))
 
 def alpha(css, name, block):
-    return float(re.search(r'--' + name + r':([\d.]+)', block).group(1))
+    return float(re.search(r'--' + name + r':\s*([\d.]+)', block).group(1))
 
 def light_tokens(css):
-    blk = re.search(r':root\[data-theme="light"\]\{(.*?)\}', css, re.S).group(1)
-    return dict(re.findall(r'--([\w-]+):(#[0-9a-fA-F]{3,6})', blk))
+    blk = re.search(r':root\[data-theme="light"\]\s*\{(.*?)\}', css, re.S).group(1)
+    return dict(re.findall(r'--([\w-]+):\s*(#[0-9a-fA-F]{3,6})', blk))
 
 ACCENTS = ['red', 'orange', 'teal', 'blue', 'purple', 'gold']
 
@@ -70,7 +70,7 @@ def table(tok):
     return rows
 
 if __name__ == '__main__':
-    css = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent / 'design/theme.css').read_text()
+    css = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent / 'shell.css').read_text()
     tok = light_tokens(css)
     print(f"light surfaces: --bg {tok['bg']} · --card {tok['card']} · --line {tok['line']} · --line-2 {tok['line-2']} · --on-accent {tok['on-accent']}")
     print(f"{'token':8} {'value':8} {'on bg':>6} {'on card':>7} {'button':>6} {'.u bg':>6} {'.u card':>7} {'band':>6}")
@@ -85,7 +85,7 @@ if __name__ == '__main__':
     print('(record) dark accents as text on --bg: ' + ', '.join(f'{a} {ratio(rgb(dk[a]), rgb(dk["bg"])):.2f}' for a in ACCENTS))
     # P92: the hero's texts, on the page and over the densest contour line of each area's tone
     AREAS = [('History', 'red'), ('Marketing', 'teal'), ('Technology', 'purple'), ('User Experience', 'blue')]
-    blocks = {'dark': re.search(r'\n:root\{(.*?)\}', css, re.S).group(1), 'light': re.search(r':root\[data-theme="light"\]\{(.*?)\}', css, re.S).group(1)}
+    blocks = {'dark': re.search(r'\n:root\s*\{(.*?)\}', css, re.S).group(1), 'light': re.search(r':root\[data-theme="light"\]\s*\{(.*?)\}', css, re.S).group(1)}
     for name, t in (('light', tok), ('dark', dark_tokens(css))):
         bg, fg, mu = (rgb(t[k]) for k in ('bg', 'fg', 'muted'))
         a = alpha(css, 'topo-a', blocks[name])

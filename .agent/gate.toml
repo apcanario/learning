@@ -20,7 +20,7 @@ parts = ["fast", "harness", "site-log", "coming", "figures", "pause", "split", "
 default = ["fast", "harness", "site-log", "coming", "figures", "pause", "split", "reading", "reliefs", "seps", "sweep"]
 default_for = [
   # what every page is made of, and what the tests hold it against
-  "kit/academy/**", "kit/shell.js", "kit/shell.css", "design/theme.css", "kit/fonts/**",
+  "kit/academy/**", "kit/shell.js", "kit/shell.css", "design/theme.css", "design/tokens.css", "kit/theme_css.py", "kit/fonts/**",
   "kit/build.py", "kit/check.py", "kit/mdcourse.py", "kit/courses.py", "kit/pack.py", "kit/vault.py", "kit/viz.py", "kit/viz_examples.py", "kit/relief.py",
   "kit/howbuilt.py", "kit/biblio.py", "kit/font_metrics.py", "kit/expected.py", "kit/site_check.py", "kit/verify_scope.py",
   "catalog.toml", "editions/academy.toml", "brands/academy.toml",

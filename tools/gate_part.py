@@ -35,6 +35,10 @@ def markdown():
 
 def fast():
     good = [run(sys.executable, f'kit/{name}.py') for name in ('index_check', 'rot_check', 'private_terms')]
+    if shutil.which('node'):   # design/tokens.css is what design/tokens.json gives
+        good.append(run('node', 'tools/tokens.mjs', 'design/tokens.json', 'design/tokens.css'))
+    elif CI:
+        sys.exit('node is missing: design/tokens.css cannot be held to design/tokens.json')
     if markdown():
         good.append(run(sys.executable, 'kit/check.py', '--site'))
     else:
