@@ -9,3 +9,10 @@ targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['''^\.agent/guard\.lock$''']
 regexes = ['''^[0-9a-f]{64}$''']
+
+[[allowlists]]
+description = "a sha256 in kit/verify-hashes.json (the key design/tokens.css holds the word \"token\")"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^kit/verify-hashes\.json$''']
+regexes = ['''^[0-9a-f]{64}$''']
