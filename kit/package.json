@@ -1,0 +1,11 @@
+{
+  "name": "academy-verify",
+  "private": true,
+  "description": "The Playwright half of kit/verify.py. Run `python3 verify.py`, not this.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

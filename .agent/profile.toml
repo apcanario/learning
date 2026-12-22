@@ -7,10 +7,10 @@ modules = ["case-refresh", "tokens"]   # portfolio/ holds the case folder; desig
 # The fast check: three scripts, no build, no browser, a few seconds. It reads the committed build.
 # With the Python package markdown, `python3 kit/check.py --site` adds every other no-browser check of the built site (4 s).
 check = "python3 kit/index_check.py && python3 kit/rot_check.py && python3 kit/private_terms.py"
-# The slow run is the build and the browser checks (needs the Python packages markdown and playwright):
-#   cd kit && python3 build.py && python3 verify.py
+# The slow run is the build and the browser checks (needs the Python packages markdown and playwright, and Node):
+#   cd kit && npm ci && python3 build.py && python3 verify.py
 # verify.py checks by scope (kit/verify_scope.py): only the pages whose sources changed since the last passed run,
-# plus the edition-wide checks. A change to kit/*.py, shell.js, shell.css or design/theme.css, and --full, check
+# plus the edition-wide checks. A change to kit/*.py, kit/tests/, shell.js, shell.css or design/theme.css, and --full, check
 # everything. kit/land.py runs the scoped verify.py before a landing (docs/method.md section 10).
 gate = ""                        # no gate tool in this repo
 full = ""                        # empty: no GitHub Actions workflow; an agent runs verify.py before a landing
