@@ -1,13 +1,13 @@
-C5 (restructure, lane learning): verify.py, slice S0 (the Playwright harness)
+C5 (restructure, lane learning): verify.py, slice S1 (the sweep)
 Ran in: C-cloud, Sonnet
-Did: kit/tests/ holds Coming next, the Backlog and Changelog layouts and the examples page; their three functions left verify.py. `npm ci` in kit/ once per clone. One pull request, not merged.
-Evidence: docs/archive/2026-12-22-C5-S0-agreement.md (22 of 22 planted faults found by old and new; one scoped verify.py run passed, 804 s).
-Not verified: a full verify.py run; a run on Windows; a machine that downloads its own Chromium.
-Rulings: the `pack` project waits for slice A2. Coming next is also checked at 320 and 1280 px, as the plan's routes say.
-Carried: the full verify.py run with its record comes after slice S1 and after S6, not per slice. Until then a landing on main is a full run (kit/verify-hashes.json does not match the new kit/ files).
+Did: kit/tests/sweep.spec.ts holds the every-panel sweep, the drawer loop, the light contrast and the phone layout line; they left verify.py. One pull request, not merged.
+Evidence: docs/archive/2026-12-22-C5-S1-agreement.md (18 of 18 planted faults found by old and new; scoped verify.py passed, 824 s; full verify.py passed, 2762 s, its record committed).
+Not verified: a run on Windows; WebKit.
+Rulings: the desktop font check now reads the run's pages first (it relied on the old sweep).
+Carried: the record matches this branch's kit/ files, so after the merge a landing is scoped again. No full run per slice; the next one is after S6. The `pack` project waits for slice A2.
 For Pedro: before the next `verify.py` on your laptop, run `npm ci` and `npx playwright install chromium` in kit/.
-NEXT: C5 slice S1 of docs/archive/2026-12-22-C5-plan.md (the every-panel sweep; read "WHAT S1 MUST KNOW" there), after this pull request is merged. One slice, one session, one pull request.
+NEXT: C5 slice A0 or S2 of docs/archive/2026-12-22-C5-plan.md (S2: reading pages), after this pull request is merged. One slice, one session, one pull request.
 Where: C-cloud | Model: Sonnet | Other place: none
 Paste:
-  Read AGENTS.md. Run C5 slice S1 in apcanario/learning, as docs/archive/2026-12-22-C5-plan.md says.
+  Read AGENTS.md. Run C5 slice S2 in apcanario/learning, as docs/archive/2026-12-22-C5-plan.md says.
 Notes:

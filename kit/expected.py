@@ -5,7 +5,7 @@ import datetime, json, re
 import pack   # S-DEC2: a markdown course's data (its pack)
 import viz_examples
 from courses import brand, path as cpath
-from site_check import EDITION, THEME_KEY, COURSES, THEMES, OMIT, R, SITE, VX_KINDS, VX_FIGS, SL_AREAS, site_log_rows
+from site_check import EDITION, THEME_KEY, COURSES, THEMES, OMIT, R, SITE, VX_KINDS, VX_FIGS, SL_AREAS, site_log_rows, sub_pages
 
 FONTS = R / 'fonts'
 # S-DEC4: the vendored faces the edition's theme uses: design/theme.css --sans, --mono and --serif, as the brand's [tokens]
@@ -73,6 +73,10 @@ def expected():
     """The `expect` and `omit` parts of kit/.verify-routes.json: what kit/tests/*.spec.ts hold the pages against."""
     out = {'edition': EDITION, 'themeKey': THEME_KEY, 'omit': sorted(OMIT), 'fontCss': FONT_CSS,
            'figures': {'kinds': VX_KINDS, 'figures': VX_FIGS}, 'siteLog': None, 'coming': {'empty': bool(COMING_EMPTY)}}
+    # the drawer's contexts (the sweep): the area pages, and every course's own (a history course's home, each markdown
+    # sub-course's)
+    out['areas'] = ['track-' + t['id'] for t in THEMES] if len(THEMES) > 1 else []
+    out['coursePages'] = [p for c in COURSES for p in sub_pages(c)]
     if not ('backlog' in OMIT and 'changelog' in OMIT):
         nxt, done = site_log_rows()
         out['siteLog'] = {
