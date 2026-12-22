@@ -1,0 +1,102 @@
+// The reading layout (P68; check_reading of verify.py, restructure C5, S2): on every unit and report of the run, at phone
+// width, STEP_JS (content first, process last, the stepper) and SRC_JS (the links into Sources); then, on one page of
+// each course, a deep link to a section, to Sources and to the opening note on a fresh load, and Continue and a reload
+// resuming at the section. The measuring code is lib/step.js, src.js and settle.js, moved here as it was.
+import { test, expect, routes, go, ready, fresh, lands } from './lib/site';
+import { js, call, runReports, guardPages, consoleErrors, shards, full } from './lib/reading';
+
+const STEP_JS = js('step'), SRC_JS = js('src'), SETTLE_JS = js('settle');
+const PHONE = { width: 390, height: 844, mobile: true };
+const SHARDS = shards(runReports.length, 8);
+const NONE = 'no unit or report changed since the last passed run; left out of this scoped run';
+
+for (const shard of SHARDS) test(`reading: the stepper ${shard + 1}/${SHARDS.length}`, async ({ open }) => {
+  test.setTimeout(600_000);
+  const page = await open(PHONE);
+  await guardPages(page, runReports);
+  test.skip(!runReports.length, NONE);
+  const errs = consoleErrors(page);
+  await page.evaluate(() => localStorage.clear());
+  const bad: string[] = [];
+  let sections = 0;
+  const mine = runReports.filter((_, i) => i % SHARDS.length === shard);
+  for (const pid of mine) {
+    await go(page, pid);
+    const res = await call(page, STEP_JS, pid);
+    sections += res.n;
+    bad.push(...res.bad.slice(0, 4).map((b: string) => `${pid}: ${b}`));
+    bad.push(...(await call<string[]>(page, SRC_JS, pid)).map(b => `${pid}: ${b}`));
+  }
+  console.log(`reading ${shard + 1}/${SHARDS.length}: ${mine.length} units and reports, ${sections} sections`);
+  expect(sections, 'no section reached').toBeGreaterThan(0);
+  expect(bad.slice(0, 20), `${bad.length} faults`).toEqual([]);
+  expect(errs, 'console errors').toEqual([]);
+});
+
+test('reading: deep links and Continue, one page of each course', async ({ open, siteUrl }) => {
+  test.setTimeout(600_000);
+  const page = await open(PHONE);
+  await guardPages(page, runReports);
+  test.skip(!runReports.length, NONE);
+  const errs = consoleErrors(page);
+  const ctxOf: Record<string, string> = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll<HTMLElement>('.panel[data-kind="report"]')].map(p => [p.id, p.dataset.ctx!])));
+  const contexts: string[] = routes.expect.reading.contexts;
+  expect(contexts.length, 'the routes file names no course').toBeGreaterThan(0);
+  expect(Object.values(ctxOf).filter(c => !contexts.includes(c)), 'reading pages of a course the routes file does not name').toEqual([]);
+  if (full) expect(contexts.filter(c => !Object.values(ctxOf).includes(c) && !routes.all.some((r: any) => r.id === c)), 'contexts that are no panel').toEqual([]);
+  const sample: [string, string][] = [];
+  for (const cx of contexts) {
+    const rs = runReports.filter(id => ctxOf[id] === cx);
+    if (rs.length) sample.push([cx, rs[Math.floor(rs.length / 2)]]);
+  }
+  expect(sample.length, 'no course has a page to open').toBeGreaterThan(0);
+  const count = (pid: string) => page.evaluate(id => [...document.querySelectorAll<HTMLElement>(`#${id} .report.steps > .sec`)].findIndex(s => s.offsetHeight > 0), pid);
+  const state = async (pid: string) => [await page.evaluate(id => +document.getElementById(id)!.dataset.step!, pid), await count(pid)];
+  const settled = (id: string) => call(page, SETTLE_JS, id);
+  const load = async (hash: string) => { await page.goto(siteUrl + '#' + hash); await page.reload(); await ready(page); };
+  const retried: string[] = [], bad: string[] = [];
+  let landed = 0, notes = 0;
+  for (const [cx, pid] of sample) {
+    await page.evaluate((h) => { location.hash = h; }, pid); await ready(page);
+    const n = await page.evaluate(id => document.querySelectorAll(`#${id} .report.steps > .sec`).length, pid);
+    if (n < 2) continue;
+    const k = Math.min(2, n - 1);
+    const sid = await page.evaluate(([id, i]) => document.querySelectorAll(`#${id} .report.steps > .sec`)[i as number].querySelector('h2')!.id, [pid, k] as const);
+    await page.evaluate(() => localStorage.clear());
+    let sec = await fresh(page, siteUrl, sid, SETTLE_JS, retried);
+    let st = [await page.evaluate(id => +document.getElementById(id)!.dataset.step!, pid),
+      await page.evaluate(id => [...document.querySelectorAll<HTMLElement>(`#${id} .report.steps > .sec`)].filter(s => s.offsetHeight > 0).length, pid)];
+    if (sec[0] !== pid || !lands(sec) || st[0] !== k || st[1] !== 1) bad.push(`reading: deep link #${sid} gave panel ${sec[0]}, top ${sec[2]}, step and sections shown ${st}, expected ${pid} at section ${k + 1}`);
+    else landed++;
+    // the accordion is at the page's end, so on a short section it lands in view rather than at the top
+    await load(`${pid}-sources`); sec = await settled(`${pid}-sources`);
+    let op = await page.evaluate(id => !!document.getElementById(id) && (document.getElementById(id) as HTMLDetailsElement).open, `${pid}-sources`);
+    if (sec[0] !== pid || !op || sec[2] === null || !(sec[2] >= -5 && sec[2] <= 844 - 60)) bad.push(`reading: deep link #${pid}-sources gave panel ${sec[0]}, top ${sec[2]}, the accordion open ${op}`);
+    // P73: the writer's opening note, where the page has one, is closed until a link opens it, and a deep link lands
+    const isOpen = () => page.evaluate(id => (document.getElementById(id) as HTMLDetailsElement).open, `${pid}-note`);
+    if (await page.evaluate(id => !!document.getElementById(id), `${pid}-note`)) {
+      await load(pid);
+      if (await isOpen()) bad.push(`reading: #${pid}-note is open before any link opens it`);
+      await load(`${pid}-note`); sec = await settled(`${pid}-note`);
+      op = await isOpen();
+      if (sec[0] !== pid || !op || sec[2] === null || !(sec[2] >= -5 && sec[2] <= 844 - 60)) bad.push(`reading: deep link #${pid}-note gave panel ${sec[0]}, top ${sec[2]}, the note open ${op}`);
+      else notes++;
+    }
+    // Continue: read to section n, leave for the course home, come back through its Continue button; then a reload
+    const j = n - 1;
+    await page.evaluate((h) => { location.hash = h; }, pid); await ready(page);
+    await page.evaluate(([id, i]) => [...document.querySelectorAll<HTMLElement>(`#${id} .seclist a`)][i as number].click(), [pid, j] as const);
+    await page.evaluate((h) => { location.hash = h; }, cx); await ready(page); await page.waitForTimeout(50);
+    await page.click(`#${cx} .hbtn.cont`); await ready(page); await page.waitForTimeout(50);
+    const at = [await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.panel')].find(p => !p.hidden)!.id), ...await state(pid)];
+    if (at[0] !== pid || at[1] !== j || at[2] !== j) bad.push(`reading: Continue on ${cx} after reading section ${j + 1} of ${pid} gave (panel, step, section shown) ${at}`);
+    await load(pid); await page.waitForTimeout(50);
+    st = await state(pid);
+    if (st[0] !== j || st[1] !== j) bad.push(`reading: reloading #${pid} after section ${j + 1} gave (step, section shown) ${st}`);
+  }
+  if (retried.length) console.log(`reading: fresh-load anchors that landed only on the retry: ${retried.join(', ')}`);
+  console.log(`reading: deep links to a section (${landed} of ${sample.length}), to Sources and to the opening note (${notes}), and Continue and a reload, on ${sample.map(s => s[1]).join(', ')}`);
+  expect(landed + bad.length, 'no deep link tried').toBeGreaterThan(0);
+  expect(bad).toEqual([]);
+  expect(errs, 'console errors').toEqual([]);
+});

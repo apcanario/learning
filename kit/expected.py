@@ -1,11 +1,12 @@
 """What the built site should show, read from the sources, and the fonts the browser is served: one place for
 verify.py and the Playwright tests (restructure C5, slice S0). `verify_scope.py --routes` writes these values into
 kit/.verify-routes.json, so kit/tests/ never reads a source itself. No browser."""
-import datetime, json, re
+import datetime, json, pathlib, re
 import pack   # S-DEC2: a markdown course's data (its pack)
+import viz
 import viz_examples
 from courses import brand, path as cpath
-from site_check import EDITION, THEME_KEY, COURSES, THEMES, OMIT, R, SITE, VX_KINDS, VX_FIGS, SL_AREAS, site_log_rows, sub_pages
+from site_check import EDITION, THEME_KEY, COURSES, THEMES, OMIT, R, SITE, VX_KINDS, VX_FIGS, SL_AREAS, site_log_rows, sub_pages, relief_pages
 
 FONTS = R / 'fonts'
 # S-DEC4: the vendored faces the edition's theme uses: design/theme.css --sans, --mono and --serif, as the brand's [tokens]
@@ -20,6 +21,48 @@ _FAM = lambda css: re.findall(r"font-family:\s*'([^']+)'", css)
 FONT_CSS = (FONTS / 'fonts.css').read_text(encoding='utf-8') + ''.join(
     css for f in sorted(FONTS.glob('*.css')) if f.name != 'fonts.css'
     for css in [f.read_text(encoding='utf-8')] if any(fam in v for fam in set(_FAM(css)) for v in TOK.values()))
+
+
+# restructure C5 (S2): the courses the split, navigation and desktop checks open, the sampled course homes and the swell's
+# poses: moved here from verify.py, which imports them back
+# each track and its course cards as the home must show them, from courses.py (A5: a new course needs no edit here)
+# G-0 (12 Nov 2026): a markdown course with no unit filed is not live and has no tile on the home (home_expect says the
+# same); a unit's file is named by its code, the course's key and a number (A9, DD-IA2, PB1)
+def _live(c, k):
+    v = pathlib.Path(__file__).resolve().parent.parent / c['vault']
+    return any(v.glob(f'{k}[0-9]*.md')) or any(v.glob(f'DD-{k}[0-9]*.md'))
+def rid(c, mod):
+    """A history course's report id for a module code ('2.3' -> m23 in a course with prefix m)."""
+    return c['prefix'] + mod.replace('.', '')
+SHELL_IDS = set(re.findall(r'<section class="panel[^"]*" id="([^"]+)"', (SITE / 'index.html').read_text())) if (SITE / 'index.html').exists() else set()
+HIST = [c for c in COURSES if c['family'] == 'history']
+# the split, navigation and desktop checks open reports 2.3 to 2.5 (one unit's run of three), 5.2 and 5.5 of a history
+# course (Greece's structure): LEAD, the first history course of the edition holding them; SECOND, another history
+# course with a report 1.2, whose home stays unopened until the split check's failed-fetch test
+SPLIT_MODS = ('2.3', '2.4', '2.5', '5.2', '5.5')
+LEAD = next((c for c in HIST if all(rid(c, m) in SHELL_IDS for m in SPLIT_MODS)), None)
+SECOND = next((c for c in HIST if c is not LEAD and rid(c, '1.2') in SHELL_IDS), None) if LEAD else None
+# the markdown navigation block runs on the edition's first markdown course with a unit filed, each of its live
+# sub-courses: (page id, short name, key, briefs page id, brief anchor prefix), as build.py md_courses names them
+# S-HIST2 (18 Dec 2026): MDNAV is the first such course without syllabus units (the flat form: a Units group, each unit a
+# tile that links to its page); MDSU the first with them (kit/pack.py [[pack.courses.syllabus_units]]; Egypt in Academy),
+# whose drawer and home have a history course's form; the block runs on both, SUSUBS as MDSUBS
+def _has_su(c):
+    return any('syllabus_units' in sc for sc in pack.toml_of(c).get('pack', {}).get('courses', []))
+_mdlive = [c for c in COURSES if c['family'] == 'markdown' and any(_live(c, k) for k in c.get('tracks', {}))]
+MDNAV = next((c for c in _mdlive if not _has_su(c)), None)
+MDSU = next((c for c in _mdlive if _has_su(c)), None)
+SUSUBS = [(f"{MDSU.get('prefix', MDSU['id'])}-{k.lower()}", short, k, f"{MDSU.get('prefix', MDSU['id'])}-{k.lower()}-briefs", f"{MDSU.get('prefix', MDSU['id'])}-{k.lower()}-b-")
+          for k, (tr, short) in MDSU['tracks'].items() if _live(MDSU, k)] if MDSU else []
+MDSUBS = [(f"{MDNAV.get('prefix', MDNAV['id'])}-{k.lower()}", short, k,
+           f'briefs-{k.lower()}' if MDNAV.get('legacy_ids') else f"{MDNAV.get('prefix', MDNAV['id'])}-{k.lower()}-briefs",
+           'b-' if MDNAV.get('legacy_ids') else f"{MDNAV.get('prefix', MDNAV['id'])}-{k.lower()}-b-")
+          for k, (tr, short) in MDNAV['tracks'].items() if _live(MDNAV, k)] if MDNAV else []
+_samp = [c for c in COURSES if c.get('verify_sample')] or COURSES
+SAMPLE = [p for c in _samp for p in sub_pages(c)]   # the course homes the per-page passes visit, in course order
+_TM = re.search(r'--topo-grow:([\d.]+);--topo-breath:([\d.]+)s', (R / 'shell.css').read_text())
+GROW, BTIME = float(_TM.group(1)), float(_TM.group(2)) * 1000   # S-NAV1 step D: the swell, from the theme: the outermost line's growth (1 + GROW at the top) and the time of one sweep
+POSES = (0, .25, .5, .75, 1)   # the two ends of the swell (at rest, at its top), its quarters and its middle
 
 
 def short(iso):
@@ -69,10 +112,44 @@ COMING_EMPTY = 'coming' not in OMIT and (lambda r, p: not p and all(x[0] == 'com
 if COMING_EMPTY: OMIT.add('coming')
 
 
+def reading_expect():
+    """What kit/tests/{reading,split,seps,reliefs,pause}.spec.ts visit and hold the pages against (C5 S2).
+    sample: the pages the separators are checked on at the full matrix: in each area (track), the shortest and the
+    longest reading page by the words of the file it fetches (ties by id)."""
+    import mdcourse
+    theme = {c['home_id']: c['theme'] for c in HIST} | {f"{c.get('prefix', c['id'])}-{k.lower()}": tr
+                                                        for c in COURSES if c['family'] == 'markdown' for k, (tr, _) in c['tracks'].items()}
+    shell = (SITE / 'index.html').read_text(encoding='utf-8')
+    by_track = {}
+    for m in re.finditer(r'<section class="panel[^"]*" id="([^"]+)" data-ctx="([^"]+)" data-kind="report"[^>]* data-src="([^"]+)"', shell):
+        pid, ctx, src = m.groups()
+        words = len(re.sub(r'<[^>]+>', ' ', (SITE / src).read_text(encoding='utf-8')).split())
+        by_track.setdefault(theme[ctx], []).append((words, pid))
+    sample = list(dict.fromkeys(pid for t in sorted(by_track) for _, pid in (min(by_track[t]), max(by_track[t]))))
+    lib, _, mapped = relief_pages()
+    lb = {o['id']: o for o in lib['outlines']}
+    reliefs = {pid: dict(id=oid, caption=mdcourse.relief_caption(lb[oid]), credit=lb[oid]['credit'], kw=lb[oid]['keywords'],
+                         lic=lb[oid]['licence_url'], licence=lb[oid]['licence']) for pid, oid in mapped.items()}
+    hist_homes = {c['home_id'] for c in HIST}
+    live = {f"{c.get('prefix', c['id'])}-{k.lower()}" for c in COURSES if c['family'] == 'markdown' for k in c['tracks'] if _live(c, k)}
+    course = next((x for x in SAMPLE if x in hist_homes or x in live), None)
+    L, S = LEAD, SECOND
+    split = {'mods': list(SPLIT_MODS), 'lead': None, 'second': None, 'briefs': []}
+    for key, c in (('lead', L), ('second', S)):
+        if c: split[key] = {'home': c['home_id'], 'syl': c['syl_id'], 'sylAnchor': c['syl_anchor'], 'r': {m: rid(c, m) for m in SPLIT_MODS + ('1.2',)}}
+    if MDNAV:   # each live sub-course's briefs page, at the brief of its second unit
+        units = {sc['key']: sc['units'] for sc in pack.load(MDNAV).COURSES}
+        split['briefs'] = [[ba + units[k][min(1, len(units[k]) - 1)][0].lower(), bp] for _, _, k, bp, ba in MDSUBS]
+    return {'tracks': sorted(by_track), 'sample': sample, 'reliefs': reliefs, 'relMax': viz.REL_MAX, 'poses': list(POSES), 'btime': BTIME,
+            'pause': course, 'split': split,
+            'contexts': [p for c in COURSES for p in sub_pages(c)]}
+
+
 def expected():
     """The `expect` and `omit` parts of kit/.verify-routes.json: what kit/tests/*.spec.ts hold the pages against."""
     out = {'edition': EDITION, 'themeKey': THEME_KEY, 'omit': sorted(OMIT), 'fontCss': FONT_CSS,
-           'figures': {'kinds': VX_KINDS, 'figures': VX_FIGS}, 'siteLog': None, 'coming': {'empty': bool(COMING_EMPTY)}}
+           'figures': {'kinds': VX_KINDS, 'figures': VX_FIGS}, 'siteLog': None, 'coming': {'empty': bool(COMING_EMPTY)},
+           'reading': reading_expect()}
     # the drawer's contexts (the sweep): the area pages, and every course's own (a history course's home, each markdown
     # sub-course's)
     out['areas'] = ['track-' + t['id'] for t in THEMES] if len(THEMES) > 1 else []

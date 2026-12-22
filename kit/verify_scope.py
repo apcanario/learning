@@ -224,7 +224,7 @@ def write_routes(scope, expect, path=ROUTES):
               'drawers': list(dict.fromkeys(['home'] + expect['areas'] + (expect['coursePages'] if scope.full else [
                   scope.ctx[p] for p in scope.changed if scope.ctx.get(p, 'root') != 'root']))),
               'omit': expect['omit'], 'fontCss': expect['fontCss'],
-              'expect': {k: expect[k] for k in ('figures', 'siteLog', 'coming')}}
+              'expect': {k: expect[k] for k in ('figures', 'siteLog', 'coming', 'reading')}}
     path.write_text(json.dumps(routes, indent=1) + '\n', encoding='utf-8')
     return routes
 

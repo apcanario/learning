@@ -8,6 +8,10 @@ examples page are checked there now: coming.spec.ts, site-log.spec.ts, figures.s
 Slice S1: so is the sweep, tests/sweep.spec.ts: every panel at the five widths (overflow, 6 px gaps, 44 px targets, figure
 frames and geometry, console errors), the drawer in each context, the light contrast and the phone layout; wherever this
 text speaks of those panel checks, they run there. This file keeps the tablet and desktop drawer and column checks.
+Slice S2: so are the reading pages: reading.spec.ts (check_reading), split.spec.ts (check_split, check_split_md),
+seps.spec.ts (check_seps: every page at 390 px dark under reduced motion, a sample of two pages an area at the full
+matrix), reliefs.spec.ts (check_reliefs) and pause.spec.ts (check_pause, kept here only for the WebKit rerun until S4);
+wherever this text speaks of those checks, they run there.
 The checks that need no browser (the split on disk, figure keys and rules, opening notes, the outline library, the plain
 words of the Backlog and Changelog pages, private terms, index_check, the rot check) are in kit/site_check.py since
 restructure C5; this file runs them too, and `python3 check.py --site` runs them alone in seconds. The phone byte
@@ -228,7 +232,7 @@ import pack   # S-DEC2: a markdown course's data (its pack)
 # (P39: the browser gets the theme fonts from fonts/, never the network)
 from courses import brand, path as cpath, provenance
 import site_check   # the checks that need no browser (restructure C5), and the edition's config
-from site_check import (EDITION, SITE_NAME, THEME_KEY, SITE_JSON, COURSES, THEMES, OMIT, R, SITE, relief_pages, sub_pages)
+from site_check import (EDITION, SITE_NAME, THEME_KEY, SITE_JSON, COURSES, THEMES, OMIT, R, SITE, sub_pages)
 ED = site_check.EDITIONS[EDITION]
 HAS = {c['id'] for c in COURSES}
 # the folded planned lists the topography/tile passes open: each track's own `planned_anchor` (catalog.toml; N1, DEC-A checker); an empty match list is a selector that finds nothing
@@ -239,48 +243,15 @@ viz.set_metrics(brand(EDITION))   # P-DEC5: the brand's font metrics, as build.p
 # restructure C5 (slice S0): the expected values shared with the Playwright tests, and the fonts served
 import expected
 from expected import FONTS, TOK as _TOK, FONT_CSS   # importing it also drops an empty Coming next page from OMIT
-# each track and its course cards as the home must show them, from courses.py (A5: a new course needs no edit here)
-# G-0 (12 Nov 2026): a markdown course with no unit filed is not live and has no tile on the home (home_expect says the
-# same); a unit's file is named by its code, the course's key and a number (A9, DD-IA2, PB1)
-def _live(c, k):
-    v = pathlib.Path(__file__).resolve().parent.parent / c['vault']
-    return any(v.glob(f'{k}[0-9]*.md')) or any(v.glob(f'DD-{k}[0-9]*.md'))
+from expected import (_live, rid, HIST, SPLIT_MODS, LEAD, SECOND, MDSU, SUSUBS, MDSUBS,
+                      SAMPLE, GROW, BTIME, POSES)
 HOME_TRACKS = [t['name'] + ':' + ','.join(
     ['#' + c['home_id'] for c in COURSES if c['family'] == 'history' and c['theme'] == t['id']]
     + ['#' + f"{c.get('prefix', c['id'])}-{k.lower()}" for c in COURSES if c['family'] == 'markdown'
        for k, (tr, _) in c['tracks'].items() if tr == t['id'] and _live(c, k)]) for t in THEMES]
 
 
-def rid(c, mod):
-    """A history course's report id for a module code ('2.3' -> m23 in a course with prefix m)."""
-    return c['prefix'] + mod.replace('.', '')
-SHELL_IDS = set(re.findall(r'<section class="panel[^"]*" id="([^"]+)"', (SITE / 'index.html').read_text())) if (SITE / 'index.html').exists() else set()
-HIST = [c for c in COURSES if c['family'] == 'history']
-# the split, navigation and desktop checks open reports 2.3 to 2.5 (one unit's run of three), 5.2 and 5.5 of a history
-# course (Greece's structure): LEAD, the first history course of the edition holding them; SECOND, another history
-# course with a report 1.2, whose home stays unopened until the split check's failed-fetch test
-SPLIT_MODS = ('2.3', '2.4', '2.5', '5.2', '5.5')
-LEAD = next((c for c in HIST if all(rid(c, m) in SHELL_IDS for m in SPLIT_MODS)), None)
-SECOND = next((c for c in HIST if c is not LEAD and rid(c, '1.2') in SHELL_IDS), None) if LEAD else None
-# the markdown navigation block runs on the edition's first markdown course with a unit filed, each of its live
-# sub-courses: (page id, short name, key, briefs page id, brief anchor prefix), as build.py md_courses names them
-# S-HIST2 (18 Dec 2026): MDNAV is the first such course without syllabus units (the flat form: a Units group, each unit a
-# tile that links to its page); MDSU the first with them (kit/pack.py [[pack.courses.syllabus_units]]; Egypt in Academy),
-# whose drawer and home have a history course's form; the block runs on both, SUSUBS as MDSUBS
-def _has_su(c):
-    return any('syllabus_units' in sc for sc in pack.toml_of(c).get('pack', {}).get('courses', []))
-_mdlive = [c for c in COURSES if c['family'] == 'markdown' and any(_live(c, k) for k in c.get('tracks', {}))]
-MDNAV = next((c for c in _mdlive if not _has_su(c)), None)
-MDSU = next((c for c in _mdlive if _has_su(c)), None)
-SUSUBS = [(f"{MDSU.get('prefix', MDSU['id'])}-{k.lower()}", short, k, f"{MDSU.get('prefix', MDSU['id'])}-{k.lower()}-briefs", f"{MDSU.get('prefix', MDSU['id'])}-{k.lower()}-b-")
-          for k, (tr, short) in MDSU['tracks'].items() if _live(MDSU, k)] if MDSU else []
 SU_NAMES = {f"{MDSU.get('prefix', MDSU['id'])}-{sc['key'].lower()}": [u[1] for u in sc.get('sunits', [])] for sc in pack.load(MDSU).COURSES} if MDSU else {}
-MDSUBS = [(f"{MDNAV.get('prefix', MDNAV['id'])}-{k.lower()}", short, k,
-           f'briefs-{k.lower()}' if MDNAV.get('legacy_ids') else f"{MDNAV.get('prefix', MDNAV['id'])}-{k.lower()}-briefs",
-           'b-' if MDNAV.get('legacy_ids') else f"{MDNAV.get('prefix', MDNAV['id'])}-{k.lower()}-b-")
-          for k, (tr, short) in MDNAV['tracks'].items() if _live(MDNAV, k)] if MDNAV else []
-_samp = [c for c in COURSES if c.get('verify_sample')] or COURSES
-SAMPLE = [p for c in _samp for p in sub_pages(c)]   # the course homes the per-page passes visit, in course order
 PRIVATE = [c['id'] for c in COURSES if c.get('private')]
 HIST_HOMES = {c['home_id'] for c in HIST}
 # S-NAV1 step B (21 Nov 2026): an edition of two or more tracks has an area page per track, track-<id> (build.py
@@ -892,9 +863,6 @@ TILES_JS = r"""(pid) => {
   return out;
 }"""
 
-_TM = re.search(r'--topo-grow:([\d.]+);--topo-breath:([\d.]+)s', (R / 'shell.css').read_text())
-GROW, BTIME = float(_TM.group(1)), float(_TM.group(2)) * 1000   # S-NAV1 step D: the swell, from the theme: the outermost line's growth (1 + GROW at the top) and the time of one sweep
-POSES = (0, .25, .5, .75, 1)   # the two ends of the swell (at rest, at its top), its quarters and its middle
 SWELL = 'topo-swell'   # S-NAV1 step D: the one animation of a contour drawing's lines (topo-turn and topo-breathe are gone)
 def eased(p):
     """CSS ease-in-out, cubic-bezier(.42, 0, .58, 1), at the point p of the sweep: the share of the move made."""
@@ -907,7 +875,7 @@ def eased(p):
     return 3 * (1 - t) * t * t + t ** 3
 # S-NAV1 step D: a swell paused at the point p (0 at rest, 1 at its top) of its sweep, its phase (the negative delay)
 # taken into account: in the forward iteration where that time is not before the start, else in the reverse one
-SWELL_AT_JS = r"""const swellAt = (a, p, bt) => { const d = a.effect.getTiming().delay; let t = p * bt + d; if (t < 0) t = 2 * bt - p * bt + d; a.pause(); a.currentTime = t; };"""
+SWELL_AT_JS = (R / 'tests' / 'lib' / 'swell_at.js').read_text(encoding='utf-8').strip()   # one copy, shared with tests/seps.spec.ts and reliefs.spec.ts
 POSE_JS = r"""([p, ta, bt]) => { """ + SWELL_AT_JS + r""" document.getAnimations().forEach(a => { if (!a.animationName) { a.finish(); return; }   // a transition (a hover, the theme switch) is let run out: paused half-way it would outrank every rule
   if (a.animationName === 'topo-swell') swellAt(a, p, bt);
   else { a.pause(); if (ta !== null) a.currentTime = ta; } }); }"""
@@ -1294,93 +1262,6 @@ def new_page(p, br, errors, name, w, h, mobile, motion=False):
     return ctx, pg, lay
 
 
-
-
-
-# P56 (30 Oct 2026): a link into an unopened panel lands once the fetch is in and the shell has scrolled to the anchor,
-# which can take longer than a fixed wait (#s-m23 once measured at top 7319, then passed on a re-run). SETTLE_JS waits,
-# frame by frame for up to 3 s, until the anchor's top has held still for 5 frames inside the landing band (-5..200),
-# and returns [panel, found, top, at the foot]; fresh_land() measures that way and, if it is still off, reloads and measures once more.
-# P-DEC11 (21 Nov 2026): a page too short to scroll its anchor up to the band (a two-brief briefs page: 248 to 343 px)
-# lands when the page stands scrolled to its foot (scrollY within 1 px of its most) with the anchor's top inside the
-# window: the furthest the shell can take it. A page that can scroll further is still held to the band (lands()).
-SETTLE_JS = '''async (id) => { let last = null, same = 0; const t0 = performance.now();
-  const foot = () => { const s = document.scrollingElement; return s.scrollTop >= s.scrollHeight - innerHeight - 1; };
-  while (performance.now() - t0 < 3000) { await new Promise(r => requestAnimationFrame(r));
-    const el = document.getElementById(id), t = el ? Math.round(el.getBoundingClientRect().top) : null;
-    same = (t !== null && t === last) ? same + 1 : 0; last = t;
-    if (same >= 5 && t >= -5 && t <= 200) break; }   // a page that stops short of the band is read after the full 3 s
-  const el = document.getElementById(id), p = [...document.querySelectorAll('.panel')].find(p => !p.hidden);
-  const top = el ? Math.round(el.getBoundingClientRect().top) : null;
-  return [p && p.id, !!el, top, top !== null && top > 200 && top < innerHeight && foot()]; }'''
-
-def lands(sec):
-    """P-DEC11: the anchor is found and its top is in the landing band (-5..200), or past it only because the page is
-    too short to scroll further (SETTLE_JS's fourth value: scrolled to its foot, the anchor inside the window)."""
-    return bool(sec[1]) and sec[2] is not None and (-5 <= sec[2] <= 200 or bool(sec[3]))
-
-def fresh_land(pg, h, retried):
-    """Open URL#h on a fresh load and return [visible panel, anchor found, anchor top, page at its foot] once the anchor has settled;
-    one retry (a second fresh load) when it has not landed, recorded in retried."""
-    for attempt in (0, 1):
-        pg.goto(URL + '#' + h); pg.reload(); ready(pg)
-        sec = pg.evaluate(SETTLE_JS, h)
-        if lands(sec):
-            return sec
-        if attempt == 0: retried.append(f'#{h} (top {sec[2]})')
-    return sec
-
-# P68 · the reading layout, on one reading page (a unit or a report) already shown: content first (the header with its
-# scope, then the bar, then the text; nothing about how the page was made before the text), process last (the two
-# accordions after the text, Sources then "How this unit was made", both closed), and the stepper: one section shown
-# at a time, "Section n of N" and the progress bar right at every step, next from the first section to the last and
-# previous back, the menu reaching every section, "Whole unit" showing all of them and returning to one.
-STEP_JS = r'''(pid) => {
-  const p = document.getElementById(pid), out = [];
-  const r = p.querySelector('.report.steps'), bar = p.querySelector('.stepbar');
-  if (!r || !bar || !r.classList.contains('stepping')) return {n: 0, bad: ['no stepper on the page']};
-  const secs = [...r.children].filter(s => s.classList.contains('sec')), n = secs.length;
-  const vis = () => secs.map((s, i) => s.offsetHeight > 0 ? i : -1).filter(i => i >= 0);
-  const want = (k, how) => { const v = vis();
-    if (v.length !== 1 || v[0] !== k) out.push(`${how}: sections shown [${v}], expected [${k}]`);
-    const sof = bar.querySelector('.sof').textContent.trim(); if (sof !== `Section ${k + 1} of ${n}`) out.push(`${how}: the bar reads "${sof}"`);
-    const w = parseFloat(bar.querySelector('.sprog i').style.width); if (!(Math.abs(w - 100 * (k + 1) / n) < 0.1)) out.push(`${how}: progress ${w}%`); };
-  const kids = [...p.children], ph = p.querySelector('.phead'), proc = p.querySelector('.process');
-  if (kids.indexOf(bar) !== kids.indexOf(ph) + 1 || kids.indexOf(r) !== kids.indexOf(bar) + 1) out.push('not header, bar, text in that order');
-  if (!ph.querySelector('h1 + .scope') && (!pid.startsWith('read-') || ph.querySelector('.eyebrow .pill.live'))) out.push('no scope line under the title');
-  if (p.querySelector('.phead .prov, .phead .lede, .phead + .lede, .report .prov, .phead .toc')) out.push('process text or the old chips before the text');
-  if (+bar.dataset.n !== n || bar.querySelectorAll('.seclist a').length !== n) out.push(`menu ${bar.querySelectorAll('.seclist a').length} items, bar ${bar.dataset.n}, sections ${n}`);
-  if (secs.some(s => !s.querySelector(':scope > h2.band .bn'))) out.push('a section without its numbered band');
-  const acc = proc ? [...proc.children].map(d => (d.classList.contains('src') ? 'src' : d.classList.contains('note') ? 'note' : d.classList.contains('made') ? 'made' : d.tagName) + (d.open ? ' open' : '')) : [];
-  if (!proc || kids.indexOf(proc) !== kids.indexOf(r) + 1 || !['src,made', 'src,note,made'].includes(acc.join())) out.push(`after the text: ${acc.join() || 'nothing'}, expected Sources, the opening note where there is one, then How this unit was made, all closed`);
-  want(+p.dataset.step || 0, 'on opening');
-  if (+p.dataset.step) [...bar.querySelectorAll('.seclist a')][0].click();
-  want(0, 'menu to 1');
-  if (n > 1 && (proc.offsetHeight > 0 || p.querySelector(':scope > .pager').offsetHeight > 0)) out.push('the accordions or the next-unit cards show before the last section');
-  for (let k = 1; k < n; k++) { secs[k - 1].querySelector(':scope > .secnav .snext').click(); want(k, `next to ${k + 1}`); }
-  if (secs[n - 1].querySelector(':scope > .secnav .snext:not(.send)')) out.push('the last section has a next-section button');
-  if (proc.offsetHeight === 0) out.push('the accordions are not shown after the last section');
-  for (let k = n - 2; k >= 0; k--) { secs[k + 1].querySelector(':scope > .secnav .sprev').click(); want(k, `previous to ${k + 1}`); }
-  [...bar.querySelectorAll('.seclist a')].forEach((a, k) => { a.click(); want(k, `menu item ${k + 1}`); });
-  bar.querySelector('.whole').click(); if (vis().length !== n) out.push(`"Whole unit" shows ${vis().length} of ${n} sections`);
-  bar.querySelector('.whole').click(); if (vis().length !== 1) out.push(`after "Whole unit" off, ${vis().length} sections shown`);
-  [...bar.querySelectorAll('.seclist a')][0].click();
-  return {n, bad: out};
-}'''
-# a link into Sources (the menu's, then the one at the end of the last section) opens its accordion and brings it into view
-SRC_JS = r'''async (pid) => {
-  const p = document.getElementById(pid), d = document.getElementById(pid + '-sources'), out = [];
-  const seen = async () => { await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); const t = d.getBoundingClientRect().top; return d.open && t > -5 && t < innerHeight - 40; };
-  p.querySelector('.secmenu').open = true; p.querySelector('.secx a[href="#' + pid + '-sources"]').click();
-  if (!await seen()) out.push(`the menu's Sources link: open ${d.open}, top ${Math.round(d.getBoundingClientRect().top)}`);
-  d.open = false; const secs = p.querySelectorAll('.report.steps > .sec');
-  [...p.querySelectorAll('.seclist a')].pop().click();
-  secs[secs.length - 1].querySelector('.secnav .send').click();
-  if (!await seen()) out.push(`the last section's Sources link: open ${d.open}, top ${Math.round(d.getBoundingClientRect().top)}`);
-  d.open = false; [...p.querySelectorAll('.seclist a')][0].click(); window.scrollTo(0, 0);
-  return out;
-}'''
-
 # P68: with --shots, a --page reading page is also shot in the states its top does not show, one viewport each: the
 # section menu open, the end of section 1 (its next button), section 2 just opened by it, the end of the last section
 # with the two accordions closed, the two accordions open (at Sources, then at "How this unit was made"), and
@@ -1395,248 +1276,6 @@ READING_SHOTS = [
     ('6b-made-open', "(pid) => { document.getElementById(pid + '-made').scrollIntoView(); }"),
     ('7-whole', "(pid) => { const p = document.getElementById(pid); p.querySelectorAll('.process details').forEach(d => d.open = false); p.querySelector('.stepbar .whole').click(); window.scrollTo(0, document.documentElement.scrollHeight * 0.4); }"),
 ]
-
-# P94 (8 Nov 2026) · the section separators: on one reading page, every section's top-level paragraphs and their
-# words, read from the page (each <p> child of the section; its words its text nodes split at white space, a tag a
-# break, as build.py's wc counts), against its separator: one separator in a section with a paragraph, none in one
-# without, standing last before the next and previous; div.topo.topo-patch.topo-sep, aria-hidden, textless, at most
-# 6 KB; one rise per paragraph in order, its data-words that paragraph's words; every line in the page's tone (the
-# panel's --cc); the frame 1200:170 and the column's width; in one-section view the text above and the next and
-# previous below at least 20 px clear, in "Whole unit" the text above and the next section's band; then, with motion
-# allowed, each separator's swell (S-NAV1 step D: one topo-swell on each of its lines, transform only) and at the five
-# poses of the swell every line inside its frame; the page no wider than the screen.
-SEP_JS = r"""([pid, poses, bt, motion]) => { """ + SWELL_AT_JS + r"""
-  const P = document.getElementById(pid), out = {secs: 0, seps: 0, none: 0, bytes: 0, maxb: 0, bad: [], ph: [], anims: 0, poses: 0};
-  if (!P) { out.bad.push('no page'); return out; }
-  const r = P.querySelector('.report.steps'), bar = P.querySelector('.stepbar'), whole = bar.querySelector('.whole');
-  const words = e => { let t = ''; const walk = n => { for (const c of n.childNodes) { if (c.nodeType === 3) t += c.data; else if (c.nodeType === 1) { t += ' '; walk(c); t += ' '; } } }; walk(e); return t.split(/\s+/).filter(Boolean).length; };
-  const probe = document.createElement('i'); P.appendChild(probe); probe.style.color = 'var(--cc)'; const tone = getComputedStyle(probe).color; probe.remove();
-  const secs = [...r.children].filter(x => x.classList.contains('sec')); out.secs = secs.length;
-  const seps = [];
-  secs.forEach((sec, k) => {
-    const paras = [...sec.children].filter(e => e.tagName === 'P' && !e.classList.contains('viz-cue')).map(words).filter(n => n > 0);   // the cue shell.js puts under a figure or table wider than its frame is the figure's, not a paragraph
-    const ts = sec.querySelectorAll('.topo'), t = sec.querySelector(':scope > .topo-sep');
-    if (!paras.length) { out.none++; if (ts.length) out.bad.push(`section ${k + 1}: no paragraph, yet ${ts.length} drawing(s)`); return; }
-    if (ts.length !== 1 || !t) { out.bad.push(`section ${k + 1}: ${paras.length} paragraphs, ${ts.length} drawings, separator ${!!t}`); return; }
-    out.seps++; seps.push([k, t]);
-    if ([...t.classList].filter(x => x !== 'off').join(' ') !== 'topo topo-patch topo-sep' || t.tagName !== 'DIV') out.bad.push(`section ${k + 1}: the separator is ${t.tagName}.${t.className}`);
-    if (!t.nextElementSibling || !t.nextElementSibling.matches('nav.secnav')) out.bad.push(`section ${k + 1}: the separator is not last before the next and previous`);
-    if (t.getAttribute('aria-hidden') !== 'true') out.bad.push(`section ${k + 1}: the separator is not aria-hidden`);
-    if (t.textContent.trim() || t.querySelector('text, title, desc')) out.bad.push(`section ${k + 1}: the separator holds text`);
-    const b = new Blob([(e => { if (!e.classList.contains('off')) return e.outerHTML; const c = e.cloneNode(true); c.classList.remove('off'); return c.outerHTML; })(t)]).size; out.bytes += b; out.maxb = Math.max(out.maxb, b);
-    const cap = 6144 + 135 * Math.max(0, t.querySelectorAll('svg.topo-l g.ct-rise').length - 38);   // W-SCE2: build.py SEP_MAX, SEP_PER for each rise over SEP_FREE
-    if (b > cap) out.bad.push(`section ${k + 1}: the separator is ${b} bytes, over ${cap}`);
-    const gs = [...t.querySelectorAll('svg.topo-l g.ct-rise')], got = gs.map(g => +g.getAttribute('data-words'));
-    if (t.querySelectorAll('svg.topo-l').length !== 1 || t.querySelector('g.ct-plan')) out.bad.push(`section ${k + 1}: ${t.querySelectorAll('svg.topo-l').length} layouts, or a planned ring`);
-    const blank = gs.filter(g => !g.querySelector('circle.ct-spot') && !(g.querySelector('path') && g.querySelector('path').getAttribute('d'))).map(g => g.getAttribute('data-label'));   // P94 check: every paragraph shows
-    if (blank.length) out.bad.push(`section ${k + 1}: rises ${blank.join(' ')} draw nothing`);
-    if (got.join() !== paras.join()) out.bad.push(`section ${k + 1}: rises by words ${got.join(',')}, its paragraphs ${paras.join(',')}`);
-    const st = [...new Set([...t.querySelectorAll('path, circle')].map(e => getComputedStyle(e).stroke))];
-    if (st.length !== 1 || st[0] !== tone) out.bad.push(`section ${k + 1}: lines in ${st.join(' ')}, the page's tone ${tone}`);
-    out.ph.push(parseFloat(getComputedStyle(t).getPropertyValue('--ph')));
-  });
-  // one section at a time: each separator between its text and its next and previous
-  const links = [...bar.querySelectorAll('.seclist a')];
-  seps.forEach(([k, t]) => { links[k].click();
-    const fr = t.getBoundingClientRect(), up = t.previousElementSibling.getBoundingClientRect(), nav = t.nextElementSibling.getBoundingClientRect(), col = secs[k].getBoundingClientRect();
-    if (!fr.width) { out.bad.push(`section ${k + 1}: the separator does not show in its section`); return; }
-    if (Math.abs(fr.width / fr.height - 1200 / 170) > .05) out.bad.push(`section ${k + 1}: the separator is ${(fr.width / fr.height).toFixed(3)}:1, not 1200:170`);
-    if (Math.abs(fr.width - col.width) > 1) out.bad.push(`section ${k + 1}: the separator is ${fr.width.toFixed(1)} px wide in a ${col.width.toFixed(1)} px column`);
-    t.nextElementSibling.querySelectorAll('a').forEach(a => { const sp = a.querySelector('span'), ar = a.getBoundingClientRect(), pr = parseFloat(getComputedStyle(a).paddingRight);   // P94 check: a label past its button
-      if (sp && (sp.scrollWidth > sp.clientWidth + 1 || sp.getBoundingClientRect().right > ar.right - pr + .5 || sp.getBoundingClientRect().left < ar.left - .5)) out.bad.push(`section ${k + 1}: "${sp.textContent}" runs past its button`); });
-    if (fr.top - up.bottom < 20 || nav.top - fr.bottom < 20) out.bad.push(`section ${k + 1}: the separator ${Math.round(fr.top - up.bottom)} px under the text and ${Math.round(nav.top - fr.bottom)} px over the next and previous (20 at least)`);
-  });
-  links[0].click();
-  // "Whole unit": every separator between its section and the next
-  whole.click();
-  seps.forEach(([k, t]) => { const fr = t.getBoundingClientRect(), nx = secs[k + 1];
-    if (!fr.width) out.bad.push(`section ${k + 1}: no separator shown in "Whole unit"`);
-    else if (nx && nx.getBoundingClientRect().top - fr.bottom < 20) out.bad.push(`section ${k + 1}: in "Whole unit" the separator is ${Math.round(nx.getBoundingClientRect().top - fr.bottom)} px over the next section`); });
-  out.scroll = [document.documentElement.scrollWidth, document.documentElement.clientWidth];
-  // the move
-  const an = document.getAnimations().filter(a => a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('#' + pid + ' .topo-sep'));
-  out.anims = an.length;
-  if (!motion) { if (an.length) out.bad.push(`${an.length} animations run on the separators under reduced motion`); }
-  else {
-    seps.forEach(([k, t]) => { const ls = [...t.querySelectorAll('svg.topo-l path')], mine = an.filter(a => ls.includes(a.effect.target));
-      if (mine.length !== ls.length || mine.some(a => a.animationName !== 'topo-swell') || an.some(a => t.contains(a.effect.target) && !ls.includes(a.effect.target)))
-        out.bad.push(`section ${k + 1}: ${mine.length} of its ${ls.length} lines swell (${[...new Set(mine.map(a => a.animationName))].join()}), and nothing else may move`); });
-    an.forEach(a => { const props = [...new Set(a.effect.getKeyframes().flatMap(f => Object.keys(f)).filter(x => !['offset', 'computedOffset', 'easing', 'composite'].includes(x)))];
-      if (props.some(x => x !== 'transform')) out.bad.push(`a separator animates ${props.join(',')}, not transform alone`); });
-    for (const p of poses) {
-      an.forEach(a => swellAt(a, p, bt));
-      out.poses++;
-      seps.forEach(([k, t]) => { const fr = t.getBoundingClientRect(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-        t.querySelectorAll('path, circle').forEach(e => { const q = e.getBoundingClientRect(); if (!q.width && !q.height) return; x0 = Math.min(x0, q.left); y0 = Math.min(y0, q.top); x1 = Math.max(x1, q.right); y1 = Math.max(y1, q.bottom); });
-        const m = [x0 - fr.left, y0 - fr.top, fr.right - x1, fr.bottom - y1];
-        if (Math.min(...m) < -.5) out.bad.push(`section ${k + 1}: at pose ${p} its lines leave the frame by ${m.filter(v => v < 0).map(v => (-v).toFixed(1))} px`);
-        out.minclear = Math.min(out.minclear === undefined ? 1e9 : out.minclear, ...m); });
-    }
-    an.forEach(a => a.play());
-  }
-  whole.click(); links[0].click(); window.scrollTo(0, 0);
-  return out;
-}"""
-
-SEP_WIDTHS = [('phone320', 320, 640, True), ('phone', 390, 844, True), ('tablet', 768, 1024, True), ('desktop', 1280, 800, False)]
-
-def check_seps(br, fails):
-    """P94: every reading page at 320, 390, 768 and 1280 px, dark and light, under reduced motion and with motion
-    allowed: SEP_JS on each (the separators against the sections' paragraphs, their place, size, tone and bytes, and
-    with motion their move and their lines inside the frame at the five poses); no sideways scroll at 320 px. Prints
-    the count and bytes."""
-    errs, bad = [], []
-    tot = dict(seps=0, none=0, bytes=0, secs=0, poses=0)
-    per_page, low = {}, 1e9
-    for name, w, h, mobile in SEP_WIDTHS:
-        ctx, pg, _ = new_page(None, br, errs, f'seps {name}', w, h, mobile, motion=True)
-        ids = SCOPE.only(pg.eval_on_selector_all('.panel[data-kind="report"]', 'ps => ps.map(p => p.id)'))   # S-DEC4: the run's pages
-        for pid in ids:
-            pg.evaluate(f"localStorage.removeItem('{THEME_KEY}'); document.documentElement.removeAttribute('data-theme')")
-            pg.evaluate(f"location.hash = '{pid}'"); ready(pg)
-            for theme in ('dark', 'light'):
-                if theme == 'light': pg.evaluate(f"localStorage.setItem('{THEME_KEY}', 'light'); document.documentElement.setAttribute('data-theme', 'light')")
-                for motion in (False, True):
-                    pg.emulate_media(reduced_motion='no-preference' if motion else 'reduce'); pg.wait_for_timeout(20)
-                    r = pg.evaluate(SEP_JS, [pid, list(POSES), BTIME, motion])
-                    tag = f'{pid} {name} {theme}{" motion" if motion else ""}'
-                    bad += [f'{tag}: {b}' for b in r['bad'][:3]]
-                    if r['scroll'][0] > r['scroll'][1]: bad.append(f'{tag}: the page is {r["scroll"][0]} px wide on a {r["scroll"][1]} px screen')
-                    if motion:
-                        phs = sorted(r['ph']); n = len(phs)
-                        close = [(a, b) for a, b in zip(phs, phs[1:]) if b - a < .9 / max(n, 1)]
-                        if close or any(x != x for x in phs): bad.append(f'{tag}: separators share or lack a phase ({close[:3]})')
-                        if 'minclear' in r: low = min(low, r['minclear'])
-                        tot['poses'] += r['poses'] * r['seps']
-                    if name == 'phone' and theme == 'dark' and not motion:
-                        tot['seps'] += r['seps']; tot['none'] += r['none']; tot['bytes'] += r['bytes']; tot['secs'] += r['secs']
-                        per_page[pid] = (r['bytes'], r['seps'], r['maxb'])
-        pg.emulate_media(reduced_motion='reduce')
-        ctx.close()
-    fails += ['separators ' + b for b in bad[:30]]
-    if len(bad) > 30: fails.append(f'separators: {len(bad) - 30} more')
-    if errs: fails.append('separators: console errors: ' + ' | '.join(errs[:3]))
-    big = max(per_page.items(), key=lambda x: x[1][0]) if per_page else ('', (0, 0, 0))
-    print(f'separators: {len(per_page)} reading pages, {tot["secs"]} sections, {tot["seps"]} separators, {tot["none"]} sections without a paragraph and so without one; '
-          f'{tot["bytes"]:,} bytes in all, the largest {max((v[2] for v in per_page.values()), default=0):,} B, the page with most {big[0]} ({big[1][0]:,} B over {big[1][1]}); '
-          f'checked at {", ".join(str(x[1]) for x in SEP_WIDTHS)} px, dark and light, with and without motion; {tot["poses"]:,} separator poses with motion allowed, the closest line {low:.1f} px from its frame')
-    return tot, per_page
-
-REL_WIDTHS = [('phone320', 320, 640, True), ('phone', 390, 844, True), ('tablet', 768, 1024, True), ('desktop', 1280, 800, False)]
-REL_JS = r"""([pid, poses, bt, motion, want]) => { """ + SWELL_AT_JS + r"""
-  const P = document.getElementById(pid), out = {bad: [], bytes: 0, poses: 0};
-  if (!P) { out.bad.push('no page'); return out; }
-  const figs = P.querySelectorAll('figure.relief-fig'), f = figs[0], hd = P.querySelector(':scope > header.phead');
-  if (figs.length !== 1 || !f) { out.bad.push(`${figs.length} relief figures`); return out; }
-  if (f.parentElement !== hd) out.bad.push('the relief is not in the page header');
-  const sc = hd.querySelector(':scope > p.scope');
-  if (sc && !(sc.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING)) out.bad.push('the relief is not under the scope line');
-  if (f.nextElementSibling) out.bad.push('the relief is not the header\'s last block');
-  if (!hd.nextElementSibling || !hd.nextElementSibling.matches('.stepbar')) out.bad.push('the section bar does not follow the header');
-  if (f.dataset.outline !== want.id) out.bad.push(`outline ${f.dataset.outline}, mapped ${want.id}`);
-  const t = f.querySelector(':scope > div.topo.relief'), cap = f.querySelector(':scope > figcaption');
-  if (!t || f.children.length !== 2 || !cap) { out.bad.push('the figure is not one drawing and its caption'); return out; }
-  if (cap.textContent.trim() !== want.caption) out.bad.push(`caption "${cap.textContent.trim()}", expected "${want.caption}"`);
-  if (!cap.textContent.includes(want.credit)) out.bad.push('the credit is not printed exactly');
-  const la = cap.querySelectorAll('a');
-  if (la.length !== 1 || la[0].getAttribute('href') !== want.lic || la[0].textContent !== want.licence) out.bad.push('the licence is not linked to its text');
-  if ([...t.classList].filter(x => x !== 'off').join(' ') !== 'topo relief' || t.getAttribute('aria-hidden') !== 'true')   // S-NAV1 step G: shell.js's runtime .off aside out.bad.push(`the drawing is ${t.className}, aria-hidden ${t.getAttribute('aria-hidden')}`);
-  if (t.textContent.trim() || t.querySelector('text, title, desc')) out.bad.push('the drawing holds text');
-  const svgs = t.querySelectorAll('svg'), sv = svgs[0];
-  if (svgs.length !== 1 || !sv.classList.contains('topo-l')) out.bad.push(`${svgs.length} svgs, or not svg.topo-l`);
-  // S-NAV1 step D: the paths, each in a group of one origin (<g style="--o:...">) where it moves, a level's d in its style
-  const paths = [...sv.querySelectorAll('path')], gs = [...sv.querySelectorAll('g')];
-  if (!paths.length || [...sv.children].some(e => !['path', 'g'].includes(e.tagName)) || gs.some(g => g.parentElement !== sv || [...g.children].some(e => e.tagName !== 'path') || [...g.attributes].some(a => a.name !== 'style') || !/^--o:-?\d+px -?\d+px$/.test(g.getAttribute('style') || ''))
-      || paths.some(p => (p.hasAttribute('class') && p.getAttribute('class') !== 'rl-out') || [...p.attributes].some(a => !['class', 'd', 'style'].includes(a.name)) || (p.hasAttribute('style') && !/^--d:(?:1|\.\d\d?)$/.test(p.getAttribute('style')))))
-    out.bad.push('the drawing holds more than inside paths (no class) and rl-out paths (a d, a --d) in groups of one origin (--o)');
-  // S-NAV1 step G: an inside line (the outline and the levels inside it) carries no class; only the halo is rl-out
-  if (!sv.querySelector('path:not([class])') || !sv.querySelector('path.rl-out')) out.bad.push('no outline or no halo');
-  out.bytes = new Blob([(e => { if (!e.classList.contains('off')) return e.outerHTML; const c = e.cloneNode(true); c.classList.remove('off'); return c.outerHTML; })(t)]).size;
-  if (out.bytes > __REL_MAX__) out.bad.push(`the drawing is ${out.bytes} bytes, over __REL_MAX__`);
-  const probe = document.createElement('i'); P.appendChild(probe); probe.style.color = 'var(--cc)'; const tone = getComputedStyle(probe).color; probe.remove();
-  const st = [...new Set(paths.map(p => getComputedStyle(p).stroke))];
-  if (st.length !== 1 || st[0] !== tone) out.bad.push(`lines in ${st.join(' ')}, the page's tone ${tone}`);
-  const op = parseFloat(getComputedStyle(sv).opacity), ho = parseFloat(getComputedStyle(sv.querySelector('path.rl-out')).strokeOpacity), io = parseFloat(getComputedStyle(sv.querySelector('path:not([class])')).strokeOpacity);
-  if (!(op > 0 && op < 1) || !(ho < io)) out.bad.push(`the layer at ${op}, the halo at ${ho} of the lines' ${io}`);
-  // the frame: the drawing's aspect, the column's width at most, 280 px tall at most on a phone (340 from 768)
-  const fr = t.getBoundingClientRect(), col = hd.getBoundingClientRect(), vb = sv.viewBox.baseVal;
-  out.w = fr.width; out.h = fr.height;
-  if (Math.abs(fr.width / fr.height - vb.width / vb.height) > .02) out.bad.push(`frame ${(fr.width / fr.height).toFixed(3)}:1, drawing ${(vb.width / vb.height).toFixed(3)}:1`);
-  if (fr.width > col.width + .5) out.bad.push(`frame ${fr.width.toFixed(1)} px in a ${col.width.toFixed(1)} px column`);
-  const maxh = innerWidth < 768 ? 280 : 340;
-  if (fr.height > maxh + .5) out.bad.push(`frame ${fr.height.toFixed(1)} px tall, over ${maxh}`);
-  if (Math.abs(fr.height - maxh) > .5 && Math.abs(fr.width - col.width) > .5) out.bad.push(`frame ${fr.width.toFixed(1)} x ${fr.height.toFixed(1)}: neither the column's width nor ${maxh} px tall`);
-  out.scroll = [document.documentElement.scrollWidth, document.documentElement.clientWidth];
-  const an = document.getAnimations().filter(a => a.effect && a.effect.target && t.contains(a.effect.target));
-  out.anims = [...new Set(an.map(a => a.animationName))].join();
-  if (!motion) { if (an.length) out.bad.push(`${an.length} animations under reduced motion`); }
-  else {
-    if (out.anims !== 'topo-swell' || an.length !== paths.length || paths.some(p => !an.some(a => a.effect.target === p))) out.bad.push(`animations [${out.anims}] on ${an.length} of its ${paths.length} lines, not a swell on each (S-NAV1 step D)`);
-    an.forEach(a => { const props = [...new Set(a.effect.getKeyframes().flatMap(k => Object.keys(k)).filter(x => !['offset', 'computedOffset', 'easing', 'composite'].includes(x)))];
-      if (props.some(x => x !== 'transform')) out.bad.push(`animates ${props.join(',')}, not transform alone`); });
-    out.ph = parseFloat(getComputedStyle(t).getPropertyValue('--ph'));
-    out.sepph = [...P.querySelectorAll('.topo-sep')].map(s => parseFloat(getComputedStyle(s).getPropertyValue('--ph')));
-    for (const p of poses) {
-      an.forEach(a => swellAt(a, p, bt));
-      out.poses++;
-      const r = t.getBoundingClientRect(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      paths.forEach(e => { const q = e.getBoundingClientRect(); x0 = Math.min(x0, q.left); y0 = Math.min(y0, q.top); x1 = Math.max(x1, q.right); y1 = Math.max(y1, q.bottom); });
-      const m = [x0 - r.left, y0 - r.top, r.right - x1, r.bottom - y1];
-      if (Math.min(...m) < -.5) out.bad.push(`at pose ${p} its lines leave the frame by ${m.filter(v => v < 0).map(v => (-v).toFixed(1))} px`);
-      out.minclear = Math.min(out.minclear === undefined ? 1e9 : out.minclear, ...m);
-    }
-    an.forEach(a => a.play());
-  }
-  // the page's text names the object
-  const txt = P.querySelector('.report.steps').textContent;
-  if (!new RegExp('\\b(?:' + want.kw.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'i').test(txt)) out.bad.push('the page\'s text does not name the object');
-  return out;
-}""".replace('__REL_MAX__', str(viz.REL_MAX))   # S-NAV1 step G: the budget is viz.py's (17,821 B; 12 KB before)
-
-
-def check_reliefs(br, fails):
-    """P95, P96: the outline library (at least ten outlines for each course, each with every field, an allowed licence, its
-    SVG and its relief JSON, and a text of each course it serves naming it); every page uses.json maps (in this
-    edition) at 320, 390, 768 and 1280 px, dark and light, with and without motion (REL_JS: its place under the scope
-    line before the section bar, its caption and credit printed exactly, classes only, aria-hidden and textless, at most
-    viz.REL_MAX bytes (17,821 from S-NAV1 step G; 12 KB before), the page's tone, the halo fainter, its frame, a swell on each line by transform only at a phase of its own, its
-    lines inside the frame at the five poses of the swell, still under reduced motion, the page's text naming
-    the object, no sideways scroll); and no other reading page holding a relief."""
-    import mdcourse
-    lib, pages, mapped = relief_pages()   # the library and the mapping themselves: site_check.check_relief_library
-    bad = []
-    errs, low, phs = [], 1e9, []
-    sizes = {}
-    lb = {o['id']: o for o in lib['outlines']}
-    for name, w, h, mobile in REL_WIDTHS:
-        ctx, pg, _ = new_page(None, br, errs, f'reliefs {name}', w, h, mobile, motion=True)
-        for pid, oid in mapped.items():
-            if not SCOPE.has(pid): continue   # S-DEC4: the run's pages (the library and the mapping above are checked whole)
-            o = lb[oid]
-            want = dict(id=oid, caption=mdcourse.relief_caption(o), credit=o['credit'], kw=o['keywords'], lic=o['licence_url'], licence=o['licence'])
-            pg.evaluate(f"localStorage.removeItem('{THEME_KEY}'); document.documentElement.removeAttribute('data-theme')")
-            pg.evaluate(f"location.hash = '{pid}'"); ready(pg)
-            for theme in ('dark', 'light'):
-                if theme == 'light': pg.evaluate(f"localStorage.setItem('{THEME_KEY}', 'light'); document.documentElement.setAttribute('data-theme', 'light')")
-                for motion in (False, True):
-                    pg.emulate_media(reduced_motion='no-preference' if motion else 'reduce'); pg.wait_for_timeout(20)
-                    r = pg.evaluate(REL_JS, [pid, list(POSES), BTIME, motion, want])
-                    tag = f'{pid} {name} {theme}{" motion" if motion else ""}'
-                    bad += [f'{tag}: {b}' for b in r['bad'][:4]]
-                    if r.get('scroll') and r['scroll'][0] > r['scroll'][1]: bad.append(f'{tag}: the page is {r["scroll"][0]} px wide on a {r["scroll"][1]} px screen')
-                    if motion and 'minclear' in r:
-                        low = min(low, r['minclear'])
-                        if any(abs(r['ph'] - x) < 1e-6 for x in r['sepph']): bad.append(f'{tag}: the relief shares a phase with a separator')
-                    sizes[pid] = r['bytes']
-                    if theme == 'dark' and not motion: phs.append(f'{pid} {name} {r.get("w", 0):.0f}x{r.get("h", 0):.0f}')
-        pg.emulate_media(reduced_motion='reduce')
-        ctx.close()
-    fails += ['reliefs ' + b for b in bad[:30]]
-    if len(bad) > 30: fails.append(f'reliefs: {len(bad) - 30} more')
-    if errs: fails.append('reliefs: console errors: ' + ' | '.join(errs[:3]))
-    print(f'reliefs: {len(mapped)} mapped pages, {len(SCOPE.only(mapped))} in this run ({", ".join(f"{p} {o} {sizes.get(p, 0):,} B" for p, o in mapped.items() if SCOPE.has(p))}), {len(pages) - len(mapped)} reading pages without one; '
-          f'checked at {", ".join(str(x[1]) for x in REL_WIDTHS)} px, dark and light, with and without motion; frames {"; ".join(phs)}; '
-          f'the closest line {low:.1f} px from its frame over the poses with motion')
 
 
 # S-NAV1 step D (22 Nov 2026) · the swell (Pedro: "the core will stay the same... the outward lines are moving away from
@@ -1800,26 +1439,12 @@ def check_swell(br, fails, pages=None):
 # every .topo out of the viewport .off, and theme 4i pauses its lines' swell there. PAUSE_JS: each drawing of the page
 # shown (its shown layout), whether it is in the viewport (2 px clear of an edge, so an edge case reads either way), its
 # .off, its swells' play states and current times; and how many drawings of hidden panels are not marked .off.
-PAUSE_JS = r"""(pid) => { const P = document.getElementById(pid), out = {draws: [], hiddenOn: 0, swells: 0};
-  if (!P) return out;
-  const vh = innerHeight, vw = innerWidth;
-  out.swells = document.getAnimations().filter(a => a.animationName === 'topo-swell').length;
-  [...P.querySelectorAll('.topo')].forEach((t, i) => {
-    const sv = [...t.querySelectorAll(':scope > svg.topo-l')].find(s => getComputedStyle(s).display !== 'none'); if (!sv) return;
-    const r = t.getBoundingClientRect(); if (!r.width || !r.height) return;
-    const inView = r.bottom > 2 && r.top < vh - 2 && r.right > 2 && r.left < vw - 2, outView = r.bottom < -2 || r.top > vh + 2 || r.right < -2 || r.left > vw + 2;
-    if (!inView && !outView) return;
-    const an = t.getAnimations({subtree: true}).filter(a => a.animationName === 'topo-swell');
-    out.draws.push({i, view: inView, kind: t.classList.contains('relief') ? 'relief' : t.classList.contains('topo-sep') ? 'sep' : t.classList.contains('topo-patch') ? 'patch' : 'hero',
-      off: t.classList.contains('off'), st: [...new Set(an.map(a => a.playState))].join(), n: an.length, ct: an.slice(0, 3).map(a => a.currentTime)}); });
-  out.hiddenOn = [...document.querySelectorAll('.panel[hidden] .topo')].filter(t => !t.classList.contains('off')).length;
-  return out; }"""
+PAUSE_JS = (R / 'tests' / 'lib' / 'pause.js').read_text(encoding='utf-8').strip()   # one copy, shared with tests/pause.spec.ts
 
 
 # the page scrolled so its last drawing that moves (not a planned one, rings only) stands in the middle of the window
 # (its hero then out of view)
-PAUSE_LAST_JS = r"""(pid) => { const ts = [...document.getElementById(pid).querySelectorAll('.topo')].filter(t => t.getBoundingClientRect().height && t.getAnimations({subtree: true}).length);
-  const r = ts[ts.length - 1].getBoundingClientRect(); window.scrollTo(0, scrollY + r.top + r.height / 2 - innerHeight / 2); }"""
+PAUSE_LAST_JS = (R / 'tests' / 'lib' / 'pause_last.js').read_text(encoding='utf-8').strip()
 
 
 def _pause_probe(fr, pid, label, fails, need=('on', 'off')):
@@ -1888,242 +1513,6 @@ def check_pause(br, fails, w=390, h=844, theme='dark'):
     print(f'pause: {course} and the home at {w} px {theme}, top level and in a sandboxed iframe, with a route back through history: '
           f'{sum(a for a, _ in seen)} drawings in view and {sum(b for _, b in seen)} out of view checked (in, out per look: {seen}); none under reduced motion')
 
-
-def check_reading(br, fails):
-    """P68 on every unit and report of every course, at phone width: STEP_JS and SRC_JS on each; then, on one page of
-    each course, a deep link to a section and to Sources on a fresh load, and Continue resuming at the section."""
-    errs = []
-    ctx, pg, _ = new_page(None, br, errs, 'reading', 390, 844, True)
-    pg.evaluate('localStorage.clear()')
-    ids = SCOPE.only(pg.eval_on_selector_all('.panel[data-kind="report"]', 'ps => ps.map(p => p.id)'))   # S-DEC4: the run's pages
-    nsec, bad = 0, []
-    for pid in ids:
-        pg.evaluate(f"location.hash = '{pid}'"); ready(pg); pg.wait_for_timeout(20)
-        res = pg.evaluate(STEP_JS, pid); nsec += res['n']
-        bad += [f'{pid}: {b}' for b in res['bad'][:4]]
-        bad += [f'{pid}: {b}' for b in pg.evaluate(SRC_JS, pid)]
-    fails += ['reading ' + b for b in bad[:20]]
-    # one page per course: deep links and Continue
-    sample = []
-    for c in COURSES:
-        ctxs = [c['home_id']] if c['family'] == 'history' else [f"{c.get('prefix', c['id'])}-{k.lower()}" for k in c['tracks']]
-        for cx in ctxs:
-            rs = [i for i in ids if pg.evaluate(f"document.getElementById('{i}').dataset.ctx") == cx]
-            if rs: sample.append((cx, rs[len(rs) // 2]))
-    retried, landed, notes = [], 0, 0
-    for cx, pid in sample:
-        pg.evaluate(f"location.hash = '{pid}'"); ready(pg)
-        n = pg.evaluate(f"document.querySelectorAll('#{pid} .report.steps > .sec').length")
-        if n < 2: continue
-        k = min(2, n - 1)
-        sid = pg.evaluate(f"document.querySelectorAll('#{pid} .report.steps > .sec')[{k}].querySelector('h2').id")
-        pg.evaluate('localStorage.clear()')
-        sec = fresh_land(pg, sid, retried)
-        st = pg.evaluate(f"[+document.getElementById('{pid}').dataset.step, [...document.querySelectorAll('#{pid} .report.steps > .sec')].filter(s => s.offsetHeight > 0).length]")
-        if sec[0] != pid or not lands(sec) or st != [k, 1]: fails.append(f'reading: deep link #{sid} gave panel {sec[0]}, top {sec[2]}, step and sections shown {st}, expected {pid} at section {k + 1}')
-        else: landed += 1
-        # the accordion is at the page's end, so on a short section it lands in view rather than at the top
-        pg.goto(URL + f'#{pid}-sources'); pg.reload(); ready(pg); sec = pg.evaluate(SETTLE_JS, f'{pid}-sources')
-        op = pg.evaluate(f"!!document.getElementById('{pid}-sources') && document.getElementById('{pid}-sources').open")
-        if sec[0] != pid or not op or sec[2] is None or not -5 <= sec[2] <= 844 - 60: fails.append(f'reading: deep link #{pid}-sources gave panel {sec[0]}, top {sec[2]}, the accordion open {op}')
-        # P73: the writer's opening note, where the page has one, is closed until a link opens it, and a deep link lands
-        if pg.evaluate(f"!!document.getElementById('{pid}-note')"):
-            pg.goto(URL + f'#{pid}'); pg.reload(); ready(pg)
-            if pg.evaluate(f"document.getElementById('{pid}-note').open"): fails.append(f'reading: #{pid}-note is open before any link opens it')
-            pg.goto(URL + f'#{pid}-note'); pg.reload(); ready(pg); sec = pg.evaluate(SETTLE_JS, f'{pid}-note')
-            op = pg.evaluate(f"document.getElementById('{pid}-note').open")
-            if sec[0] != pid or not op or sec[2] is None or not -5 <= sec[2] <= 844 - 60: fails.append(f'reading: deep link #{pid}-note gave panel {sec[0]}, top {sec[2]}, the note open {op}')
-            else: notes += 1
-        # Continue: read to section n, leave for the course home, come back through its Continue button; then a reload
-        j = n - 1
-        pg.evaluate(f"location.hash = '{pid}'"); ready(pg)
-        pg.evaluate(f"[...document.querySelectorAll('#{pid} .seclist a')][{j}].click()")
-        pg.evaluate(f"location.hash = '{cx}'"); ready(pg); pg.wait_for_timeout(50)
-        pg.click(f'#{cx} .hbtn.cont'); ready(pg); pg.wait_for_timeout(50)
-        st = pg.evaluate(f"[[...document.querySelectorAll('.panel')].find(p => !p.hidden).id, +document.getElementById('{pid}').dataset.step, [...document.querySelectorAll('#{pid} .report.steps > .sec')].findIndex(s => s.offsetHeight > 0)]")
-        if st != [pid, j, j]: fails.append(f'reading: Continue on {cx} after reading section {j + 1} of {pid} gave (panel, step, section shown) {st}')
-        pg.goto(URL + '#' + pid); pg.reload(); ready(pg); pg.wait_for_timeout(50)
-        st = pg.evaluate(f"[+document.getElementById('{pid}').dataset.step, [...document.querySelectorAll('#{pid} .report.steps > .sec')].findIndex(s => s.offsetHeight > 0)]")
-        if st != [j, j]: fails.append(f'reading: reloading #{pid} after section {j + 1} gave (step, section shown) {st}')
-    if errs: fails.append('reading: console errors: ' + ' | '.join(errs[:3]))
-    if retried: print(f'reading: fresh-load anchors that landed only on the retry: {", ".join(retried)}')
-    print(f'reading: {len(ids)} units and reports, {nsec} sections, each reached by next, previous and the menu, "Whole unit" on and off, '
-          f'both accordions closed after the text and Sources opened by its links; deep links to a section ({landed} of {len(sample)}), to Sources and to the opening note ({notes}), '
-          f'and Continue and a reload resuming at the section, on one page of each course ({", ".join(p for _, p in sample)})')
-    ctx.close()
-
-def check_split(br, fails):
-    """In the browser: a stub is empty until opened, its file is fetched once and kept, a section link into an unopened
-    report loads it and lands on the section, a failed fetch shows the retry state and the retry loads it. S-DEC4: on a
-    history course of the edition with reports 2.3 to 2.5, 5.2 and 5.5 (LEAD); an edition without one checks the same
-    on a markdown course's reading pages (check_split_md) and says so."""
-    if LEAD is None:
-        print('split: no history course with reports ' + ', '.join(SPLIT_MODS) + ' in this edition; the history split checks '
-              '(report pager, syllabus, course-home continue) are left out and the stub checks run on a markdown course')
-        return check_split_md(br, fails)
-    L, S = LEAD, SECOND
-    r23, r24, r25 = (rid(L, m) for m in ('2.3', '2.4', '2.5'))
-    f23, f24, f25 = (f'{L["home_id"]}/r-{m}.html' for m in ('2.3', '2.4', '2.5'))
-    hits, fail = {}, {'on': False}
-    def handler(route):
-        u = route.request.url.split(str(SERVER.server_port), 1)[1]
-        hits[u] = hits.get(u, 0) + 1
-        if fail['on'] and u == '/' + f25: route.fulfill(status=503, body='down'); return
-        if fail.get('home') and u == f'/{S["home_id"]}/home.html': route.fulfill(status=503, body='down'); return
-        route.continue_()
-    errs = []
-    ctx, pg, _ = new_page(None, br, errs, 'split', 390, 844, True)
-    ctx.route('**/*.html', handler)
-    stub = pg.evaluate(f"(() => {{ const p = document.getElementById('{r23}'); return [p.getAttribute('data-src'), p.innerHTML.length, p.hasAttribute('data-loaded')]; }})()")
-    if stub != [f23, 0, False]: fails.append(f'split: #{r23} before opening is {stub}, expected an empty stub fetching {f23}')
-    pg.evaluate(f"location.hash = '{r23}'"); ready(pg)
-    got = pg.evaluate(f"[document.getElementById('{r23}').hasAttribute('data-loaded'), document.querySelectorAll('#{r23} .report h2').length, document.querySelector('#{r23} .pager').children.length]")
-    if not (got[0] and got[1] and got[2] == 2): fails.append(f'split: #{r23} after opening (loaded, sections, pager links) = {got}')
-    pg.evaluate(f"location.hash = '{L['home_id']}'"); ready(pg); pg.evaluate(f"location.hash = '{r23}'"); ready(pg)
-    if hits.get('/' + f23) != 1: fails.append(f'split: {f23} fetched {hits.get("/" + f23)} times, expected once')
-    pg.wait_for_timeout(700)   # the next report is fetched in the background
-    if not pg.evaluate(f"document.getElementById('{r24}').hasAttribute('data-loaded')"): fails.append(f'split: the next report (#{r24}) was not prefetched')
-    pg.evaluate(f"document.querySelector('#{r23} .pager a.next').click()"); ready(pg)   # P68: the cards show after the last section; clicked as a link
-    if pg.evaluate("location.hash") != f'#{r24}' or hits.get('/' + f24) != 1: fails.append(f'split: pager to #{r24}: hash {pg.evaluate("location.hash")}, fetched {hits.get("/" + f24)} times')
-    # a section link into a report not yet opened, on a fresh load
-    retried = []
-    deep, dpan = (rid(S, '1.2') + '-2', rid(S, '1.2')) if S else (rid(L, '5.2') + '-2', rid(L, '5.2'))   # P70: an edition without a second history course checks one of LEAD's
-    sec = fresh_land(pg, deep, retried)
-    if sec[0] != dpan or not lands(sec): fails.append(f'split: #{deep} on a fresh load gave panel {sec[0]}, section found {sec[1]}, top {sec[2]}')
-    # a syllabus is a stub too (P20): empty until opened, fetched once, its prompts and copy buttons present
-    Y = S or L
-    sy, sc, sa = Y['syl_id'], Y['home_id'], f'{Y["syl_anchor"]}-u3'
-    stub = pg.evaluate(f"(() => {{ const p = document.getElementById('{sy}'); return [p.getAttribute('data-src'), p.innerHTML.length, (p.getAttribute('data-anchors') || '').split(' ').includes('{sa}')]; }})()")
-    if stub != [f'{sc}/syllabus.html', 0, True]: fails.append(f'split: #{sy} before opening is {stub}, expected an empty stub fetching {sc}/syllabus.html with its anchors')
-    pg.evaluate(f"location.hash = '{sy}'"); ready(pg)
-    got = pg.evaluate(f"[document.getElementById('{sy}').hasAttribute('data-loaded'), document.querySelectorAll('#{sy} article.smod pre').length, document.querySelectorAll('#{sy} button.copy').length]")
-    if not (got[0] and got[1] >= 80 and got[1] == got[2]): fails.append(f'split: #{sy} after opening (loaded, prompts, copy buttons) = {got}')
-    pg.evaluate(f"location.hash = '{sc}'"); ready(pg); pg.evaluate(f"location.hash = '{sy}'"); ready(pg)
-    if hits.get(f'/{sc}/syllabus.html') != 1: fails.append(f'split: {sc}/syllabus.html fetched {hits.get(f"/{sc}/syllabus.html")} times, expected once')
-    # a link into an unopened syllabus (a unit anchor) and into unopened briefs (a brief's card), on a fresh load
-    links = ([(f'{S["syl_anchor"]}-u3', S['syl_id'])] if S else []) + [(f'{L["syl_anchor"]}-{r23}', L['syl_id'])]
-    if MDNAV:   # each live sub-course's briefs page, at the brief of its second unit (S-DEC4: was b-a2 and b-b3)
-        units = {sc_['key']: sc_['units'] for sc_ in pack.load(MDNAV).COURSES}
-        links += [(ba + units[k][min(1, len(units[k]) - 1)][0].lower(), bp) for _, _, k, bp, ba in MDSUBS]
-    links += [(f'{L["home_id"]}-u3', L['home_id'])] + ([(f'{S["home_id"]}-u1', S['home_id'])] if S else [])
-    for h, want in links:
-        if not pg.evaluate(f"!!document.getElementById('{want}')"): continue   # P70: a page the edition does not hold
-        sec = fresh_land(pg, h, retried)
-        if sec[0] != want or not lands(sec): fails.append(f'split: #{h} on a fresh load gave panel {sec[0]}, element found {sec[1]}, top {sec[2]}')
-    # a failed fetch, then the retry
-    fail['on'] = True
-    pg.evaluate(f"location.hash = '{r25}'"); ready(pg)
-    st = pg.evaluate(f"[document.getElementById('{r25}').hasAttribute('data-failed'), !!document.querySelector('#{r25} a.hbtn[data-target=\"{r25}\"]'), document.querySelector('#{r25} h1') && document.querySelector('#{r25} h1').textContent]")
-    if not (st[0] and st[1] and st[2]): fails.append(f'split: failed fetch state (failed, retry button, title) = {st}')
-    fail['on'] = False
-    pg.click(f'#{r25} a.hbtn[data-target="{r25}"]'); ready(pg)
-    if not pg.evaluate(f"document.getElementById('{r25}').hasAttribute('data-loaded') && !!document.querySelector('#{r25} .report')"): fails.append('split: retry after a failed fetch did not load the report')
-    # a course home is a stub too (P22): its continue button and unit cards arrive with the fetch, and a failed fetch is retried
-    if S:
-        stub = pg.evaluate(f"(() => {{ const p = document.getElementById('{S['home_id']}'); return p && [p.getAttribute('data-src'), (p.getAttribute('data-anchors') || '').split(' ').includes('{S['home_id']}-u3')]; }})()")
-        if stub != [f'{S["home_id"]}/home.html', True]: fails.append(f'split: #{S["home_id"]} stub is {stub}, expected {S["home_id"]}/home.html with its unit-card anchors')
-    H_ = L['home_id']
-    pg.evaluate("localStorage.clear()"); pg.goto(URL + '#' + H_); pg.reload(); ready(pg); pg.wait_for_timeout(100)
-    hm = pg.evaluate(f"[document.getElementById('{H_}').hasAttribute('data-loaded'), document.querySelectorAll('#{H_} details[data-mods]').length, document.querySelectorAll('#{H_} details[data-mods][open]').length, document.querySelector('#{H_} .hbtn.cont').hidden, document.querySelector('#{H_} .hbtn.start').hidden]")
-    if not (hm[0] and hm[1] >= 10 and hm[2] == 1 and hm[3] and not hm[4]): fails.append(f'split: #{H_} on a fresh load (loaded, cards, cards open, continue hidden, start shown) = {hm}')
-    n0 = hits.get(f'/{H_}/home.html', 0)   # fetched once on this load (earlier fresh loads fetched it too)
-    pg.evaluate(f"location.hash = '{r23}'"); ready(pg); pg.evaluate(f"location.hash = '{H_}'"); ready(pg); pg.wait_for_timeout(50)
-    hm = pg.evaluate(f"[document.querySelector('#{H_} .hbtn.cont').hidden, document.querySelector('#{H_} .hbtn.cont b').textContent, document.querySelector('#{H_} .hbtn.start').hidden]")
-    if hm[0] or not hm[1].startswith('2.3 ') or not hm[2]: fails.append(f'split: #{H_} continue after reading 2.3 (continue hidden, label, start hidden) = {hm}')
-    if hits.get(f'/{H_}/home.html', 0) != n0: fails.append(f'split: {H_}/home.html fetched again on a second visit ({hits.get(f"/{H_}/home.html")} in all)')
-    fail['home'] = bool(S)   # P70: the failed course-home fetch is tried on the second history course's home, unopened until here; an edition without one skips it
-    if not S: print('split: no unopened course home in this edition; the failed course-home fetch is not tried')
-    else:
-        T_ = S['home_id']
-        pg.evaluate(f"location.hash = '{T_}'"); ready(pg)
-        st = pg.evaluate(f"[document.getElementById('{T_}').hasAttribute('data-failed'), !!document.querySelector('#{T_} a.hbtn[data-target=\"{T_}\"]')]")
-        if st != [True, True]: fails.append(f'split: failed course-home fetch state (failed, retry button) = {st}')
-        fail['home'] = False
-        pg.click(f'#{T_} a.hbtn[data-target="{T_}"]'); ready(pg); pg.wait_for_timeout(50)
-        if not pg.evaluate(f"document.getElementById('{T_}').hasAttribute('data-loaded') && document.querySelectorAll('#{T_} details[data-mods]').length > 5"): fails.append('split: retry after a failed course-home fetch did not load the home')
-    other = [e for e in errs if 'fonts.g' not in e and '503' not in e]
-    if other: fails.append('split: console errors: ' + ' | '.join(other[:3]))
-    if retried: print(f'split: fresh-load anchors that landed only on the retry: {", ".join(retried)}')
-    print('split: stubs empty until opened; fetched once, kept and the next report prefetched; links into an unopened report, syllabus, briefs page and course home; failed fetch and retry (report and course home); a course home\'s continue button')
-    ctx.close()
-
-def check_split_md(br, fails):
-    """S-DEC4: the split on an edition without a history course of LEAD's structure, on the first markdown course with
-    three reading pages in one sub-course: its course home and first reading page are empty stubs until opened, each
-    fetched once and kept; the next reading page is prefetched and its pager link opens it; a link into an unopened
-    briefs page lands on the brief; a failed fetch shows the retry state and the retry loads the page; a failed course
-    home fetch likewise."""
-    shell = (SITE / 'index.html').read_text()
-    reads = re.findall(r'<section class="panel" id="([^"]+)" data-ctx="([^"]+)" data-kind="report"[^>]* data-src="([^"]+)"', shell)
-    ctxs = [c_ for c_ in dict.fromkeys(x[1] for x in reads) if sum(1 for x in reads if x[1] == c_) >= 2]
-    if not ctxs:
-        fails.append('split: no course in this edition has two reading pages; the split is not checked'); return
-    cx = ctxs[0]
-    mine = [x for x in reads if x[1] == cx]
-    (r1, _, f1), (r2, _, f2) = mine[:2]
-    # the failed fetch: the course's third reading page, or (a course of two) another of its fetched pages, unopened until then
-    r3, f3 = (mine[2][0], mine[2][2]) if len(mine) > 2 else next(((i_, s_) for i_, s_ in re.findall(r'<section class="panel[^"]*" id="([^"]+)" data-ctx="' + re.escape(cx) + r'" data-kind="build"[^>]* data-src="([^"]+)"', shell)
-                                                                 if i_ not in (r1, r2)), (None, None))
-    homes = {h_: s_ for h_, s_ in re.findall(r'<section class="panel home" id="([^"]+)"[^>]* data-src="([^"]+)"', shell)}
-    other_home = next((h_ for h_ in homes if h_ != cx), None)   # a course home not opened before the failed-fetch test
-    hits, fail = {}, {'on': False, 'home': False}
-    def handler(route):
-        u = route.request.url.split(str(SERVER.server_port), 1)[1]
-        hits[u] = hits.get(u, 0) + 1
-        if fail['on'] and u == '/' + f3: route.fulfill(status=503, body='down'); return
-        if fail['home'] and other_home and u == '/' + homes[other_home]: route.fulfill(status=503, body='down'); return
-        route.continue_()
-    errs, retried = [], []
-    ctx, pg, _ = new_page(None, br, errs, 'split', 390, 844, True)
-    ctx.route('**/*.html', handler)
-    for pid, f in ((cx, homes.get(cx)), (r1, f1)):
-        stub = pg.evaluate(f"(() => {{ const p = document.getElementById('{pid}'); return [p.getAttribute('data-src'), p.innerHTML.length, p.hasAttribute('data-loaded')]; }})()")
-        if stub != [f, 0, False]: fails.append(f'split: #{pid} before opening is {stub}, expected an empty stub fetching {f}')
-    pg.evaluate(f"location.hash = '{cx}'"); ready(pg)
-    if not pg.evaluate(f"document.getElementById('{cx}').hasAttribute('data-loaded') && !!document.querySelector('#{cx} a.course')"): fails.append(f'split: #{cx} after opening holds no unit tiles')
-    pg.evaluate(f"location.hash = '{r1}'"); ready(pg)
-    got = pg.evaluate(f"[document.getElementById('{r1}').hasAttribute('data-loaded'), document.querySelectorAll('#{r1} .report .sec').length]")
-    if not (got[0] and got[1]): fails.append(f'split: #{r1} after opening (loaded, sections) = {got}')
-    pg.evaluate(f"location.hash = '{cx}'"); ready(pg); pg.evaluate(f"location.hash = '{r1}'"); ready(pg)
-    if hits.get('/' + f1) != 1: fails.append(f'split: {f1} fetched {hits.get("/" + f1)} times, expected once')
-    if hits.get('/' + homes[cx]) != 1: fails.append(f'split: {homes[cx]} fetched {hits.get("/" + homes[cx])} times, expected once')
-    pg.wait_for_timeout(700)   # the next page is fetched in the background
-    if not pg.evaluate(f"document.getElementById('{r2}').hasAttribute('data-loaded')"): fails.append(f'split: the next reading page (#{r2}) was not prefetched')
-    nx = pg.evaluate(f"(() => {{ const a = document.querySelector('#{r1} .pager a.next'); return a && a.getAttribute('href'); }})()")
-    if nx != f'#{r2}': fails.append(f'split: #{r1}\'s pager links {nx}, expected #{r2}')
-    else:
-        pg.evaluate(f"document.querySelector('#{r1} .pager a.next').click()"); ready(pg)
-        if pg.evaluate("location.hash") != f'#{r2}' or hits.get('/' + f2) != 1: fails.append(f'split: pager to #{r2}: hash {pg.evaluate("location.hash")}, fetched {hits.get("/" + f2)} times')
-    # a link into an unopened briefs page, on a fresh load: its first anchor
-    bm = re.search(r'<section class="panel stack" id="([^"]+)" data-ctx="' + re.escape(cx) + r'"[^>]* data-anchors="([^" ]+)', shell)
-    if bm:
-        sec = fresh_land(pg, bm.group(2), retried)
-        if sec[0] != bm.group(1) or not lands(sec): fails.append(f'split: #{bm.group(2)} on a fresh load gave panel {sec[0]}, element found {sec[1]}, top {sec[2]}')
-    else: print(f'split: {cx} has no fetched page with anchors; the link into an unopened page is not tried')
-    if r3 is None: fails.append(f'split: {cx} has no third reading page and no other fetched page; the failed fetch is not tried')
-    else:
-        pg.goto(URL + '#home'); pg.reload(); ready(pg)   # a fresh load: nothing of the course opened or prefetched
-        fail['on'] = True
-        pg.evaluate(f"location.hash = '{r3}'"); ready(pg)
-        st = pg.evaluate(f"[document.getElementById('{r3}').hasAttribute('data-failed'), !!document.querySelector('#{r3} a.hbtn[data-target=\"{r3}\"]')]")
-        if st != [True, True]: fails.append(f'split: failed fetch state of #{r3} (failed, retry button) = {st}')
-        fail['on'] = False
-        pg.click(f'#{r3} a.hbtn[data-target="{r3}"]'); ready(pg)
-        if not pg.evaluate(f"document.getElementById('{r3}').hasAttribute('data-loaded') && !document.getElementById('{r3}').hasAttribute('data-failed')"): fails.append(f'split: retry after a failed fetch did not load #{r3}')
-    if other_home:
-        fail['home'] = True
-        pg.evaluate(f"location.hash = '{other_home}'"); ready(pg)
-        st = pg.evaluate(f"[document.getElementById('{other_home}').hasAttribute('data-failed'), !!document.querySelector('#{other_home} a.hbtn[data-target=\"{other_home}\"]')]")
-        if st != [True, True]: fails.append(f'split: failed course-home fetch state (failed, retry button) = {st}')
-        fail['home'] = False
-        pg.click(f'#{other_home} a.hbtn[data-target="{other_home}"]'); ready(pg); pg.wait_for_timeout(50)
-        if not pg.evaluate(f"document.getElementById('{other_home}').hasAttribute('data-loaded') && !!document.querySelector('#{other_home} a.course')"): fails.append('split: retry after a failed course-home fetch did not load the home')
-    else: print('split: no second course home in this edition; the failed course-home fetch is not tried')
-    other = [e for e in errs if 'fonts.g' not in e and '503' not in e]
-    if other: fails.append('split: console errors: ' + ' | '.join(other[:3]))
-    if retried: print(f'split: fresh-load anchors that landed only on the retry: {", ".join(retried)}')
-    print(f'split (markdown, {cx}): stubs empty until opened; course home and reading page fetched once and kept, the next page prefetched and its pager link; a link into an unopened page; failed fetch and retry' + (' (reading page and course home)' if other_home else ' (reading page)'))
-    ctx.close()
 
 # V1, every kind since P55 (30 Oct 2026): inside every figure, the geometry the eye would otherwise have to check.
 #  1. nothing leaves the drawing: no child of the SVG and no text outside its viewBox;
@@ -3041,16 +2430,11 @@ def main():
     run_playwright(fails)   # before sync_playwright: the two never hold a browser at once
     with sync_playwright() as p:
         br = p.chromium.launch()
-        check_split(br, fails)
         check_phone_figures(br, fails)
         check_matrix_320(br, fails)
         check_phone_lines(br, fails)
         check_phone_scatters(br, fails)
-        check_reading(br, fails)
-        check_seps(br, fails)
-        check_reliefs(br, fails)   # P95
         check_swell(br, fails)   # S-NAV1 step D
-        check_pause(br, fails)   # S-NAV1 step G: a drawing out of view holds still
         check_history(br, fails)   # S-NAV1 step A
         check_debug(br, fails)   # S-NAV2 step B (Fix 2): the ?debug history readout
         check_nav(br, fails)   # S-NAV1 step C: phone, dark

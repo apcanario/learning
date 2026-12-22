@@ -10,7 +10,7 @@ import json, pathlib, tempfile, types, verify_scope as v
 ids = ['home', 'track-history', 'm23']
 scope = types.SimpleNamespace(site=v.ROOT / 'kit' / 'editions' / 'greece', full=False, pages={'home', 'track-history'}, changed=[],
                               pages_now=dict.fromkeys(ids, ''), kind=dict.fromkeys(ids, 'site'), ctx=dict.fromkeys(ids, 'root'))
-expect = dict(edition='greece', themeKey='k', omit=[], fontCss='', figures={}, siteLog=None, coming={}, areas=['track-history'], coursePages=['m'])
+expect = dict(edition='greece', themeKey='k', omit=[], fontCss='', figures={}, siteLog=None, coming={}, reading={}, areas=['track-history'], coursePages=['m'])
 out = pathlib.Path(tempfile.mkdtemp()) / 'routes.json'
 v.write_routes(scope, expect, out)
 print(out.read_text(encoding='utf-8'))
