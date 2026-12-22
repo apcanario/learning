@@ -2,6 +2,10 @@
 
 python3 verify.py [--edition NAME] [--full] [--shots DIR] [--page ID ...]
 python3 verify.py [--edition NAME] --layout-shots DIR   (S-NAV2 step E: only the shot layouts, no check, nothing recorded)
+The checks that need no browser (the split on disk, figure keys and rules, opening notes, the outline library, the plain
+words of the Backlog and Changelog pages, private terms, index_check, the rot check) are in kit/site_check.py since
+restructure C5; this file runs them too, and `python3 check.py --site` runs them alone in seconds. The phone byte
+identity check is gone with them (C5: a one-off S-NAV2 guard pinned to commit 445b0c4).
 S-DEC4 (20 Nov 2026), verify by scope (kit/verify_scope.py): the default run checks only the pages whose sources changed
 since the edition's last passed run, recorded in kit/verify-hashes.json, plus the home, What's new, the Changelog and
 the Backlog, and runs every edition-wide check (files and the shell, figure keys, opening notes, figure rules, the
@@ -182,13 +186,12 @@ The area line's cycle (S-NAV2 step A, Fix 1; check_harea): at every viewport of 
 3, 4 and 8 words, sampled every 50 ms over two cycles: each word runs harea and harea-y over n x 3 s; at every sample at
 most one word above opacity .5 (exactly one but at a cross-fade's middle), never three drawn, two drawn together for
 at most the .36 s cross-fade plus a sample, each word shown three seconds a cycle in turn, at rest while fully shown.
-PHONE_EXPECTED lists the phone's expected differences from S-NAV2's start (the theme CSS and this line).
 The history readout (S-NAV2 step B, Fix 2; check_debug): without ?debug no element, listener or storage key of it
 exists and the body is the built shell's; with ?debug at 390 px the panel shows inside the screen, the walk home ->
 area -> course -> unit is the same as without it, the log names each go() (pushState, length rising by one) and the
 popstate of a history.back(); with pushState refused it names the replaceState fallback on each level; in a sandboxed
 iframe it says so; at 1280 x 800 the panel sits inside the screen.
-The tablet and desktop layouts (S-NAV2 step D, theme 6.22; check_layouts, check_frames, check_phone_identity,
+The tablet and desktop layouts (S-NAV2 step D, theme 6.22; check_layouts, check_frames,
 check_webkit): at 390 x 844, 800 x 1100, 1024 x 768, 1280 x 800, 1440 x 900 and 1920 x 1080, on the home, What's new, the
 Changelog, an area page, two course homes and the first reading page of every course, the sidebar, the top bar and the
 outline where the spec puts them and nowhere else (a desktop, 1100 px and 860 px tall or more: the top bar across the
@@ -203,9 +206,7 @@ does not scroll, no item of it is cut or past its edge, and it ends left of the 
 The shot layouts (S-NAV2 step E, layout_shots): --shots DIR, and --layout-shots DIR alone, write the first screen of
 the home, an area page, a course home and a unit page at 1440 x 900 (desktop), 1280 x 800 (tablet-landscape) and
 800 x 1100 (tablet-portrait), dark and light, as <page>-<layout>-<theme>.png.
-The phone byte identity: at 320, 360 and 390 px, under reduced motion, the current shell laid out and drawn exactly as
-with the start build's theme (PHONE_REF) in its <style>, every element's box and computed style and the screenshot;
-PHONE_EXPECTED lists what is expected to differ. WebKit (P-NAV3): check_history and check_pause again in Playwright's
+WebKit (P-NAV3): check_history and check_pause again in Playwright's
 WebKit, or one line saying it is not installed. The home, What's new, topography, tile, area and navigation passes run
 at 1024 x 768 and 1920 x 1080 as well, and the panel checks at 1920 x 1080. A subset runs from a script that imports
 this file and calls the checks (each takes the browser and the fails list): out/S-NAV2/step-D-probe.py runs step D's
@@ -721,13 +722,8 @@ def _hero_contrast(pg, label, fails, only=None):
 # fully shown; each word runs harea (opacity) and harea-y (transform) over n x 3 s. The real line (its --n the number
 # of its words, the number of tracks), then a probe: a copy of the line beside it with 3, 4 and 8 words (HAREA_PROBES),
 # its --n set to match, measured and removed (the catalog untouched).
-# The phone byte-identity check (S-NAV2) expects this one difference on the phone besides the inlined theme CSS:
-# PHONE_EXPECTED lists it.
 HAREA_STEP, HAREA_WORD, HAREA_CROSS = 50, 3000, 360   # ms: the sampling step; a word's share of the cycle; the cross-fade
 HAREA_PROBES = (3, 4, 8)
-PHONE_EXPECTED = ('the inlined theme CSS (design/theme.css = kit/shell.css)',
-                  'the home hero\'s area line (S-NAV2 Fix 1): style="--n:<number of areas>" on p.harea, and its animation '
-                  '(harea and harea-y over n x 3 s, each word 100/n percent of it); every other phone pixel and byte the same')
 HAREA_JS = r"""([probe, step, word, cross]) => {
   const real = document.querySelector('#home .harea'), bad = [];
   if (!real) return {bad: ['no area line (p.harea)']};
@@ -3388,84 +3384,6 @@ def check_frames(br, fails, w=1280, h=800):
         if errs: fails.append(f'frames #{pid}: console errors ' + ' | '.join(errs[:3]))
     print(f'frames {w}x{h}, 4x CPU throttle, motion, 5 s: ' + '; '.join(out))
 
-# The phone byte identity (S-NAV2 spec: "a byte-for-byte check that nothing at 390 px or below changes (computed layout
-# and screenshots, and nav_diff_check.py classes: the only differences are theme CSS)"). A stored fixture of computed
-# layout would not survive the next unit filed (every page it touches moves), so the start build's phone is derived:
-# nav_diff_check proved S-NAV2's every built difference is the theme CSS, the shell JS (the ?debug readout, inert
-# without ?debug) and the home's --n on p.harea (inert under the start's CSS); so the current shell served with the
-# start's theme in its <style> (PHONE_REF's kit/shell.css, the brand's tokens and comment strip applied as build.py
-# applies them) is the start build's phone. Both are loaded at 320 x 640 and 360 x 780 (dark) and 390 x 844 (dark and
-# light), under reduced motion, on the home, the first area page, a course home, a reading page (its drawer open too)
-# and What's new: every element's box and 35 computed properties of the bar, the drawer and the shown panel, and the
-# full-page screenshot, must be identical (a difference must persist in three tries). Expected and not measured here:
-# PHONE_EXPECTED (the theme CSS itself; the area line's motion, which reduced motion does not run: check_harea). A row
-# that changes the phone on purpose sets PHONE_REF to its own start.
-# The phone CSS is frozen at this commit for the byte-identity check: re-pin PHONE_REF deliberately when a row changes the phone's design.
-PHONE_REF = '445b0c4ddac9a034074ee05c06ea7166eff50209'   # S-NAV2's start (land.py start, 22 Nov 2026), theme 6.19
-PHONE_ID_AT = [(320, 640, 'dark'), (360, 780, 'dark'), (390, 844, 'dark'), (390, 844, 'light')]
-DUMP_JS = r"""() => { const props = ['display','position','width','height','margin-top','margin-bottom','margin-left','margin-right','padding-top','padding-left','padding-right','padding-bottom','font-size','line-height','color','background-color','grid-template-columns','min-height','max-width','visibility','opacity','transform','border-left-width','box-shadow','content-visibility','overflow-x','overflow-y','top','left','right','bottom','flex-direction','justify-content','column-gap','row-gap','z-index'];
-  const out = [], els = [document.documentElement, document.body, ...document.querySelectorAll('.top, .top *, #drawer, #drawer *, #backdrop, main, main > .panel:not([hidden]), main > .panel:not([hidden]) *')];
-  for (const e of els) { const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
-    out.push([e.tagName, e.id, e.getAttribute('class'), Math.round(r.left * 10) / 10, Math.round(r.top * 10) / 10, Math.round(r.width * 10) / 10, Math.round(r.height * 10) / 10, props.map(p => cs.getPropertyValue(p)).join('|')]); }
-  return [document.documentElement.scrollWidth, document.documentElement.scrollHeight, out]; }"""
-def _ref_css():
-    """PHONE_REF's kit/shell.css as build.py inlines it for this edition (its tokens appended, its comments stripped
-    where the brand strips them), and the current shell.css the same way; None and the reason if PHONE_REF cannot be read
-    (a shallow clone fetches the one commit first)."""
-    import subprocess
-    def show():
-        return subprocess.run(['git', 'show', f'{PHONE_REF}:kit/shell.css'], cwd=R.parent, capture_output=True, text=True)
-    g = show()
-    if g.returncode:
-        subprocess.run(['git', 'fetch', '-q', '--depth', '1', 'origin', PHONE_REF], cwd=R.parent, capture_output=True, text=True, timeout=300)
-        g = show()
-    if g.returncode: return None, None, (g.stderr.strip().splitlines() or ['git show failed'])[0]
-    strip = brand(EDITION).get('strip_comments', True)
-    t = (lambda c: re.sub(r'/\*.*?\*/', '', c, flags=re.S)) if strip else (lambda c: c)
-    return t((R / 'shell.css').read_text()), t(g.stdout), None
-def check_phone_identity(br, fails):
-    import hashlib
-    cur, ref, why = _ref_css()
-    if why: fails.append(f'phone identity: the reference theme ({PHONE_REF[:7]}) cannot be read: {why}'); return
-    shell = (SITE / 'index.html').read_text()
-    if cur not in shell: fails.append('phone identity: the built shell does not inline kit/shell.css as build.py does (rebuild first)'); return
-    old = shell.replace(cur, ref, 1).encode()
-    hs, ms = [x for x in SAMPLE if x in HIST_HOMES], [x for x in SAMPLE if x not in HIST_HOMES]
-    reads = [rid(LEAD, '2.3')] if LEAD else []
-    pages = ['home'] + AREA_IDS[:1] + (hs[:1] or ms[:1]) + (reads or [])
-    if not reads:   # an edition without a history course: the first markdown reading page in the shell
-        m = re.search(r'<section class="panel[^"]*" id="(read-[^"]+)"', shell); pages += [m.group(1)] if m else []
-    pages += ['new']
-    def measure(start, w, h, th):
-        ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, is_mobile=True, has_touch=True, color_scheme=th, reduced_motion='reduce')
-        ctx.route('**/fonts.googleapis.com/**', lambda r: r.fulfill(status=200, content_type='text/css', body=FONT_CSS))
-        ctx.route('**/fonts.gstatic.com/**', font_file)
-        if start: ctx.route(URL, lambda r: r.fulfill(status=200, content_type='text/html', body=old))
-        pg = ctx.new_page(); pg.goto(URL + '#home'); pg.wait_for_timeout(200)
-        pg.evaluate(f"localStorage.setItem('{THEME_KEY}', '{th}')")
-        res = {}
-        for pid in pages:
-            pg.goto(URL + '#' + pid); pg.reload(); ready(pg); pg.wait_for_timeout(500)
-            res[pid] = (pg.evaluate(DUMP_JS), hashlib.sha256(pg.screenshot(full_page=True)).hexdigest())
-            if pid in reads or pid.startswith('read-'):
-                pg.evaluate("document.getElementById('menuB').click()"); pg.wait_for_timeout(500)
-                res[pid + ' drawer'] = (pg.evaluate(DUMP_JS), hashlib.sha256(pg.screenshot()).hexdigest())
-        ctx.close()
-        return res
-    n = retried = nd = 0
-    for w, h, th in PHONE_ID_AT:
-        for k in range(3):
-            a, b = measure(True, w, h, th), measure(False, w, h, th)
-            diff = [pid for pid in a if a[pid] != b.get(pid)]
-            if not diff: break
-            retried += 1
-        n += len(a); nd += len(diff)
-        for pid in diff:
-            la, lb = a[pid][0], b[pid][0]
-            first = next((f'{x} -> {y}' for x, y in zip(la[2], lb[2]) if x != y), f'{len(la[2])} -> {len(lb[2])} elements' if len(la[2]) != len(lb[2]) else f'the page {la[:2]} -> {lb[:2]}' if la[:2] != lb[:2] else 'pixels only')
-            fails.append(f'phone identity {w}x{h} {th} #{pid}: the layout differs from the start build ({PHONE_REF[:7]}) in three tries: layout {la == lb}, pixels {a[pid][1] == b[pid][1]}; first: {str(first)[:300]}')
-    print(f'phone identity: {n} views ({", ".join(pages)}, a reading page\'s drawer open; {", ".join(f"{w}x{h} {th}" for w, h, th in PHONE_ID_AT)}, reduced motion) '
-          + (f'{nd} differ from' if nd else 'laid out and drawn byte for byte as') + f' the start build ({PHONE_REF[:7]}, its theme in the current shell); {retried} retries; expected and not measured here: ' + '; '.join(PHONE_EXPECTED))
 
 def check_webkit(p, fails):
     """P-NAV3 (S-NAV2 step D): check_history (go()'s pushes, popstate on back and forward, each entry's scroll kept, the
@@ -3523,7 +3441,6 @@ def main():
         check_topbar(br, fails)   # S-NAV2 step E: no main nav item cut in the desktop top bar, 1100 to 1920 px
         check_layouts(br, fails)   # S-NAV2 step D: the sidebar, top bar and outline where the spec puts them; the fold; the hero bound (P-HK1)
         check_frames(br, fails)   # S-NAV2 step D: S-NAV1's 4x CPU throttle frame test, at 1280 x 800
-        check_phone_identity(br, fails)   # S-NAV2 step D: the phone as the start build's, byte for byte
         check_webkit(p, fails)   # S-NAV2 step D (P-NAV3): history, the scroll save and the pause observer in WebKit, if installed
 
         # ---- phone ------------------------------------------------------------------------------------------
