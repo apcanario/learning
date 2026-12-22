@@ -56,12 +56,15 @@ One run each. The scoped run is no faster: the old checks looked only at the pag
 - A page is reached by `go()` (the named panel, `READY_JS`, fonts, two frames), then 120 ms as before.
 - The old checks ran one page per width. The new tests split compare into 2 shards and matrix into 4, each a fresh context.
 - The limits and the fault strings are equal. New: a listed page with no measured figure is a fault.
+- One difference in console errors: an error that names `fonts.g` during the first load of the home is not reported (the fixture's rule, as in S0 to S2). From then on every error is caught.
 - `verify.py`: 2,956 lines to 2,746 (211 removed, 1 added).
 - `kit/reviews/p98/negative-test.py` calls `check_phone_figures` and no longer runs. It is the record of P98 and is not changed.
 
 ## The relief check (repaired first, a commit of its own)
 
 The comment on line 18 of `kit/tests/lib/relief.js` held `out.bad.push`. With the line break, all 8 relief tests pass on the clean site, so the site needs no correction. Planted `aria-hidden="false"` on the relief of `read-a1`: the old line passes, the new one reports 4 faults (dark and light, with and without motion).
+
+The comment also made the next line, the "drawing holds text" check, the body of the `if`: it ran only on a relief whose class or aria-hidden was already wrong. It now runs on every relief. Planted text inside the same relief: the old line passes, the new one reports 4 faults.
 
 ## The built site
 
