@@ -33,7 +33,7 @@ def page(theme):
         cap = (f'<b>{html.escape(o["id"])}</b> · {html.escape(o["depicts"])}<br>{html.escape(o["credit"])}<br>'
                f'{html.escape(", ".join(NAME[c] for c in o["courses"]))} · {viz.rel_bytes(rel):,} B')
         cells.append(f'<figure class="card relief-fig">{rel}<figcaption>{cap}</figcaption></figure>')
-    css = (R.parent / 'design' / 'theme.css').read_text()
+    css = (R / 'shell.css').read_text()
     dt = f' data-theme="{theme}"'
     return (f'<!doctype html><html{dt}><head><meta charset="utf-8"><style>{css}\n{CSS}</style></head><body>'
             f'<h1>Outline library · {len(lib["outlines"])} reliefs · {theme}</h1><div class="sheet">{"".join(cells)}</div></body></html>')

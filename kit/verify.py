@@ -22,7 +22,7 @@ the Backlog, and runs every edition-wide check (files and the shell, figure keys
 split, navigation and the tablet and desktop layouts, the home at every width with and without motion, the navigation (check_nav),
 private terms, index_check, the rot check). A page's sources are its built section and fetched file and the course files
 the checks hold it against (verify_scope.py says which). A change to kit/*.py, kit/shell.js, kit/shell.css,
-design/theme.css, kit/fonts/, catalog.toml or the edition's or its brand's file runs everything, as do a first run with
+design/theme.css, design/tokens.css, kit/fonts/, catalog.toml or the edition's or its brand's file runs everything, as do a first run with
 no record and --full. The first line says which mode and why; the record is written only after ALL CHECKS PASSED.
 S-DEC4 (20 Nov 2026): the courses named below are Academy's; the checks name none and read the edition's own courses
 (see LEAD, SECOND, MDNAV, SAMPLE and PRIVATE after SITE). A check needing a property the edition's courses lack (a
@@ -222,7 +222,7 @@ at 1024 x 768 and 1920 x 1080 as well, and the panel checks at 1920 x 1080. A su
 this file and calls the checks (each takes the browser and the fails list): out/S-NAV2/step-D-probe.py runs step D's
 checks alone (--only names them, --edition as here), step-D-probe2.py the home, topography, tile and area passes at given viewports.
 Last, index_check.py: docs/courses-index.md against the syllabi, provenance, the vault and the data files (A5).
-Then rot_check.py (P30-F11, P30-F16): kit/shell.css is design/theme.css, no live instruction names a retired thing, and
+Then rot_check.py (P30-F11, P30-F16): kit/shell.css is design/theme.css with design/tokens.css, no live instruction names a retired thing, and
 every staleness date past or due within 30 days is printed as a warning.
 """
 import sys, json, pathlib, re, threading, functools, shutil, subprocess, time, os

@@ -7,6 +7,7 @@ Everything that has happened to Personal Mythology and, from session 13, to Acad
 
 
 
+- **G4 (22 Dec 2026): the token blocks come from the token file.** `design/tokens.css` (from `design/tokens.json`, `tools/tokens.mjs`) holds every `:root` custom property; `kit/theme_css.py` puts it into `design/theme.css` at `/* @tokens */` and writes `kit/shell.css`. The token readers (`contrast.py`, `epub.py`, `expected.py`, `viz.py`, `p94`, `p95`) accept the generated spelling. No visible change.
 - **C5 slice S1 (22 Dec 2026): the sweep.** `check_panels` (five passes), the drawer loop, `check_contrast` and the phone layout line left `verify.py` for `kit/tests/sweep.spec.ts`; their JavaScript is in `kit/tests/lib/`, unchanged. No page changes (`docs/CHANGELOG.md`).
 - **C5 slice S0 (22 Dec 2026): the Playwright harness.** `check_coming`, `check_site_log` and `check_figures` left `verify.py` for `kit/tests/` (now also at 320 and 1280 px for Coming next); `python3 verify.py` runs them. Once per clone: `npm ci` in `kit/`. No page changes (`docs/CHANGELOG.md`).
 - **D3 (22 Dec 2026): the skills moved.** `kit/thin.py`, `kit/rot_check.py`, `kit/next_prompt.py` and `kit/p96_uses.py` name the skills at `.claude/skills/` (generated from the vault); `skills/` is removed. No page changes (`docs/CHANGELOG.md`).

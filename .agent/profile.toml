@@ -10,7 +10,7 @@ check = "python3 kit/index_check.py && python3 kit/rot_check.py && python3 kit/p
 # The slow run is the build and the browser checks (needs the Python packages markdown and playwright, and Node):
 #   cd kit && npm ci && python3 build.py && python3 verify.py
 # verify.py checks by scope (kit/verify_scope.py): only the pages whose sources changed since the last passed run,
-# plus the edition-wide checks. A change to kit/*.py, kit/tests/, shell.js, shell.css or design/theme.css, and --full, check
+# plus the edition-wide checks. A change to kit/*.py, kit/tests/, shell.js, shell.css, design/theme.css or design/tokens.css, and --full, check
 # everything. An agent runs the scoped verify.py before the pull request of a change that the build reads (docs/method.md section 10).
 gate = "python3 .agent/gate.py run --base origin/main"   # .agent/gate.toml, parts in tools/gate_part.py
 full = "python3 .agent/gate.py run --full"   # .github/workflows/full-nightly.yml, each night; agents never run it. verify.py is not in it

@@ -11,7 +11,7 @@
 #   repo        the repo link base: every "How it was built" page links files at <repo>/blob/<branch>/<path>
 #   id_base     the namespace of the EPUB's identifier (never fetched): uuid5 of <id_base>#<edition>
 #   fonts_href  the stylesheet the shell links for the theme's fonts, written into the href as it stands (& not escaped);
-#               design/theme.css names the families in --sans, --mono, --serif, and a brand that changes them sets
+#               design/tokens.json names the families in --sans, --mono, --serif, and a brand that changes them sets
 #               those tokens below
 #   log_area    the area of docs/site-log.md that is the site itself, and what it holds (the Changelog and Backlog
 #               pages: one section per area); an edition that omits both pages does not read the site log

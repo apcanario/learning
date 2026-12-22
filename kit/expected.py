@@ -13,7 +13,7 @@ FONTS = R / 'fonts'
 # leaves or sets them (P39: Academy's three). A face a brand names that is not vendored is never served here (the browser
 # draws its fallback); the desktop pass of verify.py says so
 TOK = {}
-for _k, _v in re.findall(r'^\s*--(sans|mono|serif)\s*:\s*([^;]+);', (R.parent / 'design' / 'theme.css').read_text(encoding='utf-8'), re.M): TOK.setdefault(_k, _v)
+for _k, _v in re.findall(r'^\s*--(sans|mono|serif)\s*:\s*([^;]+);', (R / 'shell.css').read_text(encoding='utf-8'), re.M): TOK.setdefault(_k, _v)
 TOK.update({k: v for k, v in (brand(EDITION).get('tokens') or {}).items() if k in ('sans', 'mono', 'serif')})
 # P-DEC5: fonts.css holds the theme's own faces; a brand's other faces are each a fonts/<face>.css of their own, added
 # when the edition's tokens name its family (so an edition that names none serves fonts.css alone, as before)
@@ -60,7 +60,7 @@ MDSUBS = [(f"{MDNAV.get('prefix', MDNAV['id'])}-{k.lower()}", short, k,
           for k, (tr, short) in MDNAV['tracks'].items() if _live(MDNAV, k)] if MDNAV else []
 _samp = [c for c in COURSES if c.get('verify_sample')] or COURSES
 SAMPLE = [p for c in _samp for p in sub_pages(c)]   # the course homes the per-page passes visit, in course order
-_TM = re.search(r'--topo-grow:([\d.]+);--topo-breath:([\d.]+)s', (R / 'shell.css').read_text())
+_TM = re.search(r'--topo-grow:\s*([\d.]+);\s*--topo-breath:\s*([\d.]+)s', (R / 'shell.css').read_text())
 GROW, BTIME = float(_TM.group(1)), float(_TM.group(2)) * 1000   # S-NAV1 step D: the swell, from the theme: the outermost line's growth (1 + GROW at the top) and the time of one sweep
 POSES = (0, .25, .5, .75, 1)   # the two ends of the swell (at rest, at its top), its quarters and its middle
 

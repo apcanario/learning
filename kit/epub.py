@@ -18,10 +18,10 @@ import re, html, json, uuid, zipfile, pathlib, datetime, shutil
 import markdown
 import viz
 import vault
+import theme_css
 from courses import path as cpath   # S-DEC5: a history course's bibliography folder
 
 R = pathlib.Path(__file__).resolve().parent
-THEME = R.parent / 'design' / 'theme.css'
 
 # the theme rules a report's text and figures use, and the properties a reading system honours
 KEEP_SEL = re.compile(r'^(\.report (h2|h3|p|ul|ol|li|blockquote|strong|table|th|td|tr:last-child td)|\.tbl|pre\.tree|\.dispute( strong| p)?|\.quiz li|\.mono|\.viz|\.viz figcaption|\.viz-title)$')
@@ -32,9 +32,9 @@ KEEP_PROP = {'font-size', 'font-weight', 'font-style', 'font-family', 'margin', 
 
 def tokens():
     """The light palette's tokens from theme.css (:root[data-theme="light"] over :root), with var() resolved."""
-    css = THEME.read_text()
+    css = theme_css.joined()
     tok = {}
-    for block in (re.search(r'^:root\{(.*?)\}', css, re.S | re.M).group(1), re.search(r':root\[data-theme="light"\]\{(.*?)\}', css, re.S).group(1)):
+    for block in (re.search(r'^:root\s*\{(.*?)\}', css, re.S | re.M).group(1), re.search(r':root\[data-theme="light"\]\s*\{(.*?)\}', css, re.S).group(1)):
         for k, v in re.findall(r'(--[\w-]+):([^;]+);', block):
             tok[k] = v.strip()
     for k, v in re.findall(r'(--viz-\d):([^;}]+)', css):
@@ -45,7 +45,7 @@ def tokens():
 
 
 def stylesheet():
-    css, tok = THEME.read_text(), tokens()
+    css, tok = theme_css.joined(), tokens()
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     css = re.sub(r'@media[^{]*\{([^{}]*\{[^{}]*\})*\s*\}', '', css)   # media blocks are the site's layout, not the text's
     out = [f'body{{font-family:{tok["--sans"]};color:{tok["--fg"]};background:{tok["--bg"]};line-height:1.6;margin:0 4%}}',

@@ -9,7 +9,7 @@
    the Personal Mythology site (shell.css, 27 Oct 2026); its UX is the
    template. Pages never carry their own CSS: a generator inlines this file
    at build time (a published artifact cannot load an external stylesheet).
-   Change a value here, rebuild, republish: see design/README.md.
+   Change a rule here, a token value in design/tokens.json; rebuild, republish: see design/README.md.
 
    Contents
    0  Fonts
@@ -135,45 +135,130 @@
 /* Dark is the default. Accents are the house palette; no grey as a dominant accent.
    Roles: --red Greece / Learn · --purple Rome / course B · --orange Build ·
    --teal links, course A, "written" · --blue goals, "next" · --gold deep dives, labels, audits. */
-:root{
-  --bg:#0a0a0c;--card:#131316;--line:#1e1e24;--line-2:#2a2a32;
-  --fg:#ececf1;--muted:#9a9aa6;--dim:#6b6b78;
-  --red:#ff6b6b;--orange:#f4a261;--teal:#2a9d8f;--blue:#457b9d;--purple:#9b5de5;--gold:#e9c46a;
-  --on-accent:#000;   /* P91: black, so text on the blue accent (a spine, an IA button or chip) reaches 4.57:1; #0a0a0c gave 4.31 */
-  --topo-r:.85;--topo-rh:.4;--relief-h:280px;   /* P95 (6.8): an object relief's lines (the layer's opacity), its halo's share of that (the faint lines outside the outline) and its frame's most height on a phone (section 9) */
-  --topo-a:.16;--topo-p:.62;--topo-s:.62;   /* P94: --topo-s, a section separator's lines (section 9). P92: the hero's contour lines (every text over them keeps its contrast, measured on the built page; P93: .16, from .2, so the course homes' and What's new's texts, which stand over the lines, keep theirs at every pose of the move) and a tile's patch */
-  --topo-grow:.1;--topo-breath:6s;   /* S-NAV1 step D (22 Nov 2026; Pedro: "the core will stay the same... the outward lines are moving away from the core proportionally to their distance to the core"): every line swells about its rise's core from 1 to 1 + --d x --topo-grow and back, 6 s each way, the outermost line (--d 1) to 1.1, the innermost (--d 0) not at all. P93 follow-up (Pedro, 5 Nov 2026, 07:49: "The whole drawing was supposed to flowingly expand and contract, slowishly but fluidly. Even the outer edges"): the pace and the outer lines' growth are the breath's (1 to 1.1, 6 s each way); its turn (+/- 3 degrees over 10 s, --topo-turn) is gone */
-  --bar-bg:rgba(10,10,12,.94);--hover:rgba(255,255,255,.05);--scrim:rgba(0,0,0,.55);--shadow:rgba(0,0,0,.5);--code:#0e0e11;
-  --sans:"DM Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  --mono:"Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --serif:"Gentium Book Plus",Georgia,"Times New Roman",serif;
-  --bar:56px;
-  color-scheme:dark;
+/* The values are in design/tokens.json; the build writes design/tokens.css at the next line (kit/theme_css.py). */
+:root {
+  --bg: #0a0a0c;
+  --card: #131316;
+  --line: #1e1e24;
+  --line-2: #2a2a32;
+  --fg: #ececf1;
+  --muted: #9a9aa6;
+  --dim: #6b6b78;
+  --red: #ff6b6b;
+  --orange: #f4a261;
+  --teal: #2a9d8f;
+  --blue: #457b9d;
+  --purple: #9b5de5;
+  --gold: #e9c46a;
+  --on-accent: #000;
+  --topo-r: .85;
+  --topo-rh: .4;
+  --relief-h: 280px;
+  --topo-a: .16;
+  --topo-p: .62;
+  --topo-s: .62;
+  --topo-grow: .1;
+  --topo-breath: 6s;
+  --bar-bg: rgba(10,10,12,.94);
+  --hover: rgba(255,255,255,.05);
+  --scrim: rgba(0,0,0,.55);
+  --shadow: rgba(0,0,0,.5);
+  --code: #0e0e11;
+  --sans: "DM Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --mono: "Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif: "Gentium Book Plus",Georgia,"Times New Roman",serif;
+  --bar: 56px;
+  --stepbar: 54px;
+  --viz-1: var(--red);
+  --viz-2: var(--orange);
+  --viz-3: var(--teal);
+  --viz-4: var(--blue);
+  --viz-5: var(--purple);
+  --viz-6: var(--gold);
 }
+@media (prefers-color-scheme:light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #e8e4dc;
+    --card: #f0ede6;
+    --line: #d7d1c5;
+    --line-2: #c4bdae;
+    --fg: #1b1915;
+    --muted: #4a463f;
+    --dim: #5e5950;
+    --red: #bd0000;
+    --orange: #9c4500;
+    --teal: #006b5e;
+    --blue: #0062a0;
+    --purple: #7400fe;
+    --gold: #7c5800;
+    --on-accent: #f5f2eb;
+    --topo-r: .8;
+    --topo-rh: .45;
+    --topo-a: .16;
+    --topo-p: .6;
+    --topo-s: .6;
+    --bar-bg: rgba(232,228,220,.94);
+    --hover: rgba(40,30,10,.06);
+    --scrim: rgba(20,18,14,.35);
+    --shadow: rgba(40,30,10,.18);
+    --code: #e4dfd5;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #e8e4dc;
+  --card: #f0ede6;
+  --line: #d7d1c5;
+  --line-2: #c4bdae;
+  --fg: #1b1915;
+  --muted: #4a463f;
+  --dim: #5e5950;
+  --red: #bd0000;
+  --orange: #9c4500;
+  --teal: #006b5e;
+  --blue: #0062a0;
+  --purple: #7400fe;
+  --gold: #7c5800;
+  --on-accent: #f5f2eb;
+  --topo-r: .8;
+  --topo-rh: .45;
+  --topo-a: .16;
+  --topo-p: .6;
+  --topo-s: .6;
+  --bar-bg: rgba(232,228,220,.94);
+  --hover: rgba(40,30,10,.06);
+  --scrim: rgba(20,18,14,.35);
+  --shadow: rgba(40,30,10,.18);
+  --code: #e4dfd5;
+}
+@media (min-width:768px) {
+  :root {
+    --relief-h: 340px;
+  }
+}
+@media (min-width:1100px) {
+  :root {
+    --side: 240px;
+  }
+}
+@media (min-width:1100px) and (min-height:860px) {
+  :root {
+    --side: clamp(240px,18vw,300px);
+    --toc: clamp(200px,16vw,280px);
+  }
+}
+/* P91: black, so text on the blue accent (a spine, an IA button or chip) reaches 4.57:1; #0a0a0c gave 4.31 */
+/* P95 (6.8): an object relief's lines (the layer's opacity), its halo's share of that (the faint lines outside the outline) and its frame's most height on a phone (section 9) */
+/* P94: --topo-s, a section separator's lines (section 9). P92: the hero's contour lines (every text over them keeps its contrast, measured on the built page; P93: .16, from .2, so the course homes' and What's new's texts, which stand over the lines, keep theirs at every pose of the move) and a tile's patch */
+/* S-NAV1 step D (22 Nov 2026; Pedro: "the core will stay the same... the outward lines are moving away from the core proportionally to their distance to the core"): every line swells about its rise's core from 1 to 1 + --d x --topo-grow and back, 6 s each way, the outermost line (--d 1) to 1.1, the innermost (--d 0) not at all. P93 follow-up (Pedro, 5 Nov 2026, 07:49: "The whole drawing was supposed to flowingly expand and contract, slowishly but fluidly. Even the outer edges"): the pace and the outer lines' growth are the breath's (1 to 1.1, 6 s each way); its turn (+/- 3 degrees over 10 s, --topo-turn) is gone */
+:root{color-scheme:dark}
 /* Light: its own palette, e-ink paper (P90, Pedro 4 Nov 2026): the page a warm grey-cream, cards barely lighter,
    lines a shade darker than the paper, ink near-black, no pure white anywhere. Each accent is its house hue at full
    saturation, as light as keeps 4.6:1 on its own track band (7% of it over the paper, the darkest surface it is text
    on), so every accent, the tertiary text and the cream text on a filled accent reach 4.5:1 (kit/contrast.py measures
-   it; verify.py checks the built page). Shadows and scrim are warm. Defined twice: once for the system setting,
-   once for the toggle. Keep the two blocks identical. */
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
-  --bg:#e8e4dc;--card:#f0ede6;--line:#d7d1c5;--line-2:#c4bdae;
-  --fg:#1b1915;--muted:#4a463f;--dim:#5e5950;
-  --red:#bd0000;--orange:#9c4500;--teal:#006b5e;--blue:#0062a0;--purple:#7400fe;--gold:#7c5800;
-  --on-accent:#f5f2eb;
-  --topo-a:.16;--topo-p:.6;--topo-s:.6;--topo-r:.8;--topo-rh:.45;
-  --bar-bg:rgba(232,228,220,.94);--hover:rgba(40,30,10,.06);--scrim:rgba(20,18,14,.35);--shadow:rgba(40,30,10,.18);--code:#e4dfd5;
-  color-scheme:light;
-}}
-:root[data-theme="light"]{
-  --bg:#e8e4dc;--card:#f0ede6;--line:#d7d1c5;--line-2:#c4bdae;
-  --fg:#1b1915;--muted:#4a463f;--dim:#5e5950;
-  --red:#bd0000;--orange:#9c4500;--teal:#006b5e;--blue:#0062a0;--purple:#7400fe;--gold:#7c5800;
-  --on-accent:#f5f2eb;
-  --topo-a:.16;--topo-p:.6;--topo-s:.6;--topo-r:.8;--topo-rh:.45;
-  --bar-bg:rgba(232,228,220,.94);--hover:rgba(40,30,10,.06);--scrim:rgba(20,18,14,.35);--shadow:rgba(40,30,10,.18);--code:#e4dfd5;
-  color-scheme:light;
-}
+   it; verify.py checks the built page). Shadows and scrim are warm. Defined twice in design/tokens.json: the set light (system setting)
+   and the set light-toggle. Keep the two identical. */
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light}}
+:root[data-theme="light"]{color-scheme:light}
 
 /* 2 · Base and type -------------------------------------------------------- */
 *{box-sizing:border-box}
@@ -568,7 +653,6 @@ details.rules.planned>.cgrid{padding-bottom:16px;margin:0}
 
 /* 4i · figures (A8). The SVG carries classes only; every fill and stroke comes from here, so a figure follows the theme.
    Tones 1–6 are the house accents in the order red, orange, teal, blue, purple, gold. */
-:root{--viz-1:var(--red);--viz-2:var(--orange);--viz-3:var(--teal);--viz-4:var(--blue);--viz-5:var(--purple);--viz-6:var(--gold)}
 .viz{margin:0 0 20px;background:var(--card);border:1px solid var(--line);padding:14px 14px 10px;min-width:0}
 .viz-title{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 .viz-scroll{overflow-x:auto;overflow-y:hidden}
@@ -880,7 +964,6 @@ details.clog[open]>summary::after{content:"–"}
   /* reading column: 760 px; the top bar follows it */
   main,.top-in{max-width:760px}
   /* P95: an object relief stands up to 340 px tall from a tablet (280 on a phone) */
-  :root{--relief-h:340px}
   /* two columns of tiles, side by side the same height (P90: a lone tile keeps half the width; P93: on every page);
      the briefs' and syllabi's cards too */
   .cgrid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:stretch}
@@ -910,7 +993,6 @@ details.clog[open]>summary::after{content:"–"}
 }
 @media (min-width:1100px){
   /* the drawer is a sidebar: always open, no backdrop, no menu or close button; its list scrolls on its own */
-  :root{--side:300px}
   body{padding-left:var(--side)}
   .top{left:var(--side)}
   .drawer{transform:none;width:var(--side);box-shadow:none;transition:none;border-right:1px solid var(--line)}
@@ -978,11 +1060,7 @@ details.clog[open]>summary::after{content:"–"}
   /* a lone tile keeps half the grid (P90): its track and a half and half the 12 px gap */
   .panel.root .cgrid>:only-child,.panel.home .cgrid>:only-child{width:calc(150% + 6px)}
 }
-@media (min-width:1100px){
-  :root{--side:240px}
-}
 @media (min-width:1100px) and (min-height:860px){
-  :root{--side:clamp(240px,18vw,300px);--toc:clamp(200px,16vw,280px)}
   main{max-width:860px}
   main:has(>.panel.root:not([hidden])),main:has(>.panel.home:not([hidden])){max-width:1200px}
   .panel.root>.hero.hhome{min-height:clamp(calc(40cqw - 22px),62svh,calc(54cqw - 22px))}
@@ -1104,7 +1182,6 @@ a.course:active{transform:translateY(0);box-shadow:none}
    shown at a time (shell.js adds .stepping), each opened by a full-width numbered band; next and previous at the end
    of each section; Sources and "How this unit was made" as two closed accordions after the text. Without script
    every section shows; in print every section shows and the controls do not. */
-:root{--stepbar:54px}
 .phead .scope{font-size:17px;line-height:1.5;color:var(--muted);max-width:62ch;margin:4px 0 0}
 .phead:has(+ .stepbar){margin-bottom:18px}
 /* the bar: the column's full width, opaque so the text never shows through, stuck just under the top bar */

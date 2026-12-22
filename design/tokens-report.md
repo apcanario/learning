@@ -1,10 +1,62 @@
 # Token report: theme.css
 
-## Read this first: the set names
+## Where the values are
 
-`design/theme.css` is dark first. The extractor calls the base `:root` block `light`, so **the set `light` holds the dark theme** (what a reader gets by default).
-The sets `dark` (`prefers-color-scheme: light`) and `root-data-theme-light` (`data-theme="light"`) **hold the light theme**. The values are right; the two names are the wrong way round.
-No `@pairs` comment is in the theme, so no contrast pair is declared and `tokens/contrast.py` has nothing to check.
+- `design/tokens.json` holds every `:root` custom property. `design/tokens.css` is made from it and is committed:
+  `node tools/tokens.mjs design/tokens.json design/tokens.css --write`
+- `kit/theme_css.py` puts it at the line `/* @tokens */` of `design/theme.css`; the result is `kit/shell.css`. The build needs no Node.
+- The sets: `dark` (`:root`, the default), `light` (system setting), `light-toggle` (`data-theme="light"`) and the three widths.
+  `light` and `light-toggle` must stay identical.
+- Custom properties of one component (`--c`, `--d`, `--hw`, `--hs`, `--stick-m`) are not tokens. They stay in `theme.css`.
+- No `@pairs` comment is in the theme, so `tokens/contrast.py` has nothing to check. `kit/contrast.py` checks the pairs.
+
+## Names (restructure step G4, 22 Dec 2026)
+
+The CSS name does not change: brands, courses and pages use it. The semantic name is recorded in `tokens.json`, at `$extensions.com.apcanario.toolkit.name`.
+Adjusted: a name taken from the property that reads the token most and not from its role, a type as the first word (the fonts), and a token with no proposal.
+
+| CSS name | Proposed | Recorded | Decision |
+|---|---|---|---|
+| `--bg` | color.background.bg | color.background.bg | accepted |
+| `--card` | color.background.card | color.background.card | accepted |
+| `--line` | color.border.line | color.border.line | accepted |
+| `--line-2` | color.border.line-2 | color.border.line-2 | accepted |
+| `--fg` | color.text.fg | color.text.fg | accepted |
+| `--muted` | color.text.muted | color.text.muted | accepted |
+| `--dim` | color.text.dim | color.text.dim | accepted |
+| `--red` | color.text.red | color.accent.red | adjusted |
+| `--orange` | color.text.orange | color.accent.orange | adjusted |
+| `--teal` | color.text.teal | color.accent.teal | adjusted |
+| `--blue` | color.text.blue | color.accent.blue | adjusted |
+| `--purple` | - | color.accent.purple | adjusted |
+| `--gold` | color.border.gold | color.accent.gold | adjusted |
+| `--on-accent` | color.text.on-accent | color.text.on-accent | accepted |
+| `--topo-r` | number.opacity.topo-r | number.opacity.topo-r | accepted |
+| `--topo-rh` | number.stroke-opacity.topo-rh | number.stroke-opacity.topo-rh | accepted |
+| `--relief-h` | dimension.width.relief-h | dimension.height.relief-h | adjusted |
+| `--topo-a` | number.opacity.topo-a | number.opacity.topo-a | accepted |
+| `--topo-p` | number.opacity.topo-p | number.opacity.topo-p | accepted |
+| `--topo-s` | number.opacity.topo-s | number.opacity.topo-s | accepted |
+| `--topo-grow` | number.transform.topo-grow | number.scale.topo-grow | adjusted |
+| `--topo-breath` | duration.animation.topo-breath | duration.animation.topo-breath | accepted |
+| `--bar-bg` | color.background.bar-bg | color.background.bar-bg | accepted |
+| `--hover` | color.background.hover | color.background.hover | accepted |
+| `--scrim` | color.background.scrim | color.background.scrim | accepted |
+| `--shadow` | color.box-shadow.shadow | color.shadow.shadow | adjusted |
+| `--code` | color.background.code | color.background.code | accepted |
+| `--sans` | string.font.sans | font.family.sans | adjusted |
+| `--mono` | fontFamily.font.mono | font.family.mono | adjusted |
+| `--serif` | fontFamily.font.serif | font.family.serif | adjusted |
+| `--bar` | dimension.scroll-margin-top.bar | dimension.height.bar | adjusted |
+| `--viz-1` | - | color.series.viz-1 | adjusted |
+| `--viz-2` | - | color.series.viz-2 | adjusted |
+| `--viz-3` | - | color.series.viz-3 | adjusted |
+| `--viz-4` | - | color.series.viz-4 | adjusted |
+| `--viz-5` | - | color.series.viz-5 | adjusted |
+| `--viz-6` | - | color.series.viz-6 | adjusted |
+| `--stepbar` | dimension.scroll-margin-top.stepbar | dimension.height.stepbar | adjusted |
+| `--side` | dimension.space.side | dimension.width.side | adjusted |
+| `--toc` | string.space.toc | dimension.width.toc | adjusted |
 
 ## Brand overrides (`brands/*.toml`)
 
@@ -51,124 +103,9 @@ Overrides no token: the theme as it is.
 | `[tokens_light]` | `--bar-bg` | `rgba(246,248,250,.94)` | `rgba(232,228,220,.94)` |
 | `[tokens_light]` | `--code` | `#eef1f4` | `#e4dfd5` |
 
-## Defined values
-
-Every token starts as primitive. Accept or refuse each proposed semantic name by hand.
-
-| Name | Set | Type | Value | Proposed semantic name |
-|---|---|---|---|---|
-| `--bg` | light | color | `#0a0a0c` | color.background.bg |
-| `--card` | light | color | `#131316` | color.background.card |
-| `--line` | light | color | `#1e1e24` | color.border.line |
-| `--line-2` | light | color | `#2a2a32` | color.border.line-2 |
-| `--fg` | light | color | `#ececf1` | color.text.fg |
-| `--muted` | light | color | `#9a9aa6` | color.text.muted |
-| `--dim` | light | color | `#6b6b78` | color.text.dim |
-| `--red` | light | color | `#ff6b6b` | color.text.red |
-| `--orange` | light | color | `#f4a261` | color.text.orange |
-| `--teal` | light | color | `#2a9d8f` | color.text.teal |
-| `--blue` | light | color | `#457b9d` | color.text.blue |
-| `--purple` | light | color | `#9b5de5` | - |
-| `--gold` | light | color | `#e9c46a` | color.border.gold |
-| `--on-accent` | light | color | `#000` | color.text.on-accent |
-| `--topo-r` | light | number | `.85` | number.opacity.topo-r |
-| `--topo-rh` | light | number | `.4` | number.stroke-opacity.topo-rh |
-| `--relief-h` | light | dimension | `280px` | dimension.width.relief-h |
-| `--topo-a` | light | number | `.16` | number.opacity.topo-a |
-| `--topo-p` | light | number | `.62` | number.opacity.topo-p |
-| `--topo-s` | light | number | `.62` | number.opacity.topo-s |
-| `--topo-grow` | light | number | `.1` | number.transform.topo-grow |
-| `--topo-breath` | light | duration | `6s` | duration.animation.topo-breath |
-| `--bar-bg` | light | color | `rgba(10,10,12,.94)` | color.background.bar-bg |
-| `--hover` | light | color | `rgba(255,255,255,.05)` | color.background.hover |
-| `--scrim` | light | color | `rgba(0,0,0,.55)` | color.background.scrim |
-| `--shadow` | light | color | `rgba(0,0,0,.5)` | color.box-shadow.shadow |
-| `--code` | light | color | `#0e0e11` | color.background.code |
-| `--sans` | light | string | `"DM Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif` | string.font.sans |
-| `--mono` | light | fontFamily | `"Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace` | fontFamily.font.mono |
-| `--serif` | light | fontFamily | `"Gentium Book Plus",Georgia,"Times New Roman",serif` | fontFamily.font.serif |
-| `--bar` | light | dimension | `56px` | dimension.scroll-margin-top.bar |
-| `--viz-1` | light | color | `var(--red)` | - |
-| `--viz-2` | light | color | `var(--orange)` | - |
-| `--viz-3` | light | color | `var(--teal)` | - |
-| `--viz-4` | light | color | `var(--blue)` | - |
-| `--viz-5` | light | color | `var(--purple)` | - |
-| `--viz-6` | light | color | `var(--gold)` | - |
-| `--stepbar` | light | dimension | `54px` | dimension.scroll-margin-top.stepbar |
-| `--bg` | dark | color | `#e8e4dc` | color.background.bg |
-| `--card` | dark | color | `#f0ede6` | color.background.card |
-| `--line` | dark | color | `#d7d1c5` | color.border.line |
-| `--line-2` | dark | color | `#c4bdae` | color.border.line-2 |
-| `--fg` | dark | color | `#1b1915` | color.text.fg |
-| `--muted` | dark | color | `#4a463f` | color.text.muted |
-| `--dim` | dark | color | `#5e5950` | color.text.dim |
-| `--red` | dark | color | `#bd0000` | color.text.red |
-| `--orange` | dark | color | `#9c4500` | color.text.orange |
-| `--teal` | dark | color | `#006b5e` | color.text.teal |
-| `--blue` | dark | color | `#0062a0` | color.text.blue |
-| `--purple` | dark | color | `#7400fe` | - |
-| `--gold` | dark | color | `#7c5800` | color.border.gold |
-| `--on-accent` | dark | color | `#f5f2eb` | color.text.on-accent |
-| `--topo-a` | dark | number | `.16` | number.opacity.topo-a |
-| `--topo-p` | dark | number | `.6` | number.opacity.topo-p |
-| `--topo-s` | dark | number | `.6` | number.opacity.topo-s |
-| `--topo-r` | dark | number | `.8` | number.opacity.topo-r |
-| `--topo-rh` | dark | number | `.45` | number.stroke-opacity.topo-rh |
-| `--bar-bg` | dark | color | `rgba(232,228,220,.94)` | color.background.bar-bg |
-| `--hover` | dark | color | `rgba(40,30,10,.06)` | color.background.hover |
-| `--scrim` | dark | color | `rgba(20,18,14,.35)` | color.background.scrim |
-| `--shadow` | dark | color | `rgba(40,30,10,.18)` | color.box-shadow.shadow |
-| `--code` | dark | color | `#e4dfd5` | color.background.code |
-| `--bg` | root-data-theme-light | color | `#e8e4dc` | color.background.bg |
-| `--card` | root-data-theme-light | color | `#f0ede6` | color.background.card |
-| `--line` | root-data-theme-light | color | `#d7d1c5` | color.border.line |
-| `--line-2` | root-data-theme-light | color | `#c4bdae` | color.border.line-2 |
-| `--fg` | root-data-theme-light | color | `#1b1915` | color.text.fg |
-| `--muted` | root-data-theme-light | color | `#4a463f` | color.text.muted |
-| `--dim` | root-data-theme-light | color | `#5e5950` | color.text.dim |
-| `--red` | root-data-theme-light | color | `#bd0000` | color.text.red |
-| `--orange` | root-data-theme-light | color | `#9c4500` | color.text.orange |
-| `--teal` | root-data-theme-light | color | `#006b5e` | color.text.teal |
-| `--blue` | root-data-theme-light | color | `#0062a0` | color.text.blue |
-| `--purple` | root-data-theme-light | color | `#7400fe` | - |
-| `--gold` | root-data-theme-light | color | `#7c5800` | color.border.gold |
-| `--on-accent` | root-data-theme-light | color | `#f5f2eb` | color.text.on-accent |
-| `--topo-a` | root-data-theme-light | number | `.16` | number.opacity.topo-a |
-| `--topo-p` | root-data-theme-light | number | `.6` | number.opacity.topo-p |
-| `--topo-s` | root-data-theme-light | number | `.6` | number.opacity.topo-s |
-| `--topo-r` | root-data-theme-light | number | `.8` | number.opacity.topo-r |
-| `--topo-rh` | root-data-theme-light | number | `.45` | number.stroke-opacity.topo-rh |
-| `--bar-bg` | root-data-theme-light | color | `rgba(232,228,220,.94)` | color.background.bar-bg |
-| `--hover` | root-data-theme-light | color | `rgba(40,30,10,.06)` | color.background.hover |
-| `--scrim` | root-data-theme-light | color | `rgba(20,18,14,.35)` | color.background.scrim |
-| `--shadow` | root-data-theme-light | color | `rgba(40,30,10,.18)` | color.box-shadow.shadow |
-| `--code` | root-data-theme-light | color | `#e4dfd5` | color.background.code |
-| `--hw` | prefers-reduced-motion-no-preference-supports-animation-timing-function-linear-clamp-0-1-1-1-calc-50-12-0-harea-w | string | `calc(100% / var(--n,4))` | string.animation-timing-function.hw |
-| `--hs` | prefers-reduced-motion-no-preference-supports-animation-timing-function-linear-clamp-0-1-1-1-calc-50-12-0-harea-w | string | `clamp(0, 2 - var(--n,4), 1)` | string.animation-timing-function.hs |
-| `--c` | ct-t1 | alias | `var(--viz-1)` | alias.text.c |
-| `--c` | ct-t2 | alias | `var(--viz-2)` | alias.text.c |
-| `--c` | ct-t3 | alias | `var(--viz-3)` | alias.text.c |
-| `--c` | ct-t4 | alias | `var(--viz-4)` | alias.text.c |
-| `--c` | ct-t5 | alias | `var(--viz-5)` | alias.text.c |
-| `--c` | ct-t6 | alias | `var(--viz-6)` | alias.text.c |
-| `--d` | topo-l | number | `0` | number.transform.d |
-| `--c` | viz-t1 | alias | `var(--viz-1)` | alias.text.c |
-| `--c` | viz-t2 | alias | `var(--viz-2)` | alias.text.c |
-| `--c` | viz-t3 | alias | `var(--viz-3)` | alias.text.c |
-| `--c` | viz-t4 | alias | `var(--viz-4)` | alias.text.c |
-| `--c` | viz-t5 | alias | `var(--viz-5)` | alias.text.c |
-| `--c` | viz-t6 | alias | `var(--viz-6)` | alias.text.c |
-| `--stick-m` | max-width-767-98px-viz-scroll | string | `var(--stick,0px)` | string.-webkit-mask-image.stick-m |
-| `--stick-m` | min-width-768px-viz-matrix-viz-wide-viz-scroll | string | `var(--stick,0px)` | string.-webkit-mask-image.stick-m |
-| `--stick-m` | max-width-767-98px-viz-scroll-data-altn | string | `var(--stickn,0px)` | string.-webkit-mask-image.stick-m |
-| `--relief-h` | min-width-768px | dimension | `340px` | dimension.width.relief-h |
-| `--side` | min-width-1100px | dimension | `240px` | dimension.space.side |
-| `--side` | min-width-1100px-and-min-height-860px | string | `clamp(240px,18vw,300px)` | dimension.space.side |
-| `--toc` | min-width-1100px-and-min-height-860px | string | `clamp(200px,16vw,280px)` | string.space.toc |
-
 ## Hard-coded values that match no token
 
-81 distinct values.
+81 distinct values. None equals a token value, so G4 replaced none. The line numbers are those of `theme.css` before G4.
 
 | Type | Value | Count | Properties | Lines |
 |---|---|---|---|---|

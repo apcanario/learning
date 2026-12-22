@@ -42,6 +42,7 @@ import vault
 import howbuilt
 import viz
 import viz_examples
+import theme_css
 viz.set_metrics(B)   # P-DEC5: figure text is sized with the brand's --sans and --mono faces (DM Sans, Space Mono by default)
 mdcourse.SITE_NAME = howbuilt.SITE_NAME = viz_examples.SITE_NAME = SITE_NAME   # S-DEC3
 howbuilt.GH = B['repo']   # S-DEC3: the brand's repo link base, not the clone's remote
@@ -365,7 +366,7 @@ def ct_fit(rises, iv, specs, maxbytes=19500):
     return lays
 
 
-_TT = (pathlib.Path(__file__).resolve().parent.parent / 'design/theme.css').read_text()
+_TT = theme_css.joined()
 # S-NAV1 step D (22 Nov 2026): the turn (topo-turn, --topo-turn, TOPO_TURN) and the whole-layer breath are gone. Every line
 # of a drawing swells about its own rise's core by 1 + d x --topo-grow (viz.swell_box), so viz.contours_rings gives each
 # rise's own rings' box and every line's extent over every pose of the swell already; the checks here are plain boxes.
@@ -1612,7 +1613,7 @@ sub_nav = ('<nav class="sub-nav" aria-label="In this section" hidden>' + (''.joi
            + ''.join(drawer(c) for c in HISTORY) + ''.join(m['nav'] for m in MD) + '</nav>')
 navs = f'<div class="dlist">{main_nav}{sub_nav}</div>'
 
-CSS = open(R / 'shell.css').read()
+CSS = theme_css.write()   # design/theme.css with design/tokens.css in it, written to kit/shell.css
 # S-DEC3: the brand's tokens, appended to the theme as CSS custom properties ([tokens] both themes, [tokens_light] light)
 def _decl(t):
     return ';'.join(f'--{k}:{v}' for k, v in t.items())

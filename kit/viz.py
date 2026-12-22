@@ -3497,8 +3497,8 @@ def contours(d):
 # relief swells as every contour drawing does (rel_lines: the contour level is the distance, each separate piece of the
 # silhouette its own core), and its frame is the box of every line over every pose of the swell, REL_PAD units clear;
 # its aspect goes to the page as --ar.
-_THEME = (pathlib.Path(__file__).resolve().parent.parent / 'design' / 'theme.css').read_text()
-GROW = float(re.search(r'--topo-grow:([\d.]+);', _THEME).group(1))   # S-NAV1 step D: the swell, 1 + d x GROW at its top for a line of distance d
+_TOKENS = (pathlib.Path(__file__).resolve().parent.parent / 'design' / 'tokens.css').read_text()
+GROW = float(re.search(r'--topo-grow:\s*([\d.]+);', _TOKENS).group(1))   # S-NAV1 step D: the swell, 1 + d x GROW at its top for a line of distance d
 REL_PAD = 14        # units of the 1000-unit drawing kept clear of the frame at every pose (about 4 px at 280 px tall)
 REL_MAX = 17821     # bytes, as the page holds the element (the parser writes <path ...></path>). S-NAV1 step G (checker
                     # finding 3; a proposal for Pedro to veto): 12 KB (12,288) until step D's --d and --o made the wall (24

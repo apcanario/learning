@@ -87,7 +87,7 @@ def checker_b(shots, out):
                                               + '\n'.join(f'- {s}' for s in sents) + f'\n\n## Its entry in outlines.json\n\n```json\n{json.dumps(o, indent=1, ensure_ascii=False)}\n```\n')
     for f in sorted(shots.glob('*.png')):
         shutil.copy(f, out / 'shots' / f.name)
-    th = (ROOT / 'design' / 'theme.css').read_text()
+    th = (ROOT / 'kit' / 'shell.css').read_text()
     keep = [ln for ln in th.splitlines() if re.search(r'relief|--topo-|topo-l\{|\.topo\{|\.topo-l|figcaption|@keyframes topo|prefers-reduced-motion:no-preference\)\{\.topo', ln)]
     (out / 'theme-relief-rules.css').write_text('/* the lines of design/theme.css that bear on the relief: its tokens, the topography rules it shares, its own rules (section 9) */\n' + '\n'.join(keep) + '\n')
 

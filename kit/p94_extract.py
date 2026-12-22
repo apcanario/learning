@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 import p94_shots as S
 
 R = pathlib.Path(__file__).resolve().parent
-_TM = re.search(r'--topo-grow:([\d.]+);--topo-breath:([\d.]+)s', (R / 'shell.css').read_text())
+_TM = re.search(r'--topo-grow:\s*([\d.]+);\s*--topo-breath:\s*([\d.]+)s', (R / 'shell.css').read_text())
 GROW, BT = float(_TM.group(1)), float(_TM.group(2)) * 1000   # S-NAV1 step E: the swell's tokens (step D removed --topo-turn, --topo-cycle)
 POSES = (0, .25, .5, .75, 1)   # the point of the swell: 0 at rest, 1 at its top
 
