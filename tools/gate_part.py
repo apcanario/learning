@@ -45,7 +45,8 @@ def fast():
 def build():
     markdown()
     need(sys.executable, 'build.py', cwd=KIT)
-    changed = subprocess.run(['git', 'status', '--porcelain', '--', 'kit', 'courses'], cwd=ROOT, capture_output=True,
+    # what ships; not the size table that the build writes into kit/README.md
+    changed = subprocess.run(['git', 'status', '--porcelain', '--', 'kit/academy', 'kit/bibliography', 'courses'], cwd=ROOT, capture_output=True,
                              text=True, check=True).stdout
     if changed:
         sys.exit('FAILED: the committed site is not what kit/build.py builds:\n' + changed)
@@ -58,7 +59,8 @@ def browser(part):
         if not CI:
             sys.exit('FAILED: run `npm ci` and `npx playwright install chromium` in kit/, once')
         need('npm', 'ci', cwd=KIT)
-        need('npx', 'playwright', 'install', '--with-deps', 'chromium', cwd=KIT)
+        # no --with-deps: the runner has the libraries, and apt took 5 of the 11 minutes of the first run (22 Dec 2026)
+        need('npx', 'playwright', 'install', '--only-shell', 'chromium', cwd=KIT)
     need(sys.executable, 'kit/verify_scope.py', '--routes', '--full')
     need('npx', 'playwright', 'test', f'tests/{part}.spec.ts', '--trace', 'off', cwd=KIT)
 
