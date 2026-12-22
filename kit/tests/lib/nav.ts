@@ -78,7 +78,8 @@ export function sidePx(w: number, h: number): number {
  * does not take the fault with it. */
 export function faultList(): string[] {
   const list: string[] = [], push = list.push.bind(list);
-  list.push = (...found: string[]) => { for (const f of found) console.log('fault: ' + f); return push(...found); };
+  // not enumerable: toEqual([]) would see an own property and call an empty list unequal
+  Object.defineProperty(list, 'push', { value: (...found: string[]) => { for (const f of found) console.log('fault: ' + f); return push(...found); } });
   return list;
 }
 
