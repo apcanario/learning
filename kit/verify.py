@@ -40,7 +40,7 @@ under 44 px tall (inline links in running text exempt), no console error. Phone:
 navigation context (drawer, title, arrows, continue) across home -> Rome -> report -> home -> Greece -> report ->
 a Brand + AI course and its reading and build pages, every course's "How it was built" page (A4: fetched through the
 shell, one row per written report or unit), the drawer groups (a course's units as an accordion) and the Backlog page; the same panel checks again in the light theme. The Backlog and Changelog pages
-(S-PAGES, 15 Nov 2026; check_site_log): rendered from docs/site-log.md alone, every entry in its area and order, newest
+(S-PAGES, 15 Nov 2026; kit/tests/site-log.spec.ts): rendered from docs/site-log.md alone, every entry in its area and order, newest
 first on the Changelog, in plain words with no private term, at 320, 390 and 1280 px, dark and light, without sideways scroll. Tablet: the drawer is still a drawer (off screen until the menu button, 360 px, backdrop).
 Desktop pass at 1280 x 800: the drawer is a persistent 240 px sidebar (300 px before theme 6.22; no backdrop, no menu
 button, current item highlighted, scrolls on its own) and the top bar spans the content column. Figures (P44): at phone width every figure draws at its natural size
@@ -3420,7 +3420,7 @@ def main():
             pg.evaluate("location.hash = 'backlog'"); pg.wait_for_timeout(50)
             step('backlog', dict(id='backlog', nav='none', u=SITE_NAME.upper(), t='Backlog', arrows=False))
             nt = pg.evaluate("document.querySelectorAll('#backlog [data-sl=\"order\"] table.sl').length")
-            if nt != 1: fails.append(f'backlog page: {nt} order tables, expected one (S-PAGES; check_site_log checks the rest)')
+            if nt != 1: fails.append(f'backlog page: {nt} order tables, expected one (S-PAGES; kit/tests/site-log.spec.ts checks the rest)')
         # the home lists every live course under its track, in courses.py order (history courses, then markdown courses)
         pg.click('#homeB'); pg.wait_for_timeout(80)
         if MULTI:   # S-NAV1 step B: the home holds one tile per track, in catalog order; each area page its live courses
