@@ -9,3 +9,4 @@ kit/node_modules/
 kit/test-results/
 kit/playwright-report/
 kit/.verify-routes.json
+.gate/

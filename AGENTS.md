@@ -17,8 +17,19 @@ The one home of the Learning Project: the courses, the Academy site builder and 
 ## This repo's own rules
 They stay where they were. Read them there:
 - `README.md`: the layout, how a chat works here, the steps after a theme change.
-- `docs/method.md`: the method of every course; section 8 (backlog and changelog), section 9 (standing rules), section 10 (every landing on `main` goes through `kit/land.py`).
+- `docs/method.md`: the method of every course; section 8 (backlog and changelog), section 9 (standing rules), section 10 (how a change lands: a branch and a pull request).
 - `docs/sourcing-standard.md`: the sourcing rules.
 - `docs/project-instructions.md`: the rules of a Learning Project chat.
 - `kit/README.md`: the build and the checks. `design/README.md`: the theme.
 - `.claude/skills/` and `.agents/skills/`: `write-unit`, `file-unit`, `audit-units`, `new-course`. Generated from the vault; do not edit them here.
+
+## Branch, board and gate
+- **Never push to `main`.** Work on a branch and open a pull request: the checks `gate` and `guard` run there. Pedro merges. The steps, with the build, the scoped `kit/verify.py` and the publish of Academy: `docs/method.md` section 10.
+- **The work is `backlog/`**, one file for each item. `docs/BACKLOG.md` is made from it: never edit it. The Queue (the units still to write, read by `kit/next_prompt.py`) is in `backlog/README.md`.
+  - `python3 .agent/board.py next --agent`: what to work. `python3 .agent/board.py next`: what Pedro does.
+  - `python3 .agent/board.py add "<title>" --size S --done-when "<line>"`, `claim <id>`, `done <id>`.
+  - After each change: `python3 .agent/board.py view`, then `check`.
+- **The gate:** `python3 .agent/gate.py run --base origin/main` (`.agent/gate.toml`, parts in `tools/gate_part.py`). `sh scripts/guard/verify.sh` is what the check `gate` runs on a pull request. A change of records runs nothing; a course text runs the fast check; the built site, the kit and the theme also run the files of `kit/tests/` that they can break.
+- Guard files (`scripts/guard/`, `.agent/gate.py`, `.agent/board.py`, `tools/tokens.mjs`, `gate.yml`, `guard.yml`) come from `apcanario/toolkit`. Do not edit them here.
+- **Packages in a new session:** `pip install -r requirements.txt`, and in `kit/`: `npm ci` and `npx playwright install chromium` (where Chromium is there already, set `CHROMIUM_PATH` in its place).
+- This repo is public: nothing private goes into it.

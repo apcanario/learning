@@ -1,0 +1,3 @@
+# The one Python package of the build and of `kit/check.py --site`. The check `gate` and the nightly run install it.
+# 3.10.2 gives the committed pages byte for byte; 3.11 draws a line of blanks (______) in another way.
+markdown==3.10.2

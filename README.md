@@ -9,7 +9,7 @@ The one home of the Learning Project (Pedro's self-study courses): the Personal 
 | `kit/` | Academy: the site builder (`build.py`, with `mdcourse.py` for markdown courses), `verify.py`, `deploy.sh`, the history courses' audits and reviews, the kit's part of `provenance.json`, the site changelog. `kit/README.md` is its own guide. |
 | `catalog.toml`, `editions/`, `brands/` | The site's registry outside the engine (`docs/decoupling.md`): `catalog.toml` the tracks (each with its place on the home hero), the planned courses and the orders; `editions/<name>.toml` one build each (courses held, pages left out, its brand, artifact, Pages URL and deploy remote; `academy` is the default); `brands/<name>.toml` one brand each (S-DEC3: site name, home copy, "How every course works" lines, repo link base, storage keys, colour and font tokens appended to the theme). |
 | `design/theme.css` | The one stylesheet for every page in the Project. `design/README.md` says how to change it and propagate the change. |
-| `docs/` | The method layer: `method.md`, `courses-index.md`, `BACKLOG.md` (the queue of chats: start here), `CHANGELOG.md` (chats done), `academy.md` (the one-artifact plan), `sourcing-standard.md`, `reader.md`, `project-instructions.md`, the status notes. The claude.ai Project "Learning" holds mirrors of these; this repo is canonical. |
+| `docs/` | The method layer: `method.md`, `courses-index.md`, `BACKLOG.md` (the queue of chats: start here; made from `backlog/`, never edited), `CHANGELOG.md` (chats done), `academy.md` (the one-artifact plan), `sourcing-standard.md`, `reader.md`, `project-instructions.md`, the status notes. The claude.ai Project "Learning" holds mirrors of these; this repo is canonical. |
 | `.claude/skills/`, `.agents/skills/` | The four skills (`write-unit`, `audit-units`, `file-unit`, `new-course`): generated copies of `apcanario/personal-assistant-vault` `system/skills/`, listed in `.agent/profile.toml`, hashed in `.agent/skills.lock`. Do not edit them here; change the vault and run `system/tools/sync_skills.py sync`. Install per `SETUP.md` §3. |
 | `AGENTS.md`, `.agent/`, `docs/NEXT.md` | The shared process: the router and pointers to this repo's rules, the repo profile, the hand-off. `CLAUDE.md` imports `AGENTS.md`. |
 | `SETUP.md` | How the Project, knowledge, skills and vault are set up and kept current. |
@@ -20,7 +20,7 @@ The one home of the Learning Project (Pedro's self-study courses): the Personal 
 
 1. Clone (or be given) this repo. Work in it; never from a zip.
 2. Kit work: `cd kit`, then `python3 build.py` and confirm it reproduces `academy/` byte for byte (`git status` clean) before changing anything (the kit's standing rule).
-3. End the session with a commit that names the session (`CHANGELOG.md` entry, `review_notes`), and push.
+3. End the session with a commit that names the session (`CHANGELOG.md` entry, `review_notes`), and a pull request from a branch, never a push to `main` (`docs/method.md` §10).
 
 ## After a theme change
 

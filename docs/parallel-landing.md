@@ -1,5 +1,7 @@
 # Parallel landing
 
+**Since 22 Dec 2026 a change lands by a branch and a pull request (`docs/method.md` §10).** `land` below pushes to `main`, which the GitHub ruleset refuses: it ends with exit 3 and changes nothing. This page describes the script, for a repo without the ruleset, and as the record.
+
 Several chats run at once, each in its own clone, and all land on `main` of the same remote. `kit/land.py` is the one way a chat lands its commits (method.md §10). Never a bare `git push`, never `--force`. `start` installs a guard in the clone: `core.hooksPath` points to `.git/land/hooks`, whose `pre-push` refuses any push to `refs/heads/main` that does not carry the clone's token, which only land.py sets. The clone's own hooks keep running. The guard stops accidents, not intent: `git push --no-verify` skips it. **Advised, Pedro's to set:** a GitHub branch protection rule on `main` that blocks force pushes and deletions, so even a deliberate bypass cannot rewrite history.
 
 ## The two commands
