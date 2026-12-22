@@ -1,6 +1,7 @@
 """Check reports against AGENT-SPEC.md.
 
 Usage: python3 check.py ../courses/rome/1.4-romulus-and-remus.md [more files]   (target taken from the prompt in the syllabus)
+       python3 check.py --site [--edition NAME]      the checks of the built site that need no browser (site_check.py)
        python3 check.py --target 2500 path/to/file.md
 
 P71-3 (1 Nov 2026): a report is a Markdown file in the vault (courses/<course>/<id>-<slug>.md). It must open with its
@@ -208,6 +209,9 @@ def check(path, target=None):
 
 if __name__ == '__main__':
     args = sys.argv[1:]; tgt = None
+    if '--site' in args:
+        import site_check
+        sys.exit(site_check.main())
     if args and args[0] == '--target': tgt = int(args[1]); args = args[2:]
     fail = False
     for a in args:
