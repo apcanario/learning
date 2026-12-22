@@ -5,6 +5,9 @@ python3 verify.py [--edition NAME] --layout-shots DIR   (S-NAV2 step E: only the
 Restructure C5, slice S0: this file also runs the Playwright tests of kit/tests/ (first `npm ci` in kit/, once; a machine
 without Node or the packages is told so and the run fails). Coming next, the Backlog and Changelog layouts and the
 examples page are checked there now: coming.spec.ts, site-log.spec.ts, figures.spec.ts.
+Slice S1: so is the sweep, tests/sweep.spec.ts: every panel at the five widths (overflow, 6 px gaps, 44 px targets, figure
+frames and geometry, console errors), the drawer in each context, the light contrast and the phone layout; wherever this
+text speaks of those panel checks, they run there. This file keeps the tablet and desktop drawer and column checks.
 The checks that need no browser (the split on disk, figure keys and rules, opening notes, the outline library, the plain
 words of the Backlog and Changelog pages, private terms, index_check, the rot check) are in kit/site_check.py since
 restructure C5; this file runs them too, and `python3 check.py --site` runs them alone in seconds. The phone byte
@@ -53,7 +56,7 @@ Matrix figures at 320 px (C1, 15 Nov 2026): every matrix that scrolls a 320 px f
 most 45% of the frame, sticky at its edge and as tall as the drawing (check_matrix_320).
 Compare figures on a phone (P97, 12 Nov 2026): every compare figure at 320 and 390 px opens with its longest bar and
 its value whole in the frame (its phone drawing, svg.viz-alt).
-Figure geometry (FIG_JS; V1, every kind since P55): on the examples page (one figure per kind, then one hard case per
+Figure geometry (kit/tests/lib/fig.js; V1, every kind since P55): on the examples page (one figure per kind, then one hard case per
 drawing fault P55 fixed, and the blocks that must stop the build) and, in the phone pass, on every panel with figures:
 nothing outside the drawing, text inside its box or bar, no two boxes or labels overlapping, no free label over a box.
 Links into an unopened panel on a fresh load are measured once the anchor has settled, with one retry (P56).
@@ -320,89 +323,12 @@ LAND_JS = '''(t) => { const v = [...document.querySelectorAll('.panel')].find(p 
 SIDE = 240  # the sidebar's width at 1280 x 800, the desktop pass's viewport (theme.css --side; S-NAV2 step C: 240 px in the tablet landscape
             # layout, 1100 px or wider and under 860 px tall; 300 px before; on a desktop 860 px tall or more clamp(240px, 18vw, 300px))
 
-BOX_JS = r'''([scope, gap]) => {
-  const root = document.querySelector(scope);
-  const els = [];
-  root.querySelectorAll('*').forEach(el => {
-    const cs = getComputedStyle(el);
-    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.display === 'inline') return;  // inline code in running text is not a box
-    const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
-    const b = ['Top','Bottom','Left','Right'].every(s => parseFloat(cs['border'+s+'Width']) > 0 && cs['border'+s+'Style'] !== 'none');
-    const bg = cs.backgroundColor, hasBg = bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent';
-    if (b || (hasBg && parseFloat(cs.borderTopLeftRadius) > 0)) els.push([el, r]);
-  });
-  const bad = []; let min = 1e9;
-  for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {
-    const [a, ra] = els[i], [b, rb] = els[j];
-    if (a.contains(b) || b.contains(a)) continue;
-    const hov = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
-    if (hov <= 1) continue;
-    let g;
-    if (ra.bottom <= rb.top + 0.5) g = rb.top - ra.bottom; else if (rb.bottom <= ra.top + 0.5) g = ra.top - rb.bottom; else g = -1;
-    if (g < min) min = g;
-    if (g < gap - 0.1) {
-      const d = e => e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : '') + (e.id ? '#' + e.id : '');
-      bad.push(`${d(a)} | ${d(b)} gap ${g.toFixed(1)}`);
-    }
-  }
-  return {n: els.length, min: Math.round(min * 10) / 10, bad: bad.slice(0, 12), nbad: bad.length};
-}'''
+BOX_JS = (R / 'tests' / 'lib' / 'box.js').read_text(encoding='utf-8').strip()   # one copy, shared with tests/sweep.spec.ts
 
 # interactive targets under 44 px tall or 24 px wide, in the visible panel and in the drawer when it is on screen;
 # inline links inside running text are exempt (WCAG 2.5.8 inline exception)
-TARGET_JS = r'''(scope) => {
-  const small = [];
-  const dr = document.getElementById('drawer'), dOn = dr && dr.getBoundingClientRect().left >= 0;
-  const roots = [document.querySelector(scope)]; if (dOn) roots.push(dr);
-  roots.forEach(root => { if (!root) return; root.querySelectorAll('a[href],button,summary,input,select,[role=button]').forEach(el => {
-    const cs = getComputedStyle(el);
-    if (cs.display === 'none' || cs.visibility === 'hidden') return;
-    const r = el.getBoundingClientRect(); if (r.width === 0 && r.height === 0) return;
-    if (el.tagName === 'A' && cs.display === 'inline') return;
-    if (el.closest('.dunit.closed .ditems')) return;
-    if (r.height < 43.5 || r.width < 24) small.push((el.tagName + '.' + el.className + ' "' + (el.textContent || '').trim().slice(0, 24) + '"').slice(0, 80) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height));
-  }); });
-  return [...new Set(small)].slice(0, 15);
-}'''
+TARGET_JS = (R / 'tests' / 'lib' / 'target.js').read_text(encoding='utf-8').strip()   # one copy, shared with tests/sweep.spec.ts
 
-# P44: at phone width every figure draws at its natural size (one SVG unit to one CSS pixel) inside its .viz-scroll
-# frame; the frame's scroll reaches the whole drawing (scrolled to the end, the drawing's right edge is inside the frame);
-# the cue line under the frame shows exactly when the drawing is wider than the frame, and such a frame starts faded on
-# the right (data-more="r"). At desktop width (figures scale to the column) the cue and the fade show only on a figure
-# wider than its frame and on no other. Runs on the visible panel after its <details> are opened (two frames for shell.js to mark).
-FRAME_JS = r'''async ([scope, phone]) => {
-  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-  const bad = []; let n = 0, over = 0;
-  document.querySelectorAll(scope + ' .viz-scroll').forEach(f => {
-    const svg = [...f.querySelectorAll(':scope > svg')].find(s => s.getBoundingClientRect().width > 0); if (!svg || f.clientWidth === 0) return; n++;   // P83: the drawing shown at this width
-    const fig = f.closest('figure'), kind = [...fig.classList].find(c => c.startsWith('viz-') && c !== 'viz-wide');
-    const nat = svg.viewBox.baseVal.width, w = svg.getBoundingClientRect().width;
-    if (phone && Math.abs(w - nat) > 0.6) bad.push(`${kind}: drawn ${w.toFixed(1)} px wide, natural ${nat}`);
-    f.scrollLeft = f.scrollWidth;
-    const fr = f.getBoundingClientRect(), sr = svg.getBoundingClientRect();
-    if (sr.right > fr.right + 1 || f.scrollWidth < Math.floor(w) - 1) bad.push(`${kind}: scroll ${f.scrollWidth} px does not reach the drawing (${w.toFixed(0)} px)`);
-    f.scrollLeft = 0; f.dispatchEvent(new Event('scroll'));
-    const o = w > f.clientWidth + 1, cue = f.nextElementSibling;
-    const shown = !!cue && cue.classList.contains('viz-cue') && !cue.hidden && cue.offsetHeight > 0;
-    if (o) over++;
-    if (o !== shown) bad.push(`${kind}: drawing ${w.toFixed(0)} px in a ${f.clientWidth} px frame, cue ${shown ? 'shown' : 'not shown'}`);
-    if (o && f.getAttribute('data-more') !== 'r') bad.push(`${kind}: an overflowing frame at its start is marked ${f.getAttribute('data-more')}, expected r`);
-    if (!o && f.hasAttribute('data-more')) bad.push(`${kind}: a frame that fits is marked ${f.getAttribute('data-more')}`);
-    // P83 (3 Nov 2026): on a phone a bars figure and a one- or two-a-row flow fit their frame; a matrix or compare wider than
-    // its frame keeps its label column (.viz-stick) at the frame's left edge however far it is scrolled
-    if (phone && o && (kind === 'viz-bars' || kind === 'viz-flow' && [...svg.querySelectorAll('rect.viz-node')].filter(r => +r.getAttribute('y') === 8).length <= 2))
-      bad.push(`${kind}: ${w.toFixed(0)} px wide, so it scrolls a ${f.clientWidth} px phone frame (P83: it fits)`);
-    const st = f.querySelector('.viz-stick');
-    if (phone && o && (kind === 'viz-matrix' || kind === 'viz-compare') && !st) bad.push(`${kind}: scrolls with no label column (.viz-stick) to keep in view (P83)`);
-    if (phone && st && getComputedStyle(st).display !== 'none') {
-      f.scrollLeft = f.scrollWidth; const sr2 = st.getBoundingClientRect(), fr2 = f.getBoundingClientRect(), ss = st.querySelector('svg');
-      if (Math.abs(sr2.left - fr2.left) > 1) bad.push(`${kind}: the label column sits ${(sr2.left - fr2.left).toFixed(0)} px from the frame edge when scrolled to the end (P83: sticky)`);
-      if (ss && Math.abs(ss.getBoundingClientRect().height - svg.getBoundingClientRect().height) > 1) bad.push(`${kind}: the label column is not as tall as the drawing`);
-      f.scrollLeft = 0; f.dispatchEvent(new Event('scroll'));
-    }
-  });
-  return {n, over, bad: bad.slice(0, 8)};
-}'''
 
 # P91 (4 Nov 2026); P92 (4 Nov 2026): what the home and What's new must show, read here from the sources, not from the
 # build: each live course's units in order (a history course's syllabus units, the audit unit left out, written when
@@ -1283,74 +1209,6 @@ def check_new(pg, label, fails, expect):
     print(f"what's new {label}: {sum(1 for x in r['rows'] if x[0] == 'unit')} unit rows, {sum(1 for x in r['rows'] if x[0] == 'course')} course rows, "
           f"{sum(1 for x in r['rows'] if x[3])} approximate, on {len(r['days'])} days")
 
-# P90: WCAG contrast of every text against the background it sits on, the light theme's tokens in use. A text's colour
-# is composited with its alpha and the opacity of its ancestors; its background is every background colour under it
-# (a tint over a card over the page) composited from the page up. SVG text (figures) is left out.
-CONTRAST_JS = r'''(scope) => {
-  const parse = c => {
-    let m = c.match(/^rgba?\(([^)]+)\)/);
-    if (m) { const v = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; }
-    m = c.match(/^color\(srgb ([^)]+)\)/);
-    if (m) { const v = m[1].split(/[\s\/]+/).filter(Boolean).map(Number); return [v[0] * 255, v[1] * 255, v[2] * 255, v.length > 3 ? v[3] : 1]; }
-    return null; };
-  const over = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])).concat([1]);
-  const lum = c => { const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
-  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-  const hex = c => '#' + c.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
-  const roots = [...document.querySelectorAll(scope)];
-  const bad = []; let n = 0, min = 99, minAt = '';
-  roots.forEach(root => root.querySelectorAll('*').forEach(el => {
-    if (el.closest('svg')) return;
-    if (![...el.childNodes].some(t => t.nodeType === 3 && t.textContent.trim())) return;
-    const cs = getComputedStyle(el); if (cs.visibility !== 'visible') return;
-    const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return;
-    if (el.closest('[disabled]')) return;
-    let fg = parse(cs.color); if (!fg) return;
-    let op = 1, bgs = [];
-    for (let e = el; e; e = e.parentElement) {
-      const s = getComputedStyle(e); op *= parseFloat(s.opacity);
-      const b = parse(s.backgroundColor); if (b && b[3] > 0) { bgs.push(b); if (b[3] >= 1) break; }
-    }
-    let bg = [255, 255, 255, 1];
-    for (let i = bgs.length - 1; i >= 0; i--) bg = i === bgs.length - 1 && bgs[i][3] >= 1 ? bgs[i] : over(bgs[i], bg);
-    const col = over([fg[0], fg[1], fg[2], fg[3] * op], bg);
-    const size = parseFloat(cs.fontSize), large = size >= 24 || (size >= 18.66 && parseInt(cs.fontWeight) >= 700);
-    const k = ratio(col, bg), need = large ? 3 : 4.5; n++;
-    const d = el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).join('.') : '');
-    if (k < min) { min = k; minAt = d; }
-    if (k < need - 0.005) bad.push(`${d} "${el.textContent.trim().slice(0, 24)}" ${hex(col)} on ${hex(bg)} ${k.toFixed(2)}:1`);
-    if (fg[0] > 254.5 && fg[1] > 254.5 && fg[2] > 254.5) bad.push(`${d} "${el.textContent.trim().slice(0, 24)}" is pure white text (P90: none in light)`);
-    if (bgs.some(c => c[0] > 254.5 && c[1] > 254.5 && c[2] > 254.5 && c[3] > 0)) bad.push(`${d} "${el.textContent.trim().slice(0, 24)}" sits on pure white (P90: none in light)`);
-  }));
-  return {n, min: Math.round(min * 100) / 100, minAt, bad: [...new Set(bad)].slice(0, 12), nbad: new Set(bad).size};
-}'''
-
-def check_contrast(pg, fails):
-    """P90: the light theme's contrast on the home, the drawer, the changelog and backlog, each course home and the
-    first reading page of each course, at phone width, every <details> open."""
-    pg.evaluate(f"localStorage.setItem('{THEME_KEY}', 'light'); document.documentElement.setAttribute('data-theme', 'light')"); pg.wait_for_timeout(50)
-    firsts = pg.evaluate("""() => { const seen = {}, out = []; document.querySelectorAll('.panel[data-kind="report"]').forEach(p => {
-      const c = p.getAttribute('data-ctx'); if (!seen[c]) { seen[c] = 1; out.push(p.id); } }); return out; }""")
-    homes = pg.evaluate("[...document.querySelectorAll('.panel[data-kind=\"course\"]')].map(p => p.id)")
-    pids = SCOPE.only([x for x in ['home', 'new', 'changelog', 'backlog', 'coming'] if x not in OMIT] + AREA_IDS + homes + firsts)   # S-NAV1 step B: the area pages   # P91: What's new   # S-DEC4: the run's pages
-    worst, total = [99, ''], 0
-    for pid in pids:
-        pg.evaluate(f"location.hash = '{pid}'"); ready(pg); pg.wait_for_timeout(40)
-        pg.evaluate("document.querySelectorAll('.panel:not([hidden]) .stepbar .whole[aria-pressed=\"false\"]').forEach(b => b.click())")
-        pg.evaluate("document.querySelectorAll('.panel:not([hidden]) details').forEach(d => d.open = true)"); pg.wait_for_timeout(40)
-        r = pg.evaluate(CONTRAST_JS, f'#{pid}')
-        total += r['n']
-        if r['min'] < worst[0]: worst = [r['min'], f'{pid} {r["minAt"]}']
-        if r['nbad']: fails.append(f'contrast light {pid}: {r["nbad"]} texts under 4.5:1 (3:1 large): ' + '; '.join(r['bad']))
-    pg.click('#menuB'); pg.wait_for_timeout(250)
-    # S-NAV1 step C: every group of the sub-nav shown at once (each area's, each course's), so every nav text is measured
-    pg.evaluate("document.querySelectorAll('.dunit').forEach(u => u.classList.remove('closed')); document.querySelectorAll('#drawer details').forEach(d => d.open = true); document.querySelectorAll('#drawer .sub-nav, #drawer .sub-nav [data-navctx]').forEach(n => n.hidden = false)")
-    r = pg.evaluate(CONTRAST_JS, '#drawer'); total += r['n']
-    if r['min'] < worst[0]: worst = [r['min'], f'drawer {r["minAt"]}']
-    if r['nbad']: fails.append(f'contrast light drawer: {r["nbad"]} texts under 4.5:1: ' + '; '.join(r['bad']))
-    pg.click('#closeB'); pg.wait_for_timeout(250)
-    pg.evaluate(f"localStorage.removeItem('{THEME_KEY}'); document.documentElement.removeAttribute('data-theme')")
-    print(f'contrast (light, phone): {total} texts on {len(pids)} panels and the drawer, lowest {worst[0]}:1 ({worst[1]})')
 
 SHOT_H = 2600
 def shoot(pg, path, w, h):
@@ -1409,37 +1267,6 @@ def frames(pg, fig, path, label):
     for s in shots:
         s.unlink()
     return n
-
-def check_panels(pg, label, fails):
-    """Every panel, every <details> open: horizontal scroll, 6 px gaps, 44 px targets. Returns (tightest gap, panel count)."""
-    ids = SCOPE.only(pg.eval_on_selector_all('.panel', 'ps => ps.map(p => p.id)'))   # S-DEC4: the run's pages
-    worst, frames, figs = [], [0, 0], [0, 0]
-    for pid in ids:
-        pg.evaluate(f"location.hash = '{pid}'"); ready(pg); pg.wait_for_timeout(30)
-        if pg.evaluate(f"document.getElementById('{pid}').hasAttribute('data-failed')"): fails.append(f'{label} {pid}: the report did not load')
-        # P68: a reading page is measured whole (its "Whole unit" toggle), so every section is checked as before
-        pg.evaluate("document.querySelectorAll('.panel:not([hidden]) .stepbar .whole[aria-pressed=\"false\"]').forEach(b => b.click())")
-        pg.evaluate("document.querySelectorAll('.panel:not([hidden]) details').forEach(d => d.open = true)")
-        sw = pg.evaluate('[document.documentElement.scrollWidth, document.documentElement.clientWidth]')
-        if sw[0] > sw[1]: fails.append(f'{label} {pid}: horizontal scroll {sw}')
-        res = pg.evaluate(BOX_JS, [f'#{pid}', GAP])
-        if res['nbad']: fails.append(f'{label} {pid}: {res["nbad"]} boxes closer than {GAP}px: ' + '; '.join(res['bad']))
-        if label.startswith('phone') or label == 'desktop':
-            fr = pg.evaluate(FRAME_JS, [f'#{pid}', label.startswith('phone')])
-            frames[0] += fr['n']; frames[1] += fr['over']
-            if fr['bad']: fails.append(f'{label} {pid}: figure frames: ' + '; '.join(fr['bad']))
-        if label == 'phone':   # P55: the figure geometry (FIG_JS) of every figure on every panel, once (it does not depend on the width)
-            fg = pg.evaluate(FIG_JS, f'#{pid}')
-            figs[0] += fg['n']; figs[1] += fg['n'] > 0
-            if fg['bad']: fails.append(f'{label} {pid}: figure geometry: ' + '; '.join(fg['bad'][:8]))
-        small = pg.evaluate(TARGET_JS, f'#{pid}')
-        if small: fails.append(f'{label} {pid}: {len(small)} targets under 44px: ' + '; '.join(small[:6]))
-        worst.append((res['min'], pid, res['n']))
-    m = min(worst)
-    print(f'{label}: panels checked: {len(ids)}; tightest stacked gap {m[0]}px ({m[1]})'
-          + (f'; {frames[0]} figure frames at natural size, {frames[1]} scrolling with the cue' + (f'; geometry of {figs[0]} figures on {figs[1]} panels checked' if label == 'phone' else '') if label.startswith('phone') else
-             f'; {frames[0]} figure frames, {frames[1]} wider than their frame with the cue, the rest without' if label == 'desktop' else ''))
-    return m[0], len(ids)
 
 VENDORED = list(dict.fromkeys(re.findall(r"font-family:\s*'([^']+)'", FONT_CSS)))
 THEME_FONTS = [f for f in VENDORED if any(f in v for v in _TOK.values())]
@@ -2308,7 +2135,6 @@ def check_split_md(br, fails):
 #     of its height (at most 3 units) on each side before it is compared: two lines of one label sit 13 to 14 apart.
 # Measured in the SVG's own units with getBBox, so the width of the page does not matter. Run on the examples page
 # (every kind and every fault case P55 added) and, in the phone pass, on every panel that carries figures.
-FIG_JS = (R / 'tests' / 'lib' / 'fig.js').read_text(encoding='utf-8').strip()   # one copy, shared with tests/figures.spec.ts
 
 CMP_WIDTHS = [('phone320', 320, 640), ('phone', 390, 844)]
 TRACK_WIDTHS = CMP_WIDTHS + [('desktop', 1280, 800)]
@@ -3239,26 +3065,6 @@ def main():
 
         # ---- phone ------------------------------------------------------------------------------------------
         ctx, pg, lay = new_page(p, br, errors, 'phone', 390, 844, True)
-        if lay != [390, 1]: fails.append(f'phone layout {lay}: expected [390, 1] (missing viewport tag?)')
-        else: print('phone layout: 390 px at scale 1')
-        check_panels(pg, 'phone', fails)
-        pg.evaluate(f"localStorage.setItem('{THEME_KEY}', 'light'); document.documentElement.setAttribute('data-theme', 'light')"); pg.wait_for_timeout(50)
-        check_panels(pg, 'phone light', fails)
-        pg.evaluate(f"localStorage.removeItem('{THEME_KEY}'); document.documentElement.removeAttribute('data-theme')")
-        # drawer in each context, every unit expanded
-        DRAWERS = ['home'] + AREA_IDS + [q for c in COURSES for q in sub_pages(c)]   # P-DEC14: full: the root drawer and every course's drawer context (a history course's home, each markdown sub-course's), not only the ones the navigation visits
-        if not SCOPE.full: DRAWERS = ['home'] + AREA_IDS + list(dict.fromkeys(SCOPE.ctx[q] for q in SCOPE.changed if SCOPE.ctx.get(q, 'root') != 'root'))   # scoped: the root drawer and the drawer of each course a changed page is in
-        for pid in DRAWERS:
-            if not pg.evaluate(f"!!document.getElementById('{pid}')"): continue   # P70: not in this edition
-            pg.evaluate(f"location.hash = '{pid}'"); pg.wait_for_timeout(30)
-            pg.click('#menuB'); pg.wait_for_timeout(250)
-            pg.evaluate("document.querySelectorAll('.dunit').forEach(u => u.classList.remove('closed'))")
-            res = pg.evaluate(BOX_JS, ['#drawer', GAP])
-            if res['nbad']: fails.append(f'drawer@{pid}: ' + '; '.join(res['bad']))
-            sw = pg.evaluate('document.getElementById("drawer").scrollWidth <= document.getElementById("drawer").clientWidth')
-            if not sw: fails.append(f'drawer@{pid}: horizontal overflow')
-            pg.click('#closeB'); pg.wait_for_timeout(250)
-
         # navigation context, from a clean slate
         pg.evaluate('localStorage.clear()'); pg.goto(URL + '#home'); pg.reload(); pg.wait_for_timeout(300)
         EXPECT = home_expect()
@@ -3266,7 +3072,6 @@ def main():
         check_new(pg, 'phone', fails, EXPECT)
         pg.evaluate(f"localStorage.setItem('{THEME_KEY}', 'light'); document.documentElement.setAttribute('data-theme', 'light')")
         check_home(pg, 'phone light', fails, EXPECT)
-        check_contrast(pg, fails)
         pg.evaluate('localStorage.clear()'); pg.goto(URL + '#home'); pg.reload(); pg.wait_for_timeout(300)
         def state():
             ready(pg)
@@ -3449,7 +3254,6 @@ def main():
         # ---- tablet: wider column, two-column cards, the drawer still a drawer -----------------------------------
         ctx, pg, lay = new_page(p, br, errors, 'tablet', 768, 1024, True)
         if lay[0] != 768: fails.append(f'tablet layout {lay}: expected width 768')
-        check_panels(pg, 'tablet', fails)
         pg.evaluate(f"location.hash = '{TAB}'"); ready(pg); pg.wait_for_timeout(50)
         t = pg.evaluate('''() => { const d = document.getElementById('drawer'), r = d.getBoundingClientRect();
           return {off: r.right <= 0, menu: getComputedStyle(document.getElementById('menuB')).display !== 'none',
@@ -3488,7 +3292,6 @@ def main():
         # ---- desktop: persistent sidebar ----------------------------------------------------------------------
         ctx, pg, lay = new_page(p, br, errors, 'desktop', 1280, 800, False)
         if lay[0] != 1280: fails.append(f'desktop layout {lay}: expected width 1280')
-        check_panels(pg, 'desktop', fails)
         if DESK:   # S-DEC4: None only in an edition the guard above already fails
             pg.evaluate(f"location.hash = '{DESK}'"); ready(pg); pg.wait_for_timeout(80)
             s = pg.evaluate('''() => { const d = document.getElementById('drawer'), r = d.getBoundingClientRect();
@@ -3533,12 +3336,6 @@ def main():
         if not sw: fails.append('desktop sidebar: horizontal overflow')
         print(f'desktop: sidebar {s["w"]} px at the left, content column {s["mainW"]} px from {s["mainLeft"]} px, current item {s["active"]}, measure {s["measure"]}')
         ctx.close()
-        # S-NAV2 step D: the panel checks on a desktop (1920 x 1080: the top bar, the sidebar where there is a sub-nav, the
-        # outline beside a unit); 1024 x 768 and 1280 x 800 keep the drawer's and the 1280 pass's columns, checked above
-        ctx, pg, _ = new_page(p, br, errors, 'wide1920', 1920, 1080, False)
-        check_panels(pg, 'wide1920', fails)
-        ctx.close()
-
         # P91: the home and What's new at 320, 360 and 430 px (390 is the phone pass above), tablet and desktop, dark and
         # light; P92: on the desktop a history tile, a markdown tile, the IA tile and the hero's What's new link each open
         # their page

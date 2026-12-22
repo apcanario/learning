@@ -220,6 +220,9 @@ def write_routes(scope, expect, path=ROUTES):
               'changed': ids if scope.full else list(scope.changed),
               'always': [p for p in ALWAYS if p in scope.pages_now],
               'run': ids if scope.full else sorted(scope.pages),
+              # the drawer's contexts: all of them in a full run, else the home's, the areas' and each changed page's course
+              'drawers': list(dict.fromkeys(['home'] + expect['areas'] + (expect['coursePages'] if scope.full else [
+                  scope.ctx[p] for p in scope.changed if scope.ctx.get(p, 'root') != 'root']))),
               'omit': expect['omit'], 'fontCss': expect['fontCss'],
               'expect': {k: expect[k] for k in ('figures', 'siteLog', 'coming')}}
     path.write_text(json.dumps(routes, indent=1) + '\n', encoding='utf-8')
