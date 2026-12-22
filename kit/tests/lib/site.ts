@@ -21,8 +21,8 @@ if (process.env.EDITION && process.env.EDITION !== routes.edition)
   throw new Error(`.verify-routes.json is for edition ${routes.edition}: run \`python3 verify_scope.py --routes --edition ${process.env.EDITION}\``);
 export const SITE = path.join(KIT, routes.site);
 
-/** Is this page part of the run? (all of them in a full run, else the changed ones and the ones every run checks) */
-export const inRun = (id: string): boolean => routes.changed.includes(id) || routes.always.includes(id);
+/** Is this page part of the run? (the scope's own set: all in a full run, else the changed pages, ALWAYS and the area pages) */
+export const inRun = (id: string): boolean => routes.run.includes(id);
 
 const READY_JS = fs.readFileSync(path.join(__dirname, 'ready.js'), 'utf-8').trim();
 const TYPES: Record<string, string> = {
@@ -45,8 +45,7 @@ export async function go(page: Page, id: string): Promise<void> {
 }
 
 export async function setTheme(page: Page, theme: 'dark' | 'light'): Promise<void> {
-  if (theme === 'dark') return;   // a fresh context has no stored theme and prefers dark
-  await page.evaluate((key) => { localStorage.setItem(key, 'light'); document.documentElement.setAttribute('data-theme', 'light'); }, routes.themeKey);
+  await page.evaluate(([key, t]) => { if (t === 'light') { localStorage.setItem(key, 'light'); document.documentElement.setAttribute('data-theme', 'light'); } else { localStorage.removeItem(key); document.documentElement.removeAttribute('data-theme'); } }, [routes.themeKey, theme]);
 }
 
 export const test = base.extend<{ open: (size: Size) => Promise<Page> }, { siteUrl: string }>({

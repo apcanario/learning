@@ -7,6 +7,7 @@ export default defineConfig({
   workers: 4,
   fullyParallel: true,
   retries: 0,
+  forbidOnly: true,
   reporter: 'list',
   // CHROMIUM_PATH: a Chromium already on the machine; unset, Playwright uses the one `npx playwright install chromium` put there
   use: { trace: 'off', launchOptions: process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {} },

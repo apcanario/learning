@@ -214,11 +214,12 @@ def write_routes(scope, expect, path=ROUTES):
     """kit/.verify-routes.json from a Scope and expected.expected(): every page, the changed ones, the ones every run
     checks, and the expected values. In a full run every page counts as changed."""
     ids = list(scope.pages_now)
-    routes = {'edition': expect['edition'], 'site': scope.site.name, 'themeKey': expect['themeKey'],
+    routes = {'edition': expect['edition'], 'site': scope.site.relative_to(ROOT / 'kit').as_posix(), 'themeKey': expect['themeKey'],
               'mode': 'full' if scope.full else 'scoped',
               'all': [{'id': p, 'kind': scope.kind[p], 'ctx': scope.ctx[p]} for p in ids],
               'changed': ids if scope.full else list(scope.changed),
               'always': [p for p in ALWAYS if p in scope.pages_now],
+              'run': ids if scope.full else sorted(scope.pages),
               'omit': expect['omit'], 'fontCss': expect['fontCss'],
               'expect': {k: expect[k] for k in ('figures', 'siteLog', 'coming')}}
     path.write_text(json.dumps(routes, indent=1) + '\n', encoding='utf-8')

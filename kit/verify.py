@@ -218,7 +218,7 @@ Last, index_check.py: docs/courses-index.md against the syllabi, provenance, the
 Then rot_check.py (P30-F11, P30-F16): kit/shell.css is design/theme.css, no live instruction names a retired thing, and
 every staleness date past or due within 30 days is printed as a warning.
 """
-import sys, json, pathlib, re, threading, functools, shutil, subprocess, time
+import sys, json, pathlib, re, threading, functools, shutil, subprocess, time, os
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 import pack   # S-DEC2: a markdown course's data (its pack)
@@ -3194,9 +3194,10 @@ def playwright_missing():
         return 'the Chromium of the Node packages does not start: run `npx playwright install chromium` in kit/ (or set CHROMIUM_PATH)'
 
 def run_playwright(fails):
+    sys.stdout.flush()   # site_check's lines stay above the Node process's when the output is a pipe
     verify_scope.write_routes(SCOPE, expected.expected())
     t0 = time.time()
-    r = subprocess.run([shutil.which('node'), str(PW_CLI), 'test'], cwd=R)
+    r = subprocess.run([shutil.which('node'), str(PW_CLI), 'test'], cwd=R, env={**os.environ, 'PYTHON': sys.executable})
     print(f'playwright (kit/tests/): {time.time() - t0:.0f} s', flush=True)
     if r.returncode: fails.append('playwright: the tests of kit/tests/ did not pass (their output is above)')
 
