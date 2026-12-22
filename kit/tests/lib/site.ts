@@ -6,8 +6,8 @@
 //  5. state: a fetched panel stays in the DOM, so start every selector at #<panel>; every open() is a fresh context
 //  6. phones and tablets: isMobile, hasTouch, deviceScaleFactor 3
 //  7. motion: reduced, unless the test asks for it
-//  8. errors: a console error or page error fails the test (but for one naming fonts.g)
-import { test as base, expect, type BrowserContext, type Page } from '@playwright/test';
+//  8. errors: a console error or page error fails the test (but for one naming fonts.g, or the text a test allows)
+import { test as base, expect, type BrowserContext, type Frame, type Page } from '@playwright/test';
 import * as fs from 'fs';
 import * as http from 'http';
 import * as path from 'path';
@@ -30,7 +30,29 @@ const TYPES: Record<string, string> = {
   '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.epub': 'application/epub+zip',
 };
 
-export type Size = { width: number; height: number; mobile: boolean; motion?: boolean };
+// allow: console errors with this text are expected (the failed fetch of the split test)
+export type Size = { width: number; height: number; mobile: boolean; motion?: boolean; allow?: string };
+
+/** READY_JS alone, as verify.py's ready(): the visible panel holds its content. For a page or a frame. */
+export async function ready(where: Page | Frame): Promise<void> {
+  await where.waitForFunction(`(${READY_JS})()`, undefined, { timeout: 15000 });
+}
+
+/** [visible panel, anchor found, anchor top, page at its foot] (lib/settle.js); P-DEC11: lands() as verify.py's. */
+export type Landing = [string, boolean, number | null, boolean];
+export const lands = (s: Landing): boolean => !!s[1] && s[2] !== null && ((s[2] >= -5 && s[2] <= 200) || s[3]);
+
+/** Open URL#h on a fresh load and measure once the anchor has settled; one retry when it has not landed (P56). */
+export async function fresh(page: Page, url: string, h: string, settleJs: string, retried: string[]): Promise<Landing> {
+  let sec!: Landing;
+  for (const attempt of [0, 1]) {
+    await page.goto(url + '#' + h); await page.reload(); await ready(page);
+    sec = await page.evaluate(`(${settleJs})(${JSON.stringify(h)})`);
+    if (lands(sec)) return sec;
+    if (!attempt) retried.push(`#${h} (top ${sec[2]})`);
+  }
+  return sec;
+}
 
 export async function settle(page: Page, id?: string): Promise<void> {
   // the panel named is the one shown (the hash change is a later task), then READY_JS
@@ -65,8 +87,9 @@ export const test = base.extend<{ open: (size: Size) => Promise<Page> }, { siteU
 
   open: async ({ browser, siteUrl }, use) => {
     const contexts: BrowserContext[] = [];
-    const errors: string[] = [];
-    await use(async ({ width, height, mobile, motion }: Size) => {
+    const errors: string[] = [], allowed: string[] = ['fonts.g'];
+    await use(async ({ width, height, mobile, motion, allow }: Size) => {
+      if (allow) allowed.push(allow);
       const ctx = await browser.newContext({
         viewport: { width, height }, deviceScaleFactor: mobile ? 3 : 1, isMobile: mobile, hasTouch: mobile,
         colorScheme: 'dark', reducedMotion: motion ? 'no-preference' : 'reduce',
@@ -87,7 +110,7 @@ export const test = base.extend<{ open: (size: Size) => Promise<Page> }, { siteU
       return page;
     });
     for (const c of contexts) await c.close();
-    expect(errors.filter(e => !e.includes('fonts.g')), 'console errors').toEqual([]);
+    expect(errors.filter(e => !allowed.some(a => e.includes(a))), 'console errors').toEqual([]);
   },
 });
 
