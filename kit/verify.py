@@ -2,6 +2,9 @@
 
 python3 verify.py [--edition NAME] [--full] [--shots DIR] [--page ID ...]
 python3 verify.py [--edition NAME] --layout-shots DIR   (S-NAV2 step E: only the shot layouts, no check, nothing recorded)
+Restructure C5, slice S0: this file also runs the Playwright tests of kit/tests/ (first `npm ci` in kit/, once; a machine
+without Node or the packages is told so and the run fails). Coming next, the Backlog and Changelog layouts and the
+examples page are checked there now: coming.spec.ts, site-log.spec.ts, figures.spec.ts.
 The checks that need no browser (the split on disk, figure keys and rules, opening notes, the outline library, the plain
 words of the Backlog and Changelog pages, private terms, index_check, the rot check) are in kit/site_check.py since
 restructure C5; this file runs them too, and `python3 check.py --site` runs them alone in seconds. The phone byte
@@ -37,7 +40,7 @@ under 44 px tall (inline links in running text exempt), no console error. Phone:
 navigation context (drawer, title, arrows, continue) across home -> Rome -> report -> home -> Greece -> report ->
 a Brand + AI course and its reading and build pages, every course's "How it was built" page (A4: fetched through the
 shell, one row per written report or unit), the drawer groups (a course's units as an accordion) and the Backlog page; the same panel checks again in the light theme. The Backlog and Changelog pages
-(S-PAGES, 15 Nov 2026; check_site_log): rendered from docs/site-log.md alone, every entry in its area and order, newest
+(S-PAGES, 15 Nov 2026; kit/tests/site-log.spec.ts): rendered from docs/site-log.md alone, every entry in its area and order, newest
 first on the Changelog, in plain words with no private term, at 320, 390 and 1280 px, dark and light, without sideways scroll. Tablet: the drawer is still a drawer (off screen until the menu button, 360 px, backdrop).
 Desktop pass at 1280 x 800: the drawer is a persistent 240 px sidebar (300 px before theme 6.22; no backdrop, no menu
 button, current item highlighted, scrolls on its own) and the top bar spans the content column. Figures (P44): at phone width every figure draws at its natural size
@@ -215,21 +218,24 @@ Last, index_check.py: docs/courses-index.md against the syllabi, provenance, the
 Then rot_check.py (P30-F11, P30-F16): kit/shell.css is design/theme.css, no live instruction names a retired thing, and
 every staleness date past or due within 30 days is printed as a warning.
 """
-import sys, json, pathlib, re, threading, functools
+import sys, json, pathlib, re, threading, functools, shutil, subprocess, time, os
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 import pack   # S-DEC2: a markdown course's data (its pack)
 # (P39: the browser gets the theme fonts from fonts/, never the network)
 from courses import brand, path as cpath, provenance
 import site_check   # the checks that need no browser (restructure C5), and the edition's config
-from site_check import (EDITION, SITE_NAME, THEME_KEY, SITE_JSON, COURSES, THEMES, OMIT, R, SITE, VX_KINDS, VX_FIGS, SL_AREAS, site_log_rows, relief_pages, sub_pages)
+from site_check import (EDITION, SITE_NAME, THEME_KEY, SITE_JSON, COURSES, THEMES, OMIT, R, SITE, relief_pages, sub_pages)
 ED = site_check.EDITIONS[EDITION]
 HAS = {c['id'] for c in COURSES}
 # the folded planned lists the topography/tile passes open: each track's own `planned_anchor` (catalog.toml; N1, DEC-A checker); an empty match list is a selector that finds nothing
 PLANNED_SEL = ', '.join('#' + t['planned_anchor'] for t in THEMES if t.get('planned_anchor')) or '[data-none]'
 FULL = ED['courses'] is None   # S-DEC4: the edition holds every course (academy)
-import viz, viz_examples   # P55: the examples page's hard cases and the blocks that must stop the build
+import viz
 viz.set_metrics(brand(EDITION))   # P-DEC5: the brand's font metrics, as build.py draws with them
+# restructure C5 (slice S0): the expected values shared with the Playwright tests, and the fonts served
+import expected
+from expected import FONTS, TOK as _TOK, FONT_CSS   # importing it also drops an empty Coming next page from OMIT
 # each track and its course cards as the home must show them, from courses.py (A5: a new course needs no edit here)
 # G-0 (12 Nov 2026): a markdown course with no unit filed is not live and has no tile on the home (home_expect says the
 # same); a unit's file is named by its code, the course's key and a number (A9, DD-IA2, PB1)
@@ -299,8 +305,7 @@ SERVER = Server(('127.0.0.1', 0), functools.partial(Quiet, directory=str(SITE)))
 threading.Thread(target=SERVER.serve_forever, daemon=True).start()
 URL = f'http://127.0.0.1:{SERVER.server_port}/index.html'
 # the visible panel holds its content: a panel in the shell at once, a report once its fetch has landed (or failed)
-READY_JS = """() => { if (document.fonts.status !== 'loaded') return false; const p = [...document.querySelectorAll('.panel')].find(p => !p.hidden);
-  return !!p && (!p.hasAttribute('data-src') || p.hasAttribute('data-loaded') || p.hasAttribute('data-failed')); }"""
+READY_JS = (R / 'tests' / 'lib' / 'ready.js').read_text(encoding='utf-8').strip()   # one copy, shared with tests/lib/site.ts
 def ready(pg):
     pg.wait_for_function(READY_JS, timeout=15000)
 SHOTS = pathlib.Path(sys.argv[sys.argv.index('--shots') + 1]) if '--shots' in sys.argv else None
@@ -1436,19 +1441,6 @@ def check_panels(pg, label, fails):
              f'; {frames[0]} figure frames, {frames[1]} wider than their frame with the cue, the rest without' if label == 'desktop' else ''))
     return m[0], len(ids)
 
-FONTS = R / 'fonts'
-# S-DEC4: the vendored faces the edition's theme uses: design/theme.css --sans, --mono and --serif, as the brand's [tokens]
-# leaves or sets them (P39: Academy's three). A face a brand names that is not vendored is never served here (the browser
-# draws its fallback); the desktop pass says so
-_TOK = {}
-for _k, _v in re.findall(r'^\s*--(sans|mono|serif)\s*:\s*([^;]+);', (R.parent / 'design' / 'theme.css').read_text(), re.M): _TOK.setdefault(_k, _v)
-_TOK.update({k: v for k, v in (brand(EDITION).get('tokens') or {}).items() if k in ('sans', 'mono', 'serif')})
-# P-DEC5: fonts.css holds the theme's own faces; a brand's other faces are each a fonts/<face>.css of their own, added
-# when the edition's tokens name its family (so an edition that names none serves fonts.css alone, as before)
-_FAM = lambda css: re.findall(r"font-family:\s*'([^']+)'", css)
-FONT_CSS = (FONTS / 'fonts.css').read_text() + ''.join(
-    css for f in sorted(FONTS.glob('*.css')) if f.name != 'fonts.css'
-    for css in [f.read_text()] if any(fam in v for fam in set(_FAM(css)) for v in _TOK.values()))
 VENDORED = list(dict.fromkeys(re.findall(r"font-family:\s*'([^']+)'", FONT_CSS)))
 THEME_FONTS = [f for f in VENDORED if any(f in v for v in _TOK.values())]
 UNSERVED = [v.split(',')[0].strip().strip('"\'') for v in _TOK.values() if not any(f in v for f in VENDORED)]
@@ -2316,39 +2308,7 @@ def check_split_md(br, fails):
 #     of its height (at most 3 units) on each side before it is compared: two lines of one label sit 13 to 14 apart.
 # Measured in the SVG's own units with getBBox, so the width of the page does not matter. Run on the examples page
 # (every kind and every fault case P55 added) and, in the phone pass, on every panel that carries figures.
-FIG_JS = r'''(sel) => {
-  const out = []; const figs = [...document.querySelectorAll(sel + ' figure.viz')];
-  const kindOf = f => [...f.classList].find(c => c.startsWith('viz-') && c !== 'viz-wide' && c !== 'viz-numeric').slice(4) + (f.classList.contains('viz-numeric') ? '-numeric' : '');
-  const ov = (a, b) => [Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x), Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y)];
-  const ink = b => { const i = Math.min(3, b.height / 5); return {x: b.x + 0.5, y: b.y + i, width: Math.max(0, b.width - 1), height: Math.max(0, b.height - 2 * i)}; };
-  const f1 = v => v.toFixed(1), say = s => `"${s.slice(0, 28)}"`;
-  figs.forEach(f => {
-    const kind = kindOf(f);
-    const sc = f.querySelector('.viz-scroll'), svg = [...sc.querySelectorAll(':scope > svg')].find(s => s.getBoundingClientRect().width > 0) || sc.querySelector('svg'), vb = svg.viewBox.baseVal, T = 0.6;   // P83: the drawing shown at this width
-    const outside = b => b.x < -T || b.y < -T || b.x + b.width > vb.width + T || b.y + b.height > vb.height + T;
-    [...svg.children].forEach(el => { if (el.tagName === 'defs') return; const b = el.getBBox();
-      if (b.width + b.height === 0) return;
-      if (outside(b)) out.push(`${kind}: ${el.tagName}.${el.getAttribute('class') || ''} ${say(el.textContent)} leaves the drawing (${f1(b.x)},${f1(b.y)} ${f1(b.width)}x${f1(b.height)} in ${vb.width}x${vb.height})`); });
-    const texts = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim()).map(t => [t, t.getBBox()]);
-    texts.forEach(([t, b]) => { if (outside(b) && t.parentNode !== svg) out.push(`${kind}: ${say(t.textContent)} leaves the drawing (${f1(b.x)}..${f1(b.x + b.width)} in ${vb.width})`); });
-    const boxes = [...svg.querySelectorAll('g[data-box]')].map(g => [g, g.firstElementChild.getBBox()]);
-    boxes.forEach(([g, r]) => g.querySelectorAll('text').forEach(t => { if (!t.textContent.trim()) return; const b = t.getBBox();
-      if (b.x < r.x - T || b.x + b.width > r.x + r.width + T || b.y < r.y - T || b.y + b.height > r.y + r.height + T)
-        out.push(`${kind}: ${say(t.textContent)} outside its box (text ${f1(b.x)}..${f1(b.x + b.width)}, ${f1(b.y)}..${f1(b.y + b.height)}; box ${f1(r.x)}..${f1(r.x + r.width)}, ${f1(r.y)}..${f1(r.y + r.height)})`); }));
-    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
-      const [w, h] = ov(boxes[i][1], boxes[j][1]);
-      if (w > 0.6 && h > 0.6) out.push(`${kind}: boxes overlap (${say(boxes[i][0].textContent)} and ${say(boxes[j][0].textContent)})`);
-    }
-    const inks = texts.map(([t, b]) => [t, ink(b), t.closest('g[data-box]')]);
-    for (let i = 0; i < inks.length; i++) for (let j = i + 1; j < inks.length; j++) {
-      const [w, h] = ov(inks[i][1], inks[j][1]);
-      if (w > 0.6 && h > 0.6) out.push(`${kind}: labels overlap (${say(inks[i][0].textContent)} and ${say(inks[j][0].textContent)})`);
-    }
-    inks.forEach(([t, b, g]) => { if (g) return; boxes.forEach(([bg, r]) => { const [w, h] = ov(b, r);
-      if (w > 0.6 && h > 0.6) out.push(`${kind}: ${say(t.textContent)} is drawn over the box ${say(bg.textContent)}`); }); });
-  });
-  return {n: figs.length, kinds: figs.map(kindOf), bad: out};
-}'''
+FIG_JS = (R / 'tests' / 'lib' / 'fig.js').read_text(encoding='utf-8').strip()   # one copy, shared with tests/figures.spec.ts
 
 CMP_WIDTHS = [('phone320', 320, 640), ('phone', 390, 844)]
 TRACK_WIDTHS = CMP_WIDTHS + [('desktop', 1280, 800)]
@@ -2552,196 +2512,6 @@ def check_phone_scatters(br, fails):
         ctx.close()
     fails += bad
     print(f'scatter figures on a phone (P124): {n} figure frames on {len(pids)} pages at 320 and 390 px, every part whole in the opening frame, no sideways scroll; {len(bad)} faults')
-
-def check_figures(br, fails):
-    """The examples page (V1) through the shell: VX_FIGS figures, one per kind, and the geometry of each (FIG_JS)."""
-    if 'figures' in OMIT:
-        print(f'figures: edition {EDITION} leaves out the examples page; the figure blocks are still checked (figure keys)'); return
-    if not SCOPE.has('viz-examples'):   # S-DEC4: its sources are the kit's (viz.py, viz_examples.py), whose change forces the full run
-        print('figures: the examples page is unchanged since the last passed run; left out of this scoped run'); return
-    errs = []
-    ctx, pg, _ = new_page(None, br, errs, 'figures', 390, 844, True)
-    pg.evaluate("location.hash = 'viz-examples'"); ready(pg); pg.wait_for_timeout(200)
-    res = pg.evaluate(FIG_JS, '#viz-examples')
-    if res['n'] != VX_FIGS: fails.append(f'viz-examples: {res["n"]} figures in the panel, expected {VX_FIGS}')
-    if len(set(res['kinds'][:VX_KINDS])) != VX_KINDS: fails.append(f'viz-examples: a kind appears twice among the kinds: {res["kinds"][:VX_KINDS]}')
-    fails += ['viz-examples: ' + b for b in res['bad'][:12]]
-    if errs: fails.append('viz-examples: console errors: ' + ' | '.join(errs[:3]))
-    print(f'figures: {VX_KINDS} kinds and {res["n"] - VX_KINDS} hard cases on the examples page ({", ".join(res["kinds"])}); {len(res["bad"])} geometry faults; '
-          f'{len(viz_examples.RAISES)} blocks stop the build as they should')
-    ctx.close()
-
-SL_WIDTHS = [('phone320', 320, 640, True), ('phone', 390, 844, True), ('desktop', 1280, 800, False)]
-SL_JS = """(pid) => { const p = document.getElementById(pid), w = el => el.getBoundingClientRect().width;
-  const areas = [...p.querySelectorAll('section.slarea')];
-  return {sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-    order: [...p.querySelectorAll('[data-sl="order"] table.sl tbody tr')].map(r => [...r.cells].map(c => c.textContent.trim())),
-    areas: areas.map(a => ({name: a.dataset.area, rows: [...a.querySelectorAll('table.sl tbody tr')].map(r => [...r.cells].map(c => c.textContent.trim())),
-                             dates: [...a.querySelectorAll('td.c-date .sld')].map(d => d.textContent.trim())})),
-    over: [...p.querySelectorAll('.sltbl, td')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
-    code: Math.max(0, ...[...p.querySelectorAll('td.c-code')].map(w)),
-    text: Math.min(9999, ...[...p.querySelectorAll('td.c-text')].map(w)),
-    nowrap: [...p.querySelectorAll('td.c-text')].filter(t => getComputedStyle(t).whiteSpace === 'nowrap').length}; }"""
-
-def check_site_log(br, fails):
-    """S-PAGES (15 Nov 2026): the Backlog page holds the overall order (#, code, area, sentence: one row per entry of the
-    site log's Next, in its order) and one section per area (code, sentence); the Changelog page one section per area
-    (date, code, sentence), newest first, every Done entry once. Their plain words and private terms are read by
-    site_check.check_site_log_words. At 320, 390 and 1280 px, dark and light: no
-    sideways scroll of the page, a table or a cell; the sentence wraps; on a phone the code column at most 72 px and the
-    sentence column at least 110 px."""
-    if 'backlog' in OMIT and 'changelog' in OMIT:
-        print(f'site log: edition {EDITION} leaves out the Backlog and Changelog pages'); return
-    nxt, done = site_log_rows()
-    bad = []
-    seen = 0
-    for name, w, h, mobile in SL_WIDTHS:
-        for theme in ('dark', 'light'):
-            errs = []
-            ctx, pg, _ = new_page(None, br, errs, name, w, h, mobile)
-            if theme == 'light':
-                pg.evaluate(f"localStorage.setItem('{THEME_KEY}', 'light'); document.documentElement.setAttribute('data-theme', 'light')")
-            where = f'{w} px {theme}'
-            for pid in [x for x in ('backlog', 'changelog') if x not in OMIT]:
-                pg.evaluate(f"location.hash = '{pid}'"); ready(pg); pg.wait_for_timeout(80)
-                r = pg.evaluate(SL_JS, pid)
-                seen += 1
-                if [a['name'] for a in r['areas']] != SL_AREAS: bad.append(f'site log {pid} at {where}: areas {[a["name"] for a in r["areas"]]}, expected {SL_AREAS}')
-                if r['sw'] > r['cw']: bad.append(f'site log {pid} at {where}: the page scrolls sideways ({r["sw"]} > {r["cw"]})')
-                if r['over']: bad.append(f'site log {pid} at {where}: {r["over"]} table(s) or cell(s) overflow')
-                if r['nowrap']: bad.append(f'site log {pid} at {where}: {r["nowrap"]} sentence cell(s) do not wrap')
-                if mobile and r['code'] > 72: bad.append(f'site log {pid} at {where}: the code column is {r["code"]:.0f} px wide (at most 72)')
-                if mobile and r['text'] < 110: bad.append(f'site log {pid} at {where}: a sentence column is {r["text"]:.0f} px wide (at least 110)')
-                if pid == 'backlog':
-                    want = [[n, c, a, t] for n, c, a, t in nxt]
-                    if r['order'] != want: bad.append(f'site log backlog at {where}: the order table has {len(r["order"])} rows, not the site log\'s {len(want)} in order')
-                    for a in r['areas']:
-                        wa = [[c, t] for n, c, ar, t in nxt if ar == a['name']]
-                        if a['rows'] != wa: bad.append(f'site log backlog at {where}: {a["name"]} has {len(a["rows"])} rows, the site log {len(wa)}')
-                else:
-                    got = sorted(tuple(x[1:]) + (a['name'],) for a in r['areas'] for x in a['rows'])
-                    want = sorted((c, t, a) for d, c, a, t in done)
-                    if got != want: bad.append(f'site log changelog at {where}: {len(got)} entries shown, the site log has {len(want)}')
-                    for a in r['areas']:
-                        iso = [d for d, c, ar, t in done if ar == a['name']]
-                        if a['dates'] != [short(d) for d in sorted(iso, reverse=True)]: bad.append(f'site log changelog at {where}: {a["name"]} is not newest first')
-            if errs: bad.append(f'site log {where}: console errors: ' + ' | '.join(errs[:3]))
-            ctx.close()
-    fails += bad
-    print(f'site log (S-PAGES): {len(nxt)} next and {len(done)} done in docs/site-log.md; Backlog and Changelog checked {seen} times at '
-          f'{", ".join(str(x[1]) for x in SL_WIDTHS)} px, dark and light (order, areas, no sideways scroll); {len(bad)} faults')
-
-# S-NEXT1 (23 Nov 2026) · the Coming next page (#coming, in the shell beside the Backlog): every course not yet complete,
-# from the sources as build.py reads them. In progress: a registered course with some units written ("n of N", a history
-# course's units complete of its card units, a markdown sub-course's units filed of its units); Ready to write: one with
-# none (its build status 'coming soon'; a history course with no report), "0 of N" and "syllabus and prompts filed";
-# Planned: every row of every track's `planned` ('planned' not in OMIT), "theme chosen". Each in course_order (planned:
-# tracks in catalog order, then each track's own), exactly once, in its section and with its count, its track's name in
-# the track's colour, its link (a course's home; a planned row its track's planned list); no complete course is a row;
-# an empty section is left out; the closing line counts the complete courses and links to the home. At 390 px, dark and
-# light: no sideways scroll of the page, a table or a cell, and nothing past the right edge.
-def coming_expect():
-    """(registered [(state, name, track, home id, done, total)] in course order, planned [(name, track, anchor)])."""
-    from howbuilt import front
-    reg = []
-    for c in COURSES:
-        if c['family'] == 'history':
-            syl = cpath(c, 'syllabus').read_text()
-            idx = json.load(open(cpath(c, 'prompts')))
-            units = [(u, re.findall(r'data-id="([\d.]+)">', body)) for u, body in re.findall(r'<section class="unit" id="u(\d+)"[^>]*>(.*?)</section>', syl, re.S)]
-            done = sum(1 for u, ms in units if u != c['audit_unit'] and all(m in idx for m in ms))
-            started = any(m in idx for _, ms in units for m in ms)
-            # 'complete' reads the course.toml's typed status, the same value the build reads, so it is not checked independently
-            reg.append(('complete' if c['status'] == 'available' else 'progress' if started else 'ready', c['name'], c['theme'], c['home_id'], done, c['card_units']))
-        else:
-            d = pack.load(c)
-            v = R.parent / c['vault']
-            codes = {front(f).get('code') for f in (sorted(v.glob('*.md')) if v.is_dir() else [])}
-            for sc in d.COURSES:
-                tr, _ = c['tracks'][sc['key']]
-                n, N = sum(1 for u in sc['units'] if u[0] in codes), len(sc['units'])
-                state = 'complete' if n == N else 'progress' if n else 'ready'
-                if sc.get('sunits'):   # S-HIST2: counted by its syllabus units, complete of all, as a history course
-                    n, N = sum(1 for _, _, _, ms in sc['sunits'] if all(x in codes for x in ms)), len(sc['sunits'])
-                reg.append((state, sc['name'], tr, f"{c.get('prefix', c['id'])}-{sc['key'].lower()}", n, N))
-    plan = [] if 'planned' in OMIT else [(row[1], t['id'], t.get('planned_anchor', 'planned-' + t['id'])) for t in THEMES for row in t.get('planned', [])]
-    return reg, plan
-
-# with no course to list (every registered course complete, no planned row) the build leaves the page and its site link
-# out, as an edition's omit would; the checks that read OMIT then expect neither
-COMING_EMPTY = 'coming' not in OMIT and (lambda r, p: not p and all(x[0] == 'complete' for x in r))(*coming_expect())
-if COMING_EMPTY: OMIT.add('coming')
-
-COMING_JS = r"""() => { const p = document.getElementById('coming'), vw = document.documentElement.clientWidth;
-  const txt = (r, s) => { const e = r.querySelector(s); return e ? e.textContent.trim() : null; };
-  return {sw: document.documentElement.scrollWidth, cw: vw,
-    over: [...p.querySelectorAll('.sltbl, table, td, th')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
-    past: [...p.querySelectorAll('*')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.right > vw + 0.5; }).length,
-    secs: [...p.querySelectorAll(':scope > section[data-coming]')].map(s => ({key: s.dataset.coming, head: txt(s, 'h2'),
-      rows: [...s.querySelectorAll('table.sl tbody tr')].map(r => ({target: (r.querySelector('a[data-target]') || {dataset: {}}).dataset.target,
-        name: txt(r, 'a[data-target] strong'), area: txt(r, '.sla'), tone: (r.querySelector('.sla') || {style: {}}).style.getPropertyValue('--c').trim(),
-        count: txt(r, '.slc'), note: txt(r, '.sld')}))})),
-    done: txt(p, ':scope > [data-coming="done"]'), home: !!p.querySelector(':scope > [data-coming="done"] a[data-target="home"][href="#home"]')}; }"""
-
-def check_coming(br, fails):
-    if COMING_EMPTY:
-        sh = (SITE / 'index.html').read_text()
-        if re.search(r'id="coming"', sh) or re.search(r'href="#coming"', sh):
-            fails.append(f'coming next: edition {EDITION} has no course to list, yet the Coming next page or its link is built')
-        else: print(f'coming next: edition {EDITION} has no course to list; the page and its link are left out')
-        return
-    if 'coming' in OMIT:
-        print(f'coming next: edition {EDITION} leaves out the Coming next page'); return
-    reg, plan = coming_expect()
-    TH = {t['id']: t for t in THEMES}
-    want = {'progress': [], 'ready': [], 'planned': []}
-    for st, name, tr, home, n, N in reg:
-        if st == 'complete': continue
-        want[st].append(dict(target=home, name=name, area=TH[tr]['name'], tone=TH[tr]['color'], count=f'{n} of {N}',
-                             note='syllabus and prompts filed' if st == 'ready' else None))
-    for name, tr, anchor in plan:
-        want['planned'].append(dict(target=anchor, name=name, area=TH[tr]['name'], tone=TH[tr]['color'], count=None, note='theme chosen'))
-    heads = {'progress': 'In progress', 'ready': 'Ready to write', 'planned': 'Planned'}
-    complete = [r for r in reg if r[0] == 'complete']
-    bad = []
-    if not re.search(r'<section class="panel log slog" id="coming"', (SITE / 'index.html').read_text()):
-        bad.append('coming next: the Coming next panel (.panel.log.slog#coming) is not in the shell')
-    for theme in ('dark', 'light'):
-        errs = []
-        ctx, pg, _ = new_page(None, br, errs, 'phone', 390, 844, True)
-        if theme == 'light':
-            pg.evaluate(f"localStorage.setItem('{THEME_KEY}', 'light'); document.documentElement.setAttribute('data-theme', 'light')")
-        pg.evaluate("location.hash = 'coming'"); ready(pg); pg.wait_for_timeout(80)
-        r = pg.evaluate(COMING_JS)
-        where = f'390 px {theme}'
-        if r['sw'] > r['cw']: bad.append(f'coming next at {where}: the page scrolls sideways ({r["sw"]} > {r["cw"]})')
-        if r['over']: bad.append(f'coming next at {where}: {r["over"]} table(s) or cell(s) overflow')
-        if r['past']: bad.append(f'coming next at {where}: {r["past"]} element(s) stand past the right edge')
-        wk = [k for k in ('progress', 'ready', 'planned') if want[k]]
-        if [s['key'] for s in r['secs']] != wk: bad.append(f'coming next at {where}: sections {[s["key"] for s in r["secs"]]}, expected {wk} (an empty one left out)')
-        got_all = [(x['target'], x['name']) for s in r['secs'] for x in s['rows']]
-        for k in wk:
-            s = next((s for s in r['secs'] if s['key'] == k), None)
-            if not s: continue
-            if s['head'] != heads[k]: bad.append(f'coming next at {where}: section {k} is headed {s["head"]!r}, not {heads[k]!r}')
-            if s['rows'] != want[k]:
-                miss = [x['name'] for x in want[k] if x not in s['rows']]
-                extra = [x['name'] for x in s['rows'] if x not in want[k]]
-                bad.append(f'coming next at {where}: {heads[k]} lists {len(s["rows"])} rows, expected {len(want[k])} in order'
-                           + (f'; missing or different {miss}' if miss else '') + (f'; not expected {extra}' if extra else ''))
-        for x in [x for k in want for x in want[k]]:
-            n = got_all.count((x['target'], x['name']))
-            if n != 1: bad.append(f'coming next at {where}: {x["name"]} appears {n} times, expected once')
-        for st, name, tr, home, n, N in complete:
-            if any(t == home for t, _ in got_all): bad.append(f'coming next at {where}: the complete course {name} is listed as a row')
-        k = len(complete)
-        if not (r['done'] or '').startswith(f'{k} course{"s are" if k != 1 else " is"} complete') or not r['home']:
-            bad.append(f'coming next at {where}: the closing line reads {r["done"]!r} (home link {r["home"]}), expected {k} complete and a link to the home')
-        if errs: bad.append(f'coming next {where}: console errors: ' + ' | '.join(errs[:3]))
-        ctx.close()
-    fails += bad
-    print(f'coming next (S-NEXT1): {len(want["progress"])} in progress, {len(want["ready"])} ready to write, {len(want["planned"])} planned, '
-          f'{len(complete)} complete; checked at 390 px, dark and light (sections, order, counts, links, tones, no sideways scroll); {len(bad)} faults')
 
 # S-NAV1 (21 Nov 2026), step A: history. Every move is a real history entry (shell.js go() pushes '#'+id), so a back swipe
 # walks the site instead of leaving it; popstate restores the panel and the scroll its entry kept; the first load pushes
@@ -3405,21 +3175,47 @@ def check_webkit(p, fails):
     fails += ['webkit: ' + x for x in wf]
     print('webkit: history, the scroll save and the pause observer ' + (f'{len(wf)} faults' if wf else 'pass'))
 
-def short(iso):
-    import datetime
-    return datetime.date.fromisoformat(iso).strftime('%-d %b %Y')
+# restructure C5 (slice S0): the checks that moved to kit/tests/ (Playwright for Node, pinned in kit/package.json). This
+# command stays the one to run; a machine without Node or the packages is told what to run, and the run fails: no check
+# is ever left out in silence.
+PW_CLI = R / 'node_modules' / '@playwright' / 'test' / 'cli.js'
+
+def playwright_missing():
+    """None when the Playwright tests can run here, else one line saying what to run."""
+    node = shutil.which('node')
+    if not node: return 'Node is missing: install Node 22 LTS (https://nodejs.org), then run `npm ci` in kit/'
+    want = json.loads((R / 'package.json').read_text(encoding='utf-8'))['devDependencies']['@playwright/test']
+    have = R / 'node_modules' / '@playwright' / 'test' / 'package.json'
+    if not have.exists() or json.loads(have.read_text(encoding='utf-8'))['version'] != want:
+        return f'the Node packages are missing or not the pinned ones (@playwright/test {want}): run `npm ci` in kit/'
+    probe = ("const p = process.env.CHROMIUM_PATH; require('@playwright/test').chromium.launch(p ? {executablePath: p} : {})"
+             ".then(b => b.close())")
+    if subprocess.run([node, '-e', probe], cwd=R, capture_output=True).returncode:
+        return 'the Chromium of the Node packages does not start: run `npx playwright install chromium` in kit/ (or set CHROMIUM_PATH)'
+
+def run_playwright(fails):
+    sys.stdout.flush()   # site_check's lines stay above the Node process's when the output is a pipe
+    verify_scope.write_routes(SCOPE, expected.expected())
+    t0 = time.time()
+    r = subprocess.run([shutil.which('node'), str(PW_CLI), 'test'], cwd=R, env={**os.environ, 'PYTHON': sys.executable})
+    print(f'playwright (kit/tests/): {time.time() - t0:.0f} s', flush=True)
+    if r.returncode: fails.append('playwright: the tests of kit/tests/ did not pass (their output is above)')
 
 def main():
     if LAYOUT_SHOTS_DIR:   # S-NAV2 step E: the shot layouts alone
         with sync_playwright() as p:
             br = p.chromium.launch(); layout_shots(br, LAYOUT_SHOTS_DIR); br.close()
         return
+    missing = playwright_missing()
+    if missing:
+        print(f'FAIL {missing}')
+        return 1
     errors, fails = [], []
     site_check.check_built(fails)   # no browser
+    run_playwright(fails)   # before sync_playwright: the two never hold a browser at once
     with sync_playwright() as p:
         br = p.chromium.launch()
         check_split(br, fails)
-        check_figures(br, fails)
         check_phone_figures(br, fails)
         check_matrix_320(br, fails)
         check_phone_lines(br, fails)
@@ -3429,8 +3225,6 @@ def main():
         check_reliefs(br, fails)   # P95
         check_swell(br, fails)   # S-NAV1 step D
         check_pause(br, fails)   # S-NAV1 step G: a drawing out of view holds still
-        check_site_log(br, fails)   # S-PAGES
-        check_coming(br, fails)   # S-NEXT1
         check_history(br, fails)   # S-NAV1 step A
         check_debug(br, fails)   # S-NAV2 step B (Fix 2): the ?debug history readout
         check_nav(br, fails)   # S-NAV1 step C: phone, dark
@@ -3627,7 +3421,7 @@ def main():
             pg.evaluate("location.hash = 'backlog'"); pg.wait_for_timeout(50)
             step('backlog', dict(id='backlog', nav='none', u=SITE_NAME.upper(), t='Backlog', arrows=False))
             nt = pg.evaluate("document.querySelectorAll('#backlog [data-sl=\"order\"] table.sl').length")
-            if nt != 1: fails.append(f'backlog page: {nt} order tables, expected one (S-PAGES; check_site_log checks the rest)')
+            if nt != 1: fails.append(f'backlog page: {nt} order tables, expected one (S-PAGES; kit/tests/site-log.spec.ts checks the rest)')
         # the home lists every live course under its track, in courses.py order (history courses, then markdown courses)
         pg.click('#homeB'); pg.wait_for_timeout(80)
         if MULTI:   # S-NAV1 step B: the home holds one tile per track, in catalog order; each area page its live courses

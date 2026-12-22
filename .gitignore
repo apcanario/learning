@@ -5,3 +5,7 @@ __pycache__/
 kit/shots/
 kit/editions/
 out/*/land-start.json
+kit/node_modules/
+kit/test-results/
+kit/playwright-report/
+kit/.verify-routes.json

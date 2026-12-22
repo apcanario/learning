@@ -109,7 +109,7 @@ def files():
             DATED.update(mine)
         out += mine
     # S-PAGES (15 Nov 2026): the site log, the one source of Academy's Backlog and Changelog pages; verify.py's
-    # check_site_log scans the two built pages for the same terms
+    # site_check.check_site_log_words scans the two built pages for the same terms
     out += [ROOT / 'docs' / 'site-log.md']
     return out
 

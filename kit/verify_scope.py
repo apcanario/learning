@@ -27,7 +27,12 @@ S-NAV1 step D (22 Nov 2026): the swell check (verify.py check_swell) visits a fi
 page, the first sampled course home, What's new and the first reading page with a relief, in every run: the motion is
 the theme's and viz.py's, which are GLOBAL, so any change to it is a full run anyway.
 
-What every page depends on (GLOBAL) forces the full run when it changed: kit/*.py, kit/shell.js, kit/shell.css,
+`python3 verify_scope.py --routes [--full] [--edition NAME]` writes kit/.verify-routes.json (restructure C5, S0): the
+pages of this run and the values they are held against, which the Playwright tests of kit/tests/ read. verify.py writes
+the same file itself before it runs them; the command is for `npx playwright test` alone.
+
+What every page depends on (GLOBAL) forces the full run when it changed: kit/*.py, kit/shell.js, kit/shell.css, the
+Playwright tests and their config and pins (kit/tests/, kit/playwright.config.ts, kit/package.json and its lock),
 design/theme.css, kit/fonts/, catalog.toml, the edition's editions/<name>.toml and its brand's brands/<name>.toml.
 A first run with no record for the edition is a full run; `--full` always is. The record is written only after ALL
 CHECKS PASSED, so a failed run never marks a page as checked. kit/verify-hashes.json is committed with the site: a
@@ -35,11 +40,12 @@ chat clones the repo, so a record left out of git would make every chat's first 
 missing, unreadable or of the wrong shape for the edition gives a full run, and the first line says which.
 Tool versions (Python markdown, Playwright, Chromium) are not hashed: run `--full` after a tool upgrade.
 """
-import hashlib, json, pathlib, re
+import hashlib, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STATE = ROOT / 'kit' / 'verify-hashes.json'
 ALWAYS = ('home', 'new', 'changelog', 'backlog')   # the site pages every run checks
+ROUTES = ROOT / 'kit' / '.verify-routes.json'   # what one run tests; never committed
 PANEL = re.compile(r'<section class="panel[^"]*" id="([^"]+)"([^>]*)>')
 SEC = re.compile(r'<(/?)section\b')
 
@@ -58,6 +64,9 @@ def global_files(edition, brand_name):
     fs += [ROOT / 'kit' / 'shell.js', ROOT / 'kit' / 'shell.css', ROOT / 'design' / 'theme.css', ROOT / 'catalog.toml',
            ROOT / 'editions' / f'{edition}.toml', ROOT / 'brands' / f'{brand_name}.toml']
     fs += [p for p in (ROOT / 'kit' / 'fonts').rglob('*') if p.is_file()]
+    # restructure C5: the checks that moved to kit/tests/ force a full run when they change, as verify.py does
+    fs += [p for p in (ROOT / 'kit' / 'tests').rglob('*') if p.is_file()]
+    fs += [ROOT / 'kit' / n for n in ('playwright.config.ts', 'package.json', 'package-lock.json')]
     return sorted(str(p.relative_to(ROOT)) for p in fs if p.is_file())
 
 
@@ -199,3 +208,34 @@ class Scope:
         tmp = self.state_path.with_suffix('.tmp')
         tmp.write_text(json.dumps(dict(sorted(st.items())), indent=1) + '\n')
         tmp.replace(self.state_path)
+
+
+def write_routes(scope, expect, path=ROUTES):
+    """kit/.verify-routes.json from a Scope and expected.expected(): every page, the changed ones, the ones every run
+    checks, and the expected values. In a full run every page counts as changed."""
+    ids = list(scope.pages_now)
+    routes = {'edition': expect['edition'], 'site': scope.site.relative_to(ROOT / 'kit').as_posix(), 'themeKey': expect['themeKey'],
+              'mode': 'full' if scope.full else 'scoped',
+              'all': [{'id': p, 'kind': scope.kind[p], 'ctx': scope.ctx[p]} for p in ids],
+              'changed': ids if scope.full else list(scope.changed),
+              'always': [p for p in ALWAYS if p in scope.pages_now],
+              'run': ids if scope.full else sorted(scope.pages),
+              'omit': expect['omit'], 'fontCss': expect['fontCss'],
+              'expect': {k: expect[k] for k in ('figures', 'siteLog', 'coming')}}
+    path.write_text(json.dumps(routes, indent=1) + '\n', encoding='utf-8')
+    return routes
+
+
+def main():
+    if '--routes' not in sys.argv:
+        raise SystemExit('usage: python3 verify_scope.py --routes [--full] [--edition NAME]')
+    import expected, site_check   # these read --edition from the command line
+    from courses import sub_pages
+    ed = site_check.EDITIONS[site_check.EDITION]
+    scope = Scope(site_check.SITE, site_check.EDITION, ed['brand'], site_check.COURSES, sub_pages, full='--full' in sys.argv)
+    r = write_routes(scope, expected.expected())
+    print(f'{scope.mode}\n{ROUTES.name}: edition {r["edition"]}, {len(r["all"])} pages, {len(r["changed"])} changed')
+
+
+if __name__ == '__main__':
+    main()
