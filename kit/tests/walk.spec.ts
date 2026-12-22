@@ -4,7 +4,7 @@
 // the drawer accordion, the Backlog, the home's tiles and titles. lib/walk_state.js moved as it was. A full run only.
 import { test, expect, ready } from './lib/site';
 import { js, call, consoleErrors } from './lib/reading';
-import { nav, omit, academy, py, same, fullOnly, guardList, newPage } from './lib/nav';
+import { nav, omit, academy, py, same, fullOnly, guardList, newPage, faultList } from './lib/nav';
 
 type State = { id: string; nav: string; u: string; t: string; arrows: boolean; prev: boolean; next: boolean; cont: string };
 const STATE_JS = js('walk_state');
@@ -23,7 +23,7 @@ test('walk: the navigation context, the drawers and the home', async ({ open, si
   expect(nav.homeTracks.length, 'the home lists no track').toBeGreaterThan(0);
   fullOnly('walk');
   const { page } = await newPage(open, siteUrl, { width: 390, height: 844, mobile: true });
-  const fails: string[] = [], errs = consoleErrors(page), log: [string, State][] = [];
+  const fails = faultList(), errs = consoleErrors(page), log: [string, State][] = [];
   await page.evaluate(() => localStorage.clear()); await page.goto(siteUrl + '#home'); await page.reload(); await page.waitForTimeout(300);
   const click = async (s: string, wait: number) => { await page.click(s); await page.waitForTimeout(wait); };
   const to = async (id: string) => { await page.evaluate((h) => { location.hash = h; }, id); await page.waitForTimeout(50); };

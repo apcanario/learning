@@ -4,7 +4,7 @@
 // left of the buttons. lib/topbar.js moved as it was. A full run only.
 import { test, expect, routes, ready } from './lib/site';
 import { js, call } from './lib/reading';
-import { nav, academy, fullOnly, guardList, guardDom } from './lib/nav';
+import { nav, academy, fullOnly, guardList, guardDom, faultList } from './lib/nav';
 
 const TOPBAR_JS = js('topbar'), PROBE = 8;
 const AT: [number, number][] = [[1100, 900], [1120, 900], [1140, 900], [1280, 900], [1440, 900], [1920, 1080]];
@@ -17,7 +17,7 @@ for (const [w, h] of AT) for (const th of ['dark', 'light'] as const) test(`top 
   expect(nav.main.length, 'the main nav holds no area').toBeGreaterThan(1);
   fullOnly(`top bar ${w}x${h} ${th}`);
   const page = await open({ width: w, height: h, mobile: false, scale: 1, scheme: th, start: false });
-  const errs: string[] = [], fails: string[] = [], out: string[] = [];
+  const errs: string[] = [], fails = faultList(), out: string[] = [];
   page.on('console', m => { if (m.type() === 'error') errs.push(`topbar ${w}x${h}: ${m.text()}`); });
   await page.goto(siteUrl + '#home'); await page.waitForTimeout(150);
   await page.evaluate(([k, t]) => localStorage.setItem(k, t), [routes.themeKey, th]);

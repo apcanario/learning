@@ -4,7 +4,7 @@
 // they were. It runs again in WebKit (project `webkit`) where WebKit is installed. A full run only.
 import { test, expect, ready } from './lib/site';
 import { consoleErrors } from './lib/reading';
-import { nav, academy, fullOnly, guardList, guardDom, needsWebkit } from './lib/nav';
+import { nav, academy, fullOnly, guardList, guardDom, needsWebkit, faultList } from './lib/nav';
 import { histWalk, histReady, histAt, REFUSE_PUSH } from './lib/walk';
 
 needsWebkit();
@@ -22,7 +22,7 @@ test('history: the walk, the backs and a forward', async ({ open, siteUrl }) => 
   const page = await open({ width: 390, height: 844, mobile: true, start: false,
     before: ctx => ctx.route(blank, r => r.fulfill({ status: 200, contentType: 'text/html', body: '<!DOCTYPE html><title>x</title>' })) });
   const pb = await page.context().newPage(); await pb.goto(blank); const base = await pb.evaluate(() => history.length); await pb.close();
-  const fails: string[] = [], lines: string[] = [];
+  const fails = faultList(), lines: string[] = [];
   await page.goto(siteUrl + '#home');
   await start(page);
   const n0 = await page.evaluate(() => history.length);
@@ -54,7 +54,7 @@ test('history: pushState refused, the replaceState fallback', async ({ open, sit
   fullOnly('history, pushState refused');
   const page = await open({ width: 390, height: 844, mobile: true, scale: 1, start: false, before: ctx => ctx.addInitScript(REFUSE_PUSH) });
   const errs: string[] = []; page.on('pageerror', e => errs.push(String(e)));
-  const fails: string[] = [];
+  const fails = faultList();
   await page.goto(siteUrl + '#home'); await start(page);
   const n0 = await page.evaluate(() => history.length);
   const lv = await histWalk(page, 'pushState refused', fails, false);
@@ -74,7 +74,7 @@ test('history: inside a sandboxed iframe', async ({ open, siteUrl }) => {
   const page = await open({ width: 420, height: 900, mobile: false, start: false,
     before: ctx => ctx.route(host, r => r.fulfill({ status: 200, contentType: 'text/html',
       body: '<!DOCTYPE html><iframe sandbox="allow-scripts allow-same-origin" src="index.html#home" style="width:390px;height:844px;border:0"></iframe>' })) });
-  const errs = consoleErrors(page), fails: string[] = [];
+  const errs = consoleErrors(page), fails = faultList();
   await page.goto(host); await page.waitForTimeout(300);
   const fr = page.frames()[1];
   await ready(fr);

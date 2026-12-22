@@ -5,7 +5,7 @@
 // npx playwright test --project=frames. lib/frames.js moved as it was.
 import { test, expect } from './lib/site';
 import { js, call } from './lib/reading';
-import { nav, academy, fullOnly, guardList, newPage, hash } from './lib/nav';
+import { nav, academy, fullOnly, guardList, newPage, hash, faultList } from './lib/nav';
 
 const FRAMES_JS = js('frames'), P50_MAX = [22, 32], LONGTASK_MAX = 250, W = 1280, H = 800;
 
@@ -15,7 +15,7 @@ test('frames: 4x CPU throttle, motion, 5 s a page', async ({ open, siteUrl }) =>
   guardList('framePages', pages);
   if (academy) expect(pages.length, 'Academy has the home, an area page and two course homes').toBe(4);
   fullOnly('frames');
-  const fails: string[] = [], out: string[] = [];
+  const fails = faultList(), out: string[] = [];
   for (const pid of pages) {
     const { page } = await newPage(open, siteUrl, { width: W, height: H, mobile: false, motion: true });
     const errs: string[] = [];

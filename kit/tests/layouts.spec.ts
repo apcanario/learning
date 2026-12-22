@@ -6,7 +6,7 @@
 // full run only.
 import { test, expect, ready } from './lib/site';
 import { js, call } from './lib/reading';
-import { nav, academy, py, sidePx, layoutOf, fullOnly, guardList, guardDom, newPage, hash } from './lib/nav';
+import { nav, academy, py, sidePx, layoutOf, fullOnly, guardList, guardDom, newPage, hash, faultList } from './lib/nav';
 
 const REGIONS_JS = js('regions'), CLIP_JS = js('clip'), FOLD_JS = js('fold'), HERO_BOUND_JS = js('hero_bound');
 const LAYOUTS: [number, number][] = [[390, 844], [800, 1100], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]];
@@ -19,7 +19,7 @@ for (const [w, h] of LAYOUTS) test(`layout ${w}x${h}`, async ({ open, siteUrl })
   fullOnly(`layout ${w}x${h}`);
   const kind = layoutOf(w, h), sp = sidePx(w, h);
   const { page } = await newPage(open, siteUrl, { width: w, height: h, mobile: w < 900 });
-  const errs: string[] = [], fails: string[] = [];
+  const errs: string[] = [], fails = faultList();
   page.on('console', m => { if (m.type() === 'error') errs.push(`layout ${w}x${h}: ${m.text()}`); });
   page.on('pageerror', e => errs.push(`layout ${w}x${h}: ${e}`));
   if (academy) await guardDom(page, 'the layout and hero pages', [...pages, ...heroes]);

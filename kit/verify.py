@@ -10,8 +10,14 @@ frames and geometry, console errors), the drawer in each context, the light cont
 text speaks of those panel checks, they run there. This file keeps the tablet and desktop drawer and column checks.
 Slice S2: so are the reading pages: reading.spec.ts (check_reading), split.spec.ts (check_split, check_split_md),
 seps.spec.ts (check_seps: every page at 390 px dark under reduced motion, a sample of two pages an area at the full
-matrix), reliefs.spec.ts (check_reliefs) and pause.spec.ts (check_pause, kept here only for the WebKit rerun until S4);
-wherever this text speaks of those checks, they run there.
+matrix), reliefs.spec.ts (check_reliefs) and pause.spec.ts (check_pause); wherever this text speaks of those checks,
+they run there.
+Slice S4: so are navigation and layouts: nav.spec.ts (check_nav), history.spec.ts (check_history), debug.spec.ts
+(check_debug), topbar.spec.ts (check_topbar), layouts.spec.ts (check_layouts), walk.spec.ts (the navigation context walk
+of main), columns.spec.ts (its tablet and desktop blocks) and frames.spec.ts (check_frames, a project of 1 worker that
+this file runs alone after the others). These run in a full run only; smoke.spec.ts (home to unit and back) runs in
+every run. history.spec.ts and pause.spec.ts run again in WebKit (project `webkit`, check_webkit's place) where WebKit
+is installed; elsewhere they are skipped with a line that says so.
 The checks that need no browser (the split on disk, figure keys and rules, opening notes, the outline library, the plain
 words of the Backlog and Changelog pages, private terms, index_check, the rot check) are in kit/site_check.py since
 restructure C5; this file runs them too, and `python3 check.py --site` runs them alone in seconds. The phone byte
@@ -19,7 +25,7 @@ identity check is gone with them (C5: a one-off S-NAV2 guard pinned to commit 44
 S-DEC4 (20 Nov 2026), verify by scope (kit/verify_scope.py): the default run checks only the pages whose sources changed
 since the edition's last passed run, recorded in kit/verify-hashes.json, plus the home, What's new, the Changelog and
 the Backlog, and runs every edition-wide check (files and the shell, figure keys, opening notes, figure rules, the
-split, navigation and the tablet and desktop layouts, the home at every width with and without motion, the navigation (check_nav),
+split, the smoke of the navigation, the home at every width with and without motion,
 private terms, index_check, the rot check). A page's sources are its built section and fetched file and the course files
 the checks hold it against (verify_scope.py says which). A change to kit/*.py, kit/shell.js, kit/shell.css,
 design/theme.css, design/tokens.css, kit/fonts/, catalog.toml or the edition's or its brand's file runs everything, as do a first run with
@@ -213,8 +219,7 @@ does not scroll, no item of it is cut or past its edge, and it ends left of the 
 The shot layouts (S-NAV2 step E, layout_shots): --shots DIR, and --layout-shots DIR alone, write the first screen of
 the home, an area page, a course home and a unit page at 1440 x 900 (desktop), 1280 x 800 (tablet-landscape) and
 800 x 1100 (tablet-portrait), dark and light, as <page>-<layout>-<theme>.png.
-WebKit (P-NAV3): check_history and check_pause again in Playwright's
-WebKit, or one line saying it is not installed. The home, What's new, topography, tile, area and navigation passes run
+The home, What's new, topography, tile, area and navigation passes run
 at 1024 x 768 and 1920 x 1080 as well, and the panel checks at 1920 x 1080. A subset runs from a script that imports
 this file and calls the checks (each takes the browser and the fails list): out/S-NAV2/step-D-probe.py runs step D's
 checks alone (--only names them, --edition as here), step-D-probe2.py the home, topography, tile and area passes at given viewports.
@@ -239,26 +244,9 @@ import viz
 viz.set_metrics(brand(EDITION))   # P-DEC5: the brand's font metrics, as build.py draws with them
 # restructure C5 (slice S0): the expected values shared with the Playwright tests, and the fonts served
 import expected
-from expected import FONTS, TOK as _TOK, FONT_CSS   # importing it also drops an empty Coming next page from OMIT
-from expected import (_live, rid, HIST, SPLIT_MODS, LEAD, SECOND, MDSU, SUSUBS, MDSUBS,
-                      SAMPLE, GROW, BTIME, POSES)
-HOME_TRACKS = [t['name'] + ':' + ','.join(
-    ['#' + c['home_id'] for c in COURSES if c['family'] == 'history' and c['theme'] == t['id']]
-    + ['#' + f"{c.get('prefix', c['id'])}-{k.lower()}" for c in COURSES if c['family'] == 'markdown'
-       for k, (tr, _) in c['tracks'].items() if tr == t['id'] and _live(c, k)]) for t in THEMES]
-
-
-SU_NAMES = {f"{MDSU.get('prefix', MDSU['id'])}-{sc['key'].lower()}": [u[1] for u in sc.get('sunits', [])] for sc in pack.load(MDSU).COURSES} if MDSU else {}
-PRIVATE = [c['id'] for c in COURSES if c.get('private')]
-HIST_HOMES = {c['home_id'] for c in HIST}
-# S-NAV1 step B (21 Nov 2026): an edition of two or more tracks has an area page per track, track-<id> (build.py
-# area pages), between the home and its courses: the home shows one tile per track, each area page its courses' tiles,
-# its own copy and its planned courses. An edition of one track has none and its home lists the track's courses, as
-# before. AREA_OF: each course page (a history course's home, a markdown sub-course's) to its track.
-AREA_IDS = ['track-' + t['id'] for t in THEMES] if len(THEMES) > 1 else []
-MULTI = bool(AREA_IDS)
-AREA_OF = {c['home_id']: c['theme'] for c in HIST} | {f"{c.get('prefix', c['id'])}-{k.lower()}": tr for c in COURSES if c['family'] == 'markdown' for k, (tr, _) in c['tracks'].items()}
-HOME_GRID = '#home > .cgrid.areas' if MULTI else '#home .track .cgrid'   # the home's tile grid the tablet and desktop passes measure
+from expected import FONTS, FONT_CSS   # importing it also drops an empty Coming next page from OMIT
+from expected import (rid, LEAD, SECOND, MDSUBS, SUSUBS, SAMPLE, GROW, BTIME, POSES,
+                      AREA_IDS, MULTI, AREA_OF, HIST_HOMES)
 # S-DEC4 (20 Nov 2026): verify by scope (verify_scope.py). The default run checks the pages whose sources changed since
 # the edition's last passed run (kit/verify-hashes.json) plus the home, What's new, the Changelog and the Backlog, and
 # runs every edition-wide check; a change to kit/*.py, shell.js, shell.css, theme.css, the fonts, catalog.toml or the
@@ -281,21 +269,13 @@ def ready(pg):
     pg.wait_for_function(READY_JS, timeout=15000)
 SHOTS = pathlib.Path(sys.argv[sys.argv.index('--shots') + 1]) if '--shots' in sys.argv else None
 PAGES = [a for i, a in enumerate(sys.argv) if i > 0 and sys.argv[i - 1] == '--page']   # extra panels to screenshot
-GAP = 6
                # and the numeric matrix (P44)
 VIEWPORTS = [('phone', 390, 844, True), ('tablet', 768, 1024, True), ('desktop', 1280, 800, False)]
 HOME_WIDTHS = [('phone320', 320, 640, True), ('phone360', 360, 780, True), ('phone430', 430, 932, True)]   # P91: the home only
 # P91: where a tapped link landed (P92: a tile, the What's new link): [visible panel, its target inside it, the target's top, a <details> target open, the viewport height]
 LAND_JS = '''(t) => { const v = [...document.querySelectorAll('.panel')].find(p => !p.hidden), e = document.getElementById(t);
   return [v && v.id, !!e && !!v && v.contains(e), e ? Math.round(e.getBoundingClientRect().top) : null, e && e.tagName === 'DETAILS' ? e.open : null, innerHeight]; }'''
-SIDE = 240  # the sidebar's width at 1280 x 800, the desktop pass's viewport (theme.css --side; S-NAV2 step C: 240 px in the tablet landscape
-            # layout, 1100 px or wider and under 860 px tall; 300 px before; on a desktop 860 px tall or more clamp(240px, 18vw, 300px))
 
-BOX_JS = (R / 'tests' / 'lib' / 'box.js').read_text(encoding='utf-8').strip()   # one copy, shared with tests/sweep.spec.ts
-
-# interactive targets under 44 px tall or 24 px wide, in the visible panel and in the drawer when it is on screen;
-# inline links inside running text are exempt (WCAG 2.5.8 inline exception)
-TARGET_JS = (R / 'tests' / 'lib' / 'target.js').read_text(encoding='utf-8').strip()   # one copy, shared with tests/sweep.spec.ts
 
 
 # P91 (4 Nov 2026); P92 (4 Nov 2026): what the home and What's new must show, read here from the sources, not from the
@@ -1233,9 +1213,6 @@ def frames(pg, fig, path, label):
         s.unlink()
     return n
 
-VENDORED = list(dict.fromkeys(re.findall(r"font-family:\s*'([^']+)'", FONT_CSS)))
-THEME_FONTS = [f for f in VENDORED if any(f in v for v in _TOK.values())]
-UNSERVED = [v.split(',')[0].strip().strip('"\'') for v in _TOK.values() if not any(f in v for f in VENDORED)]
 def font_file(route):
     f = FONTS / route.request.url.rsplit('/', 1)[1]
     if '/learning-vendored/' in route.request.url and f.suffix == '.woff2' and f.exists():
@@ -1433,84 +1410,6 @@ def check_swell(br, fails, pages=None):
 
 
 # S-NAV1 step G (the fresh check's finding 1): a drawing out of view holds still. shell.js's IntersectionObserver marks
-# every .topo out of the viewport .off, and theme 4i pauses its lines' swell there. PAUSE_JS: each drawing of the page
-# shown (its shown layout), whether it is in the viewport (2 px clear of an edge, so an edge case reads either way), its
-# .off, its swells' play states and current times; and how many drawings of hidden panels are not marked .off.
-PAUSE_JS = (R / 'tests' / 'lib' / 'pause.js').read_text(encoding='utf-8').strip()   # one copy, shared with tests/pause.spec.ts
-
-
-# the page scrolled so its last drawing that moves (not a planned one, rings only) stands in the middle of the window
-# (its hero then out of view)
-PAUSE_LAST_JS = (R / 'tests' / 'lib' / 'pause_last.js').read_text(encoding='utf-8').strip()
-
-
-def _pause_probe(fr, pid, label, fails, need=('on', 'off')):
-    """Two looks at the page 300 ms apart: every drawing in view is not .off, its swells running and moving; every one
-    out of view .off, its swells paused and still; no drawing of a hidden panel unmarked. Returns (in view, out of view)."""
-    fr.wait_for_timeout(400)   # the observer's callbacks after the last scroll or route
-    a = fr.evaluate(PAUSE_JS, pid); fr.wait_for_timeout(300); b = fr.evaluate(PAUSE_JS, pid)
-    bi = {d['i']: d for d in b['draws']}
-    on = off = 0
-    for d in a['draws']:
-        e = bi.get(d['i'])
-        if not e or e['view'] != d['view'] or not d['n']: continue
-        if d['view']:
-            on += 1
-            if d['off'] or d['st'] != 'running' or e['ct'] == d['ct']: fails.append(f'pause {label} {pid}: a {d["kind"]} in view is {"off" if d["off"] else "on"}, its swells {d["st"]}, {"still" if e["ct"] == d["ct"] else "moving"}; expected on, running, moving')
-        else:
-            off += 1
-            if not d['off'] or d['st'] != 'paused' or e['ct'] != d['ct']: fails.append(f'pause {label} {pid}: a {d["kind"]} out of view is {"off" if d["off"] else "on"}, its swells {d["st"]}, {"still" if e["ct"] == d["ct"] else "moving"}; expected off, paused, still')
-    if b['hiddenOn']: fails.append(f'pause {label} {pid}: {b["hiddenOn"]} drawings of hidden panels are not marked off')
-    if 'on' in need and not on: fails.append(f'pause {label} {pid}: no drawing in view to check')
-    if 'off' in need and not off: fails.append(f'pause {label} {pid}: no drawing out of view to check')
-    return on, off
-
-
-def check_pause(br, fails, w=390, h=844, theme='dark'):
-    """S-NAV1 step G: at 390 px (or w by h, in theme) with motion allowed, on the home and a course home (its hero in view, its tiles' patches
-    below) and the same course home scrolled to its last drawing (the hero then out of view, that patch in it), after a route
-    through history (the course home, then back to the home) and inside a sandboxed iframe (allow-scripts
-    allow-same-origin, as check_history): every drawing in view runs and moves, every one out of view is .off, paused and
-    still, every drawing of a hidden panel .off; under reduced motion no swell exists at all, scrolled or not."""
-    course = next((x for x in swell_pages() if x not in ('home', 'new') and x not in AREA_IDS and x in (HIST_HOMES | set(home_expect()['courses']))), None)
-    if not course: fails.append('pause: no course home to check'); return
-    errs, seen = [], []
-    light = f"localStorage.setItem('{THEME_KEY}', 'light'); document.documentElement.setAttribute('data-theme', 'light')"
-    def walk(fr, label):
-        if theme == 'light': fr.evaluate(light)
-        fr.evaluate(f"location.hash = '{course}'"); fr.wait_for_function(READY_JS, timeout=15000)
-        fr.evaluate('window.scrollTo(0, 0)'); seen.append(_pause_probe(fr, course, label, fails))
-        fr.evaluate(PAUSE_LAST_JS, course); seen.append(_pause_probe(fr, course, label + ' at its last drawing', fails))
-        fr.evaluate('history.back()'); fr.wait_for_function(READY_JS, timeout=15000)
-        fr.evaluate('window.scrollTo(0, 0)'); seen.append(_pause_probe(fr, 'home', label + ' back home', fails, need=('on',)))
-    tag = f'{w} {theme}'
-    ctx, pg, _ = new_page(None, br, errs, 'pause', w, h, w < 1100, motion=True)
-    ready(pg); seen.append(_pause_probe(pg, 'home', tag, fails, need=('on',)))
-    walk(pg, tag)
-    ctx.close()
-    ctx, pg, _ = new_page(None, br, errs, 'pause reduced', w, h, w < 1100, motion=False)
-    pg.evaluate(f"location.hash = '{course}'"); ready(pg)
-    for y in ('0', 'document.documentElement.scrollHeight'):
-        pg.evaluate(f'window.scrollTo(0, {y})'); pg.wait_for_timeout(400)
-        n = pg.evaluate(PAUSE_JS, course)['swells']
-        if n: fails.append(f'pause reduced {course}: {n} swells exist under reduced motion')
-    ctx.close()
-    ctx = br.new_context(viewport={'width': w + 30, 'height': h + 56}, color_scheme='dark', reduced_motion='no-preference')
-    ctx.route('**/fonts.googleapis.com/**', lambda r: r.fulfill(status=200, content_type='text/css', body=FONT_CSS))
-    ctx.route('**/fonts.gstatic.com/**', font_file)
-    host = URL.replace('index.html', '__frame_pause.html')
-    ctx.route(host, lambda r: r.fulfill(status=200, content_type='text/html',
-              body=f'<!DOCTYPE html><iframe sandbox="allow-scripts allow-same-origin" src="index.html#home" style="width:{w}px;height:{h}px;border:0"></iframe>'))
-    pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(f'pause iframe: {e}')); pg.goto(host); pg.wait_for_timeout(300)
-    fr = pg.frames[1]; fr.wait_for_function(READY_JS, timeout=15000)
-    seen.append(_pause_probe(fr, 'home', tag + ' iframe', fails, need=('on',)))
-    walk(fr, tag + ' iframe')
-    ctx.close()
-    if errs: fails.append('pause: console errors: ' + ' | '.join(errs[:3]))
-    print(f'pause: {course} and the home at {w} px {theme}, top level and in a sandboxed iframe, with a route back through history: '
-          f'{sum(a for a, _ in seen)} drawings in view and {sum(b for _, b in seen)} out of view checked (in, out per look: {seen}); none under reduced motion')
-
-
 # V1, every kind since P55 (30 Oct 2026): inside every figure, the geometry the eye would otherwise have to check.
 #  1. nothing leaves the drawing: no child of the SVG and no text outside its viewBox;
 #  2. every text of a box group (<g data-box>, the box its first child: a node, a plate, a bar or a span carrying its
@@ -1522,582 +1421,7 @@ def check_pause(br, fails, w=390, h=844, theme='dark'):
 # Measured in the SVG's own units with getBBox, so the width of the page does not matter. Run on the examples page
 # (every kind and every fault case P55 added) and, in the phone pass, on every panel that carries figures.
 
-# S-NAV1 (21 Nov 2026), step A: history. Every move is a real history entry (shell.js go() pushes '#'+id), so a back swipe
-# walks the site instead of leaving it; popstate restores the panel and the scroll its entry kept; the first load pushes
-# nothing. At 390 px: a fresh load holds as many entries as a plain page (no push); home -> area (step B: an edition of
-# two or more tracks) -> course -> unit by the links a reader taps (each at a scroll part
-# way down, read back before the tap), then history.back() once per level lands on each in turn with its scroll restored
-# (2 px), and history.forward() lands on the unit with its own. Then the artifact case: with pushState refused (it throws,
-# as a sandboxed frame may) go() falls back to replaceState, the behaviour before S-NAV1: the pages still change and no
-# entry is added; and inside a same-origin sandboxed iframe the walk and one back work as at the top level.
-HIST_PATH_JS = r'''() => {   // the links a reader taps, level by level: [selector of the link, the panel it opens]
-  const kind = id => { const p = document.getElementById(id); return p && p.getAttribute('data-kind'); };
-  const first = (from, k) => [...document.querySelectorAll('#' + from + ' a.course[data-target]')].map(a => a.dataset.target).find(t => kind(t) === k);
-  // S-NAV1 step B: with area pages, the home's first area tile, then that area page's first course tile
-  const area = first('home', 'area');
-  if (area) { const course = first(area, 'course');
-    return course ? [['#home a.course[data-target="' + area + '"]', area], ['#' + area + ' a.course[data-target="' + course + '"]', course]] : []; }
-  const course = first('home', 'course');
-  return course ? [['#home a.course[data-target="' + course + '"]', course]] : []; }'''
-HIST_UNIT_JS = r'''(cid) => { const p = document.getElementById(cid); p.querySelectorAll('details').forEach(d => d.open = true);
-  const a = [...p.querySelectorAll('a[data-target]')].find(a => { const t = document.getElementById(a.dataset.target); return t && t.getAttribute('data-kind') === 'report'; });
-  return a ? a.dataset.target : null; }'''
-HIST_AT_JS = '''() => ({id: [...document.querySelectorAll('.panel')].find(p => !p.hidden).id, y: Math.round(scrollY),
-  max: Math.round(document.documentElement.scrollHeight - innerHeight), n: history.length, hash: location.hash})'''
-def _hist_ready(fr):
-    fr.wait_for_function(READY_JS, timeout=15000); fr.wait_for_timeout(350)   # the fetch landed and the restore ran
-
-def _hist_walk(fr, label, fails, scroll=True):
-    """home -> (area, Step B) -> course -> unit, tapping each link in the page; returns [(panel, y)] per level, home first."""
-    _hist_ready(fr)
-    at = fr.evaluate(HIST_AT_JS)
-    if at['id'] != 'home': fails.append(f'history {label}: the fresh load shows {at["id"]}, not the home'); return None
-    links = fr.evaluate(HIST_PATH_JS)
-    # S-NAV1 step B: with area pages HIST_PATH_JS returns two levels, [[the home's link to the area, area id], [the area's
-    # link to the course, course id]], so the walk reads home -> area -> course -> unit and the backs cover three levels;
-    # an edition of one track keeps the one level, home -> course -> unit
-    if MULTI and len(links) != 2: fails.append(f'history {label}: the walk found {links}, expected the home\'s area tile, then the area\'s course tile'); return None
-    if not links: fails.append(f'history {label}: no course tile on the home'); return None
-    levels = []
-    def leave(sel, want):
-        at = fr.evaluate(HIST_AT_JS)
-        if scroll:   # 40% of the page's height; a page with less than 250 px to scroll (S-NAV1 step B: an area page of one course, marketing-ai's) to its foot
-            fr.evaluate(f'window.scrollTo(0, {int(at["max"] * .4) if at["max"] * .4 >= 100 else at["max"]})'); fr.wait_for_timeout(350)   # past the save's 200 ms debounce
-            at = fr.evaluate(HIST_AT_JS)
-            if at['y'] < 30: fails.append(f'history {label}: {at["id"]} scrolls only {at["max"]} px, too short to test its restore')
-        levels.append((at['id'], at['y']))
-        fr.evaluate('(s) => document.querySelector(s).click()', sel)   # a tap, without Playwright scrolling the link into view
-        _hist_ready(fr)
-        now = fr.evaluate(HIST_AT_JS)
-        if now['id'] != want: fails.append(f'history {label}: {sel} opened {now["id"]}, expected {want}'); return False
-        if now['y'] != 0: fails.append(f'history {label}: {want} opened at y={now["y"]}, expected the top')
-        return True
-    for sel, want in links:
-        if not leave(sel, want): return None
-    cid = links[-1][1]
-    unit = fr.evaluate(HIST_UNIT_JS, cid)
-    if not unit: fails.append(f'history {label}: no unit link on {cid}'); return None
-    if not leave(f'#{cid} a[data-target="{unit}"]', unit): return None
-    at = fr.evaluate(HIST_AT_JS)
-    if scroll:
-        fr.evaluate(f'window.scrollTo(0, {int(at["max"] * .4)})'); fr.wait_for_timeout(350); at = fr.evaluate(HIST_AT_JS)
-    levels.append((at['id'], at['y']))
-    return levels
-
-def _hist_ctx(br, **kw):
-    ctx = br.new_context(color_scheme='dark', reduced_motion='reduce', **kw)
-    ctx.route('**/fonts.googleapis.com/**', lambda r: r.fulfill(status=200, content_type='text/css', body=FONT_CSS))
-    ctx.route('**/fonts.gstatic.com/**', font_file)
-    return ctx
-
-def check_history(br, fails):
-    lines = []
-    # 1 · the walk and the backs, at the top level
-    ctx = _hist_ctx(br, viewport={'width': 390, 'height': 844}, device_scale_factor=3, is_mobile=True, has_touch=True)
-    blank = URL.replace('index.html', '__blank_test.html')   # a page with no script: the entries a plain first load holds
-    ctx.route(blank, lambda r: r.fulfill(status=200, content_type='text/html', body='<!DOCTYPE html><title>x</title>'))
-    pb = ctx.new_page(); pb.goto(blank); base = pb.evaluate('history.length'); pb.close()   # Playwright's about:blank counts
-    pg = ctx.new_page(); pg.goto(URL + '#home')
-    _hist_ready(pg)
-    n0 = pg.evaluate('history.length')
-    if n0 != base: fails.append(f'history: the first load holds {n0} entries, a plain page {base} (it must replace, never push)')
-    lv = _hist_walk(pg, 'top', fails)
-    if lv:
-        n = pg.evaluate('history.length')
-        if n != n0 + len(lv) - 1: fails.append(f'history: {len(lv)} pages walked left {n} entries, expected {n0 + len(lv) - 1}')
-        for want, y in reversed(lv[:-1]):
-            pg.evaluate('history.back()'); _hist_ready(pg)
-            at = pg.evaluate(HIST_AT_JS)
-            ok = at['id'] == want and abs(at['y'] - y) <= 2
-            if not ok: fails.append(f'history back: {at["id"]} at y={at["y"]}, expected {want} at y={y}')
-            lines.append(f'back -> {at["id"]} y={at["y"]} (kept {y})' + ('' if ok else ' FAIL'))
-        for _ in lv[1:-1]: pg.evaluate('history.forward()'); _hist_ready(pg)
-        pg.evaluate('history.forward()'); _hist_ready(pg)
-        at, (want, y) = pg.evaluate(HIST_AT_JS), lv[-1]
-        ok = at['id'] == want and abs(at['y'] - y) <= 2
-        if not ok: fails.append(f'history forward: {at["id"]} at y={at["y"]}, expected {want} at y={y}')
-        lines.append(f'forward to the end -> {at["id"]} y={at["y"]} (kept {y})' + ('' if ok else ' FAIL'))
-        print('history: ' + ' -> '.join(f'{i} (y={y})' for i, y in lv) + '; ' + '; '.join(lines))
-    ctx.close()
-    # 2 · pushState refused: the fallback is replaceState, the pages still change, no entry is added
-    ctx = _hist_ctx(br, viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
-    ctx.add_init_script("history.pushState = function(){ throw new DOMException('refused', 'SecurityError'); };")
-    pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto(URL + '#home'); _hist_ready(pg); n0 = pg.evaluate('history.length')
-    lv = _hist_walk(pg, 'pushState refused', fails, scroll=False)
-    if lv:
-        at = pg.evaluate(HIST_AT_JS)
-        if at['n'] != n0 or at['hash'] != '#' + lv[-1][0]: fails.append(f'history pushState refused: {at["n"]} entries, address {at["hash"]}; expected {n0} (as loaded) and #{lv[-1][0]}')
-        else: print(f'history, pushState refused: replaceState fallback, {" -> ".join(i for i, _ in lv)} shown, no entry added ({n0}), address {at["hash"]}')
-    if errs: fails.append('history pushState refused: page errors ' + ' | '.join(errs[:3]))
-    ctx.close()
-    # 3 · inside a sandboxed iframe (allow-scripts allow-same-origin), as an artifact viewer may hold the page
-    ctx = _hist_ctx(br, viewport={'width': 420, 'height': 900})
-    host = URL.replace('index.html', '__frame_test.html')
-    ctx.route(host, lambda r: r.fulfill(status=200, content_type='text/html',
-              body='<!DOCTYPE html><iframe sandbox="allow-scripts allow-same-origin" src="index.html#home" style="width:390px;height:844px;border:0"></iframe>'))
-    pg = ctx.new_page(); pg.goto(host); pg.wait_for_timeout(300)
-    fr = pg.frames[1]
-    lv = _hist_walk(fr, 'iframe', fails)
-    if lv:
-        fr.evaluate('history.back()'); _hist_ready(fr)
-        at, (want, y) = fr.evaluate(HIST_AT_JS), lv[-2]
-        if at['id'] != want or abs(at['y'] - y) > 2: fails.append(f'history iframe back: {at["id"]} at y={at["y"]}, expected {want} at y={y}')
-        else: print(f'history, sandboxed iframe: {" -> ".join(i for i, _ in lv)}, back -> {at["id"]} y={at["y"]} (kept {y})')
-    ctx.close()
-
-# S-NAV2 step B (22 Nov 2026), Fix 2 (P-NAV7): the history readout behind ?debug (kit/shell.js, theme section 10).
-# Without ?debug (the address every reader and every other check uses): no element of the readout (.dbg or any dbg-
-# class), the body's children exactly the built shell's, no pagehide or pageshow listener on the window (the readout's
-# only listeners), the window's and the document's listeners the same types as at the start, no readout key in
-# localStorage after the walk. With ?debug at 390 px: the panel is shown, fixed inside the screen, no sideways scroll, its
-# three buttons 44 px tall; the walk home -> area -> course -> unit (check_history's links) gives the same panels, scrolls
-# and history lengths as without it, and the log holds the load (top level), one "go <id>: pushState" line a level with
-# the length rising by one each, then history.back() logs a popstate landing on the course; the summary says pushState
-# never threw; Hide folds it, a reload keeps the earlier load's lines, Clear empties the log and its key. With pushState
-# refused the log names the fallback on every level ("pushState threw SecurityError, replaceState fallback") and the
-# summary counts the throws; inside a same-origin sandboxed iframe it says "in a frame"; at 1280 x 800 the panel sits
-# inside the screen. No page error in any pass.
-DBG_JS = r"""() => { const b = document.querySelector('.dbg'), r = b && b.getBoundingClientRect();
-  return {n: document.querySelectorAll('.dbg, [class*="dbg"]').length, shown: !!b && getComputedStyle(b).display !== 'none',
-    pos: b ? getComputedStyle(b).position : null, box: r ? [r.left, r.top, r.right, r.bottom].map(Math.round) : null,
-    vw: innerWidth, vh: innerHeight, sw: document.documentElement.scrollWidth,
-    btns: b ? [...b.querySelectorAll('button.dbg-b')].map(x => [x.textContent, Math.round(x.getBoundingClientRect().height)]) : [],
-    sum: b ? b.querySelector('.dbg-sum').textContent : '', log: b ? b.querySelector('.dbg-log').textContent : '',
-    logShown: !!b && getComputedStyle(b.querySelector('.dbg-log')).display !== 'none',
-    keys: Object.keys(localStorage).filter(k => /\.debug$/.test(k))}; }"""
-DBG_BODY_JS = r"""async () => { const sig = els => [...els].map(e => e.tagName + '#' + e.id + '.' + e.className).join(' | ');
-  const t = await (await fetch(location.pathname)).text(), d = new DOMParser().parseFromString(t, 'text/html');
-  return [sig(d.body.children), sig(document.body.children)]; }"""
-def _listeners(pg):
-    """The event types listened for on the window and the document (CDP DOMDebugger.getEventListeners)."""
-    cdp = pg.context.new_cdp_session(pg); out = {}
-    for name in ('window', 'document'):
-        oid = cdp.send('Runtime.evaluate', {'expression': name})['result']['objectId']
-        out[name] = sorted(l['type'] for l in cdp.send('DOMDebugger.getEventListeners', {'objectId': oid})['listeners'])
-    cdp.detach(); return out
-
-def check_debug(br, fails):
-    bad = []
-    def ctx_page(**kw):
-        ctx = _hist_ctx(br, viewport=kw.pop('viewport', {'width': 390, 'height': 844}), **kw)
-        pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); return ctx, pg, errs
-    # 1 · without ?debug: nothing of the readout exists
-    ctx, pg, errs = ctx_page(is_mobile=True, has_touch=True)
-    pg.goto(URL + '#home'); _hist_ready(pg)
-    l0 = _listeners(pg); body = pg.evaluate(DBG_BODY_JS); st = pg.evaluate(DBG_JS)
-    if st['n']: bad.append(f'debug off: {st["n"]} readout elements without ?debug')
-    if body[0] != body[1]: bad.append(f'debug off: the body\'s children {body[1]} are not the built shell\'s {body[0]}')
-    if any(t in ('pagehide', 'pageshow') for t in l0['window']): bad.append(f'debug off: the window listens for {l0["window"]}')
-    base = _hist_walk(pg, 'debug off', bad)
-    l1 = _listeners(pg); st = pg.evaluate(DBG_JS); n_off = pg.evaluate('history.length')
-    if l1 != l0: bad.append(f'debug off: the listeners changed during the walk: {l0} -> {l1}')
-    if st['n'] or st['keys']: bad.append(f'debug off: after the walk {st["n"]} readout elements, storage keys {st["keys"]}')
-    if errs: bad.append('debug off: page errors ' + ' | '.join(errs[:3]))
-    ctx.close()
-    # 2 · with ?debug: the panel, the walk and a back
-    ctx, pg, errs = ctx_page(is_mobile=True, has_touch=True)
-    pg.goto(URL + '?debug#home'); _hist_ready(pg)
-    st = pg.evaluate(DBG_JS); n0 = pg.evaluate('history.length'); l2 = _listeners(pg)
-    if not st['shown'] or st['pos'] != 'fixed': bad.append(f'debug on: the panel shown {st["shown"]}, position {st["pos"]}')
-    elif st['box'][0] < 0 or st['box'][2] > st['vw'] or st['box'][1] < 0 or st['box'][3] > st['vh']: bad.append(f'debug on: the panel {st["box"]} leaves the {st["vw"]} x {st["vh"]} screen')
-    if st['sw'] > st['vw']: bad.append(f'debug on: the page scrolls sideways ({st["sw"]} > {st["vw"]})')
-    if [t for t, _ in st['btns']] != ['Copy', 'Clear', 'Hide'] or any(h < 44 for _, h in st['btns']): bad.append(f'debug on: buttons {st["btns"]}')
-    extra = sorted(set(l2['window']) - set(l0['window']))
-    if extra != ['pagehide', 'pageshow']: bad.append(f'debug on: the readout adds window listeners {extra}, expected pagehide and pageshow')
-    if 'load: top level' not in st['log']: bad.append('debug on: the log does not say the page loaded at the top level')
-    lv = _hist_walk(pg, 'debug on', bad)
-    if lv and base:
-        if lv != base: bad.append(f'debug on: the walk {lv} differs from the walk without ?debug {base}')
-        if pg.evaluate('history.length') - n0 != n_off - n0: bad.append('debug on: the walk added a different number of history entries than without ?debug')
-        log = pg.evaluate(DBG_JS)['log']
-        gos = re.findall(r'go (\S+): pushState \(length was (\d+)\)\s+\[length (\d+)', log)
-        want = [i for i, _ in lv[1:]]
-        if [g[0] for g in gos] != want: bad.append(f'debug on: the log\'s go() lines {[g[0] for g in gos]}, expected {want}')
-        elif any(int(b) != int(a) + 1 for _, a, b in gos): bad.append(f'debug on: a go() line\'s length did not rise by one: {gos}')
-        pg.evaluate('history.back()'); _hist_ready(pg)
-        st = pg.evaluate(DBG_JS)
-        tail = st['log'].split('\n')[-3:]
-        if not any(re.search(r'popstate, state \{"y":\d+\}.*hash #' + re.escape(lv[-2][0]) + r'\]', x) for x in tail): bad.append(f'debug on: no popstate to #{lv[-2][0]} after history.back(): {tail}')
-        if 'pushState threw no' not in st['sum'] or f'history.length {n0 + len(lv) - 1}' not in st['sum']: bad.append(f'debug on: the summary reads {st["sum"]!r}')
-        print(f'debug: without ?debug no readout, listeners {l0["window"].count("popstate")} popstate and {l0["window"].count("hashchange")} hashchange on the window, unchanged by the walk; '
-              f'with it {" -> ".join(i for i, _ in lv)} the same walk, {len(gos)} pushState lines, back -> popstate #{lv[-2][0]}; summary: {st["sum"]}')
-    pg.click('.dbg .dbg-b:text("Hide")'); st = pg.evaluate(DBG_JS)
-    if st['logShown'] or [t for t, _ in st['btns']][2] != 'Show': bad.append('debug on: Hide does not fold the log')
-    pg.reload(); _hist_ready(pg); st = pg.evaluate(DBG_JS)
-    if '--- a new load ---' not in st['log'] or 'go ' not in st['log'].split('--- a new load ---')[0]: bad.append('debug on: a reload does not keep the earlier load\'s lines')
-    pg.click('.dbg .dbg-b:text("Clear")'); st = pg.evaluate(DBG_JS)
-    if 'go ' in st['log'] or not st['log'].strip().endswith(']') or 'cleared' not in st['log']: bad.append(f'debug on: Clear left {st["log"]!r}')
-    if errs: bad.append('debug on: page errors ' + ' | '.join(errs[:3]))
-    ctx.close()
-    # 3 · with ?debug and pushState refused: the fallback named on every level
-    ctx, pg, errs = ctx_page(is_mobile=True, has_touch=True)
-    ctx.add_init_script("history.pushState = function(){ throw new DOMException('refused', 'SecurityError'); };")
-    pg.goto(URL + '?debug#home'); _hist_ready(pg)
-    lv = _hist_walk(pg, 'debug, pushState refused', bad, scroll=False)
-    if lv:
-        st = pg.evaluate(DBG_JS); k = len(lv) - 1
-        got = len(re.findall(r': pushState threw SecurityError, replaceState fallback', st['log']))
-        if got != k or f'pushState threw yes ({k})' not in st['sum']: bad.append(f'debug, pushState refused: {got} fallback lines, summary {st["sum"]!r}; expected {k}')
-        else: print(f'debug, pushState refused: {got} fallback lines; summary: {st["sum"]}')
-    if errs: bad.append('debug, pushState refused: page errors ' + ' | '.join(errs[:3]))
-    ctx.close()
-    # 4 · with ?debug inside a same-origin sandboxed iframe; 5 · at 1280 x 800
-    ctx, pg, errs = ctx_page(viewport={'width': 420, 'height': 900})
-    host = URL.replace('index.html', '__frame_test.html')
-    ctx.route(host, lambda r: r.fulfill(status=200, content_type='text/html',
-              body='<!DOCTYPE html><iframe sandbox="allow-scripts allow-same-origin" src="index.html?debug#home" style="width:390px;height:844px;border:0"></iframe>'))
-    pg.goto(host); pg.wait_for_timeout(300); fr = pg.frames[1]; _hist_ready(fr)
-    if 'load: in a frame' not in fr.evaluate(DBG_JS)['log']: bad.append('debug, iframe: the log does not say the page is in a frame')
-    ctx.close()
-    ctx, pg, errs = ctx_page(viewport={'width': 1280, 'height': 800})
-    pg.goto(URL + '?debug#home'); _hist_ready(pg); st = pg.evaluate(DBG_JS)
-    if not st['shown'] or st['box'][0] < 0 or st['box'][2] > st['vw'] or st['box'][3] > st['vh'] or st['sw'] > st['vw']: bad.append(f'debug, 1280 x 800: the panel {st["box"]}, page width {st["sw"]}')
-    if errs: bad.append('debug, 1280: page errors ' + ' | '.join(errs[:3]))
-    ctx.close()
-    fails += bad
-    print(f'debug readout (S-NAV2 Fix 2): off and on at 390 px, pushState refused, a sandboxed iframe, 1280 x 800; {len(bad)} faults')
-
-# S-NAV1 step C (21 Nov 2026): two levels of navigation, each built once as one element in the drawer's list (build.py
-# main_nav, sub_nav): nav.main-nav, Home and the areas in catalog order (an edition of one track: Home and its area,
-# whose entry goes to the track's band on the home, #track-<id>), and nav.sub-nav, one group ([data-navctx]) per
-# section, the reader's shown: an area page's courses, a course's pages and units, none on the home and the site pages
-# under it. What's new, the Changelog and the Backlog are links at the home's foot, in neither nav.
-NAV_JS = '''() => { const mains = [...document.querySelectorAll('nav.main-nav')], subs = [...document.querySelectorAll('nav.sub-nav')];
-  const m = mains[0], s = subs[0], vis = s ? [...s.querySelectorAll('[data-navctx]')].filter(g => !g.hidden) : [];
-  const site = ['#new', '#changelog', '#backlog', '#coming'];
-  return {nMain: mains.length, nSub: subs.length, inPanels: document.querySelectorAll('.panel nav.main-nav, .panel nav.sub-nav').length,
-    inDrawer: !!(m && s && m.parentElement === s.parentElement && m.closest('#drawer')),
-    order: m && s ? !!(m.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING) : false,
-    main: m ? [...m.querySelectorAll('a.ditem')].map(a => [a.dataset.target, a.querySelector('.t').textContent, a.classList.contains('is-active'), a.getAttribute('aria-current')]) : [],
-    mainOther: m ? m.querySelectorAll(':scope > :not(a.ditem)').length : -1,
-    subHidden: s ? s.hidden : null, groups: vis.map(g => g.dataset.navctx),
-    subLinks: vis.length ? [...vis[0].querySelectorAll('a.ditem')].map(a => a.dataset.target) : [],
-    subActive: vis.length ? [...vis[0].querySelectorAll('a.ditem.is-active')].map(a => a.dataset.target) : [],
-    siteInNav: [...document.querySelectorAll('nav.main-nav a, nav.sub-nav a')].filter(a => site.includes(a.getAttribute('href'))).map(a => a.getAttribute('href'))}; }'''
-# where each of the home's links to What's new, the Changelog and the Backlog sits: true when every one follows the
-# home's courses (the area tiles, or the last track band in an edition of one track), null when there is none
-NAV_FOOT_JS = '''() => { const h = document.getElementById('home'), g = h.querySelector(':scope > .cgrid.areas') || [...h.querySelectorAll(':scope > .track')].pop();
-  const out = {}; for (const t of ['new', 'changelog', 'backlog']) { const as = [...h.querySelectorAll(':scope > .hlinks a[href="#' + t + '"]')];
-    out[t] = as.length && g ? as.every(a => !!(g.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING)) : (as.length ? false : null); }
-  return out; }'''
-NAV_DRAWER_JS = '''() => { const d = document.getElementById('drawer'), m = d.querySelector('nav.main-nav'), s = d.querySelector('nav.sub-nav'), l = d.querySelector('.dlist');
-  const box = e => { if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), Math.round(r.top), Math.round(r.height)]; };
-  const act = d.querySelector('.sub-nav:not([hidden]) [data-navctx]:not([hidden]) .ditem.is-active'), lr = l.getBoundingClientRect(), ar = act && act.getBoundingClientRect();
-  return {on: d.classList.contains('on'), locked: document.documentElement.classList.contains('locked'), focus: document.activeElement && document.activeElement.id,
-    hidden: d.getAttribute('aria-hidden'), expanded: document.getElementById('menuB').getAttribute('aria-expanded'), main: box(m), sub: box(s), vw: innerWidth,
-    actIn: ar ? ar.top >= lr.top - 1 && ar.bottom <= lr.bottom + 1 : null}; }'''
-
-def nav_expect():
-    """What the navigation holds, from courses.py (the edition's courses and tracks, catalog order): the main nav's
-    entries; each area's courses (its group of the sub-nav: history courses, then markdown sub-courses, as build.py
-    lists them); each course section (its data-ctx) to its track and its home."""
-    main = [['home', 'Home']] + [['track-' + t['id'], t['name']] for t in THEMES]
-    area = {'track-' + t['id']: [c['home_id'] for c in HIST if c['theme'] == t['id']]
-            + [f"{c.get('prefix', c['id'])}-{k.lower()}" for c in COURSES if c['family'] == 'markdown' for k, (tr, _) in c['tracks'].items() if tr == t['id']]
-            for t in THEMES}
-    sec = {c['id']: (c['theme'], c['home_id']) for c in HIST}
-    sec |= {f"{c.get('prefix', c['id'])}-{k.lower()}": (tr, f"{c.get('prefix', c['id'])}-{k.lower()}") for c in COURSES if c['family'] == 'markdown' for k, (tr, _) in c['tracks'].items()}
-    return main, area, sec
-
-def check_nav(br, fails, w=390, h=844, theme='dark', motion=False, label=None):
-    """S-NAV1 step C: nav.main-nav and nav.sub-nav once in the page, in the drawer's list, main before sub, in no panel;
-    the main nav Home and the areas in catalog order, marking where the reader is (Home on the home and the site pages
-    under it, the area on its page, aria-current page, and on every page of its courses, aria-current true); the sub-nav
-    hidden on the home and the site pages, an area's courses on its page, a course's group (its home first, the page
-    itself marked) on each of its pages; What's new, the Changelog and the Backlog at the home's foot and in neither nav.
-    Then the drawer: below 1100 px the menu opens it with both navs on screen and the focus on its close button, the
-    current item scrolled into its list, Escape closes it and gives the focus back; an area entry tapped in it closes it
-    and opens the area (in an edition of one track, the home at the track's band), and a back returns; in an edition of
-    one track, tapped on the home it adds no history entry (S-NAV1 step G). From 1100 px under 860 px tall the
-    two navs stand in the sidebar without the menu (S-NAV2 step C, theme 6.22); on a desktop (1100 px and 860 px tall or
-    more) the main nav stands in the top bar from the sidebar's edge and the sub-nav in the sidebar under the bar (S-NAV2
-    step D). Run at 390 x 844 (dark and light), 1024 x 768, 1280 x 800 and 1920 x 1080. Every page error and console
-    error fails."""
-    label = label or f'{w}x{h} {theme}' + (' motion' if motion else '')
-    main, area, sec = nav_expect()
-    ctx = br.new_context(viewport={'width': w, 'height': h}, color_scheme=theme, reduced_motion='no-preference' if motion else 'reduce',
-                         is_mobile=w < 1100, has_touch=w < 1100)
-    ctx.route('**/fonts.googleapis.com/**', lambda r: r.fulfill(status=200, content_type='text/css', body=FONT_CSS))
-    ctx.route('**/fonts.gstatic.com/**', font_file)
-    pg = ctx.new_page(); errs = []
-    pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-    pg.goto(URL + '#home'); ready(pg)
-    roots = ['home', 'new'] + [x for x in ('changelog', 'backlog', 'coming') if x not in OMIT] + ([] if 'figures' in OMIT else ['viz-examples'])
-    firsts = pg.evaluate("""() => { const o = {}; document.querySelectorAll('.panel[data-kind="report"]').forEach(p => { const c = p.getAttribute('data-ctx'); if (!o[c]) o[c] = p.id; }); return o; }""")
-    pages = [(x, 'root') for x in roots] + [(a, 'area') for a in AREA_IDS]
-    for cx, (tr, home) in sec.items():
-        if not pg.evaluate(f"!!document.getElementById('{home}')"): continue
-        pages += [(home, cx)] + [(c['syl_id'], cx) for c in HIST if c['id'] == cx and pg.evaluate(f"!!document.getElementById('{c['syl_id']}')")] + ([(firsts[cx], cx)] if cx in firsts else [])
-    n0 = len(fails)
-    for pid, kind in pages:
-        pg.evaluate(f"location.hash = '{pid}'"); ready(pg); pg.wait_for_timeout(30)
-        r = pg.evaluate(NAV_JS)
-        bad = []
-        if (r['nMain'], r['nSub'], r['inPanels']) != (1, 1, 0) or not r['inDrawer'] or not r['order']: bad.append(f"{r['nMain']} main-nav, {r['nSub']} sub-nav, {r['inPanels']} in a panel, in the drawer's list {r['inDrawer']}, main first {r['order']}")
-        if [x[:2] for x in r['main']] != main or r['mainOther']: bad.append(f"main nav {[x[:2] for x in r['main']]} (+{r['mainOther']} other), expected {main}")
-        want = ('home' if kind == 'root' else pid if kind == 'area' else 'track-' + sec[kind][0])
-        cur = 'page' if want == pid else 'true'
-        act = [[x[0], x[3]] for x in r['main'] if x[2]]
-        if act != [[want, cur]]: bad.append(f'main nav marks {act}, expected {[[want, cur]]}')
-        if r['siteInNav']: bad.append(f"links to {r['siteInNav']} in the navs")
-        if kind == 'root':
-            if not r['subHidden'] or r['groups']: bad.append(f"sub-nav shown ({r['groups']}) on a page of the home")
-        elif kind == 'area':
-            if r['subHidden'] or r['groups'] != [pid] or r['subLinks'] != area[pid]: bad.append(f"sub-nav {r['groups']} {r['subLinks']}, expected [{pid}] {area[pid]}")
-        else:
-            if r['subHidden'] or r['groups'] != [kind] or not r['subLinks'] or r['subLinks'][0] != sec[kind][1] or r['subActive'] != [pid]:
-                bad.append(f"sub-nav {r['groups']}, first {r['subLinks'][:1]}, marked {r['subActive']}, expected [{kind}], first {sec[kind][1]}, marked [{pid}]")
-        if bad: fails.append(f'nav {label} #{pid}: ' + '; '.join(bad))
-    pg.evaluate("location.hash = 'home'"); ready(pg)
-    foot = pg.evaluate(NAV_FOOT_JS)
-    want = {'new': True, 'changelog': None if 'changelog' in OMIT else True, 'backlog': None if 'backlog' in OMIT else True}
-    if foot != want: fails.append(f'nav {label}: the home\'s links to What\'s new, the Changelog and the Backlog {foot}, expected at its foot {want}')
-    # the drawer, from the first course's first reading page (or its home)
-    cx = next(iter(firsts), None) or next(iter(sec), None)
-    page = firsts.get(cx) or sec[cx][1]
-    tr = 'track-' + sec[cx][0]
-    pg.evaluate(f"location.hash = '{page}'"); ready(pg); pg.wait_for_timeout(60)
-    wait = 400 if motion else 120
-    if w < 1100:
-        pg.click('#menuB'); pg.wait_for_timeout(wait)
-        d = pg.evaluate(NAV_DRAWER_JS)
-        if not (d['on'] and d['locked'] and d['focus'] == 'closeB' and d['hidden'] == 'false' and d['expanded'] == 'true'): fails.append(f'nav {label}: the menu does not open the drawer as before: {d}')
-        if not d['main'] or not d['sub'] or d['main'][0] < 0 or d['sub'][0] < 0 or max(d['main'][1], d['sub'][1]) > d['vw'] or not d['main'][3] or not d['sub'][3]: fails.append(f'nav {label}: open drawer, main nav {d["main"]}, sub-nav {d["sub"]}, not both on screen')
-        if d['actIn'] is False: fails.append(f'nav {label}: the current item is not scrolled into the drawer\'s list')
-        pg.keyboard.press('Escape'); pg.wait_for_timeout(wait)
-        d = pg.evaluate(NAV_DRAWER_JS)
-        if d['on'] or d['locked'] or d['focus'] != 'menuB' or d['hidden'] != 'true': fails.append(f'nav {label}: Escape leaves the drawer {d}')
-        pg.click('#menuB'); pg.wait_for_timeout(wait)
-    elif h < 860:   # S-NAV2 step C: 1100 px or wider under 860 px tall (the tablet landscape layout), both navs in the 240 px sidebar
-        d = pg.evaluate(NAV_DRAWER_JS)
-        if not d['main'] or not d['sub'] or d['main'][0] < 0 or d['hidden'] != 'false' or not d['sub'][3]: fails.append(f'nav {label}: the sidebar does not show both navs: {d}')
-        if d['main'] and d['main'][1] > side_px(w, h) + 1: fails.append(f'nav {label}: the main nav runs {d["main"][:2]}, outside the {side_px(w, h):.0f} px sidebar')
-    else:   # S-NAV2 step D: a desktop (1100 px and 860 px tall or more): the main nav in the top bar, fixed beside the brand; the sub-nav in the sidebar
-        d = pg.evaluate(NAV_DRAWER_JS)
-        bar = pg.evaluate("Math.round(document.querySelector('.top').getBoundingClientRect().height)")
-        sp = side_px(w, h)
-        if not d['main'] or d['main'][2] != 0 or d['main'][3] > bar + 1 or abs(d['main'][0] - sp) > 1 or d['main'][1] > w: fails.append(f'nav {label}: the main nav at {d["main"]}, expected in the top bar (top 0, at most {bar} px tall) from the {sp:.0f} px sidebar\'s edge')
-        if not d['sub'] or d['sub'][0] < 0 or d['sub'][1] > sp + 1 or d['sub'][2] < bar - 1 or d['hidden'] != 'false' or not d['sub'][3]: fails.append(f'nav {label}: the sub-nav at {d["sub"]} (aria-hidden {d["hidden"]}), expected in the {sp:.0f} px sidebar under the {bar} px bar')
-    pg.click(f'#drawer nav.main-nav a.ditem[data-target="{tr}"]'); pg.wait_for_timeout(wait); ready(pg)
-    at = pg.evaluate("() => [[...document.querySelectorAll('.panel')].find(p => !p.hidden).id, location.hash, document.getElementById('drawer').classList.contains('on')]")
-    if at != [tr if MULTI else 'home', '#' + tr, False]: fails.append(f'nav {label}: the main nav\'s {tr} lands on {at}, expected {[tr if MULTI else "home", "#" + tr, False]}')
-    pg.evaluate('history.back()'); pg.wait_for_timeout(120); ready(pg)
-    back = pg.evaluate("[...document.querySelectorAll('.panel')].find(p => !p.hidden).id")
-    if back != page: fails.append(f'nav {label}: back from the area lands on {back}, expected {page}')
-    if not MULTI:   # S-NAV1 step G (the fresh check's finding 9): on the home, the area entry (its band, on the home) adds no entry
-        pg.evaluate("location.hash = 'home'"); ready(pg); pg.wait_for_timeout(60)
-        n0h = pg.evaluate('history.length')
-        if w < 1100: pg.click('#menuB'); pg.wait_for_timeout(wait)
-        pg.click(f'#drawer nav.main-nav a.ditem[data-target="{tr}"]'); pg.wait_for_timeout(wait); ready(pg)
-        at = pg.evaluate("() => [[...document.querySelectorAll('.panel')].find(p => !p.hidden).id, location.hash, history.length]")
-        if at != ['home', '#' + tr, n0h]: fails.append(f'nav {label}: on the home the main nav\'s {tr} gives {at}, expected the home at #{tr} with no new entry ({n0h})')
-    if errs: fails.append(f'nav {label}: console errors ' + ' | '.join(errs[:3]))
-    ctx.close()
-    if len(fails) == n0: print(f'nav {label}: {len(pages)} pages, main nav {" · ".join(x[1] for x in main)}; sub-nav per section; site links at the home\'s foot; drawer from {page} -> {tr} and back')
-
-# ---- S-NAV2 step D (22 Nov 2026): the tablet and desktop layouts of theme 6.22 (S-NAV2 step C), the phone unchanged --
-# The spec (Pedro, 21 Nov 2026): a desktop (1100 px wide and 860 px tall or more) has the main nav in a top bar, the
-# sub-nav in a persistent sidebar where there is one, a centred column and an on-this-page outline at a unit page's
-# right; a tablet landscape (900 to 1099 px, or wider but under 860 px tall) a narrower sidebar from 1100 px (900 to
-# 1099 px keep the drawer: step C, NEEDS PEDRO 1, shell.js turns the drawer into the sidebar at 1100 px) and no
-# outline; a tablet portrait (768 to 899 px) the drawer; a phone the drawer, untouched.
 NEW_VIEWPORTS = [('tab1024', 1024, 768, False), ('wide1920', 1920, 1080, False)]   # beside VIEWPORTS' 1280 x 800 ('desktop': the tablet landscape layout since 6.22)
-LAYOUTS = [(390, 844), (800, 1100), (1024, 768), (1280, 800), (1440, 900), (1920, 1080)]   # one of each layout, the desktop at two widths
-HERO_AT = (1024, 1280, 1920)   # P-HK1: the hero bound checked at these widths
-FOLD_AT = ((1024, 768), (1280, 800))   # the tablet landscape homes whose first tiles must show above the fold
-def layout_of(w, h):
-    """Which of theme 6.22's layouts a w x h viewport gets (design/theme.css section 6, the S-NAV2 step C block)."""
-    if w < 768: return 'phone'
-    if w < 900: return 'portrait'
-    if w < 1100: return 'landscape'   # the drawer (step C, NEEDS PEDRO 1)
-    return 'landscape-side' if h < 860 else 'desktop'
-def side_px(w, h):
-    """The sidebar's width in px: 240 in the tablet landscape layout from 1100 px, clamp(240px, 18vw, 300px) on a desktop."""
-    k = layout_of(w, h)
-    return 240 if k == 'landscape-side' else min(300, max(240, .18 * w)) if k == 'desktop' else 0
-
-REGIONS_JS = r"""(pid) => { const de = document.documentElement, P = document.getElementById(pid), r = e => e.getBoundingClientRect();
-  const dr = document.getElementById('drawer'), drr = r(dr), tp = r(document.querySelector('.top')), mn = document.querySelector('nav.main-nav'), mr = r(mn);
-  const sn = document.querySelector('nav.sub-nav'), sr = r(sn), mainR = r(document.querySelector('main')), bs = getComputedStyle(document.body);
-  const sm = P.querySelector('.secmenu'), ol = sm && sm.querySelector('.seclist'), sb = P.querySelector('.stepbar');
-  if (sb) { window.scrollTo(0, 0); window.scrollTo(0, Math.max(0, sb.getBoundingClientRect().top - tp.height)); }   // the section bar stuck under the top bar, as the outline beside it is read
-  const olr = ol && r(ol), mh = sm ? parseFloat(getComputedStyle(sm, '::details-content').maxHeight) : NaN;   // the outline scrolls inside the menu's ::details-content, at most the window less the bar
-  const box = b => [b.left, b.right, b.top, b.bottom].map(Math.round);
-  return {W: de.clientWidth, H: innerHeight, kind: P.getAttribute('data-kind'),
-    sidebar: getComputedStyle(dr).visibility === 'visible' && drr.right > 0 && drr.width > 0 && !dr.classList.contains('on'),
-    drawer: box(drr), aria: dr.getAttribute('aria-hidden'), menu: getComputedStyle(document.getElementById('menuB')).display !== 'none',
-    top: box(tp), mainNav: box(mr), mainFixed: getComputedStyle(mn).position === 'fixed', mainVis: getComputedStyle(mn).visibility,
-    subHidden: sn.hidden, sub: box(sr), main: box(mainR), pad: [parseFloat(bs.paddingLeft), parseFloat(bs.paddingRight)],
-    menuOpen: !!(sm && sm.open), outline: sm && !sm.open && ol.checkVisibility() && olr.width > 0 && olr.height > 0 ? [olr.left, olr.right, olr.top, olr.top + Math.min(olr.height, mh || Infinity)].map(Math.round) : null,   // shown while the menu is closed: the outline (a closed menu's list is content-visibility hidden)
-    supports: CSS.supports('selector(::details-content)'), scroll: [de.scrollWidth, de.clientWidth]}; }"""
-# every heading, figure and table of the shown panel (a reading page whole, every <details> but its section menu open):
-# inside the column and the screen, beside the sidebar, clear of the outline; a heading that hides its overflow not
-# cut; a figure's frame that is narrower than its drawing scrolls (overflow-x auto or scroll), never clips; a table that
-# scrolls inside its own frame (.tbl) measured by that frame
-CLIP_JS = r"""([pid, side, outline]) => { const P = document.getElementById(pid), W = document.documentElement.clientWidth, bad = [];
-  P.querySelectorAll('.stepbar .whole[aria-pressed="false"]').forEach(b => b.click());
-  P.querySelectorAll('details:not(.secmenu)').forEach(d => d.open = true);
-  const m = document.querySelector('main').getBoundingClientRect(), lo = Math.max(side, m.left) - 1, hi = Math.min(W, m.right) + 1;
-  const name = e => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '') + ' "' + e.textContent.trim().slice(0, 30) + '"';
-  let n = 0;
-  const scroller = e => { for (let a = e.parentElement; a && a !== P; a = a.parentElement) if (['auto', 'scroll'].includes(getComputedStyle(a).overflowX)) return a; return null; };
-  for (const t of P.querySelectorAll('h1, h2, h3, figure, table')) { const e = t.tagName === 'TABLE' && scroller(t) || t;   // a table scrolls inside its own frame (.tbl): the frame is measured
-    const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue; n++;
-    if (b.left < lo || b.right > hi) bad.push(`${name(e)} runs ${Math.round(b.left)}..${Math.round(b.right)}, past the column ${Math.round(lo + 1)}..${Math.round(hi - 1)}`);
-    if (outline && b.right > outline[0] + 1 && b.left < outline[1]) bad.push(`${name(e)} under the outline`);
-    if (/^H[123]$/.test(e.tagName) && getComputedStyle(e).overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1) bad.push(`${name(e)} cut: ${e.scrollWidth} px in ${e.clientWidth}`);
-    if (e.tagName === 'FIGURE') e.querySelectorAll('.viz-scroll').forEach(f => { if (f.clientWidth && f.scrollWidth > f.clientWidth + 1 && !['auto', 'scroll'].includes(getComputedStyle(f).overflowX)) bad.push(`${name(e)}: its frame clips its drawing (${f.scrollWidth} px in ${f.clientWidth}, overflow-x ${getComputedStyle(f).overflowX})`); }); }
-  return {n, bad: bad.slice(0, 6)}; }"""
-FOLD_JS = r"""() => { const g = document.querySelector('#home > .cgrid.areas') || document.querySelector('#home .track .cgrid'); if (!g) return null;
-  const ts = [...g.querySelectorAll(':scope > a.course')], t0 = ts.length && ts[0].getBoundingClientRect().top;
-  return ts.filter(t => Math.abs(t.getBoundingClientRect().top - t0) < 2).map(t => [t.getAttribute('data-target'), Math.round(t.querySelector('.ctitle').getBoundingClientRect().bottom), Math.round(t.querySelector('.cstats').getBoundingClientRect().bottom), Math.round(t.getBoundingClientRect().top)]); }"""
-HERO_BOUND_JS = r"""(pid) => { const P = document.getElementById(pid), h = P && P.querySelector(':scope > header.hero'); if (!h) return null;
-  const bs = getComputedStyle(document.body), W = document.body.clientWidth - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight);
-  return {H: h.getBoundingClientRect().height, W, root: P.classList.contains('root'), log: P.classList.contains('log'), topo: h.classList.contains('has-topo') || P.classList.contains('root')}; }"""
-
-def layout_pages():
-    """The pages the layout check opens: the home, What's new and the Changelog (no sub-nav), the first area page, the
-    sampled course homes (the first history and the first markdown one) and the first reading page of every course."""
-    hs, ms = [x for x in SAMPLE if x in HIST_HOMES], [x for x in SAMPLE if x not in HIST_HOMES]
-    return (['home', 'new'] + [x for x in ('changelog',) if x not in OMIT] + AREA_IDS[:1] + hs[:1] + ms[:1],
-            ['home', 'new'] + AREA_IDS + SAMPLE)
-
-def check_layouts(br, fails):
-    """S-NAV2 step D: at 390 x 844, 800 x 1100, 1024 x 768, 1280 x 800, 1440 x 900 and 1920 x 1080 (one of each layout of
-    theme 6.22, the desktop twice), dark, on the home, What's new, the Changelog, an area page, a history and a markdown
-    course home and the first reading page of every course: the sidebar, the top bar and the outline where the spec puts
-    them and nowhere else (layout_of: a phone, a tablet portrait and a 900 to 1099 px tablet landscape the drawer off
-    screen with its menu button, no sidebar, no outline, the top bar the screen's width; from 1100 px under 860 px tall
-    the 240 px sidebar holding both navs, the top bar beside it, no outline; a desktop the top bar across the screen
-    with the main nav fixed in it from the sidebar's edge, the sidebar (clamp(240px, 18vw, 300px)) only where there is a
-    sub-nav, the content beside it, the outline (the unit's section list, ::details-content) at the right of every
-    reading page clear of the column and inside the window, where the browser supports ::details-content, and on no
-    other page); no sideways scroll; no heading, figure or table past the column or the screen, under the sidebar or the
-    outline, a heading cut or a figure's frame clipping its drawing (CLIP_JS, a reading page whole). At 1024 x 768 and
-    1280 x 800 the home's first row of tiles shows its titles and stats above the fold (in an edition of one track, whose
-    band header stands between the hero and the tiles, the row starts at least 44 px above it: out/S-NAV2/step-D.md
-    BUGS 1). At 1024, 1280 and 1920 px (P-HK1)
-    every hero holds its bound (W the width beside the sidebar): a course home's and an area page's at least
-    max(370, .4 W - 22) px, What's new's at least .27 W - 22, the home's between .4 W - 22 and .54 W - 22."""
-    errs, n0, said = [], len(fails), []
-    pages, heroes = layout_pages()
-    with_reads = None
-    for w, h in LAYOUTS:
-        kind, sp = layout_of(w, h), side_px(w, h)
-        ctx, pg, _ = new_page(None, br, errs, f'layout {w}x{h}', w, h, w < 900)
-        if with_reads is None:   # the first reading page of every course context, as the shell orders them
-            with_reads = pages + pg.evaluate("""() => { const seen = {}, out = []; document.querySelectorAll('.panel[data-kind="report"]').forEach(p => { const c = p.getAttribute('data-ctx'); if (!seen[c]) { seen[c] = 1; out.push(p.id); } }); return out; }""")
-        nclip = 0
-        for pid in with_reads:
-            if not pg.evaluate(f"!!document.getElementById('{pid}')"): continue
-            pg.evaluate(f"location.hash = '{pid}'"); ready(pg); pg.wait_for_timeout(120)
-            g = pg.evaluate(REGIONS_JS, pid)
-            tag, bad = f'layout {w}x{h} ({kind}) #{pid}', []
-            report = g['kind'] == 'report'
-            if g['scroll'][0] > g['scroll'][1]: bad.append(f'scrolls sideways ({g["scroll"][0]} in {g["scroll"][1]} px)')
-            if kind in ('phone', 'portrait', 'landscape'):
-                if g['sidebar'] or g['drawer'][1] > 0 or not g['menu'] or g['aria'] != 'true': bad.append(f'expected the drawer off screen with its menu button: drawer {g["drawer"]}, menu {g["menu"]}, aria-hidden {g["aria"]}')
-                if g['top'][0] != 0 or abs(g['top'][1] - g['W']) > 1: bad.append(f'the top bar spans {g["top"][:2]}, expected 0..{g["W"]}')
-                if g['mainFixed'] or g['mainNav'][1] > 0: bad.append(f'the main nav at {g["mainNav"]} (fixed {g["mainFixed"]}), expected inside the closed drawer')
-                if g['outline']: bad.append(f'an outline at {g["outline"]}, none below the desktop')
-            elif kind == 'landscape-side':
-                if not g['sidebar'] or g['drawer'][0] != 0 or abs(g['drawer'][1] - sp) > 1 or g['menu'] or g['aria'] != 'false': bad.append(f'expected the {sp} px sidebar, no menu button: drawer {g["drawer"]}, menu {g["menu"]}, aria-hidden {g["aria"]}')
-                if abs(g['top'][0] - sp) > 1 or abs(g['top'][1] - g['W']) > 1: bad.append(f'the top bar spans {g["top"][:2]}, expected {sp}..{g["W"]}')
-                if g['mainFixed'] or g['mainNav'][0] < 0 or g['mainNav'][1] > sp + 1: bad.append(f'the main nav at {g["mainNav"]}, expected in the sidebar')
-                if not g['subHidden'] and (g['sub'][0] < 0 or g['sub'][1] > sp + 1): bad.append(f'the sub-nav at {g["sub"]}, expected in the sidebar')
-                if g['main'][0] < sp - 1: bad.append(f'the column starts at {g["main"][0]} px, under the sidebar')
-                if g['outline']: bad.append(f'an outline at {g["outline"]}, none in the tablet landscape layout')
-            else:   # desktop
-                if g['top'][0] != 0 or abs(g['top'][1] - g['W']) > 1: bad.append(f'the top bar spans {g["top"][:2]}, expected across the screen 0..{g["W"]}')
-                if not g['mainFixed'] or g['mainNav'][2] != 0 or g['mainNav'][3] > g['top'][3] + 1 or abs(g['mainNav'][0] - sp) > 1 or g['mainVis'] != 'visible': bad.append(f'the main nav at {g["mainNav"]} (fixed {g["mainFixed"]}, {g["mainVis"]}), expected in the top bar from {sp:.0f} px')
-                if g['menu']: bad.append('the menu button is shown')
-                if g['subHidden']:
-                    if g['sidebar'] or g['pad'][0]: bad.append(f'a sidebar ({g["drawer"]}, body padded {g["pad"][0]} px) on a page without a sub-nav')
-                else:
-                    if not g['sidebar'] or g['drawer'][0] != 0 or abs(g['drawer'][1] - sp) > 1 or g['aria'] != 'false': bad.append(f'expected the {sp:.0f} px sidebar: drawer {g["drawer"]}, aria-hidden {g["aria"]}')
-                    if g['sub'][0] < 0 or g['sub'][1] > sp + 1 or g['sub'][2] < g['top'][3] - 1: bad.append(f'the sub-nav at {g["sub"]}, expected in the sidebar under the bar')
-                    if g['main'][0] < sp - 1: bad.append(f'the column starts at {g["main"][0]} px, under the sidebar')
-                if report and g['supports']:
-                    o = g['outline']
-                    if not o: bad.append('no outline beside the reading page')
-                    elif o[0] < g['main'][1] - 1 or o[1] > g['W'] + 1 or o[2] < g['top'][3] - 1 or o[3] > g['H'] + 1: bad.append(f'the outline at {o}, expected right of the column (to {g["main"][1]}) and inside the window')
-                elif report and not said: said.append(1); print(f'layout: this browser has no ::details-content; the outline is not expected (the section menu stays)')
-                if not report and g['outline']: bad.append(f'an outline at {g["outline"]} on a page that is not a unit')
-            c = pg.evaluate(CLIP_JS, [pid, sp if g['sidebar'] else 0, g['outline']]); nclip += c['n']
-            bad += c['bad']
-            if bad: fails.append(f'{tag}: ' + '; '.join(bad))
-        if (w, h) in FOLD_AT:   # the first tiles above the fold on a tablet landscape home
-            pg.evaluate("location.hash = 'home'"); ready(pg); pg.evaluate('window.scrollTo(0, 0)'); pg.wait_for_timeout(120)
-            f = pg.evaluate(FOLD_JS)
-            if not f: fails.append(f'layout {w}x{h}: no tiles on the home')
-            elif MULTI:
-                low = [x[:3] for x in f if x[1] > h or x[2] > h]
-                if low: fails.append(f'layout {w}x{h}: the home\'s first tiles {low} end their title or stats below the {h} px fold')
-                else: print(f'layout {w}x{h}: the home\'s first row of {len(f)} tiles shows its titles and stats above the fold (lowest stats at {max(x[2] for x in f)} of {h} px)')
-            else:   # an edition of one track: its band's header stands between the hero and the tiles; the row must start above the fold (step D, BUGS: its titles and stats fall below it, for Pedro)
-                low = [x for x in f if x[3] > h - 44]
-                if low: fails.append(f'layout {w}x{h}: the home\'s first tiles {low} start below the {h} px fold')
-                else: print(f'layout {w}x{h}: one track: the home\'s first row of {len(f)} tiles starts above the fold (at {min(x[3] for x in f)} px), its titles end at {max(x[1] for x in f)} and its stats at {max(x[2] for x in f)} of {h} px (S-NAV2 step D BUGS 1)')
-        if w in HERO_AT:   # P-HK1: the hero bound at every width
-            hb = []
-            for pid in heroes:
-                if not pg.evaluate(f"!!document.getElementById('{pid}')"): continue
-                pg.evaluate(f"location.hash = '{pid}'"); ready(pg); pg.wait_for_timeout(60)
-                b = pg.evaluate(HERO_BOUND_JS, pid)
-                if not b or not b['topo']: continue
-                W = b['W']
-                lo, hi = ((.4 * W - 22, .54 * W - 22) if b['root'] else (.27 * W - 22, None) if b['log'] else (max(370, (.4 if w >= 900 else .5) * W - 22), None))
-                if b['H'] < lo - 1 or (hi and b['H'] > hi + 1): fails.append(f'hero {w}x{h} #{pid}: {b["H"]:.0f} px tall beside {W:.0f} px, expected {lo:.0f}' + (f' to {hi:.0f}' if hi else ' or more') + ' (P-HK1)')
-                hb.append(f'{pid} {b["H"]:.0f}')
-            print(f'hero bound {w}x{h}: ' + ', '.join(hb))
-        print(f'layout {w}x{h} ({kind}): {len(with_reads)} pages, {nclip} headings, figures and tables inside the column' + (f', sidebar {sp:.0f} px' if sp else ''))
-        ctx.close()
-    if errs: fails.append('layout: console errors: ' + ' | '.join(errs[:3]))
-
-# The desktop top bar's main nav (S-NAV2 step E, the fresh check's finding 1: at 1100 to about 1140 px the six areas'
-# items needed 745 px in a 704 px bar and "Supply Chain" was cut under the theme button, with the scrollbar hidden).
-TOPBAR_AT = [(1100, 900), (1120, 900), (1140, 900), (1280, 900), (1440, 900), (1920, 1080)]
-TOPBAR_PROBE = 8   # areas in the probe copy of the bar: the real items, then copies of the first areas to make eight
-TOPBAR_JS = r"""(probe) => { const n = document.querySelector('nav.main-nav');
-  if (probe) { const ar = [...n.querySelectorAll(':scope > .ditem')].slice(1); for (let k = 0; ar.length + k < probe; k++) { const c = ar[k % ar.length].cloneNode(true); c.removeAttribute('aria-current'); c.classList.remove('is-active'); c.setAttribute('aria-hidden', 'true'); c.removeAttribute('href'); n.appendChild(c); } }
-  const r = n.getBoundingClientRect(), cs = getComputedStyle(n), lo = r.left + n.clientLeft, hi = lo + n.clientWidth;
-  const btn = [...document.querySelectorAll('.top-in > *')].filter(e => e.getBoundingClientRect().width > 0).map(e => e.getBoundingClientRect().left);
-  const its = [...n.querySelectorAll(':scope > .ditem')].map(a => { const b = a.getBoundingClientRect(); return [a.textContent.trim(), Math.round(b.left), Math.round(b.right), a.scrollWidth > a.clientWidth + 1]; });
-  return {fixed: cs.position === 'fixed', items: its, lo: Math.round(lo), hi: Math.round(hi), sw: n.scrollWidth, cw: n.clientWidth, sl: n.scrollLeft, btn: btn.length ? Math.round(Math.min(...btn)) : null}; }"""
-def check_topbar(br, fails, body=None):
-    """S-NAV2 step E: at 1100, 1120, 1140 and 1280 x 900, 1440 x 900 and 1920 x 1080 (the desktop layout, 860 px tall or
-    more), dark and light, on the home and the first area page, with the edition's real areas and with a probe copy of
-    the bar holding TOPBAR_PROBE areas (copies of its first areas appended): the main nav is fixed in the top bar, does
-    not scroll (scrollWidth at most clientWidth), every item lies whole inside it and is not cut itself, and the nav ends
-    left of the theme and arrow buttons. body: serve this HTML in place of the built shell (the fail-test's hook)."""
-    errs, out = [], []
-    for w, h in TOPBAR_AT:
-        for th in ('dark', 'light'):
-            ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, color_scheme=th, reduced_motion='reduce')
-            ctx.route('**/fonts.googleapis.com/**', lambda r: r.fulfill(status=200, content_type='text/css', body=FONT_CSS))
-            ctx.route('**/fonts.gstatic.com/**', font_file)
-            if body: ctx.route(URL, lambda r: r.fulfill(status=200, content_type='text/html', body=body))
-            pg = ctx.new_page()
-            pg.on('console', lambda m: errs.append(f'topbar {w}x{h}: {m.text}') if m.type == 'error' else None)
-            pg.goto(URL + '#home'); pg.wait_for_timeout(150)
-            pg.evaluate(f"localStorage.setItem('{THEME_KEY}', '{th}')")
-            for pid in ['home'] + AREA_IDS[:1]:
-                for probe in (0, TOPBAR_PROBE):
-                    pg.goto(URL + '#' + pid); pg.reload(); ready(pg); pg.wait_for_timeout(100)
-                    g = pg.evaluate(TOPBAR_JS, probe)
-                    tag, bad = f'topbar {w}x{h} {th} #{pid}' + (f' (probe: {TOPBAR_PROBE} areas)' if probe else ''), []
-                    if not g['fixed']: bad.append('the main nav is not in the top bar (not the desktop layout)')
-                    if g['sw'] > g['cw'] + 1: bad.append(f'the main nav overflows: {g["sw"]} px of items in {g["cw"]}')
-                    cut = [f'{t} {a}..{b}' for t, a, b, c in g['items'] if a < g['lo'] - 1 or b > g['hi'] + 1 or c]
-                    if cut: bad.append(f'items cut or past the bar {g["lo"]}..{g["hi"]}: {", ".join(cut)}')
-                    if g['btn'] is not None and g['hi'] > g['btn'] + 1: bad.append(f'the main nav runs to {g["hi"]}, under the buttons from {g["btn"]}')
-                    if bad: fails.append(f'{tag}: ' + '; '.join(bad))
-                    if pid == 'home' and th == 'dark': out.append(f'{w}: {len(g["items"]) - 1} areas {g["items"][-1][2] - g["lo"] + 8} of {g["cw"]} px')
-            ctx.close()
-    if errs: fails.append('topbar: console errors: ' + ' | '.join(errs[:3]))
-    print('top bar (desktop, dark and light, the home and an area page; real and a probe of ' + f'{TOPBAR_PROBE} areas): ' + '; '.join(out))
 
 # S-NAV2's shot layouts (the row's "Before publishing, stop": shots to Pedro): the first screen of the home, an area
 # page, a course home and a unit page in the three layouts he judges, dark and light, reduced motion, scale 1.
@@ -2130,59 +1454,21 @@ def layout_shots(br, out):
             ctx.close()
     print(f'layout shots: {n} in {out} (' + ', '.join(f'{a} #{b}' for a, b in pages if b) + '; ' + ', '.join(f'{l} {w}x{h}' for l, w, h, _ in LAYOUT_SHOTS) + '; dark and light)')
 
-# The 4x CPU throttle frame test of S-NAV1's fresh check (out/S-NAV1/checker.md finding 1, its /tmp/ckscripts/perf.py:
-# 5 s of requestAnimationFrame with motion allowed under Emulation.setCPUThrottlingRate 4), here at 1280 x 800. The fault
-# it found was the main thread's: p50 frames of 33 to 50 ms and long tasks of 0.9 to 3 s on a course home under the
-# throttle (the start build 16.7 ms and none). Measured at S-NAV2 step D (22 Nov 2026) at 1280 x 800, 4x: the course
-# and area homes 16.6 to 17.5 ms, no long task; the home 21.1 to 28.3 ms from run to run, and the build before theme
-# 6.22's layouts the same (21.1 to 25.3 ms, three runs each): its wide hero's paint on this machine, which draws without
-# a GPU. The fault put back (IntersectionObserver removed, so no drawing is paused) gives greece, rome and ux-ia 30.8
-# to 32.6 ms at 1280 x 800. So the budget: a course or area home's median at most FRAME_P50_MAX[0] ms, the home's at
-# most FRAME_P50_MAX[1] ms (its own paint), no long task over LONGTASK_MAX ms.
-FRAMES_JS = r"""async (ms) => { const ts = []; const t0 = performance.now(); let last = t0; window.__lt = 0;
-  new PerformanceObserver(l => l.getEntries().forEach(e => { window.__lt = Math.max(window.__lt, e.duration); })).observe({type: 'longtask'});
-  while (performance.now() - t0 < ms) { await new Promise(r => requestAnimationFrame(r)); const n = performance.now(); ts.push(n - last); last = n; }
-  ts.sort((a, b) => a - b); return {n: ts.length, p50: ts[Math.floor(ts.length / 2)], p95: ts[Math.floor(ts.length * .95)], lt: window.__lt}; }"""
-FRAME_P50_MAX, LONGTASK_MAX = (22, 32), 250   # ms: a course or area home (16.6 to 17.5 measured, the fault 30.8 or more), the home (to 28.3 measured); ms
-def check_frames(br, fails, w=1280, h=800):
-    """S-NAV2 step D: at 1280 x 800 with motion allowed and the CPU throttled 4x (CDP Emulation.setCPUThrottlingRate),
-    5 s of requestAnimationFrame on the home, the first area page and the sampled history and markdown course homes:
-    the median frame at most FRAME_P50_MAX ms (the home its second value) and no long task over LONGTASK_MAX ms."""
-    hs, ms = [x for x in SAMPLE if x in HIST_HOMES], [x for x in SAMPLE if x not in HIST_HOMES]
-    out = []
-    for pid in ['home'] + AREA_IDS[:1] + hs[:1] + ms[:1]:
-        errs = []
-        ctx, pg, _ = new_page(None, br, errs, 'frames', w, h, False, motion=True)
-        pg.evaluate(f"location.hash = '{pid}'"); ready(pg); pg.wait_for_timeout(800)
-        cdp = ctx.new_cdp_session(pg); cdp.send('Emulation.setCPUThrottlingRate', {'rate': 4}); pg.wait_for_timeout(300)
-        r = pg.evaluate(FRAMES_JS, 5000)
-        ctx.close()
-        out.append(f'{pid} {r["n"]} frames, p50 {r["p50"]:.1f} ms, p95 {r["p95"]:.1f} ms, longest task {r["lt"]:.0f} ms')
-        top = FRAME_P50_MAX[pid == 'home']
-        if r['p50'] > top or r['lt'] > LONGTASK_MAX: fails.append(f'frames {w}x{h} 4x throttle #{pid}: p50 {r["p50"]:.1f} ms (at most {top}), longest task {r["lt"]:.0f} ms (at most {LONGTASK_MAX})')
-        if errs: fails.append(f'frames #{pid}: console errors ' + ' | '.join(errs[:3]))
-    print(f'frames {w}x{h}, 4x CPU throttle, motion, 5 s: ' + '; '.join(out))
-
-
-def check_webkit(p, fails):
-    """P-NAV3 (S-NAV2 step D): check_history (go()'s pushes, popstate on back and forward, each entry's scroll kept, the
-    replaceState fallback, the sandboxed iframe) and check_pause (the IntersectionObserver's .topo.off, top level and in
-    a sandboxed iframe) run again in Playwright's WebKit. Where WebKit is not installed it is left out with one line,
-    and the check is Pedro's on an iPhone."""
-    try:
-        wk = p.webkit.launch()
-    except Exception as e:
-        print(f'webkit: not available here ({str(e).strip().splitlines()[0][:140]}); history, the scroll save and the pause observer left to an iPhone (P-NAV3)')
-        return
-    wf = []
-    try:
-        print(f'webkit {wk.version}:')
-        check_history(wk, wf)
-        check_pause(wk, wf)
-    finally:
-        wk.close()
-    fails += ['webkit: ' + x for x in wf]
-    print('webkit: history, the scroll save and the pause observer ' + (f'{len(wf)} faults' if wf else 'pass'))
+def shot_targets(br):
+    """The course home and the report that --shots takes too: the second history course's (its report: the fourth row),
+    or the first's, or the first markdown course's (the walk of main picked them until it moved to kit/tests/, C5 S4)."""
+    ctx, pg, _ = new_page(None, br, [], 'shot targets', 390, 844, True)
+    reps, md_read = [], None
+    if SECOND:
+        pg.evaluate(f"location.hash = '{SECOND['home_id']}'"); ready(pg)
+        reps = pg.eval_on_selector_all(f"#{SECOND['home_id']} a.hrow", 'as => as.map(a => a.dataset.target)')
+    elif not LEAD and MDSUBS + SUSUBS:
+        bid = (MDSUBS + SUSUBS)[0][0]
+        pg.evaluate(f"location.hash = '{bid}'"); ready(pg)
+        md_read = pg.evaluate(f"(document.querySelector('#{bid} a[href^=\\'#read-\\']') || {{hash: ''}}).hash.slice(1)") or None
+    ctx.close()
+    rp = reps[3] if len(reps) > 3 else (reps[0] if reps else (SECOND['syl_id'] if SECOND else (rid(LEAD, '5.5') if LEAD else md_read)))
+    return (SECOND['home_id'] if SECOND else (LEAD['home_id'] if LEAD else (MDSUBS[0][0] if MDSUBS else 'home'))), rp
 
 # restructure C5 (slice S0): the checks that moved to kit/tests/ (Playwright for Node, pinned in kit/package.json). This
 # command stays the one to run; a machine without Node or the packages is told what to run, and the run fails: no check
@@ -2206,9 +1492,16 @@ def run_playwright(fails):
     sys.stdout.flush()   # site_check's lines stay above the Node process's when the output is a pipe
     verify_scope.write_routes(SCOPE, expected.expected())
     t0 = time.time()
-    r = subprocess.run([shutil.which('node'), str(PW_CLI), 'test'], cwd=R, env={**os.environ, 'PYTHON': sys.executable})
+    env = {**os.environ, 'PYTHON': sys.executable}
+    env.pop('FRAMES', None)
+    r = subprocess.run([shutil.which('node'), str(PW_CLI), 'test'], cwd=R, env=env)
     print(f'playwright (kit/tests/): {time.time() - t0:.0f} s', flush=True)
     if r.returncode: fails.append('playwright: the tests of kit/tests/ did not pass (their output is above)')
+    if SCOPE.full:   # S-NAV2 step D: the frame rate, alone on the machine, after the others (C5 S4: tests/frames.spec.ts)
+        t0 = time.time()
+        r = subprocess.run([shutil.which('node'), str(PW_CLI), 'test', '--project=frames'], cwd=R, env={**env, 'FRAMES': '1'})
+        print(f'playwright, frames alone: {time.time() - t0:.0f} s', flush=True)
+        if r.returncode: fails.append('playwright: the frame test of kit/tests/frames.spec.ts did not pass (its output is above)')
 
 def main():
     if LAYOUT_SHOTS_DIR:   # S-NAV2 step E: the shot layouts alone
@@ -2225,299 +1518,17 @@ def main():
     with sync_playwright() as p:
         br = p.chromium.launch()
         check_swell(br, fails)   # S-NAV1 step D
-        check_history(br, fails)   # S-NAV1 step A
-        check_debug(br, fails)   # S-NAV2 step B (Fix 2): the ?debug history readout
-        check_nav(br, fails)   # S-NAV1 step C: phone, dark
-        check_nav(br, fails, theme='light')
-        check_nav(br, fails, 1280, 800)
-        check_nav(br, fails, 1024, 768)   # S-NAV2 step D: the tablet landscape drawer and the desktop
-        check_nav(br, fails, 1920, 1080)
-        check_topbar(br, fails)   # S-NAV2 step E: no main nav item cut in the desktop top bar, 1100 to 1920 px
-        check_layouts(br, fails)   # S-NAV2 step D: the sidebar, top bar and outline where the spec puts them; the fold; the hero bound (P-HK1)
-        check_frames(br, fails)   # S-NAV2 step D: S-NAV1's 4x CPU throttle frame test, at 1280 x 800
-        check_webkit(p, fails)   # S-NAV2 step D (P-NAV3): history, the scroll save and the pause observer in WebKit, if installed
-
         # ---- phone ------------------------------------------------------------------------------------------
         ctx, pg, lay = new_page(p, br, errors, 'phone', 390, 844, True)
-        # navigation context, from a clean slate
+        # from a clean slate
         pg.evaluate('localStorage.clear()'); pg.goto(URL + '#home'); pg.reload(); pg.wait_for_timeout(300)
         EXPECT = home_expect()
         check_home(pg, 'phone', fails, EXPECT)
         check_new(pg, 'phone', fails, EXPECT)
         pg.evaluate(f"localStorage.setItem('{THEME_KEY}', 'light'); document.documentElement.setAttribute('data-theme', 'light')")
         check_home(pg, 'phone light', fails, EXPECT)
-        pg.evaluate('localStorage.clear()'); pg.goto(URL + '#home'); pg.reload(); pg.wait_for_timeout(300)
-        def state():
-            ready(pg)
-            return pg.evaluate('''() => ({id: [...document.querySelectorAll('.panel')].find(p => !p.hidden).id,
-              nav: document.querySelector('nav.sub-nav').hidden ? 'none' : [...document.querySelectorAll('nav.sub-nav [data-navctx]')].filter(n => !n.hidden).map(n => n.dataset.navctx).join(','),
-              u: document.getElementById('curU').textContent, t: document.getElementById('curT').textContent,
-              arrows: !document.getElementById('arrows').hidden, prev: !document.getElementById('prevB').disabled, next: !document.getElementById('nextB').disabled,
-              cont: [...document.querySelectorAll('.panel:not([hidden]) .hbtn.cont')].map(b => b.hidden ? '(hidden)' : b.querySelector('span').textContent + ' ' + b.querySelector('b').textContent).join('|')})''')
-        log = []
-        def step(label, expect):
-            s = state(); log.append((label, s))
-            for k, v in expect.items():
-                ok = v(s[k]) if callable(v) else s[k] == v
-                if not ok: fails.append(f'nav {label}: {k} = {s[k]!r}, expected {v if not callable(v) else "check"}')
-        def tap_course(target):
-            """S-NAV1 step B: open a course page from the home as a reader does: with area pages, the home's tile for the
-            course's area (the area page checked as a step), then the course's tile there; else the course's tile."""
-            if MULTI:
-                aid = 'track-' + AREA_OF[target]
-                pg.click(f'#home a.course[href="#{aid}"]'); pg.wait_for_timeout(80)
-                step(f'{aid} area', dict(id=aid, nav=aid, u='AREA', t=next(x['name'] for x in THEMES if 'track-' + x['id'] == aid), arrows=False))
-                pg.click(f'#{aid} a.course[href="#{target}"]'); pg.wait_for_timeout(80)
-            else:
-                pg.click(f'#home a.course[href="#{target}"]'); pg.wait_for_timeout(80)
-        step('home', dict(id='home', nav='none', u='HOME', arrows=False))
-        if 'changelog' not in OMIT:
-            pg.click('#home a.hbtn[href="#changelog"]'); pg.wait_for_timeout(80)
-            step('changelog', dict(id='changelog', nav='none', u=SITE_NAME.upper(), t='Changelog', arrows=False))
-            pg.click('#homeB'); pg.wait_for_timeout(80)
-        else:   # P70: an edition without the changelog has no button to it and no panel
-            if pg.evaluate("!!document.querySelector('a[href=\"#changelog\"], #changelog, a[href=\"#backlog\"], #backlog')"): fails.append(f'edition {EDITION}: a changelog or backlog page or link is built')
-        rome_reps = []   # SECOND's reports (S-DEC4: the second history course; Rome in Academy)
-        if SECOND:
-            S_ = SECOND['home_id']
-            tap_course(S_)
-            step(f'{S_} home', dict(id=S_, nav=S_, u=f'COURSE {SECOND["num"]}', t=SECOND['short'], arrows=True, prev=False, next=True))
-            rome_reps = pg.eval_on_selector_all(f'#{S_} a.hrow', 'as => as.map(a => a.dataset.target)')
-        else: print('nav: no second history course in this edition; its course home, report, next, last report, prev and resume steps are left out')
-        if rome_reps:
-            pg.evaluate(f"document.querySelectorAll('#{S_} details[data-mods]').forEach(d => d.open = true)")
-            first = rome_reps[min(4, len(rome_reps) - 1)]
-            pg.click(f'#{S_} a.hrow[data-target="{first}"]'); pg.wait_for_timeout(80)
-            step(f'{S_} report', dict(id=first, nav=S_, u=lambda u: u.startswith(SECOND['label'] + ' · UNIT ') and u.count(' · ') == 2, arrows=True))
-            pg.click('#nextB'); pg.wait_for_timeout(50)
-            step(f'{S_} next', dict(nav=S_, id=lambda i: re.match(re.escape(SECOND['prefix']) + r'\d', i) or i in (S_, SECOND['syl_id'])))
-            rome_last = pg.eval_on_selector_all(f'.sub-nav [data-navctx="{S_}"] .dunit a.ditem[data-target]', 'as => as.map(a => a.dataset.target)')[-1]
-            pg.evaluate(f"location.hash = '{rome_last}'"); pg.wait_for_timeout(50)
-            step(f'{S_} last report', dict(id=rome_last, nav=S_, next=False))
-            pg.evaluate(f"location.hash = '{rome_reps[0]}'"); pg.wait_for_timeout(50)
-            pg.click('#prevB'); pg.wait_for_timeout(50)
-            step(f'{S_} prev from first report', dict(id=SECOND['syl_id'], nav=S_, u=SECOND['label'], t='Syllabus and prompts'))
-            pg.evaluate(f"location.hash = '{first}'"); pg.wait_for_timeout(50)
-        # A4: each history course's "How it was built" page, fetched through the shell, one row per written report
-        for cid in [c['home_id'] for c in HIST if 'build' not in OMIT]:
-            pg.evaluate(f"location.hash = '{cid}-built'"); pg.wait_for_timeout(50)
-            step(f'{cid} how it was built', dict(id=f'{cid}-built', nav=cid, t='How it was built', arrows=True))
-            nrow = pg.evaluate(f"document.querySelectorAll('#{cid}-built tr[data-mod]').length")
-            nrep = pg.evaluate(f"document.querySelectorAll('.sub-nav [data-navctx=\"{cid}\"] .dunit a.ditem[data-target]').length")
-            if nrow != nrep or not nrow: fails.append(f'{cid}-built: {nrow} report rows for {nrep} written reports')
-        if 'build' in OMIT and pg.evaluate("!!document.querySelector('[id$=\"-built\"], a[href$=\"-built\"]')"): fails.append(f'edition {EDITION}: a "How it was built" page or link is built')
-        pg.evaluate(f"location.hash = '{first}'" if rome_reps else (f"location.hash = '{SECOND['home_id']}'" if SECOND else "location.hash = 'home'")); pg.wait_for_timeout(50)
-        pg.click('#homeB'); pg.wait_for_timeout(80)
-        step('home again', dict(id='home', nav='none', arrows=False, cont=''))   # P91: no Continue on the home
-        if LEAD:   # S-DEC4: the first history course with reports 2.3 and 2.4 (Greece in Academy)
-            L_, r23, r24 = LEAD['home_id'], rid(LEAD, '2.3'), rid(LEAD, '2.4')
-            tap_course(L_)
-            step(f'{L_} home', dict(id=L_, nav=L_, u=f'COURSE {LEAD["num"]}', t=LEAD['short'], prev=False, cont='(hidden)'))
-            pg.evaluate(f"document.querySelectorAll('#{L_} details[data-mods]').forEach(d => d.open = true)")
-            pg.click(f'#{L_} a.hrow[data-target="{r23}"]'); pg.wait_for_timeout(80)
-            step(f'{L_} report', dict(id=r23, nav=L_, u=f'{LEAD["label"]} · UNIT 2 · 2.3', arrows=True, prev=True, next=True))
-            pg.click('#nextB'); pg.wait_for_timeout(50)
-            step(f'{L_} next', dict(id=r24, nav=L_))
-            greek_last = pg.eval_on_selector_all(f'.sub-nav [data-navctx="{L_}"] .dunit a.ditem[data-target]', 'as => as.map(a => a.dataset.target)')[-1]
-            pg.evaluate(f"location.hash = '{greek_last}'"); pg.wait_for_timeout(50)
-            step(f'{L_} last', dict(id=greek_last, nav=L_, next=False))
-            pg.evaluate(f"location.hash = '{r24}'"); pg.wait_for_timeout(50)
-            pg.click('#homeB'); pg.wait_for_timeout(80)
-            step('home last', dict(id='home', cont=''))
-        else: print('nav: no history course with reports ' + ', '.join(SPLIT_MODS) + ' in this edition; its course home, report, next and last steps are left out (the markdown course steps below run)')
-        if rome_reps:
-            tap_course(SECOND['home_id'])
-            step(f'{SECOND["home_id"]} home resumes {SECOND["home_id"]}', dict(id=SECOND['home_id'], cont=lambda c: c.startswith('Continue ') and LEAD['short'] not in c and c != '(hidden)'))
-        pg.click('#menuB'); pg.wait_for_timeout(250)
-        dr = pg.evaluate("[...document.querySelectorAll('[data-navctx]:not([hidden]) .dtop .ditem .t')].map(t => t.textContent)")
-        if rome_reps and dr[:2] != [f'{SECOND["short"]}: course home', 'Syllabus and prompts']: fails.append(f'{SECOND["home_id"]} drawer top: {dr}')   # S-NAV1 step C: the way home is the main nav's
-        pg.click('#closeB'); pg.wait_for_timeout(200)
-        # the Brand + AI courses (A under Marketing, B under Technology, A3): each its own drawer context with a Units group
-        # and a "How it is built" group; written units open reading pages inside the site (never a link out); the reading
-        # page is a report (prev/next, continue); the briefs, build order, bibliography and changelog are pages too
-        if not MDSUBS: print('nav: no markdown course with a unit filed in this edition; the markdown course steps are left out')
-        md_read = None   # the first reading page visited, the tablet pass's report in an edition without a history course
-        for bid, short, key, briefs_id, _ in MDSUBS + SUSUBS:   # S-DEC4: the edition's first markdown course with a unit filed (Brand + AI in Academy)
-            pg.click('#homeB'); pg.wait_for_timeout(80)
-            tap_course(bid)
-            step(f'{bid} home', dict(id=bid, nav=bid, u=f'COURSE {key}', t=short, arrows=True, prev=False))
-            pg.click('#menuB'); pg.wait_for_timeout(250)
-            gr = pg.evaluate("[...document.querySelectorAll('[data-navctx]:not([hidden]) .dunit')].map(u => u.querySelector('.ut').textContent + (u.classList.contains('closed') ? ':closed' : ':open'))")
-            su = bid in SU_NAMES   # S-HIST2: one closed group per syllabus unit, then How it is built; each unit a tile that opens to its module rows
-            if gr != ([n + ':closed' for n in SU_NAMES[bid]] + ['How it is built:closed'] if su else ['Units:open', 'How it is built:closed']): fails.append(f'{bid} drawer groups on arrival: {gr}')
-            if su and not pg.evaluate(f"document.querySelector('[data-navctx=\"{bid}\"]').hasAttribute('data-accordion') && [...document.querySelectorAll('[data-navctx=\"{bid}\"] .dunit .un')].every((u, k) => /^UNIT \\d+$/.test(u.textContent))"): fails.append(f'{bid} drawer: not an accordion of UNIT groups')
-            pg.click('#closeB'); pg.wait_for_timeout(200)
-            if su: pg.evaluate(f"document.querySelectorAll('#{bid} details[data-mods]').forEach(d => d.open = true)")
-            ba = pg.evaluate(f"[...document.querySelectorAll('#{bid} " + ("details.course.live a.hrow:not(.soon)" if su else "a.course.live:not(.pending)") + "')].map(a => a.getAttribute('href'))")   # P93: the unit tiles
-            if not ba or not all(h.startswith('#read-') for h in ba): fails.append(f'{bid} written units do not open reading pages: {ba[:3]}')
-            # navigation never leaves the site: no artifact link in a hero, a button row or the drawer (a unit's own citations may cite one)
-            ext = pg.evaluate(f"[...document.querySelectorAll('.panel[data-ctx=\"{bid}\"] .hero a, .panel[data-ctx=\"{bid}\"] .hlinks a, .panel[data-ctx=\"{bid}\"] .hrows a.hrow:not([target]), [data-navctx=\"{bid}\"] a')].filter(a => a.getAttribute('href').startsWith('http')).map(a => a.href)")
-            if ext: fails.append(f'{bid} navigation links out of the site: {ext[:3]}')
-            md_read = md_read or ba[0][1:]
-            pg.click(f'#{bid} ' + ('a.hrow' if su else 'a.course.live') + f'[href="{ba[0]}"]'); pg.wait_for_timeout(80)
-            step(f'{bid} reading', dict(id=ba[0][1:], nav=bid, u=lambda u: u.startswith(short.upper() + (' · UNIT ' if su else ' · ')), arrows=True, prev=True))
-            for pid, t in ((f'{bid}-build', 'How it is built'), (f'{bid}-order', 'Build order'), (briefs_id, 'Briefs'), (f'{bid}-bibliography', 'Bibliography'), (f'{bid}-changelog', 'Changelog')):
-                pg.evaluate(f"location.hash = '{pid}'"); pg.wait_for_timeout(50)
-                step(f'{bid} {t}', dict(id=pid, nav=bid, t=t))
-            # A4: the course's "How it was built" page, generated: one row per written unit, read from the front matter
-            pg.evaluate(f"location.hash = '{bid}-built'"); pg.wait_for_timeout(50)
-            step(f'{bid} How it was built', dict(id=f'{bid}-built', nav=bid, t='How it was built'))
-            nrow = pg.evaluate(f"document.querySelectorAll('#{bid}-built tr[data-unit]').length")
-            if nrow != len(ba) or not pg.evaluate(f"document.getElementById('{bid}-built').hasAttribute('data-loaded')"):
-                fails.append(f'{bid}-built: {nrow} unit rows for {len(ba)} written units, or not fetched through the shell')
-            pg.click('#homeB'); pg.wait_for_timeout(80)
-            step(f'home after {bid}', dict(id='home', cont=''))
-            tap_course(bid)
-            step(f'{bid} home resumes', dict(id=bid, cont=lambda c: c.startswith('Continue ') and c != '(hidden)'))
-            pg.click('#menuB'); pg.wait_for_timeout(250)
-            dr = pg.evaluate("[...document.querySelectorAll('[data-navctx]:not([hidden]) .dtop .ditem .t')].map(t => t.textContent)")
-            if dr[:1] != [f'{short}: course home']: fails.append(f'{bid} drawer top: {dr}')   # S-NAV1 step C: the way home is the main nav's
-            pg.click('#closeB'); pg.wait_for_timeout(200)
-        # S-NAV1 step C: the drawer on the home holds the main nav alone, Home and the areas (check_nav checks every
-        # section's sub-nav, the marks and the drawer's behaviour; the root drawer's top rows and track groups are gone)
-        pg.click('#homeB'); pg.wait_for_timeout(80)
-        pg.click('#menuB'); pg.wait_for_timeout(250)
-        dr = pg.evaluate("[...document.querySelectorAll('#drawer nav.main-nav .ditem .t')].map(t => t.textContent)")
-        want_top = ['Home'] + [t['name'] for t in THEMES]
-        if dr != want_top: fails.append(f'main nav on the home: {dr}, expected {want_top}')
-        if not pg.evaluate("document.querySelector('#drawer nav.sub-nav').hidden"): fails.append('the sub-nav is shown on the home')
-        pg.click('#closeB'); pg.wait_for_timeout(200)
-        # a course drawer is an accordion: opening a second unit closes the first (S-DEC4: a history course's drawer, its
-        # units keyed by the course's unit_key; a markdown course's drawer has no unit groups to fold)
-        AC = HIST[0] if HIST else None
-        if AC:
-            ac, uk = AC['home_id'], AC.get('unit_key', '{id}:{unit}')
-            pg.evaluate(f"location.hash = '{ac}'"); pg.wait_for_timeout(50)
-            pg.click('#menuB'); pg.wait_for_timeout(250)
-            pg.click(f'[data-navctx="{ac}"] .dunit[data-unit="{uk.format(id=AC["id"], unit="1")}"] .duh'); pg.wait_for_timeout(30)
-            pg.click(f'[data-navctx="{ac}"] .dunit[data-unit="{uk.format(id=AC["id"], unit="2")}"] .duh'); pg.wait_for_timeout(30)
-            op = pg.evaluate(f"[...document.querySelectorAll('[data-navctx=\"{ac}\"] .dunit:not(.closed)')].map(u => u.dataset.unit)")
-            if op != [uk.format(id=AC['id'], unit='2')]: fails.append(f'{ac} drawer accordion: open units {op}, expected [{uk.format(id=AC["id"], unit="2")!r}]')
-            pg.click('#closeB'); pg.wait_for_timeout(200)
-        else: print('nav: no history course in this edition; the course drawer accordion (a history course\'s unit groups) is not tried')
-        # the backlog page (S-PAGES): the overall order, then the areas, from docs/site-log.md
-        if 'backlog' not in OMIT:
-            pg.evaluate("location.hash = 'backlog'"); pg.wait_for_timeout(50)
-            step('backlog', dict(id='backlog', nav='none', u=SITE_NAME.upper(), t='Backlog', arrows=False))
-            nt = pg.evaluate("document.querySelectorAll('#backlog [data-sl=\"order\"] table.sl').length")
-            if nt != 1: fails.append(f'backlog page: {nt} order tables, expected one (S-PAGES; kit/tests/site-log.spec.ts checks the rest)')
-        # the home lists every live course under its track, in courses.py order (history courses, then markdown courses)
-        pg.click('#homeB'); pg.wait_for_timeout(80)
-        if MULTI:   # S-NAV1 step B: the home holds one tile per track, in catalog order; each area page its live courses
-            ht = pg.evaluate("[...document.querySelectorAll('#home > .cgrid.areas > a.course')].map(a => a.getAttribute('href'))")
-            if ht != ['#' + a for a in AREA_IDS]: fails.append(f'home area tiles: {ht}, catalog.toml gives {["#" + a for a in AREA_IDS]}')
-            tr = pg.evaluate("[...document.querySelectorAll('.panel[data-kind=\"area\"]')].map(p => p.querySelector('.hero h1').textContent + ':' + [...p.querySelectorAll(':scope > .track > .cgrid > a.course')].map(a => a.getAttribute('href')).join(','))")
-        else:
-            tr = pg.evaluate("[...document.querySelectorAll('#home .track')].map(t => t.querySelector('h2').textContent + ':' + [...t.querySelectorAll('.cgrid a.course')].map(a => a.getAttribute('href')).join(','))")
-        if tr != HOME_TRACKS: fails.append(f'home tracks: {tr}, courses.py gives {HOME_TRACKS}')
-        h1 = pg.evaluate("[...document.querySelectorAll('.panel[data-kind=\"course\"] h1, #home h1')].map(h => h.textContent)")
-        if any(' in the order' in t or t.startswith('The courses') for t in h1): fails.append(f'course titles not self-evident: {h1}')
-        title = pg.title()
-        if title != ED['title']: fails.append(f'page title {title!r}, expected {ED["title"]}')
-        for label, s in log: print(f'  {label:28} {s["id"]:14} nav={s["nav"]:7} {s["u"]} | {s["t"][:40]} | arrows={s["arrows"]} prev={s["prev"]} next={s["next"]} | {s["cont"][:60]}')
-        # S-DEC4: the tablet pass reads the second history course's home and one of its reports, or the first's (its report
-        # 5.5) in an edition without a second, or the first markdown course's home and first reading page in an edition
-        # without a history course
-        rp = rome_reps[3] if len(rome_reps) > 3 else (rome_reps[0] if rome_reps else (SECOND['syl_id'] if SECOND else (rid(LEAD, '5.5') if LEAD else md_read)))
-        TAB = SECOND['home_id'] if SECOND else (LEAD['home_id'] if LEAD else (MDSUBS[0][0] if MDSUBS else 'home'))   # P70
-        TAB_GRID = f'#{TAB} .part .cgrid' if (SECOND or LEAD) else f'#{TAB} .cgrid'   # a markdown course home has no parts
-        DESK = rid(LEAD, '2.3') if LEAD else md_read   # S-DEC4: the desktop pass's report
-        if rp is None or DESK is None: fails.append('tablet and desktop: the edition holds no history course with reports ' + ', '.join(SPLIT_MODS) + ' and no markdown course with a unit filed; their report checks have no page to open')   # S-DEC4: fail with a reason, never crash
         ctx.close()
 
-        # ---- tablet: wider column, two-column cards, the drawer still a drawer -----------------------------------
-        ctx, pg, lay = new_page(p, br, errors, 'tablet', 768, 1024, True)
-        if lay[0] != 768: fails.append(f'tablet layout {lay}: expected width 768')
-        pg.evaluate(f"location.hash = '{TAB}'"); ready(pg); pg.wait_for_timeout(50)
-        t = pg.evaluate('''() => { const d = document.getElementById('drawer'), r = d.getBoundingClientRect();
-          return {off: r.right <= 0, menu: getComputedStyle(document.getElementById('menuB')).display !== 'none',
-                  main: document.querySelector('main').getBoundingClientRect().width,
-                  cols: (t => { if (t.startsWith('repeat(')) return +t.slice(7, t.indexOf(',')); let d = 0, n = 1; for (const ch of t.trim()) { if (ch === '(') d++; else if (ch === ')') d--; else if (ch === ' ' && !d) n++; } return n; })(getComputedStyle(document.querySelector(''' + json.dumps(TAB_GRID) + ''')).gridTemplateColumns),
-                  home: (t => { if (t.startsWith('repeat(')) return +t.slice(7, t.indexOf(',')); let d = 0, n = 1; for (const ch of t.trim()) { if (ch === '(') d++; else if (ch === ')') d--; else if (ch === ' ' && !d) n++; } return n; })(getComputedStyle(document.querySelector(''' + json.dumps(HOME_GRID) + ''')).gridTemplateColumns)}; }''')
-        if not t['off']: fails.append('tablet: drawer is on screen before the menu button is pressed')
-        if not t['menu']: fails.append('tablet: menu button hidden')
-        if not 740 <= t['main'] <= 768: fails.append(f'tablet: main column {t["main"]}px, expected about 760')
-        if t['cols'] != 2: fails.append(f'tablet: unit cards in {t["cols"]} column(s), expected 2')
-        if t['home'] != 2: fails.append(f'tablet: course cards in {t["home"]} column(s), expected 2')
-        pg.click('#menuB'); pg.wait_for_timeout(300)
-        d = pg.evaluate('''() => { const d = document.getElementById('drawer'), r = d.getBoundingClientRect();
-          return {left: r.left, w: r.width, backdrop: getComputedStyle(document.getElementById('backdrop')).opacity}; }''')
-        if d['left'] != 0 or not 340 <= d['w'] <= 360: fails.append(f'tablet: open drawer at {d}')
-        if float(d['backdrop']) < 0.9: fails.append('tablet: backdrop not shown behind the open drawer')
-        pg.evaluate("document.querySelectorAll('.dunit').forEach(u => u.classList.remove('closed'))")
-        res = pg.evaluate(BOX_JS, ['#drawer', GAP])
-        if res['nbad']: fails.append('tablet drawer: ' + '; '.join(res['bad']))
-        small = pg.evaluate(TARGET_JS, '#' + TAB)
-        if small: fails.append('tablet drawer targets: ' + '; '.join(small[:6]))
-        pg.click('#closeB'); pg.wait_for_timeout(300)
-        if not pg.evaluate("document.getElementById('drawer').getBoundingClientRect().right <= 0"): fails.append('tablet: drawer did not close')
-        # a report, reached through the shell (P13): the column and measure once the fetch has landed
-        if rp:   # S-DEC4: None only in an edition the guard above already fails
-            pg.evaluate(f"location.hash = '{rp}'"); ready(pg); pg.wait_for_timeout(50)
-            tr = pg.evaluate(f"""() => ({{loaded: document.getElementById('{rp}').hasAttribute('data-loaded'),
-              main: document.querySelector('main').getBoundingClientRect().width,
-              sw: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-              ps: document.querySelectorAll('#{rp} .report p').length}})""")
-            if not tr['loaded'] or not tr['ps']: fails.append(f'tablet: report {rp} not loaded through the shell: {tr}')
-            if not 740 <= tr['main'] <= 768 or tr['sw'] > 0: fails.append(f'tablet: report {rp} column {tr["main"]}px, horizontal scroll {tr["sw"]}px')
-            print('tablet: drawer is a drawer (off screen, 360 px with backdrop when open); column', t['main'], 'px; report', rp, 'loaded through the shell,', tr['ps'], 'paragraphs')
-        ctx.close()
-
-        # ---- desktop: persistent sidebar ----------------------------------------------------------------------
-        ctx, pg, lay = new_page(p, br, errors, 'desktop', 1280, 800, False)
-        if lay[0] != 1280: fails.append(f'desktop layout {lay}: expected width 1280')
-        # the font check below holds after the run's pages were read whole, as it did when the desktop sweep ran here
-        # (C5 S1: kit/tests/sweep.spec.ts sweeps them in its own browser): a face loads only where a page draws with it
-        missing_js = json.dumps(THEME_FONTS) + ".some(n => ![...document.fonts].some(f => f.family.replace(/\"/g, '') === n && f.status === 'loaded'))"
-        for pid in SCOPE.only(pg.eval_on_selector_all('.panel', 'ps => ps.map(p => p.id)')):
-            if not pg.evaluate(missing_js): break
-            pg.evaluate(f"location.hash = '{pid}'"); ready(pg)
-            pg.evaluate("document.querySelectorAll('.panel:not([hidden]) .stepbar .whole[aria-pressed=\"false\"]').forEach(b => b.click())")
-            pg.evaluate("document.querySelectorAll('.panel:not([hidden]) details').forEach(d => d.open = true)"); pg.wait_for_timeout(30)
-        if DESK:   # S-DEC4: None only in an edition the guard above already fails
-            pg.evaluate(f"location.hash = '{DESK}'"); ready(pg); pg.wait_for_timeout(80)
-            s = pg.evaluate('''() => { const d = document.getElementById('drawer'), r = d.getBoundingClientRect();
-              const main = document.querySelector('main').getBoundingClientRect(), top = document.querySelector('.top').getBoundingClientRect();
-              const act = d.querySelector('.sub-nav [data-navctx]:not([hidden]) .ditem.is-active');
-              const list = d.querySelector('.dlist');   // S-NAV1 step C: the list holding the main nav and the sub-nav scrolls
-              return {left: r.left, w: r.width, h: r.height, vh: innerHeight, hidden: d.getAttribute('aria-hidden'),
-                      menu: getComputedStyle(document.getElementById('menuB')).display, close: getComputedStyle(document.getElementById('closeB')).display,
-                      backdrop: getComputedStyle(document.getElementById('backdrop')).display,
-                      mainLeft: main.left, mainW: main.width, topLeft: top.left, topRight: top.right,
-                      active: act ? act.dataset.target : null, listScroll: list ? getComputedStyle(list).overflowY : null,
-                      measure: getComputedStyle(document.querySelector('#''' + DESK + ''' .report p')).maxWidth,
-                      ch68: (() => { const p = document.querySelector('#''' + DESK + ''' .report p'), t = document.createElement('span');
-                        t.style.whiteSpace = 'nowrap'; t.textContent = '0'.repeat(68); p.appendChild(t); const w = t.getBoundingClientRect().width; t.remove(); return w; })(),
-                      fonts: ''' + json.dumps(THEME_FONTS) + '''.filter(n => ![...document.fonts].some(f => f.family.replace(/"/g, '') === n && f.status === 'loaded')),
-                      home: (t => { if (t.startsWith('repeat(')) return +t.slice(7, t.indexOf(',')); let d = 0, n = 1; for (const ch of t.trim()) { if (ch === '(') d++; else if (ch === ')') d--; else if (ch === ' ' && !d) n++; } return n; })(getComputedStyle(document.querySelector(''' + json.dumps(HOME_GRID) + ''')).gridTemplateColumns),
-                      ml: (t => { if (t.startsWith('repeat(')) return +t.slice(7, t.indexOf(',')); let d = 0, n = 1; for (const ch of t.trim()) { if (ch === '(') d++; else if (ch === ')') d--; else if (ch === ' ' && !d) n++; } return n; })(document.querySelector(''' + json.dumps('.ml-grid' if MULTI else '#home .ml-grid') + ''') ? getComputedStyle(document.querySelector(''' + json.dumps('.ml-grid' if MULTI else '#home .ml-grid') + ''')).gridTemplateColumns : '')}; }''')
-            if s['left'] != 0 or s['w'] != SIDE or s['h'] < s['vh'] - 1: fails.append(f'desktop: sidebar not at the left edge, {SIDE} px, full height: {s}')
-            if s['hidden'] != 'false': fails.append(f'desktop: sidebar aria-hidden={s["hidden"]}')
-            if s['menu'] != 'none' or s['close'] != 'none': fails.append(f'desktop: menu/close buttons shown ({s["menu"]}, {s["close"]})')
-            if s['backdrop'] != 'none': fails.append('desktop: backdrop present')
-            if s['mainLeft'] < SIDE: fails.append(f'desktop: content starts at {s["mainLeft"]}px, under the sidebar')
-            if not 740 <= s['mainW'] <= 768: fails.append(f'desktop: main column {s["mainW"]}px, expected about 760')
-            if s['topLeft'] != SIDE or s['topRight'] != 1280: fails.append(f'desktop: top bar spans {s["topLeft"]}..{s["topRight"]}, expected {SIDE}..1280')
-            if s['active'] != DESK: fails.append(f'desktop: sidebar does not highlight the current report ({s["active"]})')
-            if s['listScroll'] != 'auto': fails.append(f'desktop: sidebar list overflow-y {s["listScroll"]}, expected auto')
-            # P39: the measure is 68ch of the report's own font (DM Sans, about 744 px), and fits the 760 px column; P-DEC5:
-            # at least 560 px in DM Sans, and in a brand's --sans 560 px scaled by its "0" against DM Sans' (its ch: Source
-            # Sans 3's 68ch is 541 px), from the brand's [metrics] (viz.set_metrics); in DM Sans' metrics exactly 560
-            floor = 560 * (viz._ADV['sans'].get('0') or viz._DEFAULT[0]['sans']['0']) / viz._DEFAULT[0]['sans']['0']   # the brand's metrics describe the face its tokens name (courses._brand checks "0" is in the table)
-            mw = float(s['measure'].replace('px', '')) if s['measure'].endswith('px') else 0
-            if abs(mw - s['ch68']) > 2 or not floor <= mw <= s['mainW']: fails.append(f'desktop: report measure {s["measure"]}, expected 68ch ({s["ch68"]:.0f} px) inside the {s["mainW"]:.0f} px column')
-            if s['fonts']: fails.append(f'desktop: theme fonts not loaded from fonts/: {s["fonts"]}')
-            if UNSERVED: print(f'desktop: the brand names {UNSERVED}, not in fonts/ (verify.py serves only {VENDORED}); its fallback is drawn and measured, and its loading is not checked')
-            if s['home'] != 3 or (HIST and s['ml'] != 2): fails.append(f'desktop: home course cards {s["home"]} col, mythos/logos {s["ml"]} col, expected 3 and 2')   # S-NAV2 step C: three across at 1280 x 800 (1040 px beside the sidebar)
-            if not HIST: print('desktop: no history course in this edition; the home\'s mythos/logos block (History\'s) is not measured')
-        # the sidebar's own targets and gaps, every unit open
-        pg.evaluate("document.querySelectorAll('.dunit').forEach(u => u.classList.remove('closed'))")
-        res = pg.evaluate(BOX_JS, ['#drawer', GAP])
-        if res['nbad']: fails.append('desktop sidebar: ' + '; '.join(res['bad']))
-        sw = pg.evaluate('document.getElementById("drawer").scrollWidth <= document.getElementById("drawer").clientWidth')
-        if not sw: fails.append('desktop sidebar: horizontal overflow')
-        print(f'desktop: sidebar {s["w"]} px at the left, content column {s["mainW"]} px from {s["mainLeft"]} px, current item {s["active"]}, measure {s["measure"]}')
-        ctx.close()
         # P91: the home and What's new at 320, 360 and 430 px (390 is the phone pass above), tablet and desktop, dark and
         # light; P92: on the desktop a history tile, a markdown tile, the IA tile and the hero's What's new link each open
         # their page
@@ -2649,6 +1660,7 @@ def main():
 
         if SHOTS:
             SHOTS.mkdir(parents=True, exist_ok=True)
+            TAB, rp = shot_targets(br)
             for name, w, h, mobile in HOME_WIDTHS + VIEWPORTS:   # P91: the home and What's new at 320, 360 and 430 px too
                 ctx, pg, _ = new_page(p, br, [], name, w, h, mobile)
                 for theme in ('dark', 'light'):

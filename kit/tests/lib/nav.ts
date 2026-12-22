@@ -74,6 +74,14 @@ export function sidePx(w: number, h: number): number {
   return k === 'landscape-side' ? 240 : k === 'desktop' ? Math.min(300, Math.max(240, .18 * w)) : 0;
 }
 
+/** A list of faults that prints each one as it is found: a later step that throws (a click on a button the fault hid)
+ * does not take the fault with it. */
+export function faultList(): string[] {
+  const list: string[] = [], push = list.push.bind(list);
+  list.push = (...found: string[]) => { for (const f of found) console.log('fault: ' + f); return push(...found); };
+  return list;
+}
+
 export const webkitHere = () => fs.existsSync(webkit.executablePath());
 /** history.spec.ts and pause.spec.ts run again in WebKit (project `webkit`); without WebKit that rerun is skipped, never passed. */
 export function needsWebkit(): void {

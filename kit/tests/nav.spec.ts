@@ -5,7 +5,7 @@
 // 1920 x 1080. Every page error and console error fails. lib/nav*.js moved as they were. A full run only.
 import { test, expect, ready } from './lib/site';
 import { js, call, consoleErrors } from './lib/reading';
-import { nav, omit, academy, py, same, hash, active, fullOnly, guardList, guardDom, sidePx } from './lib/nav';
+import { nav, omit, academy, py, same, hash, active, fullOnly, guardList, guardDom, sidePx, faultList } from './lib/nav';
 
 const NAV_JS = js('nav_panel'), NAV_FOOT_JS = js('nav_foot'), NAV_DRAWER_JS = js('nav_drawer');
 const RUNS: [number, number, 'dark' | 'light'][] = [[390, 844, 'dark'], [390, 844, 'light'], [1280, 800, 'dark'], [1024, 768, 'dark'], [1920, 1080, 'dark']];
@@ -25,7 +25,7 @@ for (const [w, h, theme] of RUNS) test(`nav ${w}x${h} ${theme}`, async ({ open, 
   fullOnly(`nav ${w}x${h} ${theme}`);
   const label = `${w}x${h} ${theme}`;
   const page = await open({ width: w, height: h, mobile: w < 1100, scale: 1, scheme: theme, start: false });
-  const errs = consoleErrors(page), fails: string[] = [];
+  const errs = consoleErrors(page), fails = faultList();
   await page.goto(siteUrl + '#home'); await ready(page);
   await guardDom(page, 'the site and area pages', [...roots, ...nav.areaIds]);
   if (academy) await guardDom(page, 'the course homes', Object.values(sec).map(s => s[1]));

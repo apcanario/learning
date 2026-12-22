@@ -5,7 +5,7 @@
 import type { Page } from '@playwright/test';
 import { test, expect, ready, routes } from './lib/site';
 import { js, call, consoleErrors } from './lib/reading';
-import { nav, academy, py, fullOnly, guardList, newPage, hash } from './lib/nav';
+import { nav, academy, py, fullOnly, guardList, newPage, hash, faultList } from './lib/nav';
 
 const SIDE = 240, GAP = 6;
 const BOX_JS = js('box'), TARGET_JS = js('target');
@@ -32,7 +32,7 @@ function guard(name: string) {
 test('tablet 768: the drawer a drawer, two columns, a report', async ({ open, siteUrl }) => {
   guard('tablet');
   const { page, lay } = await newPage(open, siteUrl, { width: 768, height: 1024, mobile: true });
-  const fails: string[] = [], errs = consoleErrors(page);
+  const fails = faultList(), errs = consoleErrors(page);
   const { second: SECOND, lead: LEAD, mdsubs: MDSUBS } = nav;
   const TAB: string = SECOND ? SECOND.home : (LEAD ? LEAD.home : (MDSUBS.length ? MDSUBS[0][0] : 'home'));   // P70
   const tabGrid = (SECOND || LEAD) ? `#${TAB} .part .cgrid` : `#${TAB} .cgrid`;   // a markdown course home has no parts
@@ -79,7 +79,7 @@ test('tablet 768: the drawer a drawer, two columns, a report', async ({ open, si
 test('desktop 1280: the persistent sidebar, the column, the fonts', async ({ open, siteUrl }) => {
   guard('desktop');
   const { page, lay } = await newPage(open, siteUrl, { width: 1280, height: 800, mobile: false });
-  const fails: string[] = [], errs = consoleErrors(page);
+  const fails = faultList(), errs = consoleErrors(page);
   if (lay[0] !== 1280) fails.push(`desktop layout ${py(lay)}: expected width 1280`);
   const fonts: string[] = nav.themeFonts;
   expect(fonts.length, 'the routes file names no theme font').toBeGreaterThan(0);

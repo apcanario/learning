@@ -4,7 +4,7 @@
 import type { Page } from '@playwright/test';
 import { test, expect, ready } from './lib/site';
 import { js, call } from './lib/reading';
-import { nav, academy, py, tuples, fullOnly, guardList } from './lib/nav';
+import { nav, academy, py, tuples, fullOnly, guardList, faultList } from './lib/nav';
 import { histWalk, histReady, levelsText, REFUSE_PUSH } from './lib/walk';
 
 const DBG_JS = js('dbg'), DBG_BODY_JS = js('dbg_body');
@@ -30,7 +30,7 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
 test('debug: off, then on with the walk, a back, Hide, a reload and Clear', async ({ open, siteUrl }) => {
   guard();
-  const bad: string[] = [];
+  const bad = faultList();
   // 1 · without ?debug: nothing of the readout exists
   let page = await open(PHONE), errs = errorsOf(page);
   await page.goto(siteUrl + '#home'); await histReady(page);
@@ -87,7 +87,7 @@ test('debug: off, then on with the walk, a back, Hide, a reload and Clear', asyn
 
 test('debug: pushState refused, the fallback named on every level', async ({ open, siteUrl }) => {
   guard();
-  const bad: string[] = [];
+  const bad = faultList();
   const page = await open({ ...PHONE, before: ctx => ctx.addInitScript(REFUSE_PUSH) }), errs = errorsOf(page);
   await page.goto(siteUrl + '?debug#home'); await histReady(page);
   const lv = await histWalk(page, 'debug, pushState refused', bad, false);
@@ -103,7 +103,7 @@ test('debug: pushState refused, the fallback named on every level', async ({ ope
 
 test('debug: inside a sandboxed iframe, and at 1280 x 800', async ({ open, siteUrl }) => {
   guard();
-  const bad: string[] = [];
+  const bad = faultList();
   const host = siteUrl.replace('index.html', '__frame_test.html');
   let page = await open({ width: 420, height: 900, mobile: false, start: false,
     before: ctx => ctx.route(host, r => r.fulfill({ status: 200, contentType: 'text/html',
