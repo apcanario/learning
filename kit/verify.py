@@ -2586,8 +2586,8 @@ SL_JS = """(pid) => { const p = document.getElementById(pid), w = el => el.getBo
 def check_site_log(br, fails):
     """S-PAGES (15 Nov 2026): the Backlog page holds the overall order (#, code, area, sentence: one row per entry of the
     site log's Next, in its order) and one section per area (code, sentence); the Changelog page one section per area
-    (date, code, sentence), newest first, every Done entry once. Both in plain words: no model name, no engine word
-    (SL_PLAIN), no file name and no private term (kit/private-terms.txt). At 320, 390 and 1280 px, dark and light: no
+    (date, code, sentence), newest first, every Done entry once. Their plain words and private terms are read by
+    site_check.check_site_log_words. At 320, 390 and 1280 px, dark and light: no
     sideways scroll of the page, a table or a cell; the sentence wraps; on a phone the code column at most 72 px and the
     sentence column at least 110 px."""
     if 'backlog' in OMIT and 'changelog' in OMIT:
@@ -2629,7 +2629,7 @@ def check_site_log(br, fails):
             ctx.close()
     fails += bad
     print(f'site log (S-PAGES): {len(nxt)} next and {len(done)} done in docs/site-log.md; Backlog and Changelog checked {seen} times at '
-          f'{", ".join(str(x[1]) for x in SL_WIDTHS)} px, dark and light (plain words, private terms, order, areas, no sideways scroll); {len(bad)} faults')
+          f'{", ".join(str(x[1]) for x in SL_WIDTHS)} px, dark and light (order, areas, no sideways scroll); {len(bad)} faults')
 
 # S-NEXT1 (23 Nov 2026) · the Coming next page (#coming, in the shell beside the Backlog): every course not yet complete,
 # from the sources as build.py reads them. In progress: a registered course with some units written ("n of N", a history

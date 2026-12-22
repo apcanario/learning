@@ -11,10 +11,6 @@ import sys, json, pathlib, re, html as H
 import index_check, private_terms, rot_check
 from courses import COURSES, THEMES, EDITIONS, DEFAULT_EDITION, LOG_AREAS, brand, sub_pages as _sub_pages
 
-EDITION = sys.argv[sys.argv.index('--edition') + 1] if '--edition' in sys.argv else DEFAULT_EDITION
-if EDITION not in EDITIONS:
-    raise SystemExit(f'no edition {EDITION!r} in courses.py EDITIONS: {", ".join(EDITIONS)}')
-
 ALL_COURSES = list(COURSES)   # S-DEC4: every course of the repo, before the edition's filter below (the relief library serves them all)
 # P70: --edition checks an edition's folder the same way, over the courses and pages it holds (default: the full site,
 # the first edition in catalog.toml `edition_order`)
@@ -154,7 +150,6 @@ QUAL = re.compile(r'(?:^|[\s(\[])(c\.|ca\.|by|after|before|from|until)$', re.I)
 TEXT_RE = re.compile(r'<text class="([\w-]+)" x="([-\d.]+)" y="([-\d.]+)"[^>]*>(.*?)</text>', re.S)
 
 def _texts(svg):
-    import html as H
     return [(m.group(1), float(m.group(2)), float(m.group(3)), H.unescape(re.sub(r'<[^>]+>', '', m.group(4)))) for m in TEXT_RE.finditer(svg)]
 
 def _year(t):
@@ -166,7 +161,6 @@ PHONE_FRAME = 358                                      # P79: a 390 px phone's f
 
 def figure_rules(page, name):
     """The P58 faults (and P63's date lines) in one built page's figures, as messages (empty when it has none)."""
-    import html as H
     bad, n = [], 0
     prose = re.sub(r'<figure class="viz.*?</figure>', '', page, flags=re.S)
     prose = re.sub(r'<div class="process">.*?<div class="pager">', '', prose, flags=re.S)   # P68: the text, not its sources
@@ -301,7 +295,6 @@ def check_notes(fails):
     """P73 (1 Nov 2026): a markdown unit's text before its first heading is read at the end, in its own closed accordion,
     "The writer's opening note" (#<pid>-note), between Sources and "How this unit was made": present, closed and
     holding that text on every unit that has an opening, absent on one that has none; section 1 no longer carries it."""
-    import mdcourse
     bad, have, none = [], 0, 0
     for c in COURSES:
         if c['family'] != 'markdown' or not (R.parent / c['vault']).is_dir(): continue
@@ -495,7 +488,7 @@ def main():
     fails = []
     check_built(fails)
     check_repo(fails)
-    print('\n'.join('FAIL ' + f for f in fails) if fails else 'ALL CHECKS PASSED (no browser)')
+    print('\n'.join('FAIL ' + f for f in fails) if fails else 'NO-BROWSER CHECKS PASSED')
     return 1 if fails else 0
 
 if __name__ == '__main__':
