@@ -103,6 +103,7 @@ export const test = base.extend<{ open: (size: Size) => Promise<Page> }, { siteU
         return r.abort();
       });
       const page = await ctx.newPage();
+      page.setDefaultTimeout(30000);   // Python Playwright's default, as verify.py ran (Node has none: a click would wait out the test)
       page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
       page.on('pageerror', e => errors.push(String(e)));
       await page.goto(siteUrl + '#home');

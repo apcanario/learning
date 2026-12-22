@@ -8,6 +8,10 @@ examples page are checked there now: coming.spec.ts, site-log.spec.ts, figures.s
 Slice S1: so is the sweep, tests/sweep.spec.ts: every panel at the five widths (overflow, 6 px gaps, 44 px targets, figure
 frames and geometry, console errors), the drawer in each context, the light contrast and the phone layout; wherever this
 text speaks of those panel checks, they run there. This file keeps the tablet and desktop drawer and column checks.
+Slice S2: so are the reading pages: reading.spec.ts (check_reading), split.spec.ts (check_split, check_split_md),
+seps.spec.ts (check_seps: every page at 390 px dark under reduced motion, a sample of two pages an area at the full
+matrix), reliefs.spec.ts (check_reliefs) and pause.spec.ts (check_pause, kept here only for the WebKit rerun until S4);
+wherever this text speaks of those checks, they run there.
 The checks that need no browser (the split on disk, figure keys and rules, opening notes, the outline library, the plain
 words of the Backlog and Changelog pages, private terms, index_check, the rot check) are in kit/site_check.py since
 restructure C5; this file runs them too, and `python3 check.py --site` runs them alone in seconds. The phone byte

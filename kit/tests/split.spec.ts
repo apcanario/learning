@@ -86,7 +86,7 @@ test('split: stubs, fetches, links into unopened pages, failed fetch and retry',
     const st = await run<any[]>(page, `[document.getElementById('${r25}').hasAttribute('data-failed'), !!document.querySelector('#${r25} a.hbtn[data-target="${r25}"]'), document.querySelector('#${r25} h1') && document.querySelector('#${r25} h1').textContent]`);
     if (!(st[0] && st[1] && st[2])) bad.push(`split: failed fetch state (failed, retry button, title) = ${st}`);
     down.delete(f25);
-    await page.click(`#${r25} a.hbtn[data-target="${r25}"]`); await ready(page);
+    await page.click(`#${r25} a.hbtn[data-target="${r25}"]`).catch(() => bad.push(`split: no retry button to click: ${`#${r25} a.hbtn[data-target="${r25}"]`}`)); await ready(page);
     if (!await run(page, `document.getElementById('${r25}').hasAttribute('data-loaded') && !!document.querySelector('#${r25} .report')`)) bad.push('split: retry after a failed fetch did not load the report');
     // a course home is a stub too (P22): its continue button and unit cards arrive with the fetch, and a failed fetch is retried
     if (S) {
@@ -109,7 +109,7 @@ test('split: stubs, fetches, links into unopened pages, failed fetch and retry',
       const s4 = await run<any[]>(page, `[document.getElementById('${S.home}').hasAttribute('data-failed'), !!document.querySelector('#${S.home} a.hbtn[data-target="${S.home}"]')]`);
       if (s4[0] !== true || s4[1] !== true) bad.push(`split: failed course-home fetch state (failed, retry button) = ${s4}`);
       down.delete(`${S.home}/home.html`);
-      await page.click(`#${S.home} a.hbtn[data-target="${S.home}"]`); await ready(page); await page.waitForTimeout(50);
+      await page.click(`#${S.home} a.hbtn[data-target="${S.home}"]`).catch(() => bad.push(`split: no retry button to click: ${`#${S.home} a.hbtn[data-target="${S.home}"]`}`)); await ready(page); await page.waitForTimeout(50);
       if (!await run(page, `document.getElementById('${S.home}').hasAttribute('data-loaded') && document.querySelectorAll('#${S.home} details[data-mods]').length > 5`)) bad.push('split: retry after a failed course-home fetch did not load the home');
     }
     console.log(`split: stubs empty until opened; fetched once, kept and the next report prefetched; ${tried} links into unopened pages; failed fetch and retry; the course home's continue button`);
@@ -165,7 +165,7 @@ test('split: stubs, fetches, links into unopened pages, failed fetch and retry',
       const st = await run<any[]>(page, `[document.getElementById('${r3}').hasAttribute('data-failed'), !!document.querySelector('#${r3} a.hbtn[data-target="${r3}"]')]`);
       if (st[0] !== true || st[1] !== true) bad.push(`split: failed fetch state of #${r3} (failed, retry button) = ${st}`);
       down.delete(f3!);
-      await page.click(`#${r3} a.hbtn[data-target="${r3}"]`); await ready(page);
+      await page.click(`#${r3} a.hbtn[data-target="${r3}"]`).catch(() => bad.push(`split: no retry button to click: ${`#${r3} a.hbtn[data-target="${r3}"]`}`)); await ready(page);
       if (!await run(page, `document.getElementById('${r3}').hasAttribute('data-loaded') && !document.getElementById('${r3}').hasAttribute('data-failed')`)) bad.push(`split: retry after a failed fetch did not load #${r3}`);
     }
     if (otherHome) {
@@ -174,7 +174,7 @@ test('split: stubs, fetches, links into unopened pages, failed fetch and retry',
       const st = await run<any[]>(page, `[document.getElementById('${otherHome}').hasAttribute('data-failed'), !!document.querySelector('#${otherHome} a.hbtn[data-target="${otherHome}"]')]`);
       if (st[0] !== true || st[1] !== true) bad.push(`split: failed course-home fetch state (failed, retry button) = ${st}`);
       down.delete(homes[otherHome]);
-      await page.click(`#${otherHome} a.hbtn[data-target="${otherHome}"]`); await ready(page); await page.waitForTimeout(50);
+      await page.click(`#${otherHome} a.hbtn[data-target="${otherHome}"]`).catch(() => bad.push(`split: no retry button to click: ${`#${otherHome} a.hbtn[data-target="${otherHome}"]`}`)); await ready(page); await page.waitForTimeout(50);
       if (!await run(page, `document.getElementById('${otherHome}').hasAttribute('data-loaded') && !!document.querySelector('#${otherHome} a.course')`)) bad.push('split: retry after a failed course-home fetch did not load the home');
     } else console.log('split: no second course home in this edition; the failed course-home fetch is not tried');
     console.log(`split (markdown, ${cx}): stubs empty until opened; course home and reading page fetched once and kept, the next page prefetched and its pager link; failed fetch and retry`);
