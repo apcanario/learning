@@ -14,7 +14,7 @@ half-done change.
                 its courses/<id>/course.toml (S-SP0, 16 Nov 2026: sport-psychology) gets no sources/ folder, its data folder's bibliography.md,
                 and a sourcing-standard.md holding only the standard's opening, Part 1 and the course's own part (also in the
                 checker's and the corrections checker's packets)
-        checker unit.md, brief.txt, notes.md, unsure.md, the sourcing standard, the case file, skills/audit-units, the filed
+        checker unit.md, brief.txt, notes.md, unsure.md, the sourcing standard, the case file, .claude/skills/audit-units, the filed
                 units of the course (filed/, W-SCE2: for the unit's pointers to them);
                 with --sources F also sources.md (the writer's source log, S-SP0)
         applier unit.md, report.md (the fresh-check report), fixes.json (made from the report by `fixes`), the filed units of
@@ -484,7 +484,7 @@ def cmd_stage(argv):
 
     if kind == 'writer':
         brief()
-        put(ROOT / 'skills' / 'write-unit' / 'SKILL.md', 'write-unit-SKILL.md')
+        put(ROOT / '.claude' / 'skills' / 'write-unit' / 'SKILL.md', 'write-unit-SKILL.md')
         standard()
         put(R / 'viz.py')
         if case:
@@ -520,7 +520,7 @@ def cmd_stage(argv):
             put(opt[k], f'{k}.md')
         if 'sources' in opt:                                 # S-SP0: the writer's source log
             put(opt['sources'], 'sources.md')
-        put(ROOT / 'skills' / 'audit-units' / 'SKILL.md', 'audit-units-SKILL.md')
+        put(ROOT / '.claude' / 'skills' / 'audit-units' / 'SKILL.md', 'audit-units-SKILL.md')
         standard()
         if case:
             put(case)

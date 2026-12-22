@@ -2,6 +2,7 @@
 name: write-unit
 description: Write one course unit in the Learning Project from its brief, in full, with its deliverable. Use when asked to write a unit or module (B1, A3, Rome 11.3) or when a unit brief is pasted.
 ---
+<!-- GENERATED from personal-assistant-vault system/skills/write-unit. Do not edit here. -->
 
 # Write a unit
 

@@ -1,0 +1,17 @@
+{
+  "skills": {
+    "audit-units": {
+      "SKILL.md": "2aa1a47851f37f4adbc528352fec1a329fb85e3ab10fc0927dc4fd690756b685"
+    },
+    "file-unit": {
+      "SKILL.md": "632be9641b4a21889f1fbb4495f8c468060c8dd47df409402356abc75d28fe6d"
+    },
+    "new-course": {
+      "SKILL.md": "c690f306e7c3d16a48c68b35eac0eceaf1b3c3fb3c6befce4a902a9435d57be7"
+    },
+    "write-unit": {
+      "SKILL.md": "9978ef4bf27a51b1c3a20ef1ab772bb7d658f1c713544182eeaf84557dbc5d8a"
+    }
+  },
+  "source": "personal-assistant-vault/system/skills"
+}

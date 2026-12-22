@@ -1,7 +1,8 @@
 ---
 name: new-course
-description: Start a new Learning Project course, its syllabus, briefs and Academy pages on design/theme.css (a folder with its course.toml; no existing file under kit/ is edited). Use when asked to add a course or plan a new syllabus.
+description: "Start a new Learning Project course, its syllabus, briefs and Academy pages on design/theme.css (a folder with its course.toml; no existing file under kit/ is edited). Use when asked to add a course or plan a new syllabus."
 ---
+<!-- GENERATED from personal-assistant-vault system/skills/new-course. Do not edit here. -->
 
 # Start a new course
 

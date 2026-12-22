@@ -231,7 +231,7 @@ def main():
         about='P95: each reading page that shows an object relief, by its panel id (a history report m43, rm14; a markdown unit '
               'read-a5), and the outline it shows (outlines.json). P95 mapped three pilot pages; P96 (8 Nov 2026) rolled the reliefs '
               'out to every report and unit whose text discusses an object at length, written by kit/p96_uses.py, which records '
-              'each page\'s deciding sentence in uses-why.md. A unit filed later is mapped here when it is filed (skills/file-unit), or recorded as none.',
+              'each page\'s deciding sentence in uses-why.md. A unit filed later is mapped here when it is filed (.claude/skills/file-unit), or recorded as none.',
         uses=uses), indent=1, ensure_ascii=False) + '\n')
     # the pages with none: the outline their text names most (outlines.json's counts), and how often
     named = {}
@@ -243,7 +243,7 @@ def main():
            'Written by `kit/p96_uses.py` (P96, 8 Nov 2026) from its `MAP`; `uses.json` is written with it. For each reading page given a relief, '
            'the outline and the sentence of the page\'s own text that decided it: the text discusses that object at length, not in passing '
            '("names" is how often the page\'s prose names the outline by its keywords). A page with none discusses no object at length; '
-           'the outline its text names most is given with its count. A unit filed after P96 is added here by its filing (`skills/file-unit`).', '']
+           'the outline its text names most is given with its count. A unit filed after P96 is added here by its filing (`.claude/skills/file-unit`).', '']
     for c in NAMES:
         mine = [r for r in rows if r[0] == c]
         nonep = sorted([(v[2], pid) for pid, v in P.items() if v[0] == c and pid not in uses],

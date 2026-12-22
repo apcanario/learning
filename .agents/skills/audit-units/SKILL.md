@@ -2,6 +2,7 @@
 name: audit-units
 description: "Run a Learning Project check: the fresh check of one new unit before filing, or the six-month staleness check of a search-on unit. Use when a fresh check or a staleness check is due."
 ---
+<!-- GENERATED from personal-assistant-vault system/skills/audit-units. Do not edit here. -->
 
 # Check units
 

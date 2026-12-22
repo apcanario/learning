@@ -4,7 +4,7 @@
 #
 # The fourth course of Personal Mythology, after Greece, Rome and Egypt (designed 13 Dec 2026 on Fable 5.2 by row S-HIST0,
 # filed 13 Dec 2026 by row S-PE0; docs/persia-syllabus.md): private, read by the Project's own reader (docs/reader.md), on
-# the History track. Like Egypt it is a markdown course (skills/new-course §1, P71; syllabus decision D5), not the history
+# the History track. Like Egypt it is a markdown course (.claude/skills/new-course §1, P71; syllabus decision D5), not the history
 # family's courses/<id>/inputs/ form: its modules are filed as courses/persia/<code>-<slug>.md and Academy reads them
 # through kit/pack.py. Like Egypt: no source units, a seed bibliography (notes/bibliography.md), its own prompts document.
 # Codes PE1 to PE53 and DD-PE1 to DD-PE12 (syllabus D6), not the dotted unit.module form. Registry keys copied from

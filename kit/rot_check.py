@@ -23,7 +23,7 @@ MON = {m: i + 1 for i, m in enumerate('Jan Feb Mar Apr May Jun Jul Aug Sep Oct N
 
 def live_files():
     fs = [ROOT / f for f in LIVE]
-    fs += sorted((ROOT / 'skills').glob('*/SKILL.md'))
+    fs += sorted((ROOT / '.claude' / 'skills').glob('*/SKILL.md'))
     # S-DEC2: a course's data is its course.toml and its pack (briefs.md, pages/*.md), as the hub.py files were before;
     # courses/_template/ too, the pack a new course copies
     for c in sorted((ROOT / 'courses').glob('*/course.toml')):

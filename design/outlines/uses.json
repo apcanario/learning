@@ -1,5 +1,5 @@
 {
- "about": "P95: each reading page that shows an object relief, by its panel id (a history report m43, rm14; a markdown unit read-a5), and the outline it shows (outlines.json). P95 mapped three pilot pages; P96 (8 Nov 2026) rolled the reliefs out to every report and unit whose text discusses an object at length, written by kit/p96_uses.py, which records each page's deciding sentence in uses-why.md. A unit filed later is mapped here when it is filed (skills/file-unit), or recorded as none.",
+ "about": "P95: each reading page that shows an object relief, by its panel id (a history report m43, rm14; a markdown unit read-a5), and the outline it shows (outlines.json). P95 mapped three pilot pages; P96 (8 Nov 2026) rolled the reliefs out to every report and unit whose text discusses an object at length, written by kit/p96_uses.py, which records each page's deciding sentence in uses-why.md. A unit filed later is mapped here when it is filed (.claude/skills/file-unit), or recorded as none.",
  "uses": {
   "m01": "vase",
   "m11": "bull",
