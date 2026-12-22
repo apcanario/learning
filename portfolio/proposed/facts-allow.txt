@@ -1,0 +1,14 @@
+# Proposed lines for portfolio/facts-allow.txt, which is Pedro's file. Nothing here is in force. First run of case-refresh, 2026-12-22.
+# Each item stands in case.toml today, in text that no proposal changes, and no row of the ledger holds it as a name.
+# `kind`, set on 12 Dec 2026 (docs/CHANGELOG.md, S-PF4).
+School
+# [role].me, "Curriculum owner": a job name with a capital, not a fact.
+Curriculum
+# [role].stack, on no page: the builder is kit/build.py.
+Python
+# "By late October I had two course projects": the gate reads the month and the "I" as one name.
+October I
+# Only needed as long as proposal 17 is not accepted: the old [shows].delivery says "in six weeks", and no row holds it.
+six weeks
+# The loop: the name of the role that is him.
+Me
