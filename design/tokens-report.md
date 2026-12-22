@@ -13,7 +13,7 @@
 ## Names (restructure step G4, 22 Dec 2026)
 
 The CSS name does not change: brands, courses and pages use it. The semantic name is recorded in `tokens.json`, at `$extensions.com.apcanario.toolkit.name`.
-A proposed name was adjusted where it came from the property that reads the token most, not from the role of the token.
+Adjusted: a name taken from the property that reads the token most and not from its role, a type as the first word (the fonts), and a token with no proposal.
 
 | CSS name | Proposed | Recorded | Decision |
 |---|---|---|---|

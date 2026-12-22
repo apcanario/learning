@@ -16,7 +16,7 @@
 - **Completeness.** A unit is written in full, with its deliverable built in full.
 - **Sourcing.** `sourcing-standard.md` Part 1 plus the course's part. No invented citation, name, handle or number; a claim that cannot be sourced is said to be unsourced or left out.
 - **Review.** Every unit gets an Opus 5.5 fresh check before filing, its findings applied in the same chat. No new unit while a REWRITE verdict is open.
-- **Design.** Every page is built by `kit/build.py` from `design/theme.css`; no page gets its own CSS. A style change goes into `theme.css`, copied to `kit/shell.css`; then rebuild, verify, republish.
+- **Design.** Every page is built by `kit/build.py` from `design/theme.css`; no page gets its own CSS. A token value goes into `design/tokens.json`, a rule into `theme.css` (`design/README.md`); then rebuild, verify, republish.
 - **Publishing.** Academy is one site, published twice every time: the artifact https://claude.ai/artifact/WwmQpUSqAUJvrcmLczppEH (read it first, publish once to its url, never a new artifact, never forced, sha256 read back), then `kit/deploy.sh` → https://apcanario.github.io/academy/.
 - **Backlog.** Nothing is done that is not an item of `backlog/` or a row of its Queue (`docs/BACKLOG.md` is made from them), and nothing done stays open; close every row by §8. Pedro does not confirm proposals; he vetoes.
 - **What's next.** When Pedro asks what is next, the whole reply is one sentence naming the next row and what it does, then that row's paste-ready prompt from `docs/BACKLOG.md` in a code block. No list of open items, no alternatives, no offers.

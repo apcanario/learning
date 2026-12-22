@@ -9,7 +9,7 @@ verify.py runs check() and fails the build on any failure; warnings are printed 
   3. staleness: every date in the index's "Staleness checks due" table that is past or within 30 days is a warning
 The size of the Project's knowledge cannot be read from the repo; method.md §8 step 4 names the set that is kept.
 """
-import pathlib, re, sys, datetime
+import json, pathlib, re, sys, datetime
 import theme_css
 
 R = pathlib.Path(__file__).resolve().parent
@@ -35,6 +35,9 @@ def live_files():
 def check(today=None):
     """(failures, warnings)."""
     fails, warns = [], []
+    sets = json.loads((ROOT / 'design' / 'tokens.json').read_text(encoding='utf-8'))['sets']
+    if sets['light'] != sets['light-toggle']:
+        fails.append('design/tokens.json: the sets light and light-toggle differ; they are one palette')
     if theme_css.joined().encode('utf-8') != (R / 'shell.css').read_bytes():
         fails.append('kit/shell.css is not design/theme.css with design/tokens.css: python3 kit/theme_css.py, then rebuild')
     for f in live_files():

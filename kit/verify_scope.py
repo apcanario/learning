@@ -33,7 +33,7 @@ the same file itself before it runs them; the command is for `npx playwright tes
 
 What every page depends on (GLOBAL) forces the full run when it changed: kit/*.py, kit/shell.js, kit/shell.css, the
 Playwright tests and their config and pins (kit/tests/, kit/playwright.config.ts, kit/package.json and its lock),
-design/theme.css, kit/fonts/, catalog.toml, the edition's editions/<name>.toml and its brand's brands/<name>.toml.
+design/theme.css, design/tokens.css, kit/fonts/, catalog.toml, the edition's editions/<name>.toml and its brand's brands/<name>.toml.
 A first run with no record for the edition is a full run; `--full` always is. The record is written only after ALL
 CHECKS PASSED, so a failed run never marks a page as checked. kit/verify-hashes.json is committed with the site: a
 chat clones the repo, so a record left out of git would make every chat's first run a full one. A record that is

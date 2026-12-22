@@ -1,6 +1,6 @@
 """WCAG 2.x contrast of the theme's light accent tokens against the two light surfaces (P90, 4 Nov 2026).
 
-python3 contrast.py [theme.css]  (default shell.css, the theme with design/tokens.css in it)
+python3 contrast.py [joined.css]  (default: design/theme.css with design/tokens.css, theme_css.joined())
 Reads the light block of section 1 and prints, for every accent token and --dim / --muted / --fg: its contrast on --bg
 (the paper) and on --card, and for the accents the contrast of --on-accent text on the accent (a filled button), plus
 the eyebrow's .u (the accent mixed 78% with --fg, theme 4a) on both surfaces, and the accent on its own track band
@@ -25,6 +25,7 @@ pixel, in both themes; and the tile's texts (its chip on each tone, a ghost's ou
 and stats on a card, the status pills on a card). Exits 1 if any is under its bar. verify.py measures the heroes on
 the built page at five poses of the move, which is the authority: two rings rarely pass within a pixel."""
 import re, sys, pathlib
+import theme_css
 
 def rgb(h):
     h = h.lstrip('#'); h = ''.join(c * 2 for c in h) if len(h) == 3 else h
@@ -70,7 +71,7 @@ def table(tok):
     return rows
 
 if __name__ == '__main__':
-    css = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent / 'shell.css').read_text()
+    css = pathlib.Path(sys.argv[1]).read_text() if len(sys.argv) > 1 else theme_css.joined()
     tok = light_tokens(css)
     print(f"light surfaces: --bg {tok['bg']} · --card {tok['card']} · --line {tok['line']} · --line-2 {tok['line-2']} · --on-accent {tok['on-accent']}")
     print(f"{'token':8} {'value':8} {'on bg':>6} {'on card':>7} {'button':>6} {'.u bg':>6} {'.u card':>7} {'band':>6}")

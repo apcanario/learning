@@ -24,8 +24,8 @@ The one home of the Learning Project (Pedro's self-study courses): the Personal 
 
 ## After a theme change
 
-1. Edit `design/theme.css` (a token in section 1 before a component).
-2. Copy it over `kit/shell.css`: `cp design/theme.css kit/shell.css`.
+1. A token before a component: edit `design/tokens.json`, then `node tools/tokens.mjs design/tokens.json design/tokens.css --write`. A rule: edit `design/theme.css`.
+2. `python3 kit/theme_css.py` writes `kit/shell.css` (the theme with the tokens in it; `build.py` does it too). Never copy the theme over it.
 3. `cd kit && python3 build.py && python3 verify.py` (ALL CHECKS PASSED; once per clone, `npm ci` in `kit/` first). `python3 kit/check.py --site` runs the checks that need no browser alone, in seconds (restructure C5).
 4. Publish Academy: the built site to its existing artifact (link in `docs/courses-index.md`), never a new one: the shell `kit/academy/index.html` with the fetched files `python3 publish_files.py` lists as `files` (`kit/README.md`, Site layout and sizes); then `./deploy.sh` for GitHub Pages.
 
