@@ -1473,9 +1473,9 @@ Slice A0 or S3 of `docs/archive/2026-12-22-C5-plan.md` (S3: figures on phones). 
 
 The nightly run has the fast check and every file of `kit/tests/`. `kit/verify.py` is not in it: it takes longer than a part may, its frame budget swings with the machine (P-NEXT2), and the slices of C5 move its checks to `kit/tests/`. Add what is left after slice S6.
 
-### 57-markdown-3-11 · Markdown 3.11 changes three pages (S)
+### 57-newer-markdown · A newer Markdown package draws the blanks right (S)
 
-`requirements.txt` pins `markdown==3.10.2`: it gives the committed pages byte for byte. 3.11.4 draws a line with two blanks (`______ ... ______`) as blanks; 3.10.2 reads the underscores as bold and italic, so those lines are wrong on the site today (SCE1 and DD-SCE1, among others). Take the new version with the next build that is published.
+`requirements.txt` pins `markdown==3.11`: it gives the committed pages byte for byte. 3.11.4 draws a line with two blanks (`______ ... ______`) as blanks; 3.11 reads the underscores as bold and italic, so those lines are wrong on the site today (SCE1 and DD-SCE1, among others). Take the new version with the next build that is published.
 
 ## Inbox
 
