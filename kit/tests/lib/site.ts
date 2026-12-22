@@ -31,7 +31,10 @@ const TYPES: Record<string, string> = {
 };
 
 // allow: console errors with this text are expected (the failed fetch of the split test)
-export type Size = { width: number; height: number; mobile: boolean; motion?: boolean; allow?: string };
+// scheme, scale, before and start (S4): a light system theme; a device scale that is not the phone's 3; a route or init
+// script set before the first load; start: false for a test that does its own first load
+export type Size = { width: number; height: number; mobile: boolean; motion?: boolean; allow?: string;
+  scheme?: 'dark' | 'light'; scale?: number; before?: (ctx: BrowserContext) => Promise<unknown>; start?: false };
 
 /** READY_JS alone, as verify.py's ready(): the visible panel holds its content. For a page or a frame. */
 export async function ready(where: Page | Frame): Promise<void> {
@@ -88,11 +91,11 @@ export const test = base.extend<{ open: (size: Size) => Promise<Page> }, { siteU
   open: async ({ browser, siteUrl }, use) => {
     const contexts: BrowserContext[] = [];
     const errors: string[] = [], allowed: string[] = ['fonts.g'];
-    await use(async ({ width, height, mobile, motion, allow }: Size) => {
+    await use(async ({ width, height, mobile, motion, allow, scheme, scale, before, start }: Size) => {
       if (allow) allowed.push(allow);
       const ctx = await browser.newContext({
-        viewport: { width, height }, deviceScaleFactor: mobile ? 3 : 1, isMobile: mobile, hasTouch: mobile,
-        colorScheme: 'dark', reducedMotion: motion ? 'no-preference' : 'reduce',
+        viewport: { width, height }, deviceScaleFactor: scale ?? (mobile ? 3 : 1), isMobile: mobile, hasTouch: mobile,
+        colorScheme: scheme ?? 'dark', reducedMotion: motion ? 'no-preference' : 'reduce',
       });
       contexts.push(ctx);
       await ctx.route('**/fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: routes.fontCss }));
@@ -102,12 +105,15 @@ export const test = base.extend<{ open: (size: Size) => Promise<Page> }, { siteU
           return r.fulfill({ status: 200, contentType: 'font/woff2', body: fs.readFileSync(file), headers: { 'Access-Control-Allow-Origin': '*' } });
         return r.abort();
       });
+      if (before) await before(ctx);
       const page = await ctx.newPage();
       page.setDefaultTimeout(30000);   // Python Playwright's default, as verify.py ran (Node has none: a click would wait out the test)
       page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
       page.on('pageerror', e => errors.push(String(e)));
-      await page.goto(siteUrl + '#home');
-      await settle(page, 'home');
+      if (start !== false) {
+        await page.goto(siteUrl + '#home');
+        await settle(page, 'home');
+      }
       return page;
     });
     for (const c of contexts) await c.close();
