@@ -4,7 +4,7 @@
 #
 # The third course of Personal Mythology, after Greece and Rome (designed 21 Nov 2026 on Fable 5.2, filed 23 Nov 2026 by row
 # S-EG0; docs/egypt-syllabus.md): private, read by the Project's own reader (docs/reader.md), on the History track. Unlike
-# Greece and Rome it is a markdown course (skills/new-course §1, P71; syllabus decision D6), not the history family's
+# Greece and Rome it is a markdown course (.claude/skills/new-course §1, P71; syllabus decision D6), not the history family's
 # courses/<id>/inputs/ form: its modules are filed as courses/egypt/<code>-<slug>.md and Academy reads them through
 # kit/pack.py. Like the public courses since sport-psychology: no source units, a seed bibliography (notes/bibliography.md),
 # its own prompts document. Codes EG1 to EG57 and DD-EG1 to DD-EG21 (syllabus D7), not the dotted unit.module form.

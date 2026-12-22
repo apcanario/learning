@@ -2,6 +2,7 @@
 name: file-unit
 description: File a finished Learning Project unit, then update its course data (reading page, counters, changelog), rebuild Academy, verify and publish it. Use after a unit is written or when asked to file one.
 ---
+<!-- GENERATED from personal-assistant-vault system/skills/file-unit. Do not edit here. -->
 
 # File a unit
 

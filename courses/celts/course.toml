@@ -4,7 +4,7 @@
 #
 # The sixth course of Personal Mythology, after Greece, Rome, Egypt, Persia and Norse (designed 13 Dec 2026 on Fable 5.2 by
 # row S-HIST0, filed 13 Dec 2026 by row S-CE0; docs/celts-syllabus.md): private, read by the Project's own reader
-# (docs/reader.md), on the History track. Like Egypt, Persia and Norse it is a markdown course (skills/new-course §1, P71; syllabus
+# (docs/reader.md), on the History track. Like Egypt, Persia and Norse it is a markdown course (.claude/skills/new-course §1, P71; syllabus
 # decision D5), not the history family's courses/<id>/inputs/ form: its modules are filed as courses/celts/<code>-<slug>.md
 # and Academy reads them through kit/pack.py. Like Egypt, Persia and Norse: no source units, a seed bibliography
 # (notes/bibliography.md), its own prompts document. Codes CE1 to CE49 and DD-CE1 to DD-CE12 (syllabus D6), not the dotted

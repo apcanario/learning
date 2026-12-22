@@ -1,6 +1,6 @@
 # Setup
 
-**28 October 2026:** the repository is https://github.com/apcanario/learning. Every session clones it and ends with a commit and push; nothing travels as a zip. `kit/` is Academy's builder with the history courses, `courses/` the vault (since A5 the source of the markdown courses' units; since S-DEC2 also their data, each course's pack), `docs/` the method layer, `skills/` the four account skills.
+**28 October 2026:** the repository is https://github.com/apcanario/learning. Every session clones it and ends with a commit and push; nothing travels as a zip. `kit/` is Academy's builder with the history courses, `courses/` the vault (since A5 the source of the markdown courses' units; since S-DEC2 also their data, each course's pack), `docs/` the method layer, `.claude/skills/` the copies of the four account skills.
 
 Exact steps to stand up the Learning Project and run it.
 
@@ -14,8 +14,8 @@ The Project copies are mirrors; the repo is canonical. The Project holds a named
 Replace a knowledge file whenever its source changes: `claude/BACKLOG-chats.md` and `claude/CHANGELOG-chats.md` at the end of every chat; `courses-index.md`, `method.md` and the course's data mirrors when they change. From a chat, the Projects tool's `project_write` with the repo path does it.
 
 ## 3. Install the four skills
-Skills belong to your account, not the Project. For each folder in `skills/` (`write-unit`, `audit-units`, `file-unit`, `new-course`):
-1. Zip the folder itself, so the zip's root is the folder (`write-unit.zip` → `write-unit/SKILL.md`).
+Skills belong to your account, not the Project. A session in a clone of this repo reads them from `.claude/skills/` with no install. For the claude.ai account, for each folder there (`write-unit`, `audit-units`, `file-unit`, `new-course`):
+1. Zip the folder itself, so the zip's root is the folder (`write-unit.zip` → `write-unit/SKILL.md`). The source is `apcanario/personal-assistant-vault`, `system/skills/`; a change is made there, then synced here.
 2. In claude.ai: **Customize → Skills → + → Create skill → Upload a skill**, and upload the zip.
 3. Check it appears in the list and is on.
 

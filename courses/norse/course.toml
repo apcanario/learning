@@ -4,7 +4,7 @@
 #
 # The fifth course of Personal Mythology, after Greece, Rome, Egypt and Persia (designed 13 Dec 2026 on Fable 5.2 by row
 # S-HIST0, filed 13 Dec 2026 by row S-NS0; docs/norse-syllabus.md): private, read by the Project's own reader
-# (docs/reader.md), on the History track. Like Egypt and Persia it is a markdown course (skills/new-course §1, P71; syllabus
+# (docs/reader.md), on the History track. Like Egypt and Persia it is a markdown course (.claude/skills/new-course §1, P71; syllabus
 # decision D5), not the history family's courses/<id>/inputs/ form: its modules are filed as courses/norse/<code>-<slug>.md
 # and Academy reads them through kit/pack.py. Like Egypt and Persia: no source units, a seed bibliography
 # (notes/bibliography.md), its own prompts document. Codes NS1 to NS55 and DD-NS1 to DD-NS12 (syllabus D6), not the dotted
