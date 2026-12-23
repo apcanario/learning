@@ -2,7 +2,7 @@
 id: 63-c5-verify-py-slice-s6-clean-up-then-the-one-full
 type: code
 size: M
-state: ready
+state: done
 blocked_by: []
 touches:
 needs_pedro:
@@ -10,6 +10,7 @@ place:
 model:
 done_when: the agreement file of the slice is in docs/archive/, and python3 kit/verify.py --full passes
 claim:
+closed: 2026-12-23
 ---
 
 # C5 · verify.py, slice S6: clean-up, then the one full run

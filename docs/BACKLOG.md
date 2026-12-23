@@ -1395,7 +1395,7 @@ Place: Any kit chat
 
 ### 31-p-next2 · P-NEXT2 · a frame budget that does not swing with the machine (S · blocked by 50-c5-next-slice)
 
-*Proposed (S-NEXT1 verify).* The home's frame budget (`FRAME_P50_MAX` 32 ms in `kit/verify.py`) swings with the machine: the same HEAD build measured 28.3 to 34.9 ms in six runs on a 2-core workspace, and S-NEXT1's first full verify failed once at 34.5 ms and passed on the rerun. Take the median of three runs, or raise the home's limit to 36 ms. ⚠ Changes a verify budget; it also bears on P-NAV13 (the budget is unproven against the fault it guards).
+*Proposed (S-NEXT1 verify).* The home's frame budget (32 ms: `P50_MAX` in `kit/tests/frames.spec.ts`; it was `FRAME_P50_MAX` in `kit/verify.py`) swings with the machine: the same HEAD build measured 28.3 to 34.9 ms in six runs on a 2-core workspace, and S-NEXT1's first full verify failed once at 34.5 ms and passed on the rerun. Take the median of three runs, or raise the home's limit to 36 ms. ⚠ Changes a verify budget; it also bears on P-NAV13 (the budget is unproven against the fault it guards).
 
 ### 32-p-next1 · P-NEXT1 · name "coming" in the omit comment of three editions (S)
 
@@ -1469,9 +1469,12 @@ The nightly run has the fast check and every file of `kit/tests/`. `kit/verify.p
 
 `requirements.txt` pins `markdown==3.11`: it gives the committed pages byte for byte. 3.11.4 draws a line with two blanks (`______ ... ______`) as blanks; 3.11 reads the underscores as bold and italic, so those lines are wrong on the site today (SCE1 and DD-SCE1, among others). Take the new version with the next build that is published.
 
-### 63-c5-verify-py-slice-s6-clean-up-then-the-one-full · C5 · verify.py, slice S6: clean-up, then the one full run (M)
+### 64-gate-under-7-minutes-for-sure-the-browser-parts · Gate under 7 minutes for sure: the browser parts in a matrix in gate.yml (from apcanario/toolkit) (S)
 
-Slice S6 of `docs/archive/2026-12-22-C5-plan.md`: `verify.py` becomes the runner; `--shots` and `--layout-shots` move unchanged to `kit/shots.py`; the phone identity check returns as one test. Then the one full run, which holds every check of S0 to S5 (it has not run since S0). S0 to S5 are merged when S5's pull request is.
+*From C5 S6 (23 Dec 2026).* The gate runs all browser parts in one Playwright run (`tools/gate_part.py`). On GitHub the
+job took 419 to 514 s: the tests are bound by the 4 processors of the runner (about 1,650 s of test time). More workers
+(6) were slower; Chromium without the GPU gave no time. Missing: a change of `.github/workflows/gate.yml`, a guard file:
+the browser parts as a matrix of two jobs (or a larger runner).
 
 ## Inbox
 
@@ -1602,6 +1605,10 @@ Place: After W-DD-CE12; Opus 5.5
 `design/tokens.json` was read from `design/theme.css` (step G2). `tools/tokens.mjs` compares a token file with a CSS that it built itself, so it cannot check a hand-written theme. The tool that can is `tokens/extract.py --check` of the toolkit.
 
 ## Done
+
+### 63-c5-verify-py-slice-s6-clean-up-then-the-one-full · C5 · verify.py, slice S6: clean-up, then the one full run (M · closed 2026-12-23)
+
+Slice S6 of `docs/archive/2026-12-22-C5-plan.md`: `verify.py` becomes the runner; `--shots` and `--layout-shots` move unchanged to `kit/shots.py`; the phone identity check returns as one test. Then the one full run, which holds every check of S0 to S5 (it has not run since S0). S0 to S5 are merged when S5's pull request is.
 
 ### 62-c5-verify-py-slice-s5-home-what-s-new-topography · C5 · verify.py, slice S5: home, What's new, topography, tiles, motion (M · closed 2026-12-23)
 

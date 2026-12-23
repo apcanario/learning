@@ -86,6 +86,7 @@ default_for = [
 "kit/rot_check.py" = ["fast"]
 "kit/thin.py" = ["fast"]
 "kit/verify.py" = ["fast"]
+"kit/shots.py" = ["fast"]
 "docs/site-log.md" = ["fast", "site-log"]
 "design/outlines/**" = ["fast", "reliefs"]
 # The tests: each file starts the parts that read it.
@@ -129,6 +130,9 @@ default_for = [
 # the frame rate measures the machine: verify.py's full run only, on 1 worker (FRAMES=1), never a part of the gate
 "kit/tests/frames.spec.ts" = ["fast"]
 "kit/tests/lib/frames.js" = ["fast"]
+# the phone identity holds a branch against its merge base: verify.py's full run only
+"kit/tests/phone.spec.ts" = ["fast"]
+"kit/tests/lib/phone_dump.js" = ["fast"]
 "kit/tests/lib/nav.ts" = ["pause", "history", "nav", "debug", "topbar", "layouts", "walk", "columns", "smoke", "home", "topo", "motion", "swell"]
 "kit/tests/lib/walk.ts" = ["history", "debug", "smoke"]
 "kit/tests/lib/nav_panel.js" = ["nav"]
