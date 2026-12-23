@@ -3,8 +3,8 @@
 verify.py keeps, per edition, a hash of every page's sources in kit/verify-hashes.json and in its default (scoped) run
 checks only the pages whose sources changed since the last run that ended ALL CHECKS PASSED, plus the pages that always
 run (the home, What's new, the Changelog and the Backlog) and the edition-wide checks (files and the shell, figure keys,
-opening notes, figure rules, the split, navigation, the home at every width, contrast of the home, private terms, the
-rot check, index_check).
+opening notes, figure rules, the split, navigation's smoke, the home at rest at 390 and 1280 px with the contrast of its
+hero, private terms, the rot check, index_check).
 
 A page's sources (page_hash):
   - what the build made of it: its section in the shell (index.html, the panel and everything in it) and the file it
@@ -225,7 +225,7 @@ def write_routes(scope, expect, path=ROUTES):
               'drawers': list(dict.fromkeys(['home'] + expect['areas'] + (expect['coursePages'] if scope.full else [
                   scope.ctx[p] for p in scope.changed if scope.ctx.get(p, 'root') != 'root']))),
               'omit': expect['omit'], 'fontCss': expect['fontCss'],
-              'expect': {k: expect[k] for k in ('figures', 'siteLog', 'coming', 'reading', 'phoneFigures', 'nav')}}
+              'expect': {k: expect[k] for k in ('figures', 'siteLog', 'coming', 'reading', 'phoneFigures', 'nav', 'home')}}
     path.write_text(json.dumps(routes, indent=1) + '\n', encoding='utf-8')
     return routes
 
@@ -237,7 +237,7 @@ def main():
     from courses import sub_pages
     ed = site_check.EDITIONS[site_check.EDITION]
     scope = Scope(site_check.SITE, site_check.EDITION, ed['brand'], site_check.COURSES, sub_pages, full='--full' in sys.argv)
-    r = write_routes(scope, expected.expected())
+    r = write_routes(scope, expected.expected(home='--no-home' not in sys.argv))
     print(f'{scope.mode}\n{ROUTES.name}: edition {r["edition"]}, {len(r["all"])} pages, {len(r["changed"])} changed')
 
 

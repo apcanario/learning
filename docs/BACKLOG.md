@@ -1469,9 +1469,9 @@ The nightly run has the fast check and every file of `kit/tests/`. `kit/verify.p
 
 `requirements.txt` pins `markdown==3.11`: it gives the committed pages byte for byte. 3.11.4 draws a line with two blanks (`______ ... ______`) as blanks; 3.11 reads the underscores as bold and italic, so those lines are wrong on the site today (SCE1 and DD-SCE1, among others). Take the new version with the next build that is published.
 
-### 62-c5-verify-py-slice-s5-home-what-s-new-topography · C5 · verify.py, slice S5: home, What's new, topography, tiles, motion (M)
+### 63-c5-verify-py-slice-s6-clean-up-then-the-one-full · C5 · verify.py, slice S6: clean-up, then the one full run (M)
 
-Slice S5 of `docs/archive/2026-12-22-C5-plan.md` (home, What's new, topography, tiles, motion). S0 to S4 are merged when this pull request is. One slice, one session, one pull request. After it, add the item for S6.
+Slice S6 of `docs/archive/2026-12-22-C5-plan.md`: `verify.py` becomes the runner; `--shots` and `--layout-shots` move unchanged to `kit/shots.py`; the phone identity check returns as one test. Then the one full run, which holds every check of S0 to S5 (it has not run since S0). S0 to S5 are merged when S5's pull request is.
 
 ## Inbox
 
@@ -1602,6 +1602,10 @@ Place: After W-DD-CE12; Opus 5.5
 `design/tokens.json` was read from `design/theme.css` (step G2). `tools/tokens.mjs` compares a token file with a CSS that it built itself, so it cannot check a hand-written theme. The tool that can is `tokens/extract.py --check` of the toolkit.
 
 ## Done
+
+### 62-c5-verify-py-slice-s5-home-what-s-new-topography · C5 · verify.py, slice S5: home, What's new, topography, tiles, motion (M · closed 2026-12-23)
+
+Slice S5 of `docs/archive/2026-12-22-C5-plan.md` (home, What's new, topography, tiles, motion). S0 to S4 are merged when this pull request is. One slice, one session, one pull request. After it, add the item for S6.
 
 ### 61-c5-verify-py-slice-s4-navigation-and-layouts · C5 · verify.py, slice S4: navigation and layouts (M · closed 2026-12-22)
 

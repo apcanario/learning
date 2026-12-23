@@ -15,9 +15,9 @@ slow = []
 [smoke]
 command = "python3 tools/gate_part.py"
 parts_env = "GATE_PART"
-parts = ["fast", "harness", "site-log", "coming", "figures", "phone-figures", "pause", "split", "reading", "reliefs", "seps", "sweep", "nav", "history", "debug", "topbar", "layouts", "walk", "columns", "smoke", "build"]
+parts = ["fast", "harness", "site-log", "coming", "figures", "phone-figures", "pause", "split", "reading", "reliefs", "seps", "sweep", "nav", "history", "debug", "topbar", "layouts", "walk", "columns", "smoke", "home", "topo", "motion", "swell", "build"]
 # a file in no list: every part of the row gate
-default = ["fast", "harness", "site-log", "coming", "figures", "phone-figures", "pause", "split", "reading", "reliefs", "seps", "sweep", "nav", "history", "debug", "topbar", "layouts", "walk", "columns", "smoke"]
+default = ["fast", "harness", "site-log", "coming", "figures", "phone-figures", "pause", "split", "reading", "reliefs", "seps", "sweep", "nav", "history", "debug", "topbar", "layouts", "walk", "columns", "smoke", "home", "topo", "motion", "swell"]
 default_for = [
   # what every page is made of, and what the tests hold it against
   "kit/academy/**", "kit/shell.js", "kit/shell.css", "design/theme.css", "design/tokens.css", "kit/theme_css.py", "kit/fonts/**",
@@ -100,7 +100,7 @@ default_for = [
 "kit/tests/reliefs.spec.ts" = ["reliefs"]
 "kit/tests/seps.spec.ts" = ["seps"]
 "kit/tests/sweep.spec.ts" = ["sweep"]
-"kit/tests/lib/reading.ts" = ["phone-figures", "pause", "split", "reading", "reliefs", "seps", "nav", "history", "debug", "topbar", "layouts", "walk", "columns", "smoke"]
+"kit/tests/lib/reading.ts" = ["phone-figures", "pause", "split", "reading", "reliefs", "seps", "nav", "history", "debug", "topbar", "layouts", "walk", "columns", "smoke", "home", "topo", "motion", "swell"]
 "kit/tests/lib/box.js" = ["sweep", "columns"]
 "kit/tests/lib/target.js" = ["sweep", "columns"]
 "kit/tests/lib/frame.js" = ["sweep"]
@@ -110,7 +110,7 @@ default_for = [
 "kit/tests/lib/src.js" = ["reading"]
 "kit/tests/lib/settle.js" = ["reading", "split"]
 "kit/tests/lib/relief.js" = ["reliefs"]
-"kit/tests/lib/swell_at.js" = ["reliefs", "seps"]
+"kit/tests/lib/swell_at.js" = ["reliefs", "seps", "motion", "swell"]
 "kit/tests/lib/sep.js" = ["seps"]
 "kit/tests/lib/cmp.js" = ["phone-figures"]
 "kit/tests/lib/mtx.js" = ["phone-figures"]
@@ -129,7 +129,7 @@ default_for = [
 # the frame rate measures the machine: verify.py's full run only, on 1 worker (FRAMES=1), never a part of the gate
 "kit/tests/frames.spec.ts" = ["fast"]
 "kit/tests/lib/frames.js" = ["fast"]
-"kit/tests/lib/nav.ts" = ["pause", "history", "nav", "debug", "topbar", "layouts", "walk", "columns", "smoke"]
+"kit/tests/lib/nav.ts" = ["pause", "history", "nav", "debug", "topbar", "layouts", "walk", "columns", "smoke", "home", "topo", "motion", "swell"]
 "kit/tests/lib/walk.ts" = ["history", "debug", "smoke"]
 "kit/tests/lib/nav_panel.js" = ["nav"]
 "kit/tests/lib/nav_foot.js" = ["nav"]
@@ -147,6 +147,28 @@ default_for = [
 "kit/tests/lib/walk_state.js" = ["walk"]
 "kit/tests/lib/tablet_cols.js" = ["columns"]
 "kit/tests/lib/desktop_side.js" = ["columns"]
+"kit/tests/home.spec.ts" = ["home"]
+"kit/tests/topo.spec.ts" = ["topo"]
+"kit/tests/motion.spec.ts" = ["motion"]
+"kit/tests/swell.spec.ts" = ["swell"]
+# the load measure measures the machine, as the frame rate: verify.py's full run only
+"kit/tests/perf.spec.ts" = ["fast"]
+"kit/tests/lib/homechecks.ts" = ["home", "topo", "motion", "swell"]
+"kit/tests/lib/png.ts" = ["home", "motion"]
+"kit/tests/lib/land.js" = ["home"]
+"kit/tests/lib/hero_texts.js" = ["home", "motion"]
+"kit/tests/lib/harea.js" = ["motion"]
+"kit/tests/lib/home.js" = ["home", "motion"]
+"kit/tests/lib/swell_lines.js" = ["motion"]
+"kit/tests/lib/topo.js" = ["topo", "motion"]
+"kit/tests/lib/tiles.js" = ["topo"]
+"kit/tests/lib/area.js" = ["topo"]
+"kit/tests/lib/whats_new.js" = ["home"]
+"kit/tests/lib/hero_all.js" = ["motion"]
+"kit/tests/lib/pose.js" = ["motion"]
+"kit/tests/lib/lines.js" = ["motion", "swell"]
+"kit/tests/lib/swell_amp.js" = ["motion"]
+"kit/tests/lib/swell.js" = ["swell"]
 
 [seed]
 small = {}

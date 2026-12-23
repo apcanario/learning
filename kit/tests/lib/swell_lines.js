@@ -1,0 +1,1 @@
+(sel) => [...document.querySelectorAll(sel + ' .topo:not(.topo-sep):not(.relief) > svg.topo-l')].filter(s => getComputedStyle(s).display !== 'none').reduce((n, s) => n + s.querySelectorAll('path').length, 0)

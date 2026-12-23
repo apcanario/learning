@@ -18,9 +18,9 @@ export default defineConfig({
   // CHROMIUM_PATH: a Chromium already on the machine; unset, Playwright uses the one `npx playwright install chromium` put there
   use: { trace: 'off', launchOptions: process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {} },
   projects: [
-    { name: 'site', testIgnore: /frames\.spec\.ts/ },
+    { name: 'site', testIgnore: /(frames|perf)\.spec\.ts/ },
     { name: 'webkit', testMatch: /(history|pause)\.spec\.ts/, use: { browserName: 'webkit', launchOptions: {} } },
-    // the frame rate measures the machine: alone, on 1 worker, only when asked (verify.py's full run sets FRAMES)
-    ...(process.env.FRAMES ? [{ name: 'frames', testMatch: /frames\.spec\.ts/, workers: 1 }] : []),
+    // the frame rate and the load measure the machine: alone, on 1 worker, only when asked (verify.py's full run sets FRAMES)
+    ...(process.env.FRAMES ? [{ name: 'frames', testMatch: /(frames|perf)\.spec\.ts/, workers: 1 }] : []),
   ],
 });
