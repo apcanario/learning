@@ -38,9 +38,12 @@ line; a `PHONE_BASE` that does not exist: red. A route that never serves the old
 | de77676 | the same, 6 workers | 514 | 7.7 min |
 | 8fb312b | 4 workers, Chromium without the GPU | 465 | 7.0 min |
 | af3054f | 4 workers (the GPU flags taken out again) | 419 | 6.2 min |
+| 296b96c | the same, records only since af3054f | 578 | 8.6 min |
+| ed9edbd | after the review | 468 | 7.0 min |
 
 `e8aefa8` holds the first commit only. The GPU flags also moved one printed contrast (What's new, 5.62 to 5.32), so they
-went. **7 minutes is not reached for sure:** the same setup gave 419 to 481 s. The tests are bound by the processors.
+went. **7 minutes is not reached for sure:** the same setup gave 419 to 578 s. The tests are bound by the processors, and the runners
+differ (test time summed over the workers: 1,433 to 2,022 s for the same tests).
 Missing: a change of `gate.yml` (a guard file): the browser parts as a matrix, or a larger runner (backlog item 64).
 
 Seconds of test time per part on 8fb312b: sweep 471, motion 349, reliefs 187, phone-figures 166, reading 125, seps 112,
@@ -58,6 +61,9 @@ skipped, 511 s; frames and load alone, 2 passed, 39 s; the rest (site_check, rou
 found. Test time per file, s: sweep 670, motion 367, reliefs 191, phone-figures 178, reading 136, seps 120, topo 62,
 phone 60, layouts 40, nav 32, swell 31, topbar 28, frames 27, home 17, walk 15, debug 13, history 12, perf 10,
 pause 9, split 5, site-log 5, columns 4, smoke 3, coming 3.
+
+The run was repeated after the repairs of the review, on the final code (84769b7f and after): ALL CHECKS PASSED,
+455 s; 195 passed, 6 skipped, 398 s; frames and load 38 s. A scoped `verify.py` with no page changed: 39 s.
 
 ## What differs from the old phone identity
 
