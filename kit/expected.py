@@ -218,7 +218,7 @@ def _wc(frag):
     body = re.split(r'<h2>\s*Self-test', FIGBLOCK.sub(' ', frag))[0]
     return len(re.sub(r'<[^>]+>', ' ', body).split())
 def home_expect():
-    import importlib.util, vault
+    import vault
     prov = provenance()
     from howbuilt import front
     courses, dated, areas, area_pages = {}, [], [], {}

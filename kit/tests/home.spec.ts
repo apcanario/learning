@@ -3,7 +3,7 @@
 // covers eight viewports; a scoped run 390 and 1280 px. With motion: motion.spec.ts.
 import { test, expect, ready } from './lib/site';
 import { call, js, full } from './lib/reading';
-import { guardList, faultList, newPage } from './lib/nav';
+import { guardList, faultList, newPage, py } from './lib/nav';
 import { H, BASE, HOME_WIDTHS, VIEWPORTS, NEW_VIEWPORTS, guardExpect, checkHome, checkNew, theme } from './lib/homechecks';
 
 const LAND_JS = js('land');
@@ -34,7 +34,7 @@ for (const [name, width, height, mobile] of [...VIEWPORTS, ...HOME_WIDTHS, ...NE
       await page.click(`#${at} ${sel}`); await page.waitForTimeout(300); await ready(page); await page.waitForTimeout(300);
       const land: any[] = await call(page, LAND_JS, t);
       // an id inside a page stops clear of the 56 px bar
-      if (!land[1] || (land[2] !== null && !((land[0] === t ? -5 : 56) <= land[2] && land[2] <= land[4])) || land[3] === false) fails.push(`${at} desktop: tapping ${sel} (#${t}) lands on ${JSON.stringify(land)}`);
+      if (!land[1] || (land[2] !== null && !((land[0] === t ? -5 : 56) <= land[2] && land[2] <= land[4])) || land[3] === false) fails.push(`${at} desktop: tapping ${sel} (#${t}) lands on ${py(land)}`);
       else console.log(`${at} desktop: ${sel} opens #${t} on ${land[0]}, at ${land[2]} px` + (land[3] ? ', its card open' : ''));
     }
   }
