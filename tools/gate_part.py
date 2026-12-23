@@ -20,7 +20,6 @@ KIT = ROOT / 'kit'
 CI = bool(os.environ.get('CI'))
 HOME_PARTS = ('home', 'motion', 'topo', 'swell')
 NOT_BROWSER = ('fast', 'build')
-WORKERS = ['--workers=6']   # the one run only: at 4, a runner of 4 cores stood a sixth idle (the tests wait on the browser)
 BATCH = ROOT / '.gate' / 'batch.json'
 
 
@@ -156,7 +155,7 @@ def batch(part):
     BATCH.parent.mkdir(exist_ok=True)   # .gate/ is ignored by git: no later part and no plan sees these two files
     report = BATCH.parent / 'report.json'
     report.unlink(missing_ok=True)
-    cmd = ['npx', 'playwright', 'test', *(f'tests/{p}.spec.ts' for p in parts), '--trace', 'off', '--reporter=list,json', *WORKERS]
+    cmd = ['npx', 'playwright', 'test', *(f'tests/{p}.spec.ts' for p in parts), '--trace', 'off', '--reporter=list,json']
     print(f'one run for {len(parts)} parts: {" ".join(parts)}\n$ ' + ' '.join(cmd), flush=True)
     code = subprocess.run([shutil.which('npx') or 'npx', *cmd[1:]], cwd=KIT,
                           env={**os.environ, 'PLAYWRIGHT_JSON_OUTPUT_NAME': str(report)}).returncode
