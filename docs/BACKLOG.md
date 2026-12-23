@@ -1290,21 +1290,6 @@ Minutes: 30
 
 `file-unit` and `new-course` are generated from the vault, so they are not edited here. Until then `docs/method.md` section 10 says how to read them.
 
-### 60-ruleset-on-main · The ruleset on main (S · needs Pedro)
-
-After the pull request of step P12 is merged. From then on `kit/land.py land` cannot push to `main`: `docs/method.md` section 10 has the steps that replace it.
-
-#### For Pedro
-Device: laptop
-App: Terminal, in a clone of apcanario/toolkit
-Button: Enter
-Paste: 
-```
-sh guard/ruleset.sh --apply learning
-```
-You see: the script says that the ruleset, the label and secret scanning are set
-Minutes: 5
-
 ## Ready
 
 ### 01-c-eg-len · C-EG-LEN · Egypt, the length correction (M)
@@ -1476,6 +1461,9 @@ job took 419 to 514 s: the tests are bound by the 4 processors of the runner (ab
 (6) were slower; Chromium without the GPU gave no time. Missing: a change of `.github/workflows/gate.yml`, a guard file:
 the browser parts as a matrix of two jobs (or a larger runner).
 
+*23 Dec 2026, later.* Guard v0.28.0 (pull request 17) changed `gate.yml`: the check `gate` can now run on several machines.
+No change of the kit has run since, so its time is not measured.
+
 ## Inbox
 
 ### 20-p-dec28 · P-DEC28 · a mixed edition and the private-terms check
@@ -1617,6 +1605,21 @@ Slice S5 of `docs/archive/2026-12-22-C5-plan.md` (home, What's new, topography, 
 ### 61-c5-verify-py-slice-s4-navigation-and-layouts · C5 · verify.py, slice S4: navigation and layouts (M · closed 2026-12-22)
 
 Slice S4 of `docs/archive/2026-12-22-C5-plan.md` (navigation and layouts; or A0, in the toolkit, another lane). S0 to S3 are merged when this pull request is. One slice, one session, one pull request. After it, add the item for S5.
+
+### 60-ruleset-on-main · The ruleset on main (S · closed 2026-12-23)
+
+After the pull request of step P12 is merged. From then on `kit/land.py land` cannot push to `main`: `docs/method.md` section 10 has the steps that replace it.
+
+#### For Pedro
+Device: laptop
+App: Terminal, in a clone of apcanario/toolkit
+Button: Enter
+Paste: 
+```
+sh guard/ruleset.sh --apply learning
+```
+You see: the script says that the ruleset, the label and secret scanning are set
+Minutes: 5
 
 ### 51-relief-comment-swallows-a-check · A comment swallows one check of the drawings (S · closed 2026-12-22)
 

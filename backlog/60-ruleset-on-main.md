@@ -2,7 +2,7 @@
 id: 60-ruleset-on-main
 type: code
 size: S
-state: waiting
+state: done
 blocked_by: []
 touches:
 needs_pedro: Run the ruleset script once, after the merge of step P12.
@@ -10,6 +10,7 @@ place:
 model:
 done_when: gh api repos/apcanario/learning/rulesets lists the ruleset
 claim:
+closed: 2026-12-23
 ---
 
 # The ruleset on main
