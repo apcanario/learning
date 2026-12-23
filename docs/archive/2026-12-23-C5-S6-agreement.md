@@ -6,7 +6,7 @@
 
 | What | Now | Proof |
 |---|---|---|
-| `kit/verify.py` | the runner, 87 lines (598 before) | the full run below |
+| `kit/verify.py` | the runner, 89 lines (598 before) | the full run below |
 | `--shots`, `--layout-shots` | `kit/shots.py`, cut from `verify.py` by script; `verify.py --shots` runs the checks, then `shots.py` | main's `verify.py` (checks stubbed) and `shots.py`, `--shots --page m23`: 612 files each, the same names, all 612 byte-equal |
 | the phone identity | `kit/tests/phone.spec.ts`, `lib/phone_dump.js` (the old string) | the table below |
 | the old docstring of `verify.py` | `docs/checks.md` | |
