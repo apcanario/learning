@@ -24,7 +24,7 @@ run only. The full matrix of viewports and themes is on a sample of pages (each 
 
 The checks that need no browser (the split on disk, figure keys and rules, opening notes, the outline library, the plain
 words of the Backlog and Changelog pages, private terms, index_check, the rot check) are in kit/site_check.py since
-restructure C5; this file runs them too, and `python3 check.py --site` runs them alone in seconds. 
+restructure C5; `verify.py` runs them too, and `python3 check.py --site` runs them alone in seconds. 
 S-DEC4 (20 Nov 2026), verify by scope (kit/verify_scope.py): the default run checks only the pages whose sources changed
 since the edition's last passed run, recorded in kit/verify-hashes.json, plus the home, What's new, the Changelog and
 the Backlog, and runs every edition-wide check (files and the shell, figure keys, opening notes, figure rules, the

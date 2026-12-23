@@ -110,7 +110,7 @@ def gate_run():
 
 
 def outcomes(report, code, parts):
-    """{part: (passed, tests, seconds)} from Playwright's JSON report. A part passes when its file has tests, none of them
+    """{part: (passed, tests, seconds)} from Playwright's JSON report. A part passes when a test of its file ran, none
     failed, the run has no error of its own, and a run that ended badly has a failed test to show for it."""
     seen = {}
 
@@ -118,7 +118,7 @@ def outcomes(report, code, parts):
         for s in suite.get('specs', []):
             got = seen.setdefault(s['file'], [True, 0, 0.0])
             got[0] = got[0] and s['ok']
-            got[1] += len(s['tests'])
+            got[1] += sum(t.get('status') != 'skipped' for t in s['tests'])   # the tests that ran
             got[2] += sum(r.get('duration', 0) for t in s['tests'] for r in t['results']) / 1000
             # a test the run never reached (stopped early) is no pass
             got[0] = got[0] and all(t['results'] for t in s['tests'])
@@ -137,7 +137,7 @@ def outcomes(report, code, parts):
 
 def batch(part):
     """This part's result from the one run of its gate run, which this call starts if it is the first; None: run alone."""
-    if not (CI or os.environ.get('GATE_BATCH')):
+    if not CI:   # on a machine a file can change while the gate runs: each part reads it as it stands when the part runs
         return None
     run_id, planned = gate_run()
     if not run_id:

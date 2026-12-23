@@ -41,9 +41,10 @@ test('phone identity: boxes and styles as with the theme of the merge base', asy
   expect(pages.filter(p => !shell.includes(`id="${p}"`)), 'views that are no panel of the shell').toEqual([]);
   expect(pages.length, 'fewer than three views to compare').toBeGreaterThan(2);
 
+  let swapped = 0;   // a route that never answers would compare the built site with itself
   async function measure(swap: boolean, width: number, height: number, theme: 'dark' | 'light'): Promise<Record<string, string>> {
     const page = await open({ width, height, mobile: true, scale: 1, scheme: theme, start: false,
-      before: async ctx => { if (swap) await ctx.route(siteUrl, r => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: old })); } });
+      before: async ctx => { if (swap) await ctx.route(siteUrl, r => { swapped++; return r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: old }); }); } });
     await page.goto(siteUrl + '#home'); await page.waitForTimeout(200);
     await page.evaluate(([k, t]) => localStorage.setItem(k, t), [routes.themeKey, theme]);
     const got: Record<string, string> = {};
@@ -69,7 +70,10 @@ test('phone identity: boxes and styles as with the theme of the merge base', asy
   for (const [width, height, theme] of VIEWS) {
     let a: Record<string, string> = {}, b: Record<string, string> = {}, diff: string[] = [];
     for (let k = 0; k < 3; k++) {   // as before: a difference must show in three tries
-      a = await measure(true, width, height, theme); b = await measure(false, width, height, theme);
+      const before = swapped;
+      a = await measure(true, width, height, theme);
+      expect(swapped, 'the merge base\'s theme was never swapped in').toBeGreaterThan(before);
+      b = await measure(false, width, height, theme);
       diff = Object.keys(a).filter(p => a[p] !== b[p]);
       if (!diff.length) break;
       retried++;
