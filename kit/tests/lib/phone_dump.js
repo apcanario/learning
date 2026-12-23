@@ -1,0 +1,5 @@
+() => { const props = ['display','position','width','height','margin-top','margin-bottom','margin-left','margin-right','padding-top','padding-left','padding-right','padding-bottom','font-size','line-height','color','background-color','grid-template-columns','min-height','max-width','visibility','opacity','transform','border-left-width','box-shadow','content-visibility','overflow-x','overflow-y','top','left','right','bottom','flex-direction','justify-content','column-gap','row-gap','z-index'];
+  const out = [], els = [document.documentElement, document.body, ...document.querySelectorAll('.top, .top *, #drawer, #drawer *, #backdrop, main, main > .panel:not([hidden]), main > .panel:not([hidden]) *')];
+  for (const e of els) { const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    out.push([e.tagName, e.id, e.getAttribute('class'), Math.round(r.left * 10) / 10, Math.round(r.top * 10) / 10, Math.round(r.width * 10) / 10, Math.round(r.height * 10) / 10, props.map(p => cs.getPropertyValue(p)).join('|')]); }
+  return [document.documentElement.scrollWidth, document.documentElement.scrollHeight, out]; }
