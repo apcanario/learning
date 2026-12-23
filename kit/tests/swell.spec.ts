@@ -27,6 +27,8 @@ for (const [name, width, height, mobile] of WIDTHS) for (const motion of [true, 
       const r: any = await call(page, SWELL_JS, [pid, POSES, H.btime, motion, width < 390]);
       const tag = `${pid} ${name} ${th}${motion ? ' motion' : ' reduced'}`;
       fails.push(...r.bad.slice(0, 4).map((b: string) => `swell ${tag}: ${b}`));
+      // a page with no contour drawing would pass the reduced-motion half with nothing to hold still
+      expect(await page.locator(`#${pid} .topo svg.topo-l`).count(), `swell ${tag}: no drawing on the page`).toBeGreaterThan(0);
       if (motion) {
         rows[pid] = { drawings: r.drawings, lines: r.lines, joins: r.joins };
         expect(r.drawings, `swell ${tag}: no drawing measured`).toBeGreaterThan(0);

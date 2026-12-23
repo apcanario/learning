@@ -1,11 +1,12 @@
 // The topography and the tiles at rest (restructure C5, S5): check_topo, check_tiles and check_area of verify.py, under
 // reduced motion. The full matrix (eight viewports, dark and light) on the home, What's new, one history home, one
 // markdown home and one area page, and the pages without a topography; every other course home, area page and reading
-// page at 390 and 1280 px, dark. A scoped run: 390 and 1280 px, its own pages with the home and What's new.
+// page at 390 and 1280 px, dark, where the other course homes and area pages also have their hero texts measured against
+// the contours (texts_contrast). A scoped run: 390 and 1280 px, its own pages with the home and What's new.
 import { test, expect } from './lib/site';
 import { full } from './lib/reading';
 import { guardList, faultList, newPage } from './lib/nav';
-import { H, BASE, HOME_WIDTHS, VIEWPORTS, NEW_VIEWPORTS, guardExpect, scopeOf, checkTopo, checkTiles, checkArea, hashTo, openPlanned, theme } from './lib/homechecks';
+import { H, BASE, HOME_WIDTHS, VIEWPORTS, NEW_VIEWPORTS, guardExpect, scopeOf, checkTopo, checkTiles, checkArea, textsContrast, hashTo, openPlanned, theme } from './lib/homechecks';
 
 for (const [name, width, height, mobile] of [...HOME_WIDTHS, ...VIEWPORTS, ...NEW_VIEWPORTS]) test(`topography and tiles ${name}`, async ({ open, siteUrl }) => {
   test.setTimeout(600_000);
@@ -22,7 +23,7 @@ for (const [name, width, height, mobile] of [...HOME_WIDTHS, ...VIEWPORTS, ...NE
   const reads: string[] = await page.evaluate(() => { const seen: Record<string, number> = {}, out: string[] = []; document.querySelectorAll('.panel[data-kind="report"]').forEach(p => { const c = p.getAttribute('data-ctx')!; if (!seen[c]) { seen[c] = 1; out.push(p.id); } }); return out; });
   expect(reads.length, 'the shell holds no reading page').toBeGreaterThan(0);
   const topoPages = scopeOf(H.topoAll), nonePages = scopeOf(H.nonePages);
-  let heroes = 0;
+  let heroes = 0, contrasts = 0;
   for (const th of ['dark', 'light'] as const) {
     if (th === 'light') await theme(page);
     const matrix = (pid: string) => H.fullMatrix.includes(pid) || H.nonePages.includes(pid) || (th === 'dark' && BASE.includes(name));
@@ -38,6 +39,12 @@ for (const [name, width, height, mobile] of [...HOME_WIDTHS, ...VIEWPORTS, ...NE
       }
       const t = await checkTopo(page, pid, `${name} ${th}`, fails);
       if (t.hero) heroes++;
+      // the hero's texts against the contours under them, at rest, on every page that gets no motion pass (verify.py
+      // measured every sampled course home and area page; motion.spec.ts measures the four of the full matrix)
+      if (th === 'dark' && BASE.includes(name) && topoPages.includes(pid) && !(full && H.fullMatrix.includes(pid))) {
+        await textsContrast(page, pid, `${name} ${th}`, fails);
+        contrasts++;
+      }
       if (topoPages.includes(pid) && pid !== 'new') {
         await page.evaluate((p) => document.querySelectorAll<HTMLDetailsElement>(`#${p} details[data-mods]`).forEach((d, k) => d.open = k < 2), pid); await page.waitForTimeout(60);
         const tl = await checkTiles(page, pid, `${name} ${th}`, fails);
@@ -48,5 +55,6 @@ for (const [name, width, height, mobile] of [...HOME_WIDTHS, ...VIEWPORTS, ...NE
     }
   }
   expect(heroes, 'no hero topography was measured').toBeGreaterThan(0);
+  if (full && BASE.includes(name)) expect(contrasts, 'every sampled page outside the full matrix has its hero texts measured').toBe(H.topoAll.filter((p: string) => !H.fullMatrix.includes(p)).length);
   expect(fails).toEqual([]);
 });

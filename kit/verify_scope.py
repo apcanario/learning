@@ -3,8 +3,8 @@
 verify.py keeps, per edition, a hash of every page's sources in kit/verify-hashes.json and in its default (scoped) run
 checks only the pages whose sources changed since the last run that ended ALL CHECKS PASSED, plus the pages that always
 run (the home, What's new, the Changelog and the Backlog) and the edition-wide checks (files and the shell, figure keys,
-opening notes, figure rules, the split, navigation, the home at every width, contrast of the home, private terms, the
-rot check, index_check).
+opening notes, figure rules, the split, navigation's smoke, the home at rest at 390 and 1280 px with the contrast of its
+hero, private terms, the rot check, index_check).
 
 A page's sources (page_hash):
   - what the build made of it: its section in the shell (index.html, the panel and everything in it) and the file it

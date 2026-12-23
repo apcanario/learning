@@ -21,6 +21,7 @@ test('LCP and the longest task on a fresh load', async ({ open, siteUrl }) => {
       new PerformanceObserver(l => l.getEntries().forEach(e => { p.lt = Math.max(p.lt, e.duration); p.n++; })).observe({ type: 'longtask', buffered: true }); });
     await page.waitForTimeout(3000);
     const m: any = await page.evaluate(() => (window as any).__p92);
+    expect(m.lcp, `${pid}: no largest-contentful-paint entry: nothing was measured`).toBeGreaterThan(0);
     console.log(`${pid} phone motion: LCP ${m.lcp.toFixed(0)} ms, longest task ${m.lt.toFixed(0)} ms (${m.n} long tasks over 50 ms), on a fresh load from the local server`);
   }
 });

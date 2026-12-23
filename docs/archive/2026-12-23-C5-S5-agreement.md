@@ -38,6 +38,16 @@ One fault at a time, the same one in two clones, on the committed build. Old: a 
 
 LCP and the longest task have no planted row: they print numbers and judge nothing, old and new. Their one fault (no course home to measure) is in the guards. Plants that changed nothing on either side were replaced and do not count.
 
+## The review
+
+A fresh agent, given the diff and the claims only, proved one claim false: `texts_contrast` had run on every sampled course home and area page (in the motion passes), and the new specs measured only the four pages of the full matrix, so Rome, Brand + AI (two) and five area pages had no hero contrast check. `topo.spec.ts` now measures them at rest at 390 and 1280 px, dark, and a scoped run does so for its own pages.
+
+| # | Planted fault | Old finds it | New finds it | Note |
+|---|---|---|---|---|
+| RV1 | a dim lede on Rome and on the Marketing area page | yes (1.09:1, 1.05:1, the reviewer's run) | yes (1.07:1, 1.05:1), red at 390 and 1280 px | the old ratios are from the motion poses, so the two do not compare as strings |
+
+It also found: the reduced-motion half of the swell asserted no drawing (now it does; red with a page that has none); the load measure asserted nothing (now an LCP of 0 is red); one docstring of `verify_scope.py` was out of date. Its other attempts found the claims true: the 14 JavaScript strings equal the old ones, and 152 old fault strings from its own plants all appear in the new output.
+
 ## Guards
 
 Each row is a made-up `.verify-routes.json`.
@@ -55,7 +65,7 @@ Each row is a made-up `.verify-routes.json`.
 
 ## What differs
 
-- **The full matrix** (eight viewports, dark and light; with motion the five poses) is on the home, What's new, one history home (Greece), one markdown home (Information architecture), one area page (History) and the pages without a topography. Every other course home, area page and reading page: 390 and 1280 px, dark, at rest. The other course homes and area pages get no motion pass. This is what the plan says; a fault of width, light theme or motion on such a page now slips.
+- **The full matrix** (eight viewports, dark and light; with motion the five poses) is on the home, What's new, one history home (Greece), one markdown home (Information architecture), one area page (History) and the pages without a topography. Every other course home, area page and reading page: 390 and 1280 px, dark, at rest, with the hero's texts measured on the course homes and area pages. They get no motion pass. This is what the plan says; a fault of width, light theme or motion on such a page now slips.
 - **A scoped run** checks at rest, at 390 and 1280 px, the home, What's new and its own pages; the motion passes, the swell and the load measure are in a full run only. The old scoped run ran them. The gate on GitHub runs all of them except the load measure when the built site, the kit or the theme changes.
 - **LCP and the longest task** run with the frame test (project `frames`, 1 worker, full run only). Not in the gate, where they never were.
 - **The contrast screenshot** covers only the rectangle that holds the text boxes; the old one covered the screen (or the whole hero) and cropped. The crop arithmetic is the same. Two whole shots of one paused page already differ in the colours of 119 of 2,020 boxes; a clipped and a whole shot differ in 128.
@@ -70,7 +80,7 @@ Each row is a made-up `.verify-routes.json`.
 | What | Time |
 |---|---|
 | Whole scoped `verify.py`, `viz-examples` marked as changed, after S4 | 602 s |
-| The same, after S5 | 51 s (of it `kit/tests/` 30 s; the rest is the no-browser checks and the routes file) |
+| The same, after S5 and the repair | 55 s (of it `kit/tests/` 34 s; the rest is the no-browser checks and the routes file) |
 | `kit/tests/`, full (200 tests: 194 passed, 6 WebKit skipped), 4 workers | 7.4 min |
 
 One run each. No full `verify.py` run: one comes after S6.
