@@ -20,7 +20,7 @@ KIT = ROOT / 'kit'
 CI = bool(os.environ.get('CI'))
 HOME_PARTS = ('home', 'motion', 'topo', 'swell')
 NOT_BROWSER = ('fast', 'build')
-WORKERS = []
+WORKERS = ['--workers=6']   # the one run only: at 4, a runner of 4 cores stood a sixth idle (the tests wait on the browser)
 BATCH = ROOT / '.gate' / 'batch.json'
 
 
@@ -87,8 +87,8 @@ def spec(part):
 
 
 def gate_run():
-    """(an id of the gate.py process that started this part, its plan's parts); (None, []) where that cannot be known:
-    off Linux, or a part started by hand."""
+    """(an id of the gate.py process that started this part, a call that gives its plan's parts); (None, None) where that
+    cannot be known: off Linux, or a part started by hand. The plan is asked for only when there is no result yet."""
     try:
         proc = pathlib.Path(f'/proc/{os.getppid()}')
         argv = [a.decode() for a in (proc / 'cmdline').read_bytes().split(b'\0') if a]
@@ -96,11 +96,18 @@ def gate_run():
         at = next(i for i, a in enumerate(argv) if pathlib.Path(a).name == 'gate.py')
         args = ['plan' if a == 'run' else a for a in argv[at + 1:]]
         if 'plan' not in args:
-            return None, []
-        out = subprocess.run([sys.executable, argv[at], *args], cwd=proc / 'cwd', capture_output=True, text=True, check=True).stdout
-        return f'{os.getppid()}:{born}', json.loads(out)['parts']
-    except (OSError, ValueError, KeyError, IndexError, StopIteration, subprocess.CalledProcessError):
-        return None, []
+            return None, None
+    except (OSError, ValueError, IndexError, StopIteration):
+        return None, None
+
+    def planned():
+        try:
+            out = subprocess.run([sys.executable, argv[at], *args], cwd=proc / 'cwd', capture_output=True, text=True, check=True).stdout
+            return json.loads(out)['parts']
+        except (OSError, ValueError, KeyError, subprocess.CalledProcessError):
+            return []
+
+    return f'{os.getppid()}:{born}', planned
 
 
 def outcomes(report, code, parts):
@@ -142,7 +149,7 @@ def batch(part):
         kept = {}
     if kept.get('run') == run_id:
         return kept['parts'].get(part)
-    parts = [p for p in planned if p not in NOT_BROWSER and spec(p).is_file()]
+    parts = [p for p in planned() if p not in NOT_BROWSER and spec(p).is_file()]
     if part not in parts or len(parts) < 2:
         return None
     ready(*parts)
