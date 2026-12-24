@@ -39,7 +39,7 @@ export const PLANTS = [
   ['a word of a unit', word('greece/r-7.3.html', 'the ', 'a '), 'address #m73'],
   ['a link of a unit goes elsewhere', word('greece/r-12.2.html', 'href="#', 'href="#x'), 'address #m122'],
   ['a figure is gone', word('ux-ia/read-ia7.html', '<svg', '<b'), 'address #read-ia7'],
-  ['a word of the page with no script', word('index.html', '<span class="t">Home</span>', '<span class="t">Start</span>'), 'no script'],
+  ['a word of the page with no script', word('index.html', 'Every self-study course in one place.', 'Each self-study course in one place.'), 'no script'],
 ];
 
 export async function plant({ browser, folder, run, print, only }) {
