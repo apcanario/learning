@@ -1290,18 +1290,6 @@ Minutes: 30
 
 `file-unit` and `new-course` are generated from the vault, so they are not edited here. Until then `docs/method.md` section 10 says how to read them.
 
-### 66-the-closed-menu-out-of-the-way-of-the-tab-key · The closed menu out of the way of the Tab key (S · needs Pedro)
-
-*From LEARN-1 (24 Dec 2026).* On a phone and a small window the closed menu is only moved out of sight. From the top bar a keyboard goes through each of its links, unseen: the fifth Tab is in it. A finger sees no difference. The repair is one rule: `visibility: hidden` on the closed drawer under 1100 px, after the way out. It was not made, because the row had to change nothing.
-
-#### For Pedro
-Device: laptop
-App: Chrome: https://apcanario.github.io/academy/
-Button: Make the window narrow, about 600 px, click the address bar and press the Tab key about ten times
-Paste: nothing
-You see: after the four buttons of the top bar the mark goes away for many steps: it is in the closed menu. Answer yes or no in the next chat
-Minutes: 2
-
 ## Ready
 
 ### 01-c-eg-len · C-EG-LEN · Egypt, the length correction (M)
@@ -1609,6 +1597,18 @@ Place: After W-DD-CE12; Opus 5.5
 `design/tokens.json` was read from `design/theme.css` (step G2). `tools/tokens.mjs` compares a token file with a CSS that it built itself, so it cannot check a hand-written theme. The tool that can is `tokens/extract.py --check` of the toolkit.
 
 ## Done
+
+### 66-the-closed-menu-out-of-the-way-of-the-tab-key · The closed menu out of the way of the Tab key (S · closed 2026-12-24)
+
+*From LEARN-1 (24 Dec 2026).* On a phone and a small window the closed menu is only moved out of sight. From the top bar a keyboard goes through each of its links, unseen: the fifth Tab is in it. A finger sees no difference. The repair is one rule: `visibility: hidden` on the closed drawer under 1100 px, after the way out. It was not made, because the row had to change nothing.
+
+#### For Pedro
+Device: laptop
+App: Chrome: https://apcanario.github.io/academy/
+Button: Make the window narrow, about 600 px, click the address bar and press the Tab key about ten times
+Paste: nothing
+You see: after the four buttons of the top bar the mark goes away for many steps: it is in the closed menu. Answer yes or no in the next chat
+Minutes: 2
 
 ### 63-c5-verify-py-slice-s6-clean-up-then-the-one-full · C5 · verify.py, slice S6: clean-up, then the one full run (M · closed 2026-12-23)
 

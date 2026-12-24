@@ -58,6 +58,7 @@
    Version 6.21, 22 Nov 2026 (S-NAV2 step B, Fix 2, P-NAV7): section 10, the history readout (.dbg, .dbg-min, .dbg-sum,
    .dbg-bar, .dbg-b, .dbg-log), a small panel fixed at the foot of the screen that kit/shell.js adds only when the
    address carries ?debug; without it no element has these classes and nothing on any page changes.
+   Version 6.24, 24 Dec 2026 (backlog 66; Pedro: yes): under 1100 px the closed drawer is visibility: hidden, after its slide.
    Version 6.23, 24 Dec 2026 (LEARN-1): no visible change. What is open, folded, shown or copied is read from the state of the
    library's parts (docs/plans/learn-1/lib/parts/<part>.json), no longer from classes of shell.js: [data-open] on the drawer
    and its backdrop, aria-expanded on .duh, [data-at], [data-whole] and [data-end] on a unit's panel with [data-on] on its
@@ -190,6 +191,8 @@ a.ib{text-decoration:none}
 .backdrop[data-open]{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;left:0;bottom:0;z-index:40;width:min(86vw,360px);background:var(--card);border-right:1px solid var(--line-2);transform:translateX(-102%);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);box-shadow:0 0 40px var(--shadow)}
 .drawer[data-open]{transform:none}
+/* backlog 66: the closed menu is out of the way of the Tab key and of a screen reader, not only out of sight */
+@media not all and (min-width:1100px){.drawer:not([data-open]){visibility:hidden}}
 .dhead{display:flex;align-items:center;justify-content:space-between;height:var(--bar);padding:0 8px 0 16px;border-bottom:1px solid var(--line);flex:0 0 auto}
 .brand{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
 .brand span{color:var(--red)}
@@ -217,7 +220,8 @@ a.ib{text-decoration:none}
 .dsoon .t{flex:1 1 auto;min-width:0}
 .dcourse .t small{display:block;font-size:12px;color:var(--dim);margin-top:2px}
 @media (prefers-reduced-motion:no-preference){
-  .drawer{transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+  .drawer{transition:transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s .22s}   /* it slides out first, then it is gone */
+  .drawer[data-open]{transition-delay:0s}
   .backdrop{transition:opacity .2s}
 }
 

@@ -270,7 +270,7 @@
     if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     var a=e.target.closest&&e.target.closest('[data-target]');if(!a||a.classList.contains('ditem'))return;
     var t=a.getAttribute('data-target');if(!t)return;e.preventDefault();go(t);});
-  items.forEach(function(a){a.addEventListener('click',function(e){var t=a.getAttribute('data-target');parts.shut(drawer);if(!t)return;e.preventDefault();go(t);});});
+  items.forEach(function(a){a.addEventListener('click',function(e){var t=a.getAttribute('data-target');if(parts.shut(drawer))document.getElementById('menuB').focus();if(!t)return;e.preventDefault();go(t);});});
 
   // the head of the page puts the stored theme on it before the first picture (build.py)
   document.getElementById('themeB').addEventListener('partchange',function(e){put('__STORE_THEME__',e.detail.value);});

@@ -81,6 +81,15 @@ for (const [w, h, theme] of RUNS) test(`nav ${w}x${h} ${theme}`, async ({ open, 
     await page.keyboard.press('Escape'); await page.waitForTimeout(wait);
     d = await drawer();
     if (d.on || d.locked || d.focus !== 'menuB' || d.hidden !== 'true') fails.push(`nav ${label}: Escape leaves the drawer ${py(d)}`);
+    // backlog 66: Tab from the menu button goes through the top bar and into the page, never into the closed drawer
+    const stops: string[] = [];
+    for (let k = 0; k < 8; k++) {
+      await page.keyboard.press('Tab');
+      stops.push(await page.evaluate(() => (document.activeElement!.closest('#drawer') ? 'in the closed drawer: ' : '') + (document.activeElement!.id || document.activeElement!.tagName)));
+    }
+    if (stops.some(s => s.startsWith('in the closed'))) fails.push(`nav ${label}: Tab lands ${py(stops)}`);
+    if (new Set(stops).size < 3) fails.push(`nav ${label}: Tab reaches only ${py([...new Set(stops)])}`);
+    await page.focus('#menuB');
     await page.click('#menuB'); await page.waitForTimeout(wait);
   } else if (h < 860) {   // S-NAV2 step C: the tablet landscape layout, both navs in the 240 px sidebar
     const d = await drawer();
@@ -95,6 +104,10 @@ for (const [w, h, theme] of RUNS) test(`nav ${w}x${h} ${theme}`, async ({ open, 
   }
   await page.click(`#drawer nav.main-nav a.ditem[data-target="${tr}"]`); await page.waitForTimeout(wait); await ready(page);
   const landed = () => page.evaluate(() => [[...document.querySelectorAll<HTMLElement>('.panel')].find(p => !p.hidden)!.id, location.hash, document.getElementById('drawer')!.hasAttribute('data-open')]);
+  if (w < 1100) {   // backlog 66: the drawer closed under the link, so the focus is on its button again
+    const f: string = await page.evaluate(() => document.activeElement!.id);
+    if (f !== 'menuB') fails.push(`nav ${label}: after a page from the menu the focus is on ${f || 'the body'}, expected menuB`);
+  }
   const at = await landed(), expectAt = [nav.multi ? tr : 'home', '#' + tr, false];
   if (!same(at, expectAt)) fails.push(`nav ${label}: the main nav's ${tr} lands on ${py(at)}, expected ${py(expectAt)}`);
   await page.evaluate(() => history.back()); await page.waitForTimeout(120); await ready(page);

@@ -2,14 +2,15 @@
 id: 66-the-closed-menu-out-of-the-way-of-the-tab-key
 type: code
 size: S
-state: waiting
+state: done
 blocked_by: []
 touches:
-needs_pedro: Do you want the closed menu out of the way of the Tab key? Yes or no.
+needs_pedro:
 place:
 model:
 done_when: visibility hidden on the closed drawer in design/theme.css, and npm run front in kit/ shows that difference and no other
 claim:
+closed: 2026-12-24
 ---
 
 # The closed menu out of the way of the Tab key
