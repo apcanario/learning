@@ -56,17 +56,63 @@
     {
       "where": "(turned back)",
       "what": "tree",
-      "why": "repair: a screen that turns from wide to narrow hides the closed menu from a screen reader; before, it went on reading a menu that nobody sees"
+      "why": "repair: a screen that turns from wide to narrow hides the closed menu from a screen reader; before, it went on reading a menu that nobody sees",
+      "is": "main"
+    },
+    {
+      "where": "off between two sections, step ",
+      "what": "high",
+      "is": "1442",
+      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
+    },
+    {
+      "where": "off between two sections, step ",
+      "what": "store",
+      "is": "\"pm-sec-read-dd-sp3\":\"8",
+      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
+    },
+    {
+      "where": "off between two sections, step ",
+      "what": "bar",
+      "is": "SECTION 9 OF 21",
+      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
+    },
+    {
+      "where": "off between two sections, step ",
+      "what": "sections",
+      "is": "9",
+      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
+    },
+    {
+      "where": "off between two sections, step ",
+      "what": "seen",
+      "is": "18hx5sm",
+      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
     },
     {
       "where": "off between two sections, step 7",
-      "what": "",
-      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter. Each state after it is of the other section"
+      "what": "tree",
+      "is": "9. Breathing",
+      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
+    },
+    {
+      "where": "off between two sections, step 7",
+      "what": "picture",
+      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
+    },
+    {
+      "where": "off between two sections, step 7",
+      "what": "styles",
+      "is": "390 1442.3",
+      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
     }
   ],
   "meant_with_no_case": [
     "A click on \"Whole unit\" with Ctrl, Shift, Alt or Meta held turns it, as each button does; before, nothing happened.",
     "After a refused copy a copy that works goes back to the first words of the button; before, to \"selected, copy manually\".",
     "On paper, after the phone was turned, each wide figure has its line of words, as it has without a turn; before, most lost it."
+  ],
+  "unsteady": [
+    "\"reader, wide, step 6\", picture: on a full machine the twelfth line of the list at the right can stand one pixel lower, box 1238 864 1379 900. Seen in the site of 9daef92 against itself too. Run it alone: --only \"reader, wide\"."
   ]
 }
