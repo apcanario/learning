@@ -1,0 +1,21 @@
+// Theme: a button that turns a page from dark to light and back. With no choice yet it begins at what the system asks for.
+// The library keeps nothing: the app stores the choice, and writes it on the page before the first picture, or the page flashes.
+// It comes from github.com/apcanario/learning at 9daef92: kit/shell.js:343 to :345.
+//   import './theme.js'; import { mount } from './core.js'; mount(document);
+//   button.addEventListener('partchange', e => localStorage.setItem('theme', e.detail.value));
+import { define, isOff, partOf, send, set } from './core.js';
+
+const PART = 'theme', MODES = ['dark', 'light'];
+const pageOf = (el, root) => (el.dataset.for && root.getElementById(el.dataset.for)) || document.documentElement;
+
+define(PART, {
+  on: {
+    click(e, root) {
+      const el = partOf(e, PART);
+      if (!el || isOff(el)) return;
+      const page = pageOf(el, root), chosen = page.dataset.theme, now = MODES.includes(chosen) ? chosen : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      const value = now === 'dark' ? 'light' : 'dark';
+      if (send(el, { value })) set(page, 'data-theme', value);
+    },
+  },
+});

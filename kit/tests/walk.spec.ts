@@ -122,7 +122,7 @@ test('walk: the navigation context, the drawers and the home', async ({ open, si
     await tapCourse(bid);
     await step(`${bid} home`, { id: bid, nav: bid, u: `COURSE ${key}`, t: short, arrows: true, prev: false });
     await click('#menuB', 250);
-    const gr: string[] = await page.evaluate(() => [...document.querySelectorAll('[data-navctx]:not([hidden]) .dunit')].map(u => u.querySelector('.ut')!.textContent + (u.classList.contains('closed') ? ':closed' : ':open')));
+    const gr: string[] = await page.evaluate(() => [...document.querySelectorAll('[data-navctx]:not([hidden]) .dunit')].map(u => u.querySelector('.ut')!.textContent + (u.querySelector('.duh')!.getAttribute('aria-expanded') !== 'true' ? ':closed' : ':open')));
     const su = bid in SU_NAMES;
     if (!same(gr, su ? [...SU_NAMES[bid].map(n => n + ':closed'), 'How it is built:closed'] : ['Units:open', 'How it is built:closed'])) fails.push(`${bid} drawer groups on arrival: ${py(gr)}`);
     if (su && !await page.evaluate((b) => document.querySelector(`[data-navctx="${b}"]`)!.hasAttribute('data-accordion') && [...document.querySelectorAll(`[data-navctx="${b}"] .dunit .un`)].every(u => /^UNIT \d+$/.test(u.textContent!)), bid)) fails.push(`${bid} drawer: not an accordion of UNIT groups`);
@@ -170,7 +170,7 @@ test('walk: the navigation context, the drawers and the home', async ({ open, si
     await click('#menuB', 250);
     await click(`[data-navctx="${ac}"] .dunit[data-unit="${unit('1')}"] .duh`, 30);
     await click(`[data-navctx="${ac}"] .dunit[data-unit="${unit('2')}"] .duh`, 30);
-    const op: string[] = await page.evaluate((c) => [...document.querySelectorAll<HTMLElement>(`[data-navctx="${c}"] .dunit:not(.closed)`)].map(u => u.dataset.unit!), ac);
+    const op: string[] = await page.evaluate((c) => [...document.querySelectorAll<HTMLElement>(`[data-navctx="${c}"] .dunit:has(>.duh[aria-expanded="true"])`)].map(u => u.dataset.unit!), ac);
     if (!same(op, [unit('2')])) fails.push(`${ac} drawer accordion: open units ${py(op)}, expected [${py(unit('2'))}]`);
     await click('#closeB', 200);
   } else console.log("nav: no history course in this edition; the course drawer accordion is not tried");

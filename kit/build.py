@@ -42,6 +42,7 @@ import vault
 import howbuilt
 import viz
 import viz_examples
+import library
 import theme_css
 viz.set_metrics(B)   # P-DEC5: figure text is sized with the brand's --sans and --mono faces (DM Sans, Space Mono by default)
 mdcourse.SITE_NAME = howbuilt.SITE_NAME = viz_examples.SITE_NAME = SITE_NAME   # S-DEC3
@@ -207,7 +208,7 @@ def drawer(c):
         col = c['unit_colors'][u]; have = sum(1 for m in mods if m[0] in c['done'])
         cnt = f'{have}/{len(mods)}' if have < len(mods) else str(len(mods))
         dkey = c.get('unit_key', '{id}:{unit}').format(id=c['id'], unit=u)   # course.toml `unit_key` (M6, S-DEC4): greece keeps its legacy '{unit}'
-        out += f'<div class="dunit closed" data-unit="{dkey}" data-ulabel="{c["label"]} · UNIT {u}" style="--c:{col}"><button class="duh" type="button" aria-expanded="false"><span class="un">UNIT {u}</span><span class="ut">{html.escape(name)}</span><span class="cnt">{cnt}</span>{ICON_CHEV}</button><div class="ditems">'
+        out += f'<div class="dunit" data-el="group" data-unit="{dkey}" data-ulabel="{c["label"]} · UNIT {u}" style="--c:{col}"><button class="duh" type="button" data-el="head" aria-expanded="false"><span class="un">UNIT {u}</span><span class="ut">{html.escape(name)}</span><span class="cnt">{cnt}</span>{ICON_CHEV}</button><div class="ditems">'
         for mid, t, w in mods:
             if mid in c['done']:
                 pill = PILL_UNCK if unchecked(c['prov'].get(mid, '')) else ''
@@ -1628,6 +1629,10 @@ JS = open(R / 'shell.js').read()
 for _k, _v in STORE.items():
     JS = JS.replace(f'__STORE_{_k.upper()}__', _v)
 assert '__STORE_' not in JS, 'shell.js names a storage key the brand does not give'
+# LEARN-1: the behaviour library, taken by copy (kit/library.py), is in the shell's one script
+_bad = library.check()
+assert not _bad, 'the library is not a plain copy: ' + '; '.join(_bad)
+JS = JS.replace('__PARTS__', library.bundle())
 # S-DEC5: a brand with `strip_comments = true` leaves the comments of design/theme.css (shell.css) and shell.js out of its
 # shell: they are the maintainer's notes (dates, rows, private names). A brand without it (academy) keeps them, byte for byte
 if B.get('strip_comments', True):
@@ -1643,19 +1648,19 @@ page = f'''<meta charset="utf-8">
 <script>try{{var t=localStorage.getItem('{STORE['theme']}');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}</script>
 <header class="top">
   <div class="top-in">
-    <button class="ib" id="menuB" type="button" aria-label="Open contents" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="ib" id="menuB" type="button" data-drawer="drawer" aria-label="Open contents" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="ib" id="homeB" href="#home" aria-label="{html.escape(SITE_NAME)} home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
     <div class="cur" id="cur"><span class="cur-u" id="curU"></span><span class="cur-t" id="curT"></span></div>
-    <button class="ib" id="themeB" type="button" aria-label="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="ib" id="themeB" type="button" data-part="theme" aria-label="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <div class="arrows" id="arrows">
       <button class="ib" id="prevB" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
       <button class="ib" id="nextB" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </header>
-<div class="backdrop" id="backdrop"></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Contents">
-  <div class="dhead"><div class="brand">{B['mark']}</div><button class="ib" id="closeB" type="button" aria-label="Close contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="backdrop" id="backdrop" data-scrim="drawer"></div>
+<aside class="drawer" id="drawer" data-part="drawer" data-side="(min-width:1100px)" aria-hidden="true" aria-label="Contents">
+  <div class="dhead"><div class="brand">{B['mark']}</div><button class="ib" id="closeB" type="button" data-el="close" aria-label="Close contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   {navs}
 </aside>
 <main>

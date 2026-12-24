@@ -1,6 +1,6 @@
 async (pid) => { const out = []; const p = document.getElementById(pid);
  for (const [i, f] of [...p.querySelectorAll('figure.viz-linechart')].entries()) {
-  const sec = f.closest('.sec'); if (sec && !sec.classList.contains('on')) p.querySelector('.seclist a[data-step="' + sec.dataset.step + '"]').click();
+  const sec = f.closest('.sec'); if (sec && !sec.hasAttribute('data-on')) p.querySelector('.seclist a[data-step="' + sec.dataset.step + '"]').click();
   for (const d of p.querySelectorAll('details')) if (d.contains(f)) d.open = true;
   f.scrollIntoView({block: 'center'}); await new Promise(r => setTimeout(r, 120));
   const sc = f.querySelector('.viz-scroll'), fr = sc.getBoundingClientRect();

@@ -1,0 +1,17 @@
+{
+  "part": "questions",
+  "elements": {"questions": "an ol; it is the part", "question": "li: the words of the question, then its answer", "answer": "a details; its summary says what opens: \"Answer\" or \"Model answer\""},
+  "states": {"to be answered": "answer:not([open])", "answered": "answer[open]"},
+  "events": {},
+  "sets": [],
+  "front_draws": [
+    "the question larger than its answer",
+    "a mark that shows open and closed",
+    "an answer that does not move the question when it opens",
+    "a focus mark with 3:1 against the ground",
+    "a hit area of 44 by 44 px or more",
+    "text at 4.5:1",
+    "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": ["has code for it: the contract is this file. A details opens its answer. An app that counts puts the part disclosure on the answers", "says right or wrong: a person asks themselves"]
+}

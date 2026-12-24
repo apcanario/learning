@@ -94,7 +94,7 @@ for (const [w, h, theme] of RUNS) test(`nav ${w}x${h} ${theme}`, async ({ open, 
     if (!d.sub || d.sub[0] < 0 || d.sub[1] > sp + 1 || d.sub[2] < bar - 1 || d.hidden !== 'false' || !d.sub[3]) fails.push(`nav ${label}: the sub-nav at ${py(d.sub)} (aria-hidden ${d.hidden ?? 'None'}), expected in the ${sp.toFixed(0)} px sidebar under the ${bar} px bar`);
   }
   await page.click(`#drawer nav.main-nav a.ditem[data-target="${tr}"]`); await page.waitForTimeout(wait); await ready(page);
-  const landed = () => page.evaluate(() => [[...document.querySelectorAll<HTMLElement>('.panel')].find(p => !p.hidden)!.id, location.hash, document.getElementById('drawer')!.classList.contains('on')]);
+  const landed = () => page.evaluate(() => [[...document.querySelectorAll<HTMLElement>('.panel')].find(p => !p.hidden)!.id, location.hash, document.getElementById('drawer')!.hasAttribute('data-open')]);
   const at = await landed(), expectAt = [nav.multi ? tr : 'home', '#' + tr, false];
   if (!same(at, expectAt)) fails.push(`nav ${label}: the main nav's ${tr} lands on ${py(at)}, expected ${py(expectAt)}`);
   await page.evaluate(() => history.back()); await page.waitForTimeout(120); await ready(page);

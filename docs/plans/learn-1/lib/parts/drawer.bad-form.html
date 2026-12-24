@@ -1,0 +1,24 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+[data-part="drawer"] { position: fixed; inset: 0 auto 0 0; z-index: 2; width: 260px; padding: 16px; background: Canvas; border-right: 1px solid; }
+[data-part="drawer"] a { display: block; padding: 10px 0; }
+[data-part="drawer"]:not([data-open]) { visibility: hidden; transform: translateX(-100%); }
+[data-scrim][data-open] { position: fixed; inset: 0; z-index: 1; background: rgb(0 0 0 / .4); }
+[data-el="head"][aria-expanded="false"] ~ [data-el="body"] { display: none; }
+html:has([data-part="drawer"][data-open]) { overflow: hidden; }
+</style>
+
+<button type="button" data-drawer="form" aria-expanded="false" aria-controls="form">New entry</button>
+<aside id="form" data-part="drawer" data-el="drawer" aria-label="New entry" aria-hidden="true">
+<button type="button" data-el="close">Close</button>
+<label for="title">Title</label> <input id="title" type="text">
+<button type="button">Save</button>
+</aside>
+<main><a href="#other">Another page</a></main>
+
+<script type="module">
+import './lib/drawer.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>

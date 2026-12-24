@@ -4,7 +4,8 @@
   "description": "The Playwright half of kit/verify.py. Run `python3 verify.py`, not this. `npm run front`: the proof that a change of the site changes nothing (front/front.mjs).",
   "scripts": {
     "test": "playwright test",
-    "front": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON front/front.mjs"
+    "front": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON front/front.mjs",
+    "parts": "node front/parts.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0"

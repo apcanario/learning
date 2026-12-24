@@ -1,0 +1,15 @@
+<button type="button" data-part="button" data-el="opener" data-drawer="drawer" aria-expanded="false" aria-controls="drawer">Contents</button>
+<div data-el="scrim" data-scrim="drawer"></div>
+<aside id="drawer" data-part="drawer" data-el="drawer" aria-label="Contents" aria-hidden="true">
+<button type="button" data-el="close">Close</button>
+<nav data-accordion aria-label="Units">
+<div data-el="group">
+<button type="button" data-el="head" aria-expanded="true">The land</button>
+<div data-el="body"><a href="#rivers" aria-current="page">Rivers</a><a href="#hills">Hills</a></div>
+</div>
+<div data-el="group">
+<button type="button" data-el="head" aria-expanded="false">The city</button>
+<div data-el="body"><a href="#walls">Walls</a><a href="#roads">Roads</a></div>
+</div>
+</nav>
+</aside>

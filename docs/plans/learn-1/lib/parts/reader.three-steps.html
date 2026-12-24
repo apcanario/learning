@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+[data-el="bar"] { position: sticky; top: 0; background: Canvas; border-bottom: 1px solid; }
+summary, [data-el="link"] { display: inline-block; padding: 12px 0; }
+[data-el="link"][aria-current] { font-weight: 700; }
+[data-el="track"] i { display: block; height: 4px; width: calc(100% * var(--at, 0)); background: currentColor; }
+[data-part="reader"][data-at] [data-el="step"]:not([data-on]), [data-part="reader"]:not([data-end]) [data-el="end"] { display: none; }
+[data-el="head"] { scroll-margin-top: 80px; }
+@media print { [data-el="step"] { display: block !important; } }
+</style>
+
+<article id="text" data-part="reader" data-el="reader">
+<div data-el="bar">
+<details data-el="menu"><summary>Step <b data-el="number">1</b> of 3 <span data-el="title">The land</span></summary>
+<ol data-part="contents" data-el="contents" data-current="step">
+<li><a data-el="link" href="#text-land"><span data-el="words">The land</span></a></li>
+<li><a data-el="link" href="#text-river"><span data-el="words">The river</span></a></li>
+<li><a data-el="link" href="#text-city"><span data-el="words">The city</span></a></li>
+</ol>
+<button type="button" data-part="button" data-el="whole" aria-pressed="false">Whole text</button>
+</details>
+<div data-el="track" aria-hidden="true"><i data-el="progress"></i></div>
+</div>
+<section data-el="step"><h3 data-el="head" id="text-land">The land</h3><p>Two hills and a plain between them.</p><a data-el="link" href="#text-river">Next: the river</a></section>
+<section data-el="step"><h3 data-el="head" id="text-river">The river</h3><p>It floods in the third month of each year.</p><a data-el="link" href="#text-land">Back: the land</a> <a data-el="link" href="#text-city">Next: the city</a></section>
+<section data-el="step"><h3 data-el="head" id="text-city">The city</h3><p>Its walls are older than its name.</p><a data-el="link" href="#text-river">Back: the river</a></section>
+<footer data-el="end">Sources: none, this land is not real.</footer>
+</article>
+
+<script type="module">
+import './lib/button.js';
+import './lib/contents.js';
+import './lib/reader.js';
+import { mount } from './lib/core.js';
+
+const text = document.getElementById('text');
+try { text.dataset.at = localStorage.getItem('text') ?? 1; } catch { /* a browser that keeps nothing: it begins at the first */ }
+text.addEventListener('partchange', e => { if (e.target === text && e.detail.at) try { localStorage.setItem('text', e.detail.at); } catch { /* the same */ } });
+mount(document);
+</script>
