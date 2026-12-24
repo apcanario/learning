@@ -268,7 +268,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{height:100%}
-html:has(.drawer[data-open]){overflow:hidden}
+html:has(>body>.drawer[data-open]){overflow:hidden}   /* as short as it can be: a :has() that looks at the whole page doubled the style time of each move */
 /* fix: break-word lets a long URL wrap at 400 px without changing how tables size their columns */
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:var(--bar);overflow-wrap:break-word}
 a{color:var(--teal)}
@@ -2366,7 +2366,7 @@ details.acc[open]>summary::after{content:"–"}
   // group (1 open, 0 closed; keys are namespaced per course).
   var opened={};try{opened=JSON.parse(get(UKEY)||'{}')||{};}catch(e){}
   [].slice.call(document.querySelectorAll('.dunit')).forEach(function(un){
-    var st=opened[un.getAttribute('data-unit')];if(st===1||st===0)un.querySelector('.duh').setAttribute('aria-expanded',st===1?'true':'false');});
+    var st=opened[un.getAttribute('data-unit')];if(st!==undefined)un.querySelector('.duh').setAttribute('aria-expanded',st===1?'true':'false');});
   drawer.addEventListener('partchange',function(e){var d=e.detail;if(!d.group)return;
     d.closes.forEach(function(o){opened[o.getAttribute('data-unit')]=0;});
     opened[d.group.getAttribute('data-unit')]=d.open?1:0;put(UKEY,JSON.stringify(opened));});
@@ -2426,7 +2426,7 @@ details.acc[open]>summary::after{content:"–"}
   function show(id,scroll){
     if(ids.indexOf(id)<0)id='home';
     current=id;var ctx=ctxOf[id];
-    panels.forEach(function(p){p.hidden=p.id!==id;});
+    panels.forEach(function(p){var off=p.id!==id;if(p.hidden!==off)p.hidden=off;});   // a write that changes nothing is heard by the library too
     bring(document.getElementById(id));
     var sec=secOf(id),any=false;
     navs.forEach(function(n){var on=n.getAttribute('data-navctx')===sec;n.hidden=!on;any=any||on;});
@@ -2830,15 +2830,22 @@ M['copy'] = (() => {
 // Copy: a text and a button that puts it on the clipboard. The button says that it did, and then its own words again. Where the browser refuses, the text is selected, so that a person can copy it.
 // It comes from the prompts of github.com/apcanario/learning at 9daef92: kit/shell.js:347 to :353.
 //   import './copy.js'; import { mount } from './core.js'; mount(document);
-const { define, isOff, named, partOf, send, write } = M['core'];
+const { define, isOff, named, partOf, send } = M['core'];
 
 const PART = 'copy', SAID = 1600; // ms that the button says it
 const own = new WeakMap(); // button -> its words at rest
 
+// the first words in the button: a sign beside them stays
+function wordsIn(button) {
+  const texts = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) { const text = /** @type {Text} */ (texts.currentNode); if (text.data.trim()) return text; }
+  return null;
+}
 function say(button, state, words) {
-  if (!own.has(button)) own.set(button, button.textContent);
+  const text = wordsIn(button);
+  if (text && !own.has(button)) own.set(button, text.data);
   if (state) button.dataset.state = state; else delete button.dataset.state;
-  write(button, words ?? own.get(button));
+  if (text) text.data = words ?? own.get(button);
 }
 
 define(PART, {
@@ -2864,7 +2871,7 @@ M['drawer'] = (() => {
 // Why it is not the sheet: a native dialog cannot be a part of the page on a wide screen and a sheet on a small one with one markup.
 // It comes from the menu of github.com/apcanario/learning at 9daef92: kit/shell.js:42 to :73.
 //   import './drawer.js'; import { mount } from './core.js'; mount(document);
-const { all, define, give, named, partOf, send, set } = M['core'];
+const { all, define, give, isControlled, named, partOf, send, set, within } = M['core'];
 
 const PART = 'drawer', OPEN = `[data-part="${PART}"][data-open]`;
 const heard = new WeakMap(); // root -> the media queries that it hears
@@ -2884,7 +2891,7 @@ function open(el, root) {
   if (!send(el, { open: true, group: null })) return;
   draw(el, root, true);
   // the page that one is on, in the middle of the list
-  all(el, '[aria-current]').filter(item => !item.closest('[hidden]')).at(-1)?.scrollIntoView({ block: 'center' });
+  all(el, '[aria-current]').filter(item => !item.closest('[hidden]')).pop()?.scrollIntoView({ block: 'center' });
   named(el, 'close')?.focus();
 }
 /** Close it. The focus stays where it is: for a link that leaves the page. */
@@ -2895,7 +2902,7 @@ function shut(el) {
 }
 const back = (el, root) => { if (shut(el)) of(root, 'drawer', el)[0]?.focus(); };
 // the other groups that must close when this one opens
-const others = group => { const set_ = group.closest('[data-accordion]'); return set_ ? all(set_, '[data-el="group"]').filter(other => other !== group && isUnfolded(other)) : []; };
+const others = group => { const set_ = group.closest('[data-accordion]'); return set_ ? all(set_, '[data-el="group"]').filter(other => !other.contains(group) && isUnfolded(other)) : []; };
 /** Open the group of the page that one is on: no event, for no person asked for it. */
 function unfold(group) {
   for (const other of others(group)) set(headOf(other), 'aria-expanded', false);
@@ -2910,6 +2917,10 @@ define(PART, {
     draw(el, root, el.hasAttribute('data-open'));
     for (const group of all(el, '[data-el="group"]')) if (headOf(group)) give(headOf(group), 'aria-expanded', false);
     for (const one of all(el, '[data-accordion]')) all(one, '[data-el="group"]').filter(isUnfolded).slice(1).forEach(group => set(headOf(group), 'aria-expanded', false));
+  },
+  // an opener or a scrim that came after the drawer
+  opens(el, root) {
+    for (const at of within(el, '[data-drawer], [data-scrim]')) { const one = root.getElementById(at.dataset.drawer ?? at.dataset.scrim); if (one && !isControlled(one)) draw(one, root, one.hasAttribute('data-open')); }
   },
   on: {
     click(e, root) {
@@ -2957,6 +2968,8 @@ function move(el, to, by) {
   const count = stepsOf(el).length, at = Math.min(Math.max(to, 1), count);
   if (at !== +el.dataset.at && !send(el, { at, count, by })) return false;
   el.dataset.at = at;
+  // a move closes what a link opened after the last step
+  drawn.delete(el);
   // all that is in the step comes in line before it is measured
   sync(el);
   return true;
@@ -2983,7 +2996,7 @@ define(PART, {
   sync(el) {
     const steps = stepsOf(el), count = steps.length;
     if (!count) return;
-    const at = Math.min(Math.max(+el.dataset.at || 1, 1), count), whole = isWhole(el), contents = el.querySelector('[data-part="contents"]');
+    const at = Math.min(Math.max(Math.trunc(el.dataset.at) || 1, 1), count), whole = isWhole(el), contents = el.querySelector('[data-part="contents"]');
     set(el, 'data-at', at);
     steps.forEach((step, i) => step.toggleAttribute('data-on', whole || i + 1 === at));
     if (contents) { set(contents, 'data-at', at); contents.toggleAttribute('data-follow', whole); sync(contents); }
@@ -3054,7 +3067,9 @@ const seen = new WeakSet();
 const cueOf = el => el.nextElementSibling?.dataset.el === 'cue' ? el.nextElementSibling : null;
 
 function edges(el) {
-  const left = el.scrollLeft > (+el.dataset.begin || 0) + 1, right = el.scrollLeft + el.clientWidth < el.scrollWidth - 1, more = (left ? 'l' : '') + (right ? 'r' : '');
+  // from right to left the browser counts from 0 down
+  const rest = el.scrollWidth - el.clientWidth, x = el.scrollLeft + (getComputedStyle(el).direction === 'rtl' ? rest : 0);
+  const left = x > (+el.dataset.begin || 0) + 1, right = x < rest - 1, more = (left ? 'l' : '') + (right ? 'r' : '');
   if (more) set(el, 'data-more', more); else if (el.hasAttribute('data-more')) el.removeAttribute('data-more');
 }
 /** The first time that a frame is seen and does not hold all: past the empty margin of the drawing (data-from, a share of its width), and far enough that data-to is in view. */

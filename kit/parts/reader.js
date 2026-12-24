@@ -21,6 +21,8 @@ function move(el, to, by) {
   const count = stepsOf(el).length, at = Math.min(Math.max(to, 1), count);
   if (at !== +el.dataset.at && !send(el, { at, count, by })) return false;
   el.dataset.at = at;
+  // a move closes what a link opened after the last step
+  drawn.delete(el);
   // all that is in the step comes in line before it is measured
   sync(el);
   return true;
@@ -47,7 +49,7 @@ define(PART, {
   sync(el) {
     const steps = stepsOf(el), count = steps.length;
     if (!count) return;
-    const at = Math.min(Math.max(+el.dataset.at || 1, 1), count), whole = isWhole(el), contents = el.querySelector('[data-part="contents"]');
+    const at = Math.min(Math.max(Math.trunc(el.dataset.at) || 1, 1), count), whole = isWhole(el), contents = el.querySelector('[data-part="contents"]');
     set(el, 'data-at', at);
     steps.forEach((step, i) => step.toggleAttribute('data-on', whole || i + 1 === at));
     if (contents) { set(contents, 'data-at', at); contents.toggleAttribute('data-follow', whole); sync(contents); }

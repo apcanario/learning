@@ -28,7 +28,7 @@
     "a closed drawer is not read. Where it stands at the side it is read as a part of the page",
     "the page behind an open drawer can still be reached by the keyboard: it is no dialog"
   ],
-  "limits": ["a closed drawer keeps its links in the way of the keyboard, unless the look hides it with visibility", "two drawers with different media queries are not tested", "no person has tested it with a screen reader"],
+  "limits": ["a closed drawer keeps its links in the way of the keyboard, unless the look hides it with visibility", "in a shadow root the keyboard closes it only while the focus is in that root", "stop() does not end the listener of the media query", "no person has tested it with a screen reader"],
   "related": ["sheet", "disclosure", "contents"],
   "status": {"state": "trial", "since": "9514fb4", "reviewed": null}
 }

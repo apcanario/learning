@@ -17,7 +17,7 @@
     {"name": "a sentence that does not break", "good": false, "markup": "wide.bad-text.html", "why": "a person must scroll for each line: let the text break"}
   ],
   "access": ["the words of the cue are read, for a person who does not see the fade", "a browser that gives a scrolling frame no stop for the keyboard needs tabindex=\"0\" and a name on it, by the app"],
-  "limits": ["a content that grows in a frame of the same size is measured at the next scroll or change of size", "not tested from right to left"],
+  "limits": ["a content that grows in a frame of the same size is measured at the next change of size, or when the app calls sync(part)", "where the drawing begins is not counted from right to left", "stop() does not end the listener of a frame that was there"],
   "related": ["pager"],
   "status": {"state": "trial", "since": "9514fb4", "reviewed": null}
 }

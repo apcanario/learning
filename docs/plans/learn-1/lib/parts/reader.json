@@ -2,7 +2,7 @@
   "part": "reader",
   "elements": {"reader": "any element round the text and its bar; it is the part", "step": "a part of the text, 2 or more, in the order of the text", "head": "optional: the heading of a step, to which a move scrolls", "link": "an a with href=\"#<id in a step>\" that goes to this step: in the contents, or at the end of a step", "bar": "optional: what stays at the head of the page", "menu": "optional: a details with the contents in it. It closes after a choice and on a tap beside it", "number": "optional: holds the number of the step", "title": "optional: holds the words of the link of the step", "words": "optional: in a link, the words for the title", "progress": "optional: --at on it is how far one is, 0 to 1", "whole": "optional: a part button with aria-pressed, that shows all steps", "end": "optional: what comes after the last step"},
   "with": ["contents: a part in the reader, the list of the steps", "button: for the element whole"],
-  "takes": {"data-at": "the step that is shown, from 1: write it before mount() to begin there", "data-whole": "all steps are shown"},
+  "takes": {"data-at": "the step that is shown, from 1: write it before mount() to begin there", "data-whole": "all steps are shown. After mount(): then call sync(part)"},
   "states": {"one step": "[data-at]:not([data-whole]) step:not([data-on]) is not shown", "whole": "[data-whole]", "at the end": "[data-end]: the last step, the whole, or a link that went to the element end"},
   "events": {"partchange": "{at, count, by} for a move, by \"link\" or \"scroll\"; {whole, at} for all steps. Before the change. The button and the contents in it send their own, so look at e.target"},
   "keys": {"none of its own": "the links, the button and the details are native"},

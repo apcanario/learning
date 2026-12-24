@@ -15,6 +15,8 @@ async function menu(h) {
   await h.tap(MENU); await h.beside(); await h.look('closed by a tap beside it');
   await h.key('Tab'); await h.key('Tab');
   await h.tap(MENU); await h.tap(group(1)); await h.tap(inGroup(1, 1)); await h.look('a page from the menu');
+}
+async function area(h) {
   await h.tap(MENU); await h.tap(link('track-history')); await h.tap(MENU); await h.look('the courses of an area');
   await h.tap(link('rome')); await h.tap(MENU); await h.tap(group(4)); await h.reload(); await h.tap(MENU); await h.look('the groups after a reload');
 }
@@ -39,6 +41,8 @@ export const CASES = [
   { name: 'menu, a finger', want: from('greece', { size: 'phone' }), go: menu },
   { name: 'menu, a tablet', want: from('greece', { size: 'tablet', light: true }), go: menu },
   { name: 'menu, a small window and a mouse', want: from('greece', { size: 'mouse' }), go: menu },
+  { name: 'menu, the courses of an area', needs: 'rome', want: from('greece', { size: 'phone' }), go: area },
+  { name: 'menu, the courses of an area, a tablet', needs: 'rome', want: from('greece', { size: 'tablet' }), go: area },
   { name: 'menu, with motion', want: from('greece', { size: 'phone', motion: true }), go: async h => { for (const [what, on] of [['opens', MENU], ['closes', '#closeB']]) { await h.moves(what, on); await h.look(what); } } },
   { name: 'side list, wide', want: from('rome', { size: 'wide' }), go: async h => { await h.look('the list at the side'); await h.tap(group(5)); await h.tap(group(6)); await h.look('a group'); await h.tap(inGroup(6, 2)); await h.key('Escape'); await h.look('a unit'); await h.tap('#nextB'); await h.tap('#prevB'); await h.tap('#drawer .dhome'); await h.look('home'); } },
   { name: 'side list, the screen turns with the menu open', want: from('greece', { size: 'tablet' }), go: async h => { await h.tap(MENU); await h.size(1180, 820); await h.look('turned'); await h.key('Escape'); await h.size(820, 1180); await h.look('turned back'); await h.tap(MENU); await h.look('the menu again'); } },
@@ -49,6 +53,7 @@ export const CASES = [
   { name: 'reader, the whole unit', want: from(LONG, { size: 'phone' }), go: all },
   { name: 'reader, the whole unit on and off', want: from(UNIT, { size: 'phone' }), go: async h => { await h.tap(summary(UNIT)); await h.tap(whole(UNIT)); await h.tap(summary(UNIT)); await h.tap(whole(UNIT)); await h.look('at the top'); await h.tap(next(UNIT, 1)); await h.tap(summary(UNIT)); await h.tap(whole(UNIT)); await h.look('from the second'); await h.tap(sec(UNIT, 4), { list: summary(UNIT) }); await h.tap(summary(UNIT)); await h.tap(whole(UNIT)); await h.look('off from the fourth'); } },
   { name: 'reader, the whole unit off between two sections', want: from(LONG, { size: 'phone' }), go: async h => { await h.tap(summary(LONG)); await h.tap(whole(LONG)); await h.scroll(14000); await h.tap(summary(LONG)); await h.look('the bar names the ninth'); await h.tap(whole(LONG)); await h.look('where it lands'); } },
+  { name: 'reader, the sources and back to the same section', want: from(UNIT, { size: 'phone' }), go: async h => { for (const on of [sec(UNIT, 3), `#${UNIT} .secx a`, sec(UNIT, 3)]) { await h.tap(summary(UNIT)); await h.tap(on); } await h.look('nothing after the section'); } },
   { name: 'paper', want: from(WIDE, { size: 'phone' }), go: async h => { await h.tap(next(WIDE, 1)); await h.paper(); await h.look('one section again'); await h.address('m73'); await h.paper(); } },
   { name: 'reader, with motion', want: from(UNIT, { size: 'phone', motion: true }), go: async h => { await h.moves('the next section', next(UNIT, 1)); await h.pause(500); await h.note('moved'); } },
   { name: 'addresses with a part in them', want: from('m73-3', { size: 'phone' }), go: async h => { await h.look('a section'); for (const to of ['m73-sources', 'm73-made', 'm12-2', 'greece-u3', 'r12', 'read-ia7-2', 'nothing-here', 'next', 'changelog', 'read-dd-sp3-note']) { await h.address(to); await h.look(to); } } },

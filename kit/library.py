@@ -42,14 +42,18 @@ def check():
 def bundle():
     """An expression: all that the modules export, in one object. Each module comes after the ones that it imports."""
     files = {p.stem: p for d in (LIB, OWN) for p in sorted(d.glob('*.js'))}
+    twice = {p.name for p in LIB.glob('*.js')} & {p.name for p in OWN.glob('*.js')}
+    assert not twice, f'kit/library.py: in kit/lib/ and in kit/parts/: {twice}. Delete the one of kit/parts/'
     done, out, names = [], [], {}
 
     def add(name):
         if name in done:
             return
         src = files[name].read_text(encoding='utf-8')
-        for _, needs in IMPORT.findall(src):
+        for wanted, needs in IMPORT.findall(src):
             add(needs)
+            lost = [w for w in re.split(r',\s*', wanted.strip()) if w and names.get(w) != needs]
+            assert not lost, f'kit/library.py: {name}.js imports {lost}, which {needs}.js does not export (or it renames them: not read here)'
         done.append(name)
         given = [n for _, n in EXPORT.findall(src)]
         for n in given:

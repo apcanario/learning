@@ -64,7 +64,8 @@ function picture(where, a, b) {
   writeFileSync(`${file}-old.png`, a); writeFileSync(`${file}-new.png`, b);
   tell(where, 'picture', `${file}-old.png`, `${file}-new.png`);
 }
-const once = (page, fullPage) => page.screenshot({ fullPage, animations: 'disabled', caret: 'hide' });
+// on a busy machine the browser sometimes never gives a picture (seen two times in about twenty runs): it is asked again, and the third time it is an error
+async function once(page, fullPage) { for (let i = 1; ; i++) try { return await page.screenshot({ fullPage, animations: 'disabled', caret: 'hide' }); } catch (e) { if (i === 3) throw e; } }
 /** A picture of a page at rest: two in a row are the same. */
 async function shot(page, fullPage) { let a = await once(page, fullPage); for (let i = 0; i < 6; i++) { if (fullPage) return a; const b = await once(page); if (a.equals(b)) break; a = b; await page.waitForTimeout(80); } return a; }
 
@@ -172,7 +173,7 @@ export function run(browser, urls, { only, folders } = {}) {
     if (folders) store.did.push(files(...folders));
     const there = [...(await (await fetch(urls[1])).text()).matchAll(/<section class="panel[^"]*" id="([^"]+)"/g)].map(m => m[1]), ids = there.filter(id => !only || `address #${id}` === only || only === 'address');
     // an edition has some of the courses: a case of a page that it lacks is left out, and said
-    const list = CASES.filter(c => wants(c.name) && there.includes(c.want.at.replace(/-\d+$/, ''))), out = CASES.filter(c => wants(c.name)).length - list.length;
+    const list = CASES.filter(c => wants(c.name) && [c.want.at.replace(/-\d+$/, ''), c.needs ?? 'home'].every(id => there.includes(id))), out = CASES.filter(c => wants(c.name)).length - list.length;
     if (out) store.did.push(`${out} cases left out: their page is not in this site`);
     await Promise.all([part('stills', stills(browser, urls), 4), part('steps', cases(browser, urls, list), HANDS), part('addresses', walk(browser, urls, ids), 2), wants('no script') && part('no script', [() => noScript(browser, urls)], 1)]);
     return store;

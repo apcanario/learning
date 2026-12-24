@@ -8,7 +8,9 @@ const seen = new WeakSet();
 const cueOf = el => el.nextElementSibling?.dataset.el === 'cue' ? el.nextElementSibling : null;
 
 function edges(el) {
-  const left = el.scrollLeft > (+el.dataset.begin || 0) + 1, right = el.scrollLeft + el.clientWidth < el.scrollWidth - 1, more = (left ? 'l' : '') + (right ? 'r' : '');
+  // from right to left the browser counts from 0 down
+  const rest = el.scrollWidth - el.clientWidth, x = el.scrollLeft + (getComputedStyle(el).direction === 'rtl' ? rest : 0);
+  const left = x > (+el.dataset.begin || 0) + 1, right = x < rest - 1, more = (left ? 'l' : '') + (right ? 'r' : '');
   if (more) set(el, 'data-more', more); else if (el.hasAttribute('data-more')) el.removeAttribute('data-more');
 }
 /** The first time that a frame is seen and does not hold all: past the empty margin of the drawing (data-from, a share of its width), and far enough that data-to is in view. */

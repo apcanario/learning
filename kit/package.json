@@ -5,7 +5,8 @@
   "scripts": {
     "test": "playwright test",
     "front": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON front/front.mjs",
-    "parts": "node front/parts.mjs"
+    "parts": "node front/parts.mjs",
+    "time": "node front/time.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0"

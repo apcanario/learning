@@ -263,7 +263,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{height:100%}
-html:has(.drawer[data-open]){overflow:hidden}
+html:has(>body>.drawer[data-open]){overflow:hidden}   /* as short as it can be: a :has() that looks at the whole page doubled the style time of each move */
 /* fix: break-word lets a long URL wrap at 400 px without changing how tables size their columns */
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:var(--bar);overflow-wrap:break-word}
 a{color:var(--teal)}

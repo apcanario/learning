@@ -2,7 +2,7 @@
 // Why it is not the sheet: a native dialog cannot be a part of the page on a wide screen and a sheet on a small one with one markup.
 // It comes from the menu of github.com/apcanario/learning at 9daef92: kit/shell.js:42 to :73.
 //   import './drawer.js'; import { mount } from './core.js'; mount(document);
-import { all, define, give, named, partOf, send, set } from './core.js';
+import { all, define, give, isControlled, named, partOf, send, set, within } from './core.js';
 
 const PART = 'drawer', OPEN = `[data-part="${PART}"][data-open]`;
 const heard = new WeakMap(); // root -> the media queries that it hears
@@ -22,7 +22,7 @@ function open(el, root) {
   if (!send(el, { open: true, group: null })) return;
   draw(el, root, true);
   // the page that one is on, in the middle of the list
-  all(el, '[aria-current]').filter(item => !item.closest('[hidden]')).at(-1)?.scrollIntoView({ block: 'center' });
+  all(el, '[aria-current]').filter(item => !item.closest('[hidden]')).pop()?.scrollIntoView({ block: 'center' });
   named(el, 'close')?.focus();
 }
 /** Close it. The focus stays where it is: for a link that leaves the page. */
@@ -33,7 +33,7 @@ export function shut(el) {
 }
 const back = (el, root) => { if (shut(el)) of(root, 'drawer', el)[0]?.focus(); };
 // the other groups that must close when this one opens
-const others = group => { const set_ = group.closest('[data-accordion]'); return set_ ? all(set_, '[data-el="group"]').filter(other => other !== group && isUnfolded(other)) : []; };
+const others = group => { const set_ = group.closest('[data-accordion]'); return set_ ? all(set_, '[data-el="group"]').filter(other => !other.contains(group) && isUnfolded(other)) : []; };
 /** Open the group of the page that one is on: no event, for no person asked for it. */
 export function unfold(group) {
   for (const other of others(group)) set(headOf(other), 'aria-expanded', false);
@@ -48,6 +48,10 @@ define(PART, {
     draw(el, root, el.hasAttribute('data-open'));
     for (const group of all(el, '[data-el="group"]')) if (headOf(group)) give(headOf(group), 'aria-expanded', false);
     for (const one of all(el, '[data-accordion]')) all(one, '[data-el="group"]').filter(isUnfolded).slice(1).forEach(group => set(headOf(group), 'aria-expanded', false));
+  },
+  // an opener or a scrim that came after the drawer
+  opens(el, root) {
+    for (const at of within(el, '[data-drawer], [data-scrim]')) { const one = root.getElementById(at.dataset.drawer ?? at.dataset.scrim); if (one && !isControlled(one)) draw(one, root, one.hasAttribute('data-open')); }
   },
   on: {
     click(e, root) {

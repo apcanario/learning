@@ -1,15 +1,22 @@
 // Copy: a text and a button that puts it on the clipboard. The button says that it did, and then its own words again. Where the browser refuses, the text is selected, so that a person can copy it.
 // It comes from the prompts of github.com/apcanario/learning at 9daef92: kit/shell.js:347 to :353.
 //   import './copy.js'; import { mount } from './core.js'; mount(document);
-import { define, isOff, named, partOf, send, write } from './core.js';
+import { define, isOff, named, partOf, send } from './core.js';
 
 const PART = 'copy', SAID = 1600; // ms that the button says it
 const own = new WeakMap(); // button -> its words at rest
 
+// the first words in the button: a sign beside them stays
+function wordsIn(button) {
+  const texts = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) { const text = /** @type {Text} */ (texts.currentNode); if (text.data.trim()) return text; }
+  return null;
+}
 function say(button, state, words) {
-  if (!own.has(button)) own.set(button, button.textContent);
+  const text = wordsIn(button);
+  if (text && !own.has(button)) own.set(button, text.data);
   if (state) button.dataset.state = state; else delete button.dataset.state;
-  write(button, words ?? own.get(button));
+  if (text) text.data = words ?? own.get(button);
 }
 
 define(PART, {

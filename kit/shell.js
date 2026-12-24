@@ -48,7 +48,7 @@
   // group (1 open, 0 closed; keys are namespaced per course).
   var opened={};try{opened=JSON.parse(get(UKEY)||'{}')||{};}catch(e){}
   [].slice.call(document.querySelectorAll('.dunit')).forEach(function(un){
-    var st=opened[un.getAttribute('data-unit')];if(st===1||st===0)un.querySelector('.duh').setAttribute('aria-expanded',st===1?'true':'false');});
+    var st=opened[un.getAttribute('data-unit')];if(st!==undefined)un.querySelector('.duh').setAttribute('aria-expanded',st===1?'true':'false');});
   drawer.addEventListener('partchange',function(e){var d=e.detail;if(!d.group)return;
     d.closes.forEach(function(o){opened[o.getAttribute('data-unit')]=0;});
     opened[d.group.getAttribute('data-unit')]=d.open?1:0;put(UKEY,JSON.stringify(opened));});
@@ -108,7 +108,7 @@
   function show(id,scroll){
     if(ids.indexOf(id)<0)id='home';
     current=id;var ctx=ctxOf[id];
-    panels.forEach(function(p){p.hidden=p.id!==id;});
+    panels.forEach(function(p){var off=p.id!==id;if(p.hidden!==off)p.hidden=off;});   // a write that changes nothing is heard by the library too
     bring(document.getElementById(id));
     var sec=secOf(id),any=false;
     navs.forEach(function(n){var on=n.getAttribute('data-navctx')===sec;n.hidden=!on;any=any||on;});

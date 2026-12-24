@@ -37,7 +37,7 @@ Taken where the proof stayed equal: `core`, `button`. Not taken, with the reason
 
 1. `lib/*.js` to `ui/lib/`, `lib/parts/*` to `ui/lib/parts/`. With that done on a clone of 9514fb4, `node ui/guide-check.mjs` gives 0 faults (10 guides), the 28 tests of `lib-guides` pass, and the loose type check finds nothing.
 2. `status.since` in each guide is the commit of the clone that was read. Write the commit in which they come in.
-3. `lib.css` needs the rule that the drawer has in its contract: `:where(html:has([data-part="drawer"][data-open])) { overflow: hidden; }`.
+3. `lib.css` needs the rule that the drawer has in its contract: `:where(html:has(> body > [data-part="drawer"][data-open])) { overflow: hidden; }`.
 4. `reader` needs `contents` and `button` beside it. `take.py` does not bring a part that another one needs: name all three.
 5. Each look must draw them, and the counts of the parts in the README and in the tests of the board change.
 6. Then here: `take.py button drawer reader contents continue wide copy theme --into kit/lib`, and `kit/parts/` goes.

@@ -108,7 +108,7 @@ def main(out):
             + ', '.join(extra) + '.\nPages per course: ' + ', '.join(f'{c} {len(v)}' for c, v in sorted(by.items())) + '.\n')
         for pid in pages:
             pg.evaluate(f"location.hash = '{pid}'")
-            pg.wait_for_function(f"() => document.fonts.status === 'loaded' && !document.getElementById('{pid}').hidden && document.querySelector('#{pid} .report.steps.stepping')")
+            pg.wait_for_function(f"() => document.fonts.status === 'loaded' && !document.getElementById('{pid}').hidden && document.querySelector('#{pid}[data-at] .report.steps')")
             pg.wait_for_timeout(150)
             d = pg.evaluate(JS, [pid, list(POSES), BT])
             (out / f'{pid}.json').write_text(json.dumps(d, indent=1, ensure_ascii=False))

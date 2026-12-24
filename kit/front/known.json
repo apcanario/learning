@@ -61,7 +61,12 @@
     {
       "where": "off between two sections, step 7",
       "what": "",
-      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
+      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter. Each state after it is of the other section"
     }
+  ],
+  "meant_with_no_case": [
+    "A click on \"Whole unit\" with Ctrl, Shift, Alt or Meta held turns it, as each button does; before, nothing happened.",
+    "After a refused copy a copy that works goes back to the first words of the button; before, to \"selected, copy manually\".",
+    "On paper, after the phone was turned, each wide figure has its line of words, as it has without a turn; before, most lost it."
   ]
 }
