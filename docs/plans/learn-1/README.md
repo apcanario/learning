@@ -44,4 +44,4 @@ Taken where the proof stayed equal: `core`, `button`. Not taken, with the reason
 
 ## The proof
 
-In `kit/`: `npm run front` (the site against the one of 9daef92), `npm run front -- plant` (30 planted faults), `npm run parts` (each part alone, also in a shadow root). What is meant to differ is in `kit/front/known.json`, with the faults of today.
+In `kit/`: `npm run front` (the site against the one of 9daef92), `npm run front -- plant` (31 planted faults), `npm run parts` (each part alone, also in a shadow root). What is meant to differ is in `kit/front/known.json`, with the faults of today.

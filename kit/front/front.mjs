@@ -115,7 +115,7 @@ async function hand(browser, url, c) {
     async across(on, x) { await page.locator(on).filter({ visible: true }).first().evaluate((f, v) => { f.scrollLeft = v; }, x); await note(`${on} at ${x}`); },
     async address(to) { await page.evaluate(v => { location.hash = v; }, to); await settle(); await note(`#${to}`); }, async way(way) { await page.evaluate(w => history[w](), way); await page.waitForTimeout(150); await settle(); await note(way); },
     async reload() { await page.reload(); await s.settle(); await note('reload'); }, async size(width, height) { await page.setViewportSize({ width, height }); await settle(); await note(`${width} x ${height}`); },
-    async system(colorScheme) { await page.emulateMedia({ colorScheme }); await note(`the system is ${colorScheme}`); }, pause: ms => page.waitForTimeout(ms), first: async on => page.locator(on).filter({ visible: true }).first(),
+    async paper() { const pdf = await page.pdf({ width: '390px', height: '844px', printBackground: true }); log.push({ what: 'on paper', pdf: sha(pdf.toString('latin1').replace(/\(D:[^)]*\)|\/ID ?\[.*?\]/g, '')) }); }, async system(colorScheme) { await page.emulateMedia({ colorScheme }); await note(`the system is ${colorScheme}`); }, pause: ms => page.waitForTimeout(ms), first: async on => page.locator(on).filter({ visible: true }).first(),
     async comes() { s.failing.on = false; }, async copied() { log.push({ what: 'copied', texts: await page.evaluate(() => window.__copied) }); },
     async moves(what, on) { touch ? await page.locator(on).filter({ visible: true }).first().tap() : await page.click(on); await h.pause(300); log.push({ what, moves: await page.evaluate(() => __front.moves.splice(0).sort()) }); },
   };
@@ -170,8 +170,11 @@ export function run(browser, urls, { only, folders } = {}) {
   return now_.run(store, async () => {
     const part = async (name, jobs, n) => { const t0 = Date.now(), k = (await pool(jobs, n)).reduce((x, y) => x + y, 0); if (k) store.did.push(`${name}: ${k} in ${((Date.now() - t0) / 1000).toFixed(0)} s`); };
     if (folders) store.did.push(files(...folders));
-    const ids = [...(await (await fetch(urls[1])).text()).matchAll(/<section class="panel[^"]*" id="([^"]+)"/g)].map(m => m[1]).filter(id => !only || `address #${id}` === only || only === 'address');
-    await Promise.all([part('stills', stills(browser, urls), 4), part('steps', cases(browser, urls, CASES.filter(c => wants(c.name))), HANDS), part('addresses', walk(browser, urls, ids), 2), wants('no script') && part('no script', [() => noScript(browser, urls)], 1)]);
+    const there = [...(await (await fetch(urls[1])).text()).matchAll(/<section class="panel[^"]*" id="([^"]+)"/g)].map(m => m[1]), ids = there.filter(id => !only || `address #${id}` === only || only === 'address');
+    // an edition has some of the courses: a case of a page that it lacks is left out, and said
+    const list = CASES.filter(c => wants(c.name) && there.includes(c.want.at.replace(/-\d+$/, ''))), out = CASES.filter(c => wants(c.name)).length - list.length;
+    if (out) store.did.push(`${out} cases left out: their page is not in this site`);
+    await Promise.all([part('stills', stills(browser, urls), 4), part('steps', cases(browser, urls, list), HANDS), part('addresses', walk(browser, urls, ids), 2), wants('no script') && part('no script', [() => noScript(browser, urls)], 1)]);
     return store;
   });
 }

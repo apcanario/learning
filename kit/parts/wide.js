@@ -19,14 +19,15 @@ function begin(el) {
   el.scrollLeft = Math.max(from, (+el.dataset.to || 0) * width - el.clientWidth);
   set(el, 'data-begin', from);
 }
+// a frame that is hidden has no size: it stays as it is, and is measured when it is seen. In print it can be seen with no script
 function measure(el) {
-  const more = el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1, cue = cueOf(el);
+  if (!el.clientWidth) return;
+  const more = el.scrollWidth > el.clientWidth + 1, cue = cueOf(el);
   if (cue && cue.hidden === more) cue.hidden = !more;
   if (more) begin(el);
   edges(el);
 }
-// a frame that is hidden has no size: it is measured when it is seen
-const sizes = new ResizeObserver(list => { for (const { target } of list) if (target.clientWidth && !isControlled(target)) measure(target); });
+const sizes = new ResizeObserver(list => { for (const { target } of list) if (!isControlled(target)) measure(target); });
 
 define(PART, {
   sync(el) {

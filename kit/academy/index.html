@@ -63,6 +63,10 @@
    Version 6.21, 22 Nov 2026 (S-NAV2 step B, Fix 2, P-NAV7): section 10, the history readout (.dbg, .dbg-min, .dbg-sum,
    .dbg-bar, .dbg-b, .dbg-log), a small panel fixed at the foot of the screen that kit/shell.js adds only when the
    address carries ?debug; without it no element has these classes and nothing on any page changes.
+   Version 6.23, 24 Dec 2026 (LEARN-1): no visible change. What is open, folded, shown or copied is read from the state of the
+   library's parts (docs/plans/learn-1/lib/parts/<part>.json), no longer from classes of shell.js: [data-open] on the drawer
+   and its backdrop, aria-expanded on .duh, [data-at], [data-whole] and [data-end] on a unit's panel with [data-on] on its
+   sections, --at on the progress, [data-state="copied"] on .copy, [data-more] on a wide frame as before.
    Version 6.22, 22 Nov 2026 (S-NAV2 step C; Pedro, 21 Nov 2026: the desktop "just looks like a stretched out mobile"):
    four layouts, 6, CSS only on the existing markup, the phone (under 768 px) unchanged. Tablet portrait (768 to 899 px):
    the drawer, the column the screen's width. Tablet landscape (900 to 1099 px, and 1100 px or wider under 860 px tall):
@@ -3061,14 +3065,15 @@ function begin(el) {
   el.scrollLeft = Math.max(from, (+el.dataset.to || 0) * width - el.clientWidth);
   set(el, 'data-begin', from);
 }
+// a frame that is hidden has no size: it stays as it is, and is measured when it is seen. In print it can be seen with no script
 function measure(el) {
-  const more = el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1, cue = cueOf(el);
+  if (!el.clientWidth) return;
+  const more = el.scrollWidth > el.clientWidth + 1, cue = cueOf(el);
   if (cue && cue.hidden === more) cue.hidden = !more;
   if (more) begin(el);
   edges(el);
 }
-// a frame that is hidden has no size: it is measured when it is seen
-const sizes = new ResizeObserver(list => { for (const { target } of list) if (target.clientWidth && !isControlled(target)) measure(target); });
+const sizes = new ResizeObserver(list => { for (const { target } of list) if (!isControlled(target)) measure(target); });
 
 define(PART, {
   sync(el) {

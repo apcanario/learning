@@ -34,6 +34,7 @@ export const PLANTS = [
   ['a button is out of the way of the keys', js("document.getElementById('themeB').tabIndex=-1"), 'keys'],
   ['an answer closes the others', js("document.addEventListener('toggle',e=>{if(e.target.open)e.target.closest('.quiz')?.querySelectorAll('details').forEach(d=>{if(d!==e.target)d.open=false})},true)"), 'questions'],
   ['an error in the page', js("setTimeout(()=>{throw new Error('planted')},0)"), 'theme of the system'],
+  ['a section is not on paper', css('@media print{.report.steps>.sec:nth-child(4){display:none!important}}'), 'paper'],
   ['a word of a unit', word('greece/r-7.3.html', 'the ', 'a '), 'address #m73'],
   ['a link of a unit goes elsewhere', word('greece/r-12.2.html', 'href="#', 'href="#x'), 'address #m122'],
   ['a figure is gone', word('ux-ia/read-ia7.html', '<svg', '<b'), 'address #read-ia7'],

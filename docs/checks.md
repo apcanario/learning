@@ -30,7 +30,7 @@ since the edition's last passed run, recorded in kit/verify-hashes.json, plus th
 the Backlog, and runs every edition-wide check (files and the shell, figure keys, opening notes, figure rules, the
 split, the smoke of the navigation, the home at every width with and without motion,
 private terms, index_check, the rot check). A page's sources are its built section and fetched file and the course files
-the checks hold it against (verify_scope.py says which). A change to kit/*.py, kit/shell.js, kit/shell.css,
+the checks hold it against (verify_scope.py says which). A change to kit/*.py, kit/shell.js, kit/shell.css, kit/lib/, kit/parts/,
 design/theme.css, design/tokens.css, kit/fonts/, catalog.toml or the edition's or its brand's file runs everything, as do a first run with
 no record and --full. The first line says which mode and why; the record is written only after ALL CHECKS PASSED.
 S-DEC4 (20 Nov 2026): the courses named below are Academy's; the checks name none and read the edition's own courses

@@ -1290,6 +1290,18 @@ Minutes: 30
 
 `file-unit` and `new-course` are generated from the vault, so they are not edited here. Until then `docs/method.md` section 10 says how to read them.
 
+### 66-the-closed-menu-out-of-the-way-of-the-tab-key · The closed menu out of the way of the Tab key (S · needs Pedro)
+
+*From LEARN-1 (24 Dec 2026).* On a phone and a small window the closed menu is only moved out of sight. From the top bar a keyboard goes through each of its links, unseen: the fifth Tab is in it. A finger sees no difference. The repair is one rule: `visibility: hidden` on the closed drawer under 1100 px, after the way out. It was not made, because the row had to change nothing.
+
+#### For Pedro
+Device: laptop
+App: Chrome: https://apcanario.github.io/academy/
+Button: Make the window narrow, about 600 px, click the address bar and press the Tab key about ten times
+Paste: nothing
+You see: after the four buttons of the top bar the mark goes away for many steps: it is in the closed menu. Answer yes or no in the next chat
+Minutes: 2
+
 ## Ready
 
 ### 01-c-eg-len · C-EG-LEN · Egypt, the length correction (M)
@@ -1463,6 +1475,10 @@ the browser parts as a matrix of two jobs (or a larger runner).
 
 *23 Dec 2026, later.* Guard v0.28.0 (pull request 17) changed `gate.yml`: the check `gate` can now run on several machines.
 No change of the kit has run since, so its time is not measured.
+
+### 65-take-the-reading-parts-from-the-toolkit-and-drop · Take the reading parts from the toolkit, and drop kit/parts/ (S)
+
+*From LEARN-1 (24 Dec 2026).* `kit/parts/` is a plain copy of `docs/plans/learn-1/lib/`, until the toolkit has the parts. Then: `python3 <toolkit>/ui/take.py button drawer reader contents continue wide copy theme --into kit/lib`, delete `kit/parts/`, take `OWN` and `FROM` out of `kit/library.py`, build. `questions` has no code and is not taken.
 
 ## Inbox
 
