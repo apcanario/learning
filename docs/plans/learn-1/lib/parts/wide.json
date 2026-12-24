@@ -1,0 +1,11 @@
+{
+  "part": "wide",
+  "elements": {"wide": "any element with overflow-x: auto; it is the part", "cue": "optional: the element right after it, with words that say that it scrolls", "drawing": "optional: what is wider, when it has an empty margin"},
+  "takes": {"data-from": "optional: where the drawing begins, a share of the width of the element drawing, 0 to 1. The frame opens there", "data-to": "optional: what must be in view when it opens, a share too"},
+  "states": {"more": "[data-more=\"l\"], \"r\" or \"lr\": the sides on which there is more", "all in view": ":not([data-more])", "cue": "[hidden] when all is in view"},
+  "events": {},
+  "sets": ["data-more", "hidden on the cue", "data-begin: the px at which it opened"],
+  "controlled": "the app writes data-more and hidden",
+  "front_draws": ["the edge with more: a fade, or a line", "the cue", "a focus mark with 3:1 against the ground", "text at 4.5:1"],
+  "library_never": ["makes the content smaller", "adds buttons", "makes the cue: the app writes its words"]
+}

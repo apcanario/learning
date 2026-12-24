@@ -116,7 +116,7 @@ test('sweep: the drawer in each context', async ({ open }) => {
     if (!await page.evaluate(id => !!document.getElementById(id), pid)) continue;   // P70: not in this edition
     await go(page, pid);
     await drawer(page, true);
-    await page.evaluate(() => document.querySelectorAll('.dunit').forEach(u => u.classList.remove('closed')));
+    await page.evaluate(() => document.querySelectorAll('.dunit').forEach(u => u.querySelector('.duh')!.setAttribute('aria-expanded', 'true')));
     await calm(page);
     const box = await call(page, BOX_JS, ['#drawer', GAP]);
     if (box.nbad) bad.push(`drawer@${pid}: ${box.bad.join('; ')}`);
@@ -159,7 +159,7 @@ test('sweep: light contrast', async ({ open }) => {
   await drawer(page, true);
   // S-NAV1 step C: every group of the sub-nav shown at once (each area's, each course's), so every nav text is measured
   await page.evaluate(() => {
-    document.querySelectorAll('.dunit').forEach(u => u.classList.remove('closed'));
+    document.querySelectorAll('.dunit').forEach(u => u.querySelector('.duh')!.setAttribute('aria-expanded', 'true'));
     document.querySelectorAll<HTMLDetailsElement>('#drawer details').forEach(d => d.open = true);
     document.querySelectorAll<HTMLElement>('#drawer .sub-nav, #drawer .sub-nav [data-navctx]').forEach(n => n.hidden = false);
   });

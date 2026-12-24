@@ -1,4 +1,8 @@
-(function(){
+(function(parts){
+  // LEARN-1 (24 Dec 2026): what a part does is the library's (kit/lib/, kit/parts/; kit/library.py puts them in this script as
+  // `parts`): the menu, the reader bar, the list of sections, continue, the wide figure, the copy box and the theme button. Here
+  // is what is the site's: its pages, addresses and history, what is stored, and the words. The library sends `partchange`
+  // before a change; its state is in attributes, which design/theme.css draws.
   // Panels carry their own context: data-ctx is the course id (or "root"), data-kind is root/course/syllabus/report,
   // and data-t / data-u / data-c give the top-bar title, label and colour. Report titles come from the drawer.
   // A report panel arrives as an empty stub with data-src, its file's path relative to this page (docs/academy.md A2),
@@ -28,7 +32,7 @@
   function seqFor(ctx){return ids.filter(function(i){return ctxOf[i]===ctx;});}
   // KEY keeps the last report read in any course (the name predates the second course); LKEY+ctx the last per course.
   var KEY='__STORE_TAB__', LKEY='__STORE_LAST__', UKEY='__STORE_UNITS__';
-  var drawer=document.getElementById('drawer'),backdrop=document.getElementById('backdrop'),menuB=document.getElementById('menuB'),closeB=document.getElementById('closeB'),prevB=document.getElementById('prevB'),nextB=document.getElementById('nextB'),homeB=document.getElementById('homeB'),arrows=document.getElementById('arrows');
+  var drawer=document.getElementById('drawer'),prevB=document.getElementById('prevB'),nextB=document.getElementById('nextB'),homeB=document.getElementById('homeB'),arrows=document.getElementById('arrows');
   var curU=document.getElementById('curU'),curT=document.getElementById('curT'),cur=document.getElementById('cur');
   var current=null;
   // top-bar context stays on one line: full "ROME · UNIT 1 · 1.2", shortened to "U1" only when the bar is too narrow
@@ -39,60 +43,37 @@
   function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
   function put(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 
-  function openDrawer(){drawer.classList.add('on');backdrop.classList.add('on');drawer.setAttribute('aria-hidden','false');menuB.setAttribute('aria-expanded','true');document.documentElement.classList.add('locked');
-    var act=drawer.querySelector('.sub-nav:not([hidden]) [data-navctx]:not([hidden]) .ditem.is-active')||drawer.querySelector('.main-nav .ditem.is-active');if(act){try{act.scrollIntoView({block:'center'});}catch(e){}}
-    closeB.focus();}
-  function closeDrawer(){drawer.classList.remove('on');backdrop.classList.remove('on');drawer.setAttribute('aria-hidden',(wide&&wide.matches)?'false':'true');menuB.setAttribute('aria-expanded','false');document.documentElement.classList.remove('locked');}
-  menuB.addEventListener('click',openDrawer);
-  closeB.addEventListener('click',function(){closeDrawer();menuB.focus();});
-  backdrop.addEventListener('click',closeDrawer);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drawer.classList.contains('on')){closeDrawer();menuB.focus();}});
-  // desktop (theme.css section 6): the drawer is a persistent sidebar, so it is never "closed" or hidden to assistive tech
-  var wide=window.matchMedia?window.matchMedia('(min-width:1100px)'):null;
-  function syncWide(){if(!wide)return;if(wide.matches){closeDrawer();drawer.setAttribute('aria-hidden','false');}}
-  if(wide){if(wide.addEventListener)wide.addEventListener('change',syncWide);else if(wide.addListener)wide.addListener(syncWide);syncWide();}
-
-  // collapsible groups in the drawer (.dunit): a course's units are an accordion, one open at a time, closed by
-  // default (a markdown course's groups are independent, Units open by default). The reader's choice is remembered per group
-  // (1 open, 0 closed; keys are namespaced per course).
+  // groups in the drawer (.dunit): a course's units are an accordion (data-accordion), one open at a time, closed by default (a
+  // markdown course's groups are independent, Units open by default, in its markup). The reader's choice is remembered per
+  // group (1 open, 0 closed; keys are namespaced per course).
   var opened={};try{opened=JSON.parse(get(UKEY)||'{}')||{};}catch(e){}
-  function setOpen(un,on){un.classList.toggle('closed',!on);un.querySelector('.duh').setAttribute('aria-expanded',on?'true':'false');}
-  function openGroup(un,remember){
-    var nav=un.closest('[data-navctx]');
-    if(nav&&nav.hasAttribute('data-accordion'))[].slice.call(nav.querySelectorAll('.dunit')).forEach(function(o){if(o!==un&&!o.classList.contains('closed')){setOpen(o,false);if(remember)opened[o.getAttribute('data-unit')]=0;}});
-    setOpen(un,true);if(remember)opened[un.getAttribute('data-unit')]=1;
-    if(remember)put(UKEY,JSON.stringify(opened));
-  }
   [].slice.call(document.querySelectorAll('.dunit')).forEach(function(un){
-    var u=un.getAttribute('data-unit');var h=un.querySelector('.duh');
-    var dflt=un.hasAttribute('data-open'),st=opened[u];
-    setOpen(un,st===1||(st===undefined&&dflt));
-    h.addEventListener('click',function(){if(un.classList.contains('closed'))openGroup(un,true);else{setOpen(un,false);opened[u]=0;put(UKEY,JSON.stringify(opened));}});
-  });
-  // an accordion keeps one group open: the stored state may hold several from before, so keep only the first
-  navs.forEach(function(n){if(!n.hasAttribute('data-accordion'))return;var open=[].slice.call(n.querySelectorAll('.dunit:not(.closed)'));open.slice(1).forEach(function(o){setOpen(o,false);});});
+    var st=opened[un.getAttribute('data-unit')];if(st!==undefined)un.querySelector('.duh').setAttribute('aria-expanded',st===1?'true':'false');});
+  drawer.addEventListener('partchange',function(e){var d=e.detail;if(!d.group)return;
+    d.closes.forEach(function(o){opened[o.getAttribute('data-unit')]=0;});
+    opened[d.group.getAttribute('data-unit')]=d.open?1:0;put(UKEY,JSON.stringify(opened));});
 
-  // figure frames (P44, 29 Oct 2026): below 768 px a figure keeps its natural size and scrolls sideways in its .viz-scroll
-  // frame; data-more names the edge(s) with more drawing (the theme fades them) and the cue line under the frame shows
-  // only while the drawing is wider than the frame. Run when a panel is shown, when a fetched panel lands, when a
-  // <details> opens and on resize; a hidden frame measures 0 and so carries no cue until it is shown.
-  function vizEdge(f){var sw=f.scrollWidth,cw=f.clientWidth,l=f.scrollLeft>(+f.getAttribute('data-x0px')||0)+1,r=f.scrollLeft+cw<sw-1,m=(l?'l':'')+(r?'r':'');
-    if(m)f.setAttribute('data-more',m);else f.removeAttribute('data-more');}
-  // P68: a wide table's frame (.tbl) gets the same fade and cue, so a reader knows it scrolls
-  function vizFrames(root){if(!root)return;[].slice.call(root.querySelectorAll('.viz-scroll, .report .tbl')).forEach(function(f){
-    var cue=f.nextElementSibling;
-    if(!cue||!cue.classList.contains('viz-cue')){cue=document.createElement('p');cue.className='viz-cue';cue.textContent='scroll sideways for the whole '+(f.classList.contains('tbl')?'table':'figure');f.parentNode.insertBefore(cue,f.nextSibling);}
-    if(!f.hasAttribute('data-sc')){f.setAttribute('data-sc','');f.addEventListener('scroll',function(){vizEdge(f);},{passive:true});}
-    var over=f.clientWidth>0&&f.scrollWidth>f.clientWidth+1;cue.hidden=!over;
-    // P58: a drawing centred in a wider svg (a narrow tree) names where it starts (data-x0); on its first measured
-    // showing a scrolling frame opens there, not on the empty margin; P50: the left fade shows only past that point, since
-    // to its left there is margin, not drawing
-    // P79: a tree also names its root's right edge (data-xr); the frame opens no further left than puts it in view
-    var sv=f.querySelector('svg[data-x0], svg[data-xr]');if(over&&sv&&!f.hasAttribute('data-x0done')){f.setAttribute('data-x0done','');
-      var vb=sv.viewBox&&sv.viewBox.baseVal,k=vb&&vb.width?sv.getBoundingClientRect().width/vb.width:1,a=Math.max(0,(+sv.getAttribute('data-x0')||0)*k-12);
-      f.scrollLeft=Math.max(a,(+sv.getAttribute('data-xr')||0)*k-f.clientWidth);f.setAttribute('data-x0px',a);}
-    vizEdge(f);});}
-  window.addEventListener('resize',function(){vizFrames(document.querySelector('.panel:not([hidden])'));});
+  // the parts of a page (LEARN-1). A fetched file is as the build wrote it, with no word of the library in it: here it gets the
+  // names of its parts when it lands, so an open page of last week reads a file of today, and the other way round.
+  function each(root,sel,f){[].slice.call(root.querySelectorAll(sel)).forEach(f);}
+  function part(el,name){if(el)el.setAttribute('data-part',name);}
+  function named(root,sel,name){each(root,sel,function(el){el.setAttribute('data-el',name);});}
+  function dress(root){
+    // figure frames (P44, 29 Oct 2026): below 768 px a figure keeps its natural size and scrolls sideways in its .viz-scroll
+    // frame; the theme fades the edges that data-more names, and the cue line shows only while the drawing is wider than the
+    // frame. P68: a wide table's frame (.tbl) gets the same. P58: a drawing centred in a wider svg (a narrow tree) names where
+    // it starts (data-x0), P79: a tree also its root's right edge (data-xr): the frame opens there, as shares of its width
+    each(root,'.viz-scroll, .report .tbl',function(f){if(f.hasAttribute('data-part'))return;
+      var cue=f.nextElementSibling;
+      if(!cue||!cue.classList.contains('viz-cue')){cue=document.createElement('p');cue.className='viz-cue';cue.hidden=true;cue.textContent='scroll sideways for the whole '+(f.classList.contains('tbl')?'table':'figure');f.parentNode.insertBefore(cue,f.nextSibling);}
+      cue.setAttribute('data-el','cue');
+      var sv=f.querySelector('svg[data-x0], svg[data-xr]'),vb=sv&&sv.viewBox&&sv.viewBox.baseVal;
+      if(vb&&vb.width){sv.setAttribute('data-el','drawing');f.setAttribute('data-from',(+sv.getAttribute('data-x0')||0)/vb.width);f.setAttribute('data-to',(+sv.getAttribute('data-xr')||0)/vb.width);}
+      part(f,'wide');});
+    each(root,'.pbox',function(b){named(b,'pre','text');named(b,'.copy','button');b.setAttribute('data-words','copied|selected, copy manually');part(b,'copy');});
+    each(root,'.hbtn.cont',function(b){var box=b.parentNode;b.setAttribute('data-el','link');named(b,'b','words');named(box,'.hbtn.start','start');part(box,'continue');});}
+  // show a page's parts as they are now, before anything is measured or scrolled
+  function bring(p){if(p){dress(p);parts.sync(p);}}
   // S-NAV1 step G (the fresh check's finding 1): every line of a drawing swells by its own SVG transform, which runs on
   // the main thread, so a drawing (.topo: a hero's layer, a tile's patch, a separator, a relief) out of the viewport
   // holds still: one IntersectionObserver marks it .off (theme 4i pauses its lines' swell there) and unmarks it in
@@ -103,83 +84,37 @@
   try{if(topoSeen&&window.IntersectionObserver)topoIO=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting);});});}catch(e){topoIO=null;}
   function watchTopo(root){if(!topoIO||!root)return;[].slice.call(root.querySelectorAll('.topo')).forEach(function(t){if(topoSeen.has(t))return;topoSeen.add(t);topoIO.observe(t);});}
   watchTopo(document);
-  document.addEventListener('toggle',function(e){if(e.target&&e.target.querySelector)vizFrames(e.target);},true);
   // P68 · the reading layout (1 Nov 2026). A unit or report (built by mdcourse.reading) reads one section at a time:
   // .report.steps holds one .sec per h2; the sticky .stepbar shows "Section n of N", the progress bar, the section
-  // menu and the "Whole unit" toggle. The section last read is kept per page (SKEY+id), so Continue, a drawer item or a
-  // reload reopens it there. A link to an id inside the page (the menu, a section's next and previous, a deep link
-  // #m54-3, a link into the Sources or "How this unit was made" accordion) shows that section or opens that accordion
-  // first, then scrolls to it. "Whole unit" shows every section for search and print; the bar then follows the scroll.
+  // menu and the "Whole unit" toggle. The part `reader` does it; the section last read is kept here per page (SKEY+id, from 0),
+  // so Continue, a drawer item or a reload reopens it there. A link to an id inside the page (the menu, a section's next and
+  // previous, a deep link #m54-3, a link into the Sources or "How this unit was made" accordion) shows that section or opens
+  // that accordion first, then scrolls to it. "Whole unit" shows every section for search and print; the bar follows the scroll.
   var SKEY='__STORE_SECTION__';
-  function stepsOf(p){var r=p&&p.querySelector('.report.steps');return r?[].slice.call(r.children).filter(function(s){return s.classList.contains('sec');}):[];}
-  function isWhole(p){var r=p&&p.querySelector('.report.steps');return !!r&&r.classList.contains('whole');}
   function initSteps(p){
-    var r=p&&p.querySelector('.report.steps');if(!r||r.hasAttribute('data-ready'))return;
-    r.setAttribute('data-ready','');r.classList.add('stepping');
-    var k=parseInt(get(SKEY+p.id),10),n=stepsOf(p).length;if(!(k>=0&&k<n))k=0;
-    setStep(p,k,false);}
-  function barState(p,k){
-    var bar=p.querySelector('.stepbar');if(!bar)return;var n=+bar.getAttribute('data-n')||1;
-    var links=[].slice.call(bar.querySelectorAll('.seclist a'));
-    bar.querySelector('.sof b').textContent=k+1;
-    links.forEach(function(a,i){if(i===k)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');});
-    var tt=links[k]&&links[k].querySelector('.t');bar.querySelector('.stt').textContent=tt?tt.textContent:'';
-    bar.querySelector('.sprog i').style.width=(100*(k+1)/n).toFixed(2)+'%';
-    p.setAttribute('data-step',k);
-    // the process accordions and the next unit show at the end of the last section (or when a link opens them)
-    if(k===n-1||isWhole(p))p.setAttribute('data-end','');else p.removeAttribute('data-end');}
-  function setStep(p,k,scroll){
-    var secs=stepsOf(p);if(!secs.length)return;k=Math.max(0,Math.min(secs.length-1,k));
-    if(!isWhole(p))secs.forEach(function(s,i){s.classList.toggle('on',i===k);});
-    barState(p,k);put(SKEY+p.id,String(k));
-    vizFrames(secs[k]);
-    if(scroll){if(k===0&&!isWhole(p))window.scrollTo(0,0);else{var h=secs[k].querySelector('h2.band')||secs[k];h.scrollIntoView();}}}
-  function setWhole(p,on){
-    var r=p.querySelector('.report.steps'),b=p.querySelector('.stepbar .whole');if(!r)return;
-    var k=+(p.getAttribute('data-step')||0),secs=stepsOf(p);
-    r.classList.toggle('whole',on);if(b)b.setAttribute('aria-pressed',on?'true':'false');
-    var mn=p.querySelector('.secmenu[open]');if(mn)mn.open=false;if(on)p.setAttribute('data-end','');
-    if(on){secs.forEach(function(s){s.classList.add('on');});vizFrames(r);if(k>0)(secs[k].querySelector('h2.band')||secs[k]).scrollIntoView();}
-    else{k=inView(p);setStep(p,k,true);}}
-  // the section whose band is the last one above the bar's lower edge
-  function inView(p){var secs=stepsOf(p),bar=p.querySelector('.stepbar'),y=(bar?bar.getBoundingClientRect().bottom:0)+40,k=0;
-    secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=y)k=i;});return k;}
-  window.addEventListener('scroll',function(){var p=current&&document.getElementById(current);
-    if(p&&isWhole(p)){var k=inView(p);if(k!==+p.getAttribute('data-step')){barState(p,k);put(SKEY+p.id,String(k));}}},{passive:true});
-  // show what an id inside a reading page sits in (its section, the accordions round it), then scroll to it
-  function reveal(el){
-    var p=el.closest('.panel'),sec=el.closest('.sec');
-    if(p&&sec&&!isWhole(p)){var k=stepsOf(p).indexOf(sec);if(k>=0&&!sec.classList.contains('on'))setStep(p,k,false);}
-    if(p&&el.closest('.process'))p.setAttribute('data-end','');
-    for(var d=el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;
-    var m=p&&p.querySelector('.secmenu[open]');if(m)m.open=false;
-    el.scrollIntoView();}
-  document.addEventListener('click',function(e){
-    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    var b=e.target.closest&&e.target.closest('.stepbar .whole');
-    if(b){var pw=b.closest('.panel');setWhole(pw,!isWhole(pw));return;}
-    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.hasAttribute('data-target'))return;
-    var p=a.closest('.panel[data-kind="report"]');if(!p)return;
-    var el=document.getElementById(a.getAttribute('href').slice(1));if(!el||!p.contains(el))return;
-    e.preventDefault();
-    if(a.hasAttribute('data-step')){var mm=p.querySelector('.secmenu[open]');if(mm)mm.open=false;
-      if(isWhole(p))reveal(el);else setStep(p,+a.getAttribute('data-step'),true);}
-    else reveal(el);});
-  // a click outside an open section menu closes it
-  document.addEventListener('click',function(e){var m=document.querySelector('.panel:not([hidden]) .secmenu[open]');if(m&&!m.contains(e.target))m.open=false;});
+    var r=p&&p.querySelector('.report.steps'),bar=p&&p.querySelector('.stepbar');if(!r||!bar||p.getAttribute('data-part')==='reader')return;
+    var n=0;[].slice.call(r.children).forEach(function(s){if(s.classList.contains('sec')){s.setAttribute('data-el','step');n++;}});
+    named(r,'h2.band','head');named(p,'.secnav a[data-step], .seclist a','link');named(p,'.process','end');
+    named(bar,'.sof b','number');named(bar,'.stt','title');named(bar,'.seclist .t','words');named(bar,'.sprog i','progress');named(bar,'.secmenu','menu');
+    named(bar,'.whole','whole');part(bar.querySelector('.whole'),'button');
+    var list=bar.querySelector('.seclist');bar.setAttribute('data-el','bar');list.setAttribute('data-current','step');part(list,'contents');
+    var k=parseInt(get(SKEY+p.id),10);if(!(k>=0&&k<n))k=0;
+    p.setAttribute('data-at',k+1);part(p,'reader');put(SKEY+p.id,String(k));
+    parts.sync(p);}
+  document.addEventListener('partchange',function(e){var p=e.target;if(p.getAttribute('data-part')==='reader'&&e.detail.at)put(SKEY+p.id,String(e.detail.at-1));});
   function lastAny(){var s=get(KEY);return s&&isReport(s)&&meta[s]?s:null;}
   function lastIn(ctx){var s=get(LKEY+ctx);if(s&&isReport(s)&&ctxOf[s]===ctx&&meta[s])return s;s=lastAny();return s&&ctxOf[s]===ctx?s:null;}
 
   function show(id,scroll){
     if(ids.indexOf(id)<0)id='home';
     current=id;var ctx=ctxOf[id];
-    panels.forEach(function(p){p.hidden=p.id!==id;});
-    vizFrames(document.getElementById(id));
+    panels.forEach(function(p){var off=p.id!==id;if(p.hidden!==off)p.hidden=off;});   // a write that changes nothing is heard by the library too
+    bring(document.getElementById(id));
     var sec=secOf(id),any=false;
     navs.forEach(function(n){var on=n.getAttribute('data-navctx')===sec;n.hidden=!on;any=any||on;});
     if(subNav)subNav.hidden=!any;
     items.forEach(function(a){var on=a.getAttribute('data-target')===id;a.classList.toggle('is-active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
-      if(on){var un=a.closest('.dunit');if(un&&un.classList.contains('closed'))openGroup(un,false);}});
+      if(on){var un=a.closest('.dunit');if(un&&un.querySelector('.duh').getAttribute('aria-expanded')!=='true')parts.unfold(un);}});
     // the main nav marks where the reader is: Home on the home and the site pages under it, an area on its page and on
     // every page of its courses (aria-current "page" on the page itself, "true" inside its section)
     mainItems.forEach(function(a){var t=a.getAttribute('data-target'),secs=' '+(a.getAttribute('data-secs')||'')+' ';
@@ -219,7 +154,7 @@
     if(!p.innerHTML||p.hasAttribute('data-failed'))p.innerHTML='<p class="hnote">Loading…</p>';
     p.removeAttribute('data-failed');
     loading[id]=fetch(src).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){
-      p.innerHTML=t;p.setAttribute('data-loaded','');p.removeAttribute('data-failed');delete loading[id];vizFrames(p);watchTopo(p);return true;
+      p.innerHTML=t;p.setAttribute('data-loaded','');p.removeAttribute('data-failed');delete loading[id];bring(p);watchTopo(p);return true;
     },function(err){
       delete loading[id];p.setAttribute('data-failed','');
       var m=meta[id]||{},esc=function(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
@@ -248,14 +183,11 @@
   // state across every course is "kind of useless until we create a login system")
   function updateContinue(){
     [].slice.call(document.querySelectorAll('.hbtn.cont')).forEach(function(b){
-      var s=lastIn(b.getAttribute('data-course'));
-      var t=b.querySelector('b');
-      if(s){b.hidden=false;b.href='#'+s;b.setAttribute('data-target',s);t.textContent=(meta[s].n?meta[s].n+' ':'')+meta[s].t;}
-      else{b.hidden=true;}
+      var s=lastIn(b.getAttribute('data-course')),box=b.parentNode;if(box.getAttribute('data-part')!=='continue')dress(box.parentNode);
       // the course's Start button shows only while there is nothing to continue; data-one when a single button is left
-      var st=b.parentNode.querySelector('.hbtn.start');if(st)st.hidden=!!s;
-      var vis=[].filter.call(b.parentNode.querySelectorAll('.hbtn'),function(x){return !x.hidden;}).length;
-      if(vis===1)b.parentNode.setAttribute('data-one','');else b.parentNode.removeAttribute('data-one');
+      parts.resume(box,s?{href:'#'+s,words:(meta[s].n?meta[s].n+' ':'')+meta[s].t}:null);if(s)b.setAttribute('data-target',s);
+      var vis=[].filter.call(box.querySelectorAll('.hbtn'),function(x){return !x.hidden;}).length;
+      if(vis===1)box.setAttribute('data-one','');else box.removeAttribute('data-one');
     });
     openCards();}
   // P91: a target that is not a panel but an id inside one (a shelf spine's #greece-u3, a unit's breadcrumb) is routed
@@ -338,19 +270,10 @@
     if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     var a=e.target.closest&&e.target.closest('[data-target]');if(!a||a.classList.contains('ditem'))return;
     var t=a.getAttribute('data-target');if(!t)return;e.preventDefault();go(t);});
-  items.forEach(function(a){a.addEventListener('click',function(e){var t=a.getAttribute('data-target');if(!t){closeDrawer();return;}e.preventDefault();closeDrawer();go(t);});});
+  items.forEach(function(a){a.addEventListener('click',function(e){var t=a.getAttribute('data-target');parts.shut(drawer);if(!t)return;e.preventDefault();go(t);});});
 
-  var themeB=document.getElementById('themeB');
-  function effTheme(){var d=document.documentElement.getAttribute('data-theme');if(d==='light'||d==='dark')return d;return (window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}
-  themeB.addEventListener('click',function(){var next=effTheme()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);put('__STORE_THEME__',next);});
-
-  document.addEventListener('click',function(e){
-    var bt=e.target.closest&&e.target.closest('.copy');if(!bt||bt.classList.contains('ok'))return;
-    var pre=bt.closest('.pbox').querySelector('pre');var txt=pre.textContent;
-    var was=bt.textContent;
-    function ok(){bt.textContent='copied';bt.classList.add('ok');setTimeout(function(){bt.textContent=was;bt.classList.remove('ok');},1600);}
-    function fb(){try{var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);bt.textContent='selected, copy manually';}catch(e){}}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb);}else{fb();}});
+  // the head of the page puts the stored theme on it before the first picture (build.py)
+  document.getElementById('themeB').addEventListener('partchange',function(e){put('__STORE_THEME__',e.detail.value);});
 
   // route() returns a promise that settles once the panel holds its content (and any target inside it is revealed)
   function route(){
@@ -360,12 +283,12 @@
     if(!h)return show('home',false);
     if(ids.indexOf(h)>=0)return show(h,true);
     var el=document.getElementById(h);
-    if(el){var p=el.closest('.panel');if(p)return show(p.id,false).then(function(){if(current===p.id)reveal(el);});}
+    if(el){var p=el.closest('.panel');if(p)return show(p.id,false).then(function(){if(current===p.id)parts.reveal(el);});}
     // an id inside a file not yet fetched: a report section (#m23-2) by its numbering, its accordions (#m23-sources,
     // #m23-made, P68; #m23-note, P73) by their suffix, any other (#rs-u3) by data-anchors
     var pid=h.replace(/-(\d+|sources|made|note)$/,'');
     if(pid===h||!isReport(pid)){pid=null;panels.some(function(p){if((' '+(p.getAttribute('data-anchors')||'')+' ').indexOf(' '+h+' ')>=0){pid=p.id;return true;}});}
-    if(pid)return show(pid,false).then(function(){var t=document.getElementById(h);if(t&&current===pid)reveal(t);});
+    if(pid)return show(pid,false).then(function(){var t=document.getElementById(h);if(t&&current===pid)parts.reveal(t);});
     return show('home',false);
   }
   // route, then put back the scroll the entry kept (an entry without one keeps what route did: the top, or the target)
@@ -375,5 +298,7 @@
   // a hash change popstate has not routed already (an older browser fires hashchange alone for a plain hash link)
   window.addEventListener('hashchange',function(e){if(DBG)dbg('hashchange '+String(e.oldURL||'').replace(/^[^#]*/,'')+' -> '+String(e.newURL||'').replace(/^[^#]*/,'')+(location.hash!==routed?', routed here':', already routed'));
     if(location.hash!==routed)routeTo(history.state);});
+  // the listeners of the library come last: a link that the site routes is routed by then
+  parts.mount(document);
   routeTo(history.state);
-})();
+})(__PARTS__);

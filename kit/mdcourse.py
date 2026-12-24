@@ -727,7 +727,7 @@ def build(m, crumbs, theme, pill_next, chev, kit):
             units += f'<a class="ditem" href="#{r["id"]}" data-target="{r["id"]}"><span class="n">·</span><span class="t">{e(r["name"])}</span></a>'
     bitems = ''.join(f'<a class="ditem" href="#{h}" data-target="{h}"><span class="n">{n}</span><span class="t">{tt}</span></a>' for h, n, tt, _ in pages)
     def group(gid, name, cnt, body, open_):
-        return (f'<div class="dunit closed" data-unit="{ctx}:{gid}"{" data-open" if open_ else ""} data-ulabel="{ulabel}" style="--c:{col}"><button class="duh" type="button" aria-expanded="false"><span class="ut">{name}</span><span class="cnt">{cnt}</span>{chev}</button><div class="ditems">{body}</div></div>')
+        return (f'<div class="dunit" data-el="group" data-unit="{ctx}:{gid}" data-ulabel="{ulabel}" style="--c:{col}"><button class="duh" type="button" data-el="head" aria-expanded="{"true" if open_ else "false"}"><span class="ut">{name}</span><span class="cnt">{cnt}</span>{chev}</button><div class="ditems">{body}</div></div>')
     # S-NAV1 step C: the course's group of the shell's sub-nav (build.py puts it in nav.sub-nav); the main nav holds Home
     ugroups = group('units', 'Units', f'{m["nwritten"]}/{m["nunits"]}', units, True)
     if SU:
@@ -744,7 +744,7 @@ def build(m, crumbs, theme, pill_next, chev, kit):
                     body += f'<a class="ditem" href="#{read_of[x]["id"]}" data-target="{read_of[x]["id"]}"><span class="n">{x}</span><span class="t">{e(titles[x])}</span></a>'
                 else:
                     body += f'<div class="dsoon"><span class="n">{x}</span><span class="t">{e(titles[x])}</span>{pill_next if x == d.NEXT_UNIT else SOON}</div>'
-            ugroups += (f'<div class="dunit closed" data-unit="{ctx}:u{n}" data-ulabel="{ulabel} · UNIT {n}" style="--c:{col}"><button class="duh" type="button" aria-expanded="false">'
+            ugroups += (f'<div class="dunit" data-el="group" data-unit="{ctx}:u{n}" data-ulabel="{ulabel} · UNIT {n}" style="--c:{col}"><button class="duh" type="button" data-el="head" aria-expanded="false">'
                         f'<span class="un">UNIT {n}</span><span class="ut">{e(name)}</span><span class="cnt">{f"{have}/{len(ms)}" if have < len(ms) else len(ms)}</span>{chev}</button><div class="ditems">{body}</div></div>')
         ugroups += '<div class="dsec">Build</div>'
     nav = (f'<div class="sub-sec" data-navctx="{ctx}"{" data-accordion" if SU else ""} role="group" aria-label="{e(m["short"])} course" hidden>'

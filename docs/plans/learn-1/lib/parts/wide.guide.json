@@ -1,0 +1,23 @@
+{
+  "part": "wide",
+  "is": "A frame for a table or a drawing that is wider than the screen: it scrolls sideways and says that there is more.",
+  "use_when": [
+    {"say": "a figure loses its words when it is made as small as a phone", "seen": "learning kit/shell.js: vizFrames() and vizEdge(), .viz-scroll, at 9daef92"},
+    {"say": "a table has more columns than a phone can show", "seen": "learning kit/shell.js: vizFrames(), .report .tbl, at 9daef92"}
+  ],
+  "not_when": [
+    {"say": "the picture can be made smaller and is still read", "instead": "none", "why": "max-width: 100% does that, with no part"},
+    {"say": "it holds many equal things that one turns through", "instead": "pager", "why": "a frame does not say how many there are"},
+    {"say": "the text itself is wider than the screen", "instead": "none", "why": "text must break into lines; a frame would hide the fault"}
+  ],
+  "app_gives": ["overflow-x: auto on the frame", "the words of the cue", "where the drawing begins, when it has an empty margin"],
+  "words": ["the cue says what to do and what one gets: \"Scroll sideways for the whole table\""],
+  "examples": [
+    {"name": "a wide table", "good": true, "markup": "wide.table.html", "why": "the edge fades only where there is more, and the words go when all is in view"},
+    {"name": "a sentence that does not break", "good": false, "markup": "wide.bad-text.html", "why": "a person must scroll for each line: let the text break"}
+  ],
+  "access": ["the words of the cue are read, for a person who does not see the fade", "a browser that gives a scrolling frame no stop for the keyboard needs tabindex=\"0\" and a name on it, by the app"],
+  "limits": ["a content that grows in a frame of the same size is measured at the next change of size, or when the app calls sync(part)", "where the drawing begins is not counted from right to left", "stop() does not end the listener of a frame that was there"],
+  "related": ["pager"],
+  "status": {"state": "trial", "since": "9514fb4", "reviewed": null}
+}

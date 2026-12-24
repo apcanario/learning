@@ -1,0 +1,26 @@
+{
+  "part": "drawer",
+  "elements": {"drawer": "any element with an id, best an aside with a name (aria-label); it is the part", "close": "a button, 1 or more", "group": "optional: a block of the list that folds. No group in a group", "head": "optional: a button in the group, aria-expanded=\"true\" when it begins unfolded", "body": "optional: what the group shows"},
+  "opener": "any button with data-drawer=\"<id>\", 1 or more",
+  "scrim": "optional: an empty element with data-scrim=\"<id>\", before the drawer or after it",
+  "takes": {"data-side": "optional: a media query, \"(min-width:1100px)\". Where it is true the drawer is a list at the side that is always there", "data-accordion": "on an element round groups: one of them is unfolded at a time"},
+  "states": {"closed": ":not([data-open])", "open": "[data-open], on the scrim too", "side": "the media query of data-side; data-open is never there", "folded": "head[aria-expanded=\"false\"] ~ body", "unfolded": "head[aria-expanded=\"true\"]", "current": "[aria-current], which the app writes"},
+  "events": {"partchange": "{open, group}, before the change; group is null for the drawer itself. For a group also closes: the groups that fold because this one opens. Not for unfold()"},
+  "keys": {"Escape": "closes it, and gives the focus back to the opener", "Enter, Space": "on a head: fold and unfold (native)"},
+  "calls": {"shut(drawer)": "closes it and leaves the focus alone: before the app shows another page", "unfold(group)": "opens the group of the page that one is on, with no event"},
+  "sets": ["data-open", "aria-hidden on the drawer", "aria-expanded on the openers and the heads"],
+  "controlled": "the app writes data-open, aria-hidden and aria-expanded, and moves the focus; the library sends partchange",
+  "front_draws": [
+    "the open drawer and its scrim",
+    "closed: out of sight, and visibility: hidden after the way out, or the keyboard goes through links that nobody sees",
+    "the side: a list in the page, with no opener and no close button",
+    "a page that stays where it is behind the open drawer: html:has(> body > [data-part=\"drawer\"][data-open]) { overflow: hidden }. Keep it that short: a :has() that looks at the whole page costs time at each change",
+    "a folded and an unfolded group, with no words",
+    "current in more than its colour",
+    "a focus mark with 3:1 against the ground",
+    "a hit area of 44 by 44 px or more",
+    "text at 4.5:1",
+    "no motion with prefers-reduced-motion other than opacity"
+  ],
+  "library_never": ["sets the position or the size", "animates", "stores which groups are open", "holds the focus inside: a sheet does"]
+}

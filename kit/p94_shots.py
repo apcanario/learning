@@ -54,7 +54,7 @@ def open_page(pg, url, pid, theme):
     pg.goto(url + '#home'); pg.wait_for_timeout(200)
     pg.evaluate(f"localStorage.clear(); localStorage.setItem('{THEME_KEY}', '{theme}')")
     pg.goto(url + '#' + pid); pg.reload()
-    pg.wait_for_function(f"() => document.fonts.status === 'loaded' && !document.getElementById('{pid}').hidden && document.querySelector('#{pid} .report.steps.stepping')")
+    pg.wait_for_function(f"() => document.fonts.status === 'loaded' && !document.getElementById('{pid}').hidden && document.querySelector('#{pid}[data-at] .report.steps')")
     pg.wait_for_timeout(300)
     pg.evaluate('window.scrollTo(0, 0)'); pg.wait_for_timeout(60)
 
@@ -68,7 +68,7 @@ def tops(br, url, out, widths):
                 open_page(pg, url, pid, theme)
                 pg.screenshot(path=str(out / f'{w}-{pid}-{theme}.png'))
                 # and the end of section 1, where the separator stands, its next and previous at the screen's foot
-                pg.evaluate(f"document.querySelector('#{pid} .sec.on > .secnav').scrollIntoView({{block: 'end'}}); window.scrollBy(0, 12)"); pg.wait_for_timeout(80)
+                pg.evaluate(f"document.querySelector('#{pid} .sec[data-on] > .secnav').scrollIntoView({{block: 'end'}}); window.scrollBy(0, 12)"); pg.wait_for_timeout(80)
                 pg.screenshot(path=str(out / f'{w}-{pid}-end1-{theme}.png'))
                 # "Whole unit": the first separator standing between its section and the next
                 pg.evaluate(f"document.querySelector('#{pid} .stepbar .whole').click()"); pg.wait_for_timeout(100)

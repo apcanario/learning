@@ -51,7 +51,7 @@ test('reading: deep links and Continue, one page of each course', async ({ open,
   }
   expect(sample.length, 'no course has a page to open').toBeGreaterThan(0);
   const count = (pid: string) => page.evaluate(id => [...document.querySelectorAll<HTMLElement>(`#${id} .report.steps > .sec`)].findIndex(s => s.offsetHeight > 0), pid);
-  const state = async (pid: string) => [await page.evaluate(id => +document.getElementById(id)!.dataset.step!, pid), await count(pid)];
+  const state = async (pid: string) => [await page.evaluate(id => +document.getElementById(id)!.dataset.at! - 1, pid), await count(pid)];
   const settled = (id: string) => call(page, SETTLE_JS, id);
   const load = async (hash: string) => { await page.goto(siteUrl + '#' + hash); await page.reload(); await ready(page); };
   const retried: string[] = [], bad: string[] = [];
@@ -64,7 +64,7 @@ test('reading: deep links and Continue, one page of each course', async ({ open,
     const sid = await page.evaluate(([id, i]) => document.querySelectorAll(`#${id} .report.steps > .sec`)[i as number].querySelector('h2')!.id, [pid, k] as const);
     await page.evaluate(() => localStorage.clear());
     let sec = await fresh(page, siteUrl, sid, SETTLE_JS, retried);
-    let st = [await page.evaluate(id => +document.getElementById(id)!.dataset.step!, pid),
+    let st = [await page.evaluate(id => +document.getElementById(id)!.dataset.at! - 1, pid),
       await page.evaluate(id => [...document.querySelectorAll<HTMLElement>(`#${id} .report.steps > .sec`)].filter(s => s.offsetHeight > 0).length, pid)];
     if (sec[0] !== pid || !lands(sec) || st[0] !== k || st[1] !== 1) bad.push(`reading: deep link #${sid} gave panel ${sec[0]}, top ${sec[2]}, step and sections shown ${st}, expected ${pid} at section ${k + 1}`);
     else landed++;

@@ -73,7 +73,7 @@ def shoot(pg, path, w, h):
 def frames(pg, fig, path, label):
     """P89 (2 Nov 2026; p85_frames.py folded in): every frame a reader scrolls a figure across, shot in turn and stacked
     top to bottom with its number, so a checker sees the whole drawing as the reader meets it. The frames run from where
-    the drawing starts (data-x0px, set by shell.js on a centred drawing, else 0) to its right edge, each half a frame
+    the drawing starts (data-begin, set by the part `wide` on a centred drawing, else 0) to its right edge, each half a frame
     on from the last, so anything up to half a frame wide (a box, a label) is whole in at least one frame, as it is to a
     reader who scrolls on; a figure that fits its frame is one frame. While they are shot,
     sticky bars are made static (they keep their place in the flow) and fixed ones hidden, so none covers the figure;
@@ -86,7 +86,7 @@ def frames(pg, fig, path, label):
       if (p === 'sticky' && !el.closest('.viz-scroll')) { el.dataset.p89 = 's'; el.style.setProperty('position', 'static', 'important'); }   // P83: a figure's own label column stays sticky, so the sheets show it as the reader sees it
       else if (p === 'fixed') { el.dataset.p89 = 'f'; el.style.setProperty('visibility', 'hidden', 'important'); } } }""")
     fig.scroll_into_view_if_needed(); pg.wait_for_timeout(60)
-    sw, cw, x_open, x0 = sc.evaluate("s => [s.scrollWidth, s.clientWidth, s.scrollLeft, +s.getAttribute('data-x0px') || 0]")
+    sw, cw, x_open, x0 = sc.evaluate("s => [s.scrollWidth, s.clientWidth, s.scrollLeft, +s.getAttribute('data-begin') || 0]")
     x, xs, shots = min(x0, x_open), [], []
     # W-BW8 (16 Nov 2026): beside a sticky label column (and its 36 px fades) the clear room is narrower than the frame; the
     # step is a third of that room, so a matrix column up to two thirds of it is clear of both fades in at least one frame
@@ -147,8 +147,8 @@ def new_page(p, br, errors, name, w, h, mobile, motion=False):
 # "Whole unit" mid-page
 READING_SHOTS = [
     ('2-menu', "(pid) => { window.scrollTo(0, 0); document.querySelector('#' + pid + ' .secmenu').open = true; }"),
-    ('3-end-of-1', "(pid) => { const p = document.getElementById(pid); p.querySelector('.secmenu').open = false; p.querySelector('.sec.on .secnav').scrollIntoView({block: 'end'}); }"),
-    ('4-section-2', "(pid) => { const a = document.querySelector('#' + pid + ' .sec.on .snext'); if (a) a.click(); }"),
+    ('3-end-of-1', "(pid) => { const p = document.getElementById(pid); p.querySelector('.secmenu').open = false; p.querySelector('.sec[data-on] .secnav').scrollIntoView({block: 'end'}); }"),
+    ('4-section-2', "(pid) => { const a = document.querySelector('#' + pid + ' .sec[data-on] .snext'); if (a) a.click(); }"),
     ('5-last-end', "(pid) => { const p = document.getElementById(pid); [...p.querySelectorAll('.seclist a')].pop().click(); window.scrollTo(0, document.documentElement.scrollHeight); }"),
     ('6-process-open', "(pid) => { const p = document.getElementById(pid); p.querySelectorAll('.process details').forEach(d => d.open = true); document.getElementById(pid + '-sources').scrollIntoView(); }"),
     ('6a-note-open', "(pid) => { const n = document.getElementById(pid + '-note'); if (n) n.scrollIntoView(); }"),
@@ -239,7 +239,7 @@ def main():
                     if pid in PAGES:   # P41: each figure of a --page panel, as the reader sees it in its frame (P91: the home has no figure; P92: its contours are not figures, and are in the home shot and the motion sheets)
                         for k, fig in enumerate(pg.query_selector_all(f'[id="{pid}"] figure.viz')):
                             kind = ([c for c in fig.get_attribute('class').split() if c.startswith('viz-') and c != 'viz-wide'] or ['viz-figure'])[0][4:]
-                            fig.evaluate("f => { const s = f.closest('.sec'), p = f.closest('.panel'); if (s && !s.classList.contains('on')) p.querySelector('.seclist a[data-step=\"' + s.dataset.step + '\"]').click(); }")   # P68: its section shown first
+                            fig.evaluate("f => { const s = f.closest('.sec'), p = f.closest('.panel'); if (s && !s.hasAttribute('data-on')) p.querySelector('.seclist a[data-step=\"' + s.dataset.step + '\"]').click(); }")   # P68: its section shown first
                             fig.scroll_into_view_if_needed(); pg.wait_for_timeout(30)
                             fig.screenshot(path=str(SHOTS / f'{name}-{pid}-fig-{k + 1:02d}-{kind}-{theme}.png'), timeout=120000)
                             nf = frames(pg, fig, SHOTS / f'{name}-{pid}-fig-{k + 1:02d}-{kind}-frames-{theme}.png', f'{name} · {pid} · figure {k + 1} · {theme}')   # P89

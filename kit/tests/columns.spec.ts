@@ -55,7 +55,7 @@ test('tablet 768: the drawer a drawer, two columns, a report', async ({ open, si
     return { left: r.left, w: r.width, backdrop: getComputedStyle(document.getElementById('backdrop')!).opacity }; });
   if (d.left !== 0 || !(d.w >= 340 && d.w <= 360)) fails.push(`tablet: open drawer at ${py(d)}`);
   if (parseFloat(d.backdrop) < 0.9) fails.push('tablet: backdrop not shown behind the open drawer');
-  await page.evaluate(() => document.querySelectorAll('.dunit').forEach(u => u.classList.remove('closed')));
+  await page.evaluate(() => document.querySelectorAll('.dunit').forEach(u => u.querySelector('.duh')!.setAttribute('aria-expanded', 'true')));
   const res: any = await call(page, BOX_JS, ['#drawer', GAP]);
   if (res.nbad) fails.push('tablet drawer: ' + res.bad.join('; '));
   const small: string[] = await call(page, TARGET_JS, '#' + TAB);
@@ -114,7 +114,7 @@ test('desktop 1280: the persistent sidebar, the column, the fonts', async ({ ope
     if (nav.unserved.length) console.log(`desktop: the brand names ${py(nav.unserved)}, not in fonts/ (only ${py(nav.vendored)} is served); its fallback is drawn and measured, and its loading is not checked`);
     if (s.home !== 3 || (nav.hist.length && s.ml !== 2)) fails.push(`desktop: home course cards ${s.home} col, mythos/logos ${s.ml} col, expected 3 and 2`);   // S-NAV2 step C: three across at 1280 x 800
     if (!nav.hist.length) console.log("desktop: no history course in this edition; the home's mythos/logos block (History's) is not measured");
-    await page.evaluate(() => document.querySelectorAll('.dunit').forEach(u => u.classList.remove('closed')));
+    await page.evaluate(() => document.querySelectorAll('.dunit').forEach(u => u.querySelector('.duh')!.setAttribute('aria-expanded', 'true')));
     const res: any = await call(page, BOX_JS, ['#drawer', GAP]);
     if (res.nbad) fails.push('desktop sidebar: ' + res.bad.join('; '));
     if (!await page.evaluate(() => document.getElementById('drawer')!.scrollWidth <= document.getElementById('drawer')!.clientWidth)) fails.push('desktop sidebar: horizontal overflow');

@@ -58,6 +58,10 @@
    Version 6.21, 22 Nov 2026 (S-NAV2 step B, Fix 2, P-NAV7): section 10, the history readout (.dbg, .dbg-min, .dbg-sum,
    .dbg-bar, .dbg-b, .dbg-log), a small panel fixed at the foot of the screen that kit/shell.js adds only when the
    address carries ?debug; without it no element has these classes and nothing on any page changes.
+   Version 6.23, 24 Dec 2026 (LEARN-1): no visible change. What is open, folded, shown or copied is read from the state of the
+   library's parts (docs/plans/learn-1/lib/parts/<part>.json), no longer from classes of shell.js: [data-open] on the drawer
+   and its backdrop, aria-expanded on .duh, [data-at], [data-whole] and [data-end] on a unit's panel with [data-on] on its
+   sections, --at on the progress, [data-state="copied"] on .copy, [data-more] on a wide frame as before.
    Version 6.22, 22 Nov 2026 (S-NAV2 step C; Pedro, 21 Nov 2026: the desktop "just looks like a stretched out mobile"):
    four layouts, 6, CSS only on the existing markup, the phone (under 768 px) unchanged. Tablet portrait (768 to 899 px):
    the drawer, the column the screen's width. Tablet landscape (900 to 1099 px, and 1100 px or wider under 860 px tall):
@@ -259,7 +263,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{height:100%}
-html.locked{overflow:hidden}
+html:has(>body>.drawer[data-open]){overflow:hidden}   /* as short as it can be: a :has() that looks at the whole page doubled the style time of each move */
 /* fix: break-word lets a long URL wrap at 400 px without changing how tables size their columns */
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:var(--bar);overflow-wrap:break-word}
 a{color:var(--teal)}
@@ -292,9 +296,9 @@ a.ib{text-decoration:none}
 /* drawer: full-height, slides from the left; its list (.dlist) holds the two levels of navigation (S-NAV1 step C):
    nav.main-nav (Home and the areas) and nav.sub-nav (the current section's group, .sub-sec; hidden on the home) */
 .backdrop{position:fixed;inset:0;z-index:30;background:var(--scrim);opacity:0;pointer-events:none}
-.backdrop.on{opacity:1;pointer-events:auto}
+.backdrop[data-open]{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;left:0;bottom:0;z-index:40;width:min(86vw,360px);background:var(--card);border-right:1px solid var(--line-2);transform:translateX(-102%);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);box-shadow:0 0 40px var(--shadow)}
-.drawer.on{transform:none}
+.drawer[data-open]{transform:none}
 .dhead{display:flex;align-items:center;justify-content:space-between;height:var(--bar);padding:0 8px 0 16px;border-bottom:1px solid var(--line);flex:0 0 auto}
 .brand{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
 .brand span{color:var(--red)}
@@ -305,8 +309,8 @@ a.ib{text-decoration:none}
 .duh .ut{flex:1 1 auto;min-width:0;font-size:14px;font-weight:600;color:var(--fg)}
 .duh .cnt{font-family:var(--mono);font-size:11px;color:var(--dim)}
 .duh .chev{flex:0 0 16px;width:16px;height:16px;color:var(--dim);transition:transform .15s}
-.dunit.closed .chev{transform:rotate(-90deg)}
-.dunit.closed .ditems{display:none}
+.duh[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.duh[aria-expanded="false"]~.ditems{display:none}
 .ditems{display:grid;gap:2px;padding-left:4px}
 .ditem{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px 8px 12px;border-radius:8px;text-decoration:none;color:var(--muted);border-left:2px solid transparent;font-size:14px;line-height:1.3}
 .ditem .n{font-family:var(--mono);font-size:11.5px;color:var(--c);flex:0 0 3.6em}   /* 3.6em since 29 Oct 2026: a six-character code (DD-IA1) stays on one line */
@@ -452,7 +456,7 @@ pre.tree{background:var(--card);border:1px solid var(--line);border-radius:8px;p
 .pbox pre{margin:0;white-space:pre-wrap;word-wrap:break-word;font-family:var(--sans);font-size:13.5px;line-height:1.5;color:var(--fg)}
 .pbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .copy{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:transparent;color:var(--fg);font-family:var(--mono);font-size:12px;cursor:pointer}
-.copy.ok{border-color:var(--teal);color:var(--teal)}
+.copy[data-state="copied"]{border-color:var(--teal);color:var(--teal)}
 .rlink{font-family:var(--mono);font-size:12px;color:var(--teal);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .rlink + .pill{margin-left:8px}
 
@@ -994,7 +998,6 @@ details.clog[open]>summary::after{content:"–"}
   .backdrop{display:none}
   #menuB,#closeB{display:none}
   .dhead{padding-right:16px}
-  html.locked{overflow:auto}
   /* the reading measure is unchanged (68ch on report text); the column itself stays 760 px */
   /* P92: the hero's wide drawing, across the full width beside the sidebar (the hero bleeds to it at every width, 4h);
      the area line a step larger */
@@ -1174,7 +1177,7 @@ a.course:active{transform:translateY(0);box-shadow:none}
 /* 9 · Reading layout (P68, 1 Nov 2026) -----------------------------------------
    Every unit and report (mdcourse.reading, for both families): the one-line scope under the title; a sticky bar
    under the top bar with "Section n of N", the section menu, the "Whole unit" toggle and a progress bar; one section
-   shown at a time (shell.js adds .stepping), each opened by a full-width numbered band; next and previous at the end
+   shown at a time (the part `reader` of the library: data-at, data-whole and data-end on the panel, data-on on a section), each opened by a full-width numbered band; next and previous at the end
    of each section; Sources and "How this unit was made" as two closed accordions after the text. Without script
    every section shows; in print every section shows and the controls do not. */
 .phead .scope{font-size:17px;line-height:1.5;color:var(--muted);max-width:62ch;margin:4px 0 0}
@@ -1200,12 +1203,12 @@ a.course:active{transform:translateY(0);box-shadow:none}
 .stepbar .whole{flex:0 0 auto;min-height:44px;margin:0 0 0 auto;padding:0 10px;border:1px solid var(--line-2);border-radius:2px;background:transparent;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer}
 .stepbar .whole[aria-pressed="true"]{background:var(--cc,var(--red));border-color:var(--cc,var(--red));color:var(--on-accent)}
 .sprog{flex:0 0 calc(100% + 32px);height:3px;margin:0 -16px;background:var(--line)}
-.sprog i{display:block;height:100%;width:0;background:var(--cc,var(--red))}
+.sprog i{display:block;height:100%;width:calc(100%*var(--at,0));background:var(--cc,var(--red))}
 @media (prefers-reduced-motion:no-preference){.sprog i{transition:width .25s}}
 /* one section at a time; "Whole unit" shows them all */
-.report.stepping:not(.whole)>.sec:not(.on){display:none}
-.report.whole .secnav{display:none}
-.report.whole>.sec+.sec{margin-top:34px}
+.panel[data-part="reader"] .sec:not([data-on]){display:none}
+.panel[data-whole] .secnav{display:none}
+.panel[data-whole] .report>.sec+.sec{margin-top:34px}
 /* each h2 opens on a full-width numbered band, the break between sections; h3 lighter */
 .report h2.band{display:flex;align-items:flex-start;gap:14px;margin:0 -16px 20px;padding:18px 16px 18px;border-top:0;background:color-mix(in srgb,var(--cc,var(--red)) 11%,var(--bg))}
 .report>.sec>*:not(h2)~h2.band{margin-top:30px}
@@ -1270,11 +1273,11 @@ details.acc[open]>summary::after{content:"–"}
 @media (hover:hover){.seclist a:hover,.secx a:hover{color:var(--fg)}.secnav a:hover{border-color:var(--muted);background:var(--hover)}.secnav a.snext:not(.send):hover{filter:brightness(1.1);background:var(--cc,var(--red))}.stepbar .whole:hover{border-color:var(--muted);color:var(--fg)}details.acc>summary:hover{background:var(--hover)}}
 .secnav a:active,.stepbar .whole:active{transform:translateY(1px)}
 .secmenu>summary:focus-visible,.seclist a:focus-visible,.secx a:focus-visible,.secnav a:focus-visible,.stepbar .whole:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media print{.top,.drawer,.backdrop,.stepbar,.secnav,.pager{display:none!important}.report.stepping>.sec{display:block!important}body{padding:0}}
+@media print{.top,.drawer,.backdrop,.stepbar,.secnav,.pager{display:none!important}.report.steps>.sec{display:block!important}body{padding:0}}
 /* the process accordions and the next-unit cards come after the last section only (or when a link opens them,
    or in "Whole unit"); every section ends on its own next and previous */
-.panel[data-kind="report"]:has(.report.stepping):not([data-end])>.process,
-.panel[data-kind="report"]:has(.report.stepping):not([data-end])>.pager{display:none}
+.panel[data-part="reader"]:not([data-end])>.process,
+.panel[data-part="reader"]:not([data-end])>.pager{display:none}
 /* the unit cards say which way they go */
 .panel[data-kind="report"] .pager a{flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;line-height:1.3}
 .panel[data-kind="report"] .pager a.next{align-items:flex-end}

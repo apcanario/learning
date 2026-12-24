@@ -6,7 +6,7 @@
   const olr = ol && r(ol), mh = sm ? parseFloat(getComputedStyle(sm, '::details-content').maxHeight) : NaN;   // the outline scrolls inside the menu's ::details-content, at most the window less the bar
   const box = b => [b.left, b.right, b.top, b.bottom].map(Math.round);
   return {W: de.clientWidth, H: innerHeight, kind: P.getAttribute('data-kind'),
-    sidebar: getComputedStyle(dr).visibility === 'visible' && drr.right > 0 && drr.width > 0 && !dr.classList.contains('on'),
+    sidebar: getComputedStyle(dr).visibility === 'visible' && drr.right > 0 && drr.width > 0 && !dr.hasAttribute('data-open'),
     drawer: box(drr), aria: dr.getAttribute('aria-hidden'), menu: getComputedStyle(document.getElementById('menuB')).display !== 'none',
     top: box(tp), mainNav: box(mr), mainFixed: getComputedStyle(mn).position === 'fixed', mainVis: getComputedStyle(mn).visibility,
     subHidden: sn.hidden, sub: box(sr), main: box(mainR), pad: [parseFloat(bs.paddingLeft), parseFloat(bs.paddingRight)],
