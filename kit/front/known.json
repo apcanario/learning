@@ -5,7 +5,7 @@
     "\"copied\" and \"selected, copy manually\" are not told to a screen reader.",
     "The button of the mode does not say which mode is on.",
     "A move from section to section does not change the address, so a reader cannot share the place from the address bar.",
-    "With no script the menu does not open and a unit that is a file of its own is not there: the page shows the home only."
+    "With no script the page shows the top bar and nothing else: each page, the home too, is hidden in the markup until the script shows it."
   ],
   "meant": [],
   "meant_with_no_case": [],
