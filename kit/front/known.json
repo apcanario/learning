@@ -1,0 +1,14 @@
+{
+  "base": "9daef92",
+  "faults_of_today": [
+    "The closed menu keeps its links in the way of the Tab key: from the top bar a keyboard goes through each of them, out of sight (measured: the fifth Tab is in the closed menu).",
+    "The open menu does not hold the focus: Shift+Tab from its first button goes to the page behind it.",
+    "A tap beside the menu closes it and the focus is lost (on the body, not on the button of the menu).",
+    "\"Whole unit\" off can land one section before the one that the bar names: the place is measured after the page is already shorter (read-dd-sp3 at 14,564 px: the bar says 9, it lands on 8).",
+    "\"copied\" and \"selected, copy manually\" are not told to a screen reader; after a refused copy the button never says its first words again.",
+    "The button of the mode does not say which mode is on.",
+    "A move from section to section does not change the address, so a reader cannot share the place from the address bar.",
+    "With no script the menu does not open and a unit that is a file of its own is not there: the page shows the home only."
+  ],
+  "meant": []
+}
