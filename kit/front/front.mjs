@@ -5,6 +5,7 @@
 //   npm run front -- twice               the old one against itself: 0 differences
 //   npm run front -- plant               the planted faults of plants.mjs: each one must be found
 //   npm run front -- --only "reader"     the stills, cases or walk with this in the name (address: the walk alone)
+//   npm run front -- all                 each difference, not the first 40
 // 3 minutes on 4 cores, 2 for the faults. A browser of the machine: CHROMIUM_PATH.
 // Parts: files (byte for byte), stills (each kind of page, 4 sizes, 2 modes: picture, text, tree, styles), cases (cases.mjs), walk (every address, one time), script (no script).
 // A difference that is meant is a line in known.json, with its reason. Exit 0: none but those.
@@ -188,7 +189,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
   else {
     const sites = await Promise.all([old, now].map(f => serve(f))), { found, did, total, unsteady } = await run(browser, sites.map(s => s.url), { only: flag('--only'), folders: [old, now] });
     const new_ = found.filter(f => !f.known);
-    new_.slice(0, 40).forEach(print);
+    new_.slice(0, args.includes('all') ? undefined : 40).forEach(print);
     for (const k of KNOWN.meant) console.log(`meant (${k.used ?? 0} times): ${k.where} ${k.what}: ${k.why}`);
     console.log(did.join('\n'));
     if (total.links) console.log(`${total.pictures} pictures, ${total.links} links, ${total.dead} of them to nowhere`);

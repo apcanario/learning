@@ -1,117 +1,14 @@
 {
-  "base": "9daef92",
+  "base": "14e41d2",
   "faults_of_today": [
-    "The closed menu keeps its links in the way of the Tab key: from the top bar a keyboard goes through each of them, out of sight (measured: the fifth Tab is in the closed menu).",
     "The open menu does not hold the focus: Shift+Tab from its first button goes to the page behind it.",
-    "A tap beside the menu closes it and the focus is lost (on the body, not on the button of the menu). Repaired in this row.",
-    "A screen that turns from wide to narrow with the menu open or closed leaves aria-hidden=\"false\" on the closed menu. Repaired in this row.",
-    "\"Whole unit\" off can land one section before the one that the bar names: the place is measured after the page is already shorter (read-dd-sp3 at 14,564 px: the bar says 9, it lands on 8). Repaired in this row.",
-    "\"copied\" and \"selected, copy manually\" are not told to a screen reader; after a refused copy the button never says its first words again.",
+    "\"copied\" and \"selected, copy manually\" are not told to a screen reader.",
     "The button of the mode does not say which mode is on.",
     "A move from section to section does not change the address, so a reader cannot share the place from the address bar.",
     "With no script the menu does not open and a unit that is a file of its own is not there: the page shows the home only."
   ],
-  "meant": [
-    {
-      "where": "files",
-      "what": "index.html",
-      "why": "the script, the style and the names of the parts are in the page; each file that it fetches is equal"
-    },
-    {
-      "where": "tap beside it)",
-      "what": "focus",
-      "is": "#menuB",
-      "why": "repair: the focus goes back to the button of the menu when a tap beside the menu closes it; it was lost before. A finger sees no difference"
-    },
-    {
-      "where": "closed by a tap beside it)",
-      "what": "tree",
-      "is": "focused=true",
-      "why": "repair: the focus goes back to the button of the menu when a tap beside the menu closes it; it was lost before. A finger sees no difference"
-    },
-    {
-      "where": "step 15 (key Tab)",
-      "what": "focus",
-      "is": "#homeB",
-      "why": "repair: the focus goes back to the button of the menu when a tap beside the menu closes it; it was lost before. A finger sees no difference: the next key goes on from there"
-    },
-    {
-      "where": "step 16 (key Tab)",
-      "what": "focus",
-      "is": "#themeB",
-      "why": "repair: the focus goes back to the button of the menu when a tap beside the menu closes it; it was lost before. A finger sees no difference: the next key goes on from there"
-    },
-    {
-      "where": "step 5 (820 x 1180)",
-      "what": "drawer",
-      "is": "360 true false 0",
-      "why": "repair: a screen that turns from wide to narrow hides the closed menu from a screen reader; before, it went on reading a menu that nobody sees"
-    },
-    {
-      "where": "(turned back)",
-      "what": "drawer",
-      "is": "360 true false 0",
-      "why": "repair: a screen that turns from wide to narrow hides the closed menu from a screen reader; before, it went on reading a menu that nobody sees"
-    },
-    {
-      "where": "(turned back)",
-      "what": "tree",
-      "why": "repair: a screen that turns from wide to narrow hides the closed menu from a screen reader; before, it went on reading a menu that nobody sees",
-      "is": "main"
-    },
-    {
-      "where": "off between two sections, step ",
-      "what": "high",
-      "is": "1442",
-      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
-    },
-    {
-      "where": "off between two sections, step ",
-      "what": "store",
-      "is": "\"pm-sec-read-dd-sp3\":\"8",
-      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
-    },
-    {
-      "where": "off between two sections, step ",
-      "what": "bar",
-      "is": "SECTION 9 OF 21",
-      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
-    },
-    {
-      "where": "off between two sections, step ",
-      "what": "sections",
-      "is": "9",
-      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
-    },
-    {
-      "where": "off between two sections, step ",
-      "what": "seen",
-      "is": "18hx5sm",
-      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
-    },
-    {
-      "where": "off between two sections, step 7",
-      "what": "tree",
-      "is": "9. Breathing",
-      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
-    },
-    {
-      "where": "off between two sections, step 7",
-      "what": "picture",
-      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
-    },
-    {
-      "where": "off between two sections, step 7",
-      "what": "styles",
-      "is": "390 1442.3",
-      "why": "repair: \"Whole unit\" off stays in the section that the bar names; before, it could go one back, for it measured the page after it got shorter"
-    }
-  ],
-  "meant_with_no_case": [
-    "A click on \"Whole unit\" with Ctrl, Shift, Alt or Meta held turns it, as each button does; before, nothing happened.",
-    "After a refused copy a copy that works goes back to the first words of the button; before, to \"selected, copy manually\".",
-    "On paper, after the phone was turned, each wide figure has its line of words, as it has without a turn; before, most lost it."
-  ],
+  "meant": [],
+  "meant_with_no_case": [],
   "unsteady": [
     "\"reader, wide, step 6\", picture: on a full machine the twelfth line of the list at the right can stand one pixel lower, box 1238 864 1379 900. Seen in the site of 9daef92 against itself too. Run it alone: --only \"reader, wide\"."
   ]
