@@ -167,76 +167,143 @@ n = '0'
 name = 'Foundations'
 section = 'Core'
 modules = ['EG1', 'EG2', 'EG3']
+why = "Three modules that settle the evidence, the land and the dates first, because every later claim in the course is graded and dated by them."
 [[pack.courses.syllabus_units]]
 n = '1'
 name = 'Before the pyramids'
 section = 'Core'
 modules = ['EG4', 'EG5', 'EG6', 'EG7']
+why = "How farming villages on the Nile became one kingdom, read from graves, labels and palettes, and what a king was held to be from then on."
 [[pack.courses.syllabus_units]]
 n = '2'
 name = 'The Old Kingdom'
 section = 'Core'
 modules = ['EG8', 'EG9', 'EG10', 'EG11', 'EG12']
+why = "Pyramids are the visible part. The unit asks who ruled, how the state fed and organised its workers, and why central rule gave way."
 [[pack.courses.syllabus_units]]
 n = '3'
 name = 'The Middle Kingdom'
 section = 'Core'
 modules = ['EG13', 'EG14', 'EG15', 'EG16']
+why = "A second united kingdom, with forts in Nubia, planned towns and the stories Egyptians read for centuries, and then the Hyksos in the north."
 [[pack.courses.syllabus_units]]
 n = '4'
 name = 'The New Kingdom: empire'
 section = 'Core'
 modules = ['EG17', 'EG18', 'EG19', 'EG20', 'EG21']
+why = "Kings from Thebes drive out the Hyksos and hold an empire from Nubia to the Levant, until Akhenaten closes the cult of Amun."
 [[pack.courses.syllabus_units]]
 n = '5'
 name = 'The New Kingdom: Ramessides'
 section = 'Core'
 modules = ['EG22', 'EG23', 'EG24', 'EG25', 'EG26']
+why = "Kadesh, the Libyans and the Sea Peoples as the kings told them, beside the strikes, quarrels and robbery trials that their workmen wrote down."
 [[pack.courses.syllabus_units]]
 n = '6'
 name = 'The first millennium'
 section = 'Core'
 modules = ['EG27', 'EG28', 'EG29', 'EG30', 'EG31']
+why = "Libyan, Kushite, Saite and Persian kings rule in turn. It ends with Herodotus, tested as a source against what the Egyptian evidence shows."
 [[pack.courses.syllabus_units]]
 n = '7'
 name = 'Greek and Roman Egypt'
 section = 'Core'
 modules = ['EG32', 'EG33', 'EG34', 'EG35']
+why = "Greek kings and then Roman prefects rule a country that goes on building temples in the old style, until Christianity and the closing of Philae."
 [[pack.courses.syllabus_units]]
 n = '8'
 name = 'The gods'
 section = 'Core'
 modules = ['EG36', 'EG37', 'EG38', 'EG39', 'EG40', 'EG41']
+why = "What the Egyptians meant by a god, several accounts of creation, and the Osiris story, which no Egyptian text tells whole."
 [[pack.courses.syllabus_units]]
 n = '9'
 name = 'Death and the afterlife'
 section = 'Core'
 modules = ['EG42', 'EG43', 'EG44', 'EG45', 'EG46']
+why = "What a person was made of, how a body was kept, how the dead were judged, and what one nearly intact royal tomb held."
 [[pack.courses.syllabus_units]]
 n = '10'
 name = 'Temple and society'
 section = 'Core'
 modules = ['EG47', 'EG48', 'EG49', 'EG50', 'EG51', 'EG52']
+why = "Behind the monuments: temples as houses and landowners, priests on duty, spells, marriages, wages in grain, and what Egyptians knew of number and medicine."
 [[pack.courses.syllabus_units]]
 n = '11'
 name = 'Writing, art, legacy'
 section = 'Core'
 modules = ['EG53', 'EG54', 'EG55', 'EG56', 'EG57']
+why = "How the scripts work and how they were read again, how to look at a statue or a tomb, and how Egypt reached you. Ends with the capstone."
 [[pack.courses.syllabus_units]]
 n = '12'
 name = 'Deep dive I: the pyramids'
 section = 'Deep dives'
 modules = ['DD-EG1', 'DD-EG2', 'DD-EG3', 'DD-EG4', 'DD-EG5', 'DD-EG6', 'DD-EG7']
+why = "Optional extension after unit 2. Seven modules on the building sequence, the stone, the ramps, the workers and the chambers, ending with an audit of popular claims."
 [[pack.courses.syllabus_units]]
 n = '13'
 name = 'Deep dive II: Amarna'
 section = 'Deep dives'
 modules = ['DD-EG8', 'DD-EG9', 'DD-EG10', 'DD-EG11', 'DD-EG12', 'DD-EG13', 'DD-EG14']
+why = "Optional extension after unit 4. Seven modules on Akhenaten's reign: the god, the city, the letters, the art, the succession and what later ages made of him."
 [[pack.courses.syllabus_units]]
 n = '14'
 name = 'Deep dive III: the afterlife books'
 section = 'Deep dives'
 modules = ['DD-EG15', 'DD-EG16', 'DD-EG17', 'DD-EG18', 'DD-EG19', 'DD-EG20', 'DD-EG21']
+why = "Optional extension after unit 9. Seven modules that read the funerary texts themselves, from the Pyramid Texts to the last Roman-period books, and compare them."
+# LEARN-4 (25 Dec 2026): the parts and the era ribbon of the course home, as Greece and Rome have them; the source of each
+# date: notes/records-evidence-key.md, "Start page".
+[[pack.courses.parts]]
+num = "I"
+title = "Ground rules and the first kings"
+units = ["0", "1"]
+when = "c. 4500 to 2670 BC"
+ctx = "Where the evidence comes from, how the river shaped the country, how the dates are made, and how the first kingdom formed."
+[[pack.courses.parts]]
+num = "II"
+title = "The three kingdoms"
+units = ["2", "3", "4", "5"]
+when = "c. 2670 to 1086 BC"
+ctx = "The Old, Middle and New Kingdoms and the two divided periods between them: the pyramids, the Hyksos, the empire, Akhenaten and the Ramessides."
+[[pack.courses.parts]]
+num = "III"
+title = "Foreign kings and the last temples"
+units = ["6", "7"]
+when = "c. 1086 BC to AD 642"
+ctx = "From the divided rule of Tanis and Thebes through Kush, Persia, the Ptolemies and Rome, to the end of the old religion and the Arab conquest."
+[[pack.courses.parts]]
+num = "IV"
+title = "Gods, the dead, society and legacy"
+units = ["8", "9", "10", "11"]
+when = "across the whole span"
+ctx = "What Egyptians did and wrote about gods and the dead, how temples and households ran, and how the scripts were lost and read again. Ends with the capstone exam."
+[[pack.courses.parts]]
+num = "+"
+title = "Deep dives"
+units = ["12", "13", "14"]
+when = "optional"
+ctx = "The pyramids, Amarna and the afterlife books, taken to the depth the core could not reach. Best after the units they extend, or after the capstone."
+[pack.courses.era]
+title = "5,100 years, to scale"
+range = "c. 4500 BC → AD 642"
+aria = "Timeline from c. 4500 BC to AD 642, to scale: the time before the first kings takes almost a third; the Old Kingdom and the New Kingdom take about a tenth each."
+note = "The pyramids of Giza and the tomb of Tutankhamun lie more than a thousand years apart, in the gold band and in the red one. Every date before 664 BC is approximate and follows one chronology, and the band before the first kings is the least certain."
+eras = [
+  ["Predynastic", -4500, -2950, "var(--dim)", "module EG4; its last two centuries are Dynasty 0"],
+  ["Early Dynastic", -2950, -2670, "var(--teal)", "modules EG5 and EG6"],
+  ["Old Kingdom", -2670, -2168, "var(--gold)", "unit 2 and deep dive 12"],
+  ["First Intermediate", -2168, -2061, "var(--dim)", "module EG12"],
+  ["Middle Kingdom", -2061, -1656, "var(--blue)", "modules EG13 to EG15"],
+  ["Second Intermediate", -1656, -1548, "var(--dim)", "module EG16"],
+  ["New Kingdom", -1548, -1086, "var(--red)", "units 4 and 5, and deep dive 13"],
+  ["Third Intermediate", -1086, -664, "var(--purple)", "modules EG27 and EG28"],
+  ["Late Period", -664, -332, "var(--orange)", "modules EG29 to EG31"],
+  ["Ptolemaic", -332, -30, "var(--teal)", "modules EG32 to EG34"],
+  ["Roman and Byzantine", -30, 642, "var(--blue)", "module EG35"],
+]
+# each tick: (years from 4500 BC / 5142) x 100, one decimal
+ticks = [["4500 BC", "0"], ["2950 BC", "30.1%"], ["1548 BC", "57.4%"], ["664 BC", "74.6%"], ["642", "100%"]]
 [[pack.courses.units]]
 code = "EG1"
 title = "How we know anything: the sources and the evidence key"

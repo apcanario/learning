@@ -37,7 +37,7 @@ Apply the tests from top to bottom. The first test that the claim passes gives i
 
 ## The forms of a date
 
-1. **Era.** BC after the year; AD before the year up to AD 499, once for a run of years; a bare year from 500. A section or table that says that its years are AD needs no AD at each year.
+1. **Era.** BC after the year; AD before the year up to AD 499, once for a run of years; a bare year from 500, but AD again beside a BC date (1086 BC to AD 642). A section or table that says that its years are AD needs no AD at each year.
 2. **About.** "c." before the year, in text, tables and figures. "About" and "around" may stand in a sentence and mean the same.
 3. **A range** has "to": 1378 to 1394. Both years are written in full. No dash.
 4. **Rival dates** have "or": 390 or 386 BC, each with its source.
