@@ -1,6 +1,6 @@
 # Records: the one evidence key and the start page
 
-Row LEARN-4, 25 Dec 2026. Every grade of the four filed modules was read again against `docs/evidence-key.md`, the one key of Egypt, Persia, Norse and Celts. It changes three things here: a source counts as a witness for 100 years, not 50; a fact of the modern record is consensus, not attested; and one opened specialist source that states a claim as settled is enough for consensus, where the old key asked for a survey or two works. A few further tags changed because a sentence joins two claims (rule 7) or a measurement is known only from a mission's page. The grades were judged from the modules and their Sources; no new source was opened.
+Row LEARN-4, 25 Dec 2026. Every grade of the four filed modules was read again against `docs/evidence-key.md`, the one key of Egypt, Persia, Norse and Celts. It changes three things here: a source counts as a witness for 100 years, not 50; a fact of the modern record is consensus, not attested; and one opened specialist source that states a claim as settled is enough for consensus, where the old key asked for a survey or two works. A few further tags changed because a sentence joins two claims (rule 7) or a measurement is known only from a mission's page. Rule 2 also says that a modern scholar is no witness of the ancient thing: the tags "attested" were read a second time for it, and those that rested only on a scholar's words were graded again. What a scholar, a museum or an excavator reports of a named text, object or find stays attested (rule 5). The grades were judged from the modules and their Sources; no new source was opened.
 
 ## Grades changed
 
@@ -33,6 +33,7 @@ Row LEARN-4, 25 Dec 2026. Every grade of the four filed modules was read again a
 | EG1 | Where the open, reliable material is | Open Loeb translations (LacusCurtius) | attested | consensus | rule 6: a fact of the modern record |
 | EG1 | The method and the traps | Budge depended on dealers by 1886 (Sheppard 2021) | attested | consensus | rule 6: a fact of the modern record |
 | EG1 | The method and the traps | Reprints of Budge's translations (Online Books Page) | attested | consensus | rule 6: a fact of the modern record |
+| EG1 | Private self-presentations | Ahmose son of Abana's text gives "historical documentation" (Bassir 2021) | attested | consensus | rule 2: a modern scholar is no witness |
 | EG2 | The river from the First Cataract to the sea | Elephantine on the southern border, and its texts (ERC Project ELEPHANTINE) | attested | consensus | rule 6: a fact of the modern record |
 | EG2 | The river from the First Cataract to the sea | Upper Nubia lies between the Second and Sixth Cataracts (Buzon and Smith 2023) | conjecture | consensus | test Consensus: one opened specialist source is enough |
 | EG2 | How many mouths | More distributaries once, and an apex further south (Pennington et al. 2017) | conjecture | consensus | test Consensus: one opened specialist source is enough |
@@ -56,6 +57,10 @@ Row LEARN-4, 25 Dec 2026. Every grade of the four filed modules was read again a
 | EG2 | Nubia and Kush | Dates of Classic Kerma; Tombos founded as a fortress (Buzon and Smith 2023) | conjecture | consensus | test Consensus: one opened specialist source is enough |
 | EG2 | The Levant | Byblos, Egypt's key focus in the Levant (Sowada 2024) | conjecture | consensus | test Consensus: one opened specialist source is enough |
 | EG2 | The Levant | Ash-wood the backbone of the Byblos trade (Sowada 2024) | conjecture | consensus | test Consensus: one opened specialist source is enough |
+| EG2 | What the Egyptians called the land | The names Kmt and Deshret (Ikram 2010) | attested | consensus | rule 2: a modern scholar is no witness; no text is named |
+| EG2 | What the Egyptians called the land | The name Tawy, the Two Lands (Ikram 2010) | attested | consensus | rule 2: a modern scholar is no witness; no text is named |
+| EG2 | What the Egyptians called the land | Ta Shemaw and Ta-mehu (Ikram 2010) | attested | consensus | rule 2: a modern scholar is no witness; no text is named |
+| EG2 | Nubia and Kush | Gold of Wawat, then gold of Kush, in the texts (Broschat 2024) | attested | consensus | rule 2: a modern scholar is no witness; no text is named |
 | EG3 | The spine: periods and dynasties | The spine as the UEE dates it (UEE) | attested | consensus | rule 6: a fact of the modern record |
 | EG3 | The spine: periods and dynasties | Where the UEE puts Dynasties 7 to 10 (UEE) | attested | consensus | rule 6: a fact of the modern record |
 | EG3 | The spine: periods and dynasties | Dynasties 14 and 16 without dates (UEE) | attested | consensus | rule 6: a fact of the modern record |
@@ -71,6 +76,9 @@ Row LEARN-4, 25 Dec 2026. Every grade of the four filed modules was read again a
 | EG3 | Co-regencies as a source of error | Scope of Murnane's study (ISAC) | attested | consensus | rule 6: a fact of the modern record |
 | EG3 | The first fixed year | The first line of the UEE convention (UEE) | attested | consensus | rule 6: a fact of the modern record |
 | EG3 | The anchor-date table | Anchor 30: Sothis and New Year coincide, AD 139 (Censorinus 21.10) | later tradition | attested | rule 2; 99 years, inside the limit of 100 |
+| EG3 | The spine: periods and dynasties | The last officiants and the closing of Philae (Kockelmann 2012) | attested | consensus | rule 2: a modern scholar is no witness; no witness is named in the sentence |
+| EG3 | The civil calendar and how it drifted | How an Egyptian date was written (Kamrin 2017) | attested | consensus | rule 2: a modern scholar is no witness; as in EG2 |
+| EG3 | The Ebers date | The Ebers calendar and its king (Krauss and Warburton 2009) | attested | attested and contested | rules 2 and 7; the box below names both sides |
 | EG4 | The first farmers: the Fayum and Merimde | The Neolithic and Badarian rows of the table (UEE) | attested | consensus | rule 6: a fact of the modern record |
 | EG4 | The first farmers: the Fayum and Merimde | Kom K and Kom W found and published (Wendrich and Holdaway 2018) | attested | attested and consensus | rules 6 and 7 |
 | EG4 | The first farmers: the Fayum and Merimde | Where Merimde lies (Topoi) | attested | consensus | rule 6: a fact of the modern record |
@@ -101,20 +109,24 @@ Row LEARN-4, 25 Dec 2026. Every grade of the four filed modules was read again a
 | EG4 | Nubia: the A-Group and Qustul | Cemetery L dug and published (ISAC) | attested | consensus | rule 6: a fact of the modern record |
 | EG4 | Nubia: the A-Group and Qustul | The incense burner of tomb L 24 and its date (ISAC Museum) | attested | attested and consensus | rules 5 to 7 |
 | EG4 | "Dynasty 0" and the kings before Narmer | Dynasty 0 in the table (UEE) | attested | consensus | rule 6: a fact of the modern record |
+| EG4 | The elite cemetery HK6 | HK6 abandoned in Naqada IIC to IID; a later tomb dug in (Stevenson 2016; Hierakonpolis Expedition) | attested | attested and consensus | rules 2 and 7 |
+| EG4 | Nubia: the A-Group and Qustul | The Qustul burner: its images, and its Nubian form (ISAC Museum) | attested | attested and consensus | rules 2 and 7 |
+| EG4 | Mesopotamia and the Levant | Imported vessels in cemetery B (University of Vienna) | attested | attested and conjecture | rules 2 and 7 |
 | EG2 | The gazetteer: north to south | The rule for a cell whose fact appears only in the table: a fact from one study | conjecture | consensus | test Consensus: one opened specialist source is enough |
 | EG2 | The gazetteer: north to south | The same rule: a fact from a mission's own page | attested | attested for finds, consensus for the rest | rules 5 and 6 |
 | EG4 | Self-test, answer 6 | "Largest" and "earliest" at HK6 (Hierakonpolis Expedition) | attested | consensus | follows the two tags of the section on HK6 |
+| EG2 | Self-test, answer 2 | The words Kmt and Deshret (Ikram 2010) | attested | consensus | follows the tag of the section on the names |
 
 ## Counts
 
-Tags changed: EG1 25, EG2 23, EG3 15, EG4 30; 93 in all, before the three last rows of the table. Grades in the text up to the Self-test, old to new (a tag with two grades counts twice; EG3 without its anchor table, where one grade changed):
+Tags changed: EG1 26, EG2 27, EG3 18, EG4 33; 104 in all, before the four last rows of the table. Grades in the text up to the Self-test, old to new (a tag with two grades counts twice; EG3 without its anchor table, where one grade changed):
 
 | Module | Announced | Scientific | Attested | Later tradition | Contested | Consensus | Conjecture |
 |---|---|---|---|---|---|---|---|
-| EG1 | 1 to 1 | 6 to 6 | 37 to 19 | 11 to 11 | 10 to 11 | 52 to 75 | 9 to 6 |
-| EG2 | 0 to 1 | 7 to 7 | 30 to 28 | 2 to 2 | 5 to 5 | 58 to 80 | 35 to 15 |
-| EG3 | 0 to 0 | 12 to 12 | 19 to 9 | 2 to 0 | 20 to 20 | 32 to 44 | 4 to 4 |
-| EG4 | 3 to 4 | 11 to 12 | 49 to 24 | 0 to 0 | 16 to 18 | 23 to 51 | 22 to 22 |
+| EG1 | 1 to 1 | 6 to 6 | 37 to 18 | 11 to 11 | 10 to 11 | 52 to 76 | 9 to 6 |
+| EG2 | 0 to 1 | 7 to 7 | 30 to 24 | 2 to 2 | 5 to 5 | 58 to 84 | 35 to 15 |
+| EG3 | 0 to 0 | 12 to 12 | 19 to 7 | 2 to 0 | 20 to 21 | 32 to 46 | 4 to 4 |
+| EG4 | 3 to 4 | 11 to 12 | 49 to 24 | 0 to 0 | 16 to 18 | 23 to 53 | 22 to 23 |
 
 ## Open
 
