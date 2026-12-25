@@ -60,7 +60,7 @@
    address carries ?debug; without it no element has these classes and nothing on any page changes.
    Version 6.24, 24 Dec 2026 (backlog 66; Pedro: yes): under 1100 px the closed drawer is visibility: hidden, after its slide.
    Version 6.23, 24 Dec 2026 (LEARN-1): no visible change. What is open, folded, shown or copied is read from the state of the
-   library's parts (docs/plans/learn-1/lib/parts/<part>.json), no longer from classes of shell.js: [data-open] on the drawer
+   library's parts (kit/lib/<part>.json), no longer from classes of shell.js: [data-open] on the drawer
    and its backdrop, aria-expanded on .duh, [data-at], [data-whole] and [data-end] on a unit's panel with [data-on] on its
    sections, --at on the progress, [data-state="copied"] on .copy, [data-more] on a wide frame as before.
    Version 6.22, 22 Nov 2026 (S-NAV2 step C; Pedro, 21 Nov 2026: the desktop "just looks like a stretched out mobile"):

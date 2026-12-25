@@ -1,5 +1,7 @@
 # LEARN-1: the reading parts of the Academy as parts of the library
 
+Since LEARN-2 (25 Dec 2026) the parts come from the toolkit into `kit/lib/`, with their contracts. `kit/parts/`, `lib/*.js` and the contracts here are gone; `lib/parts/` keeps the examples that `npm run parts` reads. See `../learn-2/README.md`.
+
 What a part does came out of `kit/shell.js` into `lib/`, in the form of `ui/lib/` of apcanario/toolkit (read at 9514fb4). The site runs on a plain copy (`kit/parts/`); `kit/library.py` finds a difference and puts the files into the one script of the page. The figures: `figures.md`.
 
 ## The parts

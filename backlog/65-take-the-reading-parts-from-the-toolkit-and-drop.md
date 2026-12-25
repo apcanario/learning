@@ -2,7 +2,7 @@
 id: 65-take-the-reading-parts-from-the-toolkit-and-drop
 type: code
 size: S
-state: ready
+state: done
 blocked_by: []
 touches:
 needs_pedro:
@@ -10,6 +10,7 @@ place:
 model:
 done_when: kit/lib/lock.json names drawer, reader, contents, continue, wide, copy and theme, kit/parts/ is gone, and npm run front in kit/ gives 0 differences
 claim:
+closed: 2026-12-25
 ---
 
 # Take the reading parts from the toolkit, and drop kit/parts/
