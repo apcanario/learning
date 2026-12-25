@@ -56,7 +56,7 @@ out = 'norse.html'
 theme_key = 'norse-theme'
 learn_c = 'var(--teal)'
 build_c = 'var(--orange)'
-home_lede = "The Viking Age from the first raids to 1066, on four fronts, and the Norse gods as the sources preserve them. Almost everything told about those gods was written by Christians in Iceland two to three centuries after the conversion, so every module keeps the pagan-period witnesses (place names, finds, images, skaldic verse) apart from Snorri and the sagas. Every claim is sourced to an opened text and graded."
+home_lede = "The Viking Age from the first raids to 1066, on four fronts, and the Norse gods as the sources preserve them. Almost everything told about those gods was written by Christians in Iceland one to three centuries after the conversion, so every module keeps the pagan-period witnesses (place names, finds, images, skaldic verse) apart from Snorri and the sagas. Every claim is sourced to an opened text and graded."
 home_h1 = 'Viking and Norse history and mythology'
 learn_note = "Order of writing: the code order, NS1 to NS55, then DD-NS1 to DD-NS12; search on (a staleness check owed) for NS5, NS6, NS16, NS19, NS24, NS53, NS54, DD-NS3 and DD-NS4."
 template_lede = 'What a course needs before the first unit is written: see the new-course skill and design/README.md.'
@@ -144,7 +144,7 @@ color = 'var(--teal)'
 slug = 'ns'
 goal = "To know the Viking Age from the first raids to 1066 and the Norse gods as the sources preserve them, well enough to place any find, text or claim in its century and to say whether a pagan-period witness or a Christian-period writer carries it."
 tile = "The Viking Age from the first raids to 1066 and the Norse gods as the sources preserve them, pagan-period witnesses kept apart from Christian-period writers, every claim sourced to an opened text and graded."
-intro = "The Viking Age from the first raids to 1066, west, east, across the North Atlantic and at home, and the Norse gods as the sources preserve them, with every claim sourced to an opened text and graded on the seven-grade key NS1 sets. Fifty-five core modules in eleven syllabus units, then two deep dives of six modules each: the ship, and reading the sagas. The fifth course of Personal Mythology, after Greece, Rome, Egypt and Persia; it keeps the pagan-period witnesses apart from Snorri and the sagas, written two to three centuries after the conversion, in every module."
+intro = "The Viking Age from the first raids to 1066, west, east, across the North Atlantic and at home, and the Norse gods as the sources preserve them, with every claim sourced to an opened text and graded on the seven-grade key NS1 sets. Fifty-five core modules in eleven syllabus units, then two deep dives of six modules each: the ship, and reading the sagas. The fifth course of Personal Mythology, after Greece, Rome, Egypt and Persia; it keeps the pagan-period witnesses apart from Snorri and the sagas, written one to three centuries after the conversion, in every module."
 outcomes = "<li><strong>Outcome 1.</strong> Place any event, find or king of the Viking Age within its region and half-century, and say what the date rests on; measured by NS55's examination, sections 1 and 2, and the anchor-date table of NS3 from memory (NS2 to NS30).</li><li><strong>Outcome 2.</strong> Give the cosmos, the main gods and the main myths as the sources state them, naming for each element its earliest witness and whether Snorri stands alone; measured by NS55, section 3, and the source tables of NS37 and NS45 (NS31 to NS52).</li><li><strong>Outcome 3.</strong> Grade a claim about the Vikings or the Norse gods on the seven-grade key, and name what would change the grade; measured by NS55, section 4, and the saga table of NS34 (NS1, NS34, NS53, DD-NS1 to DD-NS12).</li><li><strong>A fourth, smaller outcome.</strong> Read a rune-stone memorial formula in transliteration and date an object by its art style (NS6, NS22, NS54).</li>"
 # S-HIST2 (18 Dec 2026): the syllabus units, from docs/norse-syllabus.md section 4, word for word: number, name, the
 # section they stand under there (Core, Deep dives) and their modules; each deep dive is one unit. kit/pack.py reads
@@ -253,7 +253,7 @@ num = "IV"
 title = "The gods and the heroes"
 units = ["6", "7", "8", "9"]
 when = "pagan stories, written down from 1122 to c. 1270"
-ctx = "The texts first, then the gods, the cult and the legends. Most of the writers were Christians, two to three centuries after the conversion."
+ctx = "The texts first, then the gods, the cult and the legends. Most of the writers were Christians, one to three centuries after the conversion."
 [[pack.courses.parts]]
 num = "V"
 title = "Legacy"
@@ -270,7 +270,7 @@ ctx = "The ship, and the reading of sagas, taken further than the core modules c
 title = "Nearly 1,300 years, to scale"
 range = "AD 1 → 1264"
 aria = "Timeline from AD 1 to 1264, to scale: the Viking Age, 793 to 1066, takes about a fifth; the two centuries after it hold most of the writing."
-note = "The Viking Age is the teal band: 273 years between two dates from England. Most of what is told about its gods was written in the purple band, by Christians. The Bronze Age finds of module NS4 run off the left-hand edge."
+note = "The Viking Age is the teal band: 273 years between two dates from England. Most of what is told about its gods was written in the purple band or just after it, by Christians. The Bronze Age finds of module NS4 run off the left-hand edge."
 eras = [
   ["Roman Iron Age", 1, 400, "var(--orange)", "module NS4"],
   ["Migration Period", 400, 550, "var(--gold)", "module NS5"],

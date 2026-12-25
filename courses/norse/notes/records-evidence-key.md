@@ -28,7 +28,7 @@ No claim moved from later tradition to attested: each one graded later tradition
 
 The old grade was kept in each case.
 
-1. **8 June 793 and "789 (787)"** (NS3, 793 and 1066; its anchor table and Self-test 2; NS2, gazetteer): later tradition. The modules date the Anglo-Saxon Chronicle's shared entries only "to about 892", so the gap is about 99 years for 793 and about 103 for 789. The limit of 100 falls inside the margin. A source for the date of compilation decides it.
+1. **8 June 793 and "789 (787)"** (NS3, 793 and 1066; its anchor table and Self-test 2; NS2, gazetteer): later tradition. The modules date the Anglo-Saxon Chronicle's shared entries only "to about 892", so the gap is about 99 years for 793 and about 103 for 789. The limit of 100 falls inside the margin. A source for the date of compilation decides it. (EG3 grades a gap of 99 years, with a firm date on both sides, attested.)
 2. **Stiklestad, 29 July 1030** (NS3, anchor table): later tradition and contested. Ari wrote 92 to 103 years after it, and the modules give no date for the Chronicle's manuscript E.
 3. **"Heathen men came"** (NS2, Northmen, Danes and pagans; Story): attested for the words as Story quotes them. Her page names no text; if it is the Chronicle, case 1 applies.
 4. **Annals known from later copies** (NS1 and NS2, the Annals of Ulster 795 and 851; NS3, the Chronicle for 1066): attested. The modules give no date for the manuscripts or for the original entries, so rule 3 cannot be applied.

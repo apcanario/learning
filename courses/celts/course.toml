@@ -256,7 +256,7 @@ when = "optional"
 ctx = "The Táin and the druids taken to the depth the core could not reach. Best after the modules they extend, or after the capstone."
 [pack.courses.era]
 title = "2,000 years, to scale"
-range = "800 BC → 1282"
+range = "800 BC → AD 1282"
 aria = "Timeline from 800 BC to AD 1282, to scale: Hallstatt and La Tène take just over a third; the oldest manuscript of the stories falls in the last tenth."
 note = "The Iron Age peoples that most readers mean by \"the Celts\" fill the first two bands and left no stories. The oldest manuscript of the Táin was written before 1106, in the purple band, more than eleven centuries after Caesar's war in Gaul."
 eras = [

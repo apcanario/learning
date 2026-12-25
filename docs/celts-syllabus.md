@@ -160,7 +160,7 @@ The sentences, the parts and the era ribbon of the course's home (row LEARN-4, 2
 | Viking Age to the Normans | 795 | 1169 | modules CE25 and CE26; the oldest manuscript of the Táin, before 1106 |
 | After the invasion | 1169 | 1282 | module CE24, to the death of Llywelyn ap Gruffudd |
 
-Title: 2,000 years, to scale. Range: 800 BC → 1282. Ticks: 800 BC (0), 58 BC (35.6%), AD 409 (58.1%), 795 (76.6%), 1282 (100%). Note: The Iron Age peoples that most readers mean by "the Celts" fill the first two bands and left no stories. The oldest manuscript of the Táin was written before 1106, in the purple band, more than eleven centuries after Caesar's war in Gaul.
+Title: 2,000 years, to scale. Range: 800 BC → AD 1282. Ticks: 800 BC (0), 58 BC (35.6%), AD 409 (58.1%), 795 (76.6%), 1282 (100%). Note: The Iron Age peoples that most readers mean by "the Celts" fill the first two bands and left no stories. The oldest manuscript of the Táin was written before 1106, in the purple band, more than eleven centuries after Caesar's war in Gaul.
 
 ## 5 · Order, chats and search
 

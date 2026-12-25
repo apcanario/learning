@@ -10,9 +10,9 @@ Apply the tests from top to bottom. The first test that the claim passes gives i
 
 | Grade | Definition | Test |
 |---|---|---|
-| Announced | Known only from an announcement, a press report, a news page or a preprint. Dated, and nothing is built on it. | Is there no peer-reviewed publication or full report opened? |
+| Announced | Known only from an announcement, a press report, a news page or a preprint. Dated, and nothing is built on it. | Is it known only from an announcement, a press report, a news page or a preprint, with no peer-reviewed publication or full report opened? |
 | Scientific | The result of a measurement in a peer-reviewed study, true for the sample it measured. It never covers language, belief or identity. | Can you name the study, its sample and its method? |
-| Attested | What a witness made within 100 years of the thing says or shows. It attests the statement, not its truth. | Can you name the text, object or writer, and does the sentence claim no more than it says or shows? |
+| Attested | What a witness made within 100 years of the thing says or shows. It attests the statement, not its truth. | Does the witness (a text, an object or a writer) stand within 100 years of the thing, and does the sentence claim no more than it says or shows? |
 | Later tradition | What a source says about a thing more than 100 years before it, or a source of unknown and later date. The gap is stated in centuries. | Is the earliest witness more than 100 years later than the thing? |
 | Contested | An interpretation on which opened sources name a scholar or a source on each side. It goes in a dispute box. | Can you name one on each side, from opened texts? |
 | Consensus | An interpretation, or a fact of the modern record, that an opened specialist source states as settled, with no opened source against it. | Does a survey, a reference entry, a review, an edition, a specialist work or the holder's own record state it as settled? |

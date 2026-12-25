@@ -303,7 +303,7 @@ eras = [
   ["Roman and Byzantine", -30, 642, "var(--blue)", "module EG35"],
 ]
 # each tick: (years from 4500 BC / 5142) x 100, one decimal
-ticks = [["4500 BC", "0"], ["2950 BC", "30.1%"], ["1548 BC", "57.4%"], ["664 BC", "74.6%"], ["642", "100%"]]
+ticks = [["4500 BC", "0"], ["2950 BC", "30.1%"], ["1548 BC", "57.4%"], ["664 BC", "74.6%"], ["AD 642", "100%"]]
 [[pack.courses.units]]
 code = "EG1"
 title = "How we know anything: the sources and the evidence key"

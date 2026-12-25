@@ -635,7 +635,7 @@ def build(m, crumbs, theme, pill_next, chev, kit):
              else f'<a class="hbtn start" href="#{BR}" data-target="{BR}"><span>Open the course</span><b>No {NOUN} written yet · the briefs</b></a>')
     frame = getattr(d, 'FRAME', '') if sc is courses[0] else ''      # the frame is shown on the data file's first course
     E = sc.get('era')
-    era = kit['era'](*(e(E[k]) for k in ('title', 'range', 'aria', 'note')), E['eras'], E['ticks']) + '\n  ' if E else ''
+    era = kit['era'](*(e(E[k]) for k in ('title', 'range', 'aria', 'note')), [(e(x[0]), *x[1:4], e(x[4])) for x in E['eras']], [(e(t), at) for t, at in E['ticks']]) + '\n  ' if E else ''
     P.insert(0, panel(ctx, 'course', f'''
   <header class="hero has-topo">
     {layer}

@@ -462,8 +462,8 @@ def check_unit_homes(fails):
             if sc.get('era'):
                 E = sc['era']
                 want += [('the era title', f'<h2>{esc(E["title"])}</h2>'), ('the era note', esc(E['note']))]
-                want += [(f'era {e[0]}', f'style="flex-grow:{e[2] - e[1]};--c:{e[3]}" title="{e[0]}"') for e in E['eras']]
-                want += [(f'tick {t}', f'<span style="left:{at}">{t}</span>') for t, at in E['ticks']]
+                want += [(f'era {e[0]}', f'style="flex-grow:{e[2] - e[1]};--c:{e[3]}" title="{esc(e[0])}"') for e in E['eras']]
+                want += [(f'tick {t}', f'<span style="left:{at}">{esc(t)}</span>') for t, at in E['ticks']]
             bad += [f'{pid}: {what} is not on the home' for what, frag in want if frag not in page]
     fails += ['course home: ' + b for b in bad]
     print(f'course homes with syllabus units: {n} read, {len(bad)} faults')
@@ -483,6 +483,8 @@ def check_evidence_key(fails):
                 got = [r for r in rows(first.read_text(encoding='utf-8')) if r[0] in {k[0] for k in key}]
                 if got != key:
                     bad.append(f'{first.name}: its key is not the one of docs/evidence-key.md')
+            else:
+                bad.append(f'{c["id"]}: no module 1 found')
     fails += ['evidence key: ' + b for b in bad]
     print(f'evidence key: {n} courses read, {len(bad)} faults')
 

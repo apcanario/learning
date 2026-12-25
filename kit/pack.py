@@ -267,6 +267,11 @@ def _shome(c, sc, su):
         rows = E['eras']
         if any(len(x) != 5 or x[1] >= x[2] for x in rows) or any(a[2] != b[1] for a, b in zip(rows, rows[1:])):
             raise SystemExit(f'{c["data"]}: [pack.courses.era] eras: each row is name, from, to, colour, where, and starts where the one before it ends')
+        at = [float(p.rstrip('%')) if re.fullmatch(r'0|\d+(\.\d+)?%', str(p)) else -1 for _, p in E['ticks']]
+        if not at or at[0] != 0 or at[-1] != 100 or any(a >= b for a, b in zip(at, at[1:])):
+            raise SystemExit(f'{c["data"]}: [pack.courses.era] ticks: places rise from "0" to "100%"')
+        if any(not re.fullmatch(r'var\(--[a-z]+\)', x[3]) for x in rows):
+            raise SystemExit(f'{c["data"]}: [pack.courses.era] eras: a colour is a theme colour, var(--name)')
         out['era'] = E
     return out
 

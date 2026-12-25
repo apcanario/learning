@@ -14,7 +14,7 @@ Override if: bundle 1's reply shows writers could not open enough sources to cov
 
 **Where the evidence pushes back.**
 
-- Almost everything told about the Norse gods was written by Christians in Iceland two to three centuries after the conversion. The course keeps the pagan-period witnesses (place names, finds, images, skaldic verse) apart from Snorri and the sagas in every module, and says "Snorri alone" where that is the case (NS1, unit 6).
+- Almost everything told about the Norse gods was written by Christians in Iceland one to three centuries after the conversion. The course keeps the pagan-period witnesses (place names, finds, images, skaldic verse) apart from Snorri and the sagas in every module, and says "Snorri alone" where that is the case (NS1, unit 6).
 - There was no single Norse religion and no single Viking people. The handbooks' tidy system is in large part Snorri's (NS33, NS36).
 - The sagas are thirteenth-century literature about the ninth to eleventh centuries. A saga statement stands only with support (NS34, deep dive II).
 - The subject carries more modern invention than any other in the series: horned helmets, rune 'meanings', Viking 'codes', and political misuse. Each is named as a claim under examination, graded, and not mocked (NS53).
@@ -154,7 +154,7 @@ The course home shows these sentences, parts and eras (row LEARN-4, 25 Dec 2026;
 | I | Ground rules | 0, 1 | before 793 | How the evidence, the map and the dates work, then the long prehistory that ends with the first raids. Almost all of it comes from the ground. |
 | II | Out of Scandinavia | 2, 3 | 793 to 1066 | The raids and settlements in the west, the river roads in the east, and the crossing to Iceland and beyond. Most of the writers were on the receiving end. |
 | III | At home | 4, 5 | 793 to 1264 | How society worked, how three kingdoms formed and turned Christian, and how the age ended. Iceland carries the story on to 1264. |
-| IV | The gods and the heroes | 6, 7, 8, 9 | pagan stories, written down from 1122 to c. 1270 | The texts first, then the gods, the cult and the legends. Most of the writers were Christians, two to three centuries after the conversion. |
+| IV | The gods and the heroes | 6, 7, 8, 9 | pagan stories, written down from 1122 to c. 1270 | The texts first, then the gods, the cult and the legends. Most of the writers were Christians, one to three centuries after the conversion. |
 | V | Legacy | 10 | after 1264 | What later centuries made of the Vikings, how to look at what survives, and the capstone examination. |
 | + | Deep dives | 11, 12 | optional | The ship, and the reading of sagas, taken further than the core modules could. Best after the units they extend, or after the capstone. |
 
@@ -166,7 +166,7 @@ The course home shows these sentences, parts and eras (row LEARN-4, 25 Dec 2026;
 | Viking Age | 793 | 1066 | units 2 to 5 |
 | After the Viking Age | 1066 | 1264 | modules NS29 and NS30, and the texts of unit 6 |
 
-Ribbon: "Nearly 1,300 years, to scale", AD 1 to 1264. Note: The Viking Age is the teal band: 273 years between two dates from England. Most of what is told about its gods was written in the purple band, by Christians. The Bronze Age finds of module NS4 run off the left-hand edge.
+Ribbon: "Nearly 1,300 years, to scale", AD 1 to 1264. Note: The Viking Age is the teal band: 273 years between two dates from England. Most of what is told about its gods was written in the purple band or just after it, by Christians. The Bronze Age finds of module NS4 run off the left-hand edge.
 
 ## 5 · Order, chats and search
 

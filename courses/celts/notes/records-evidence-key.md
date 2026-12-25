@@ -106,7 +106,7 @@ Rule 2 says that a modern scholar is no witness of the ancient thing. Each tag "
 | CE4 | What ancient DNA adds, and what it does not | Fischer and others 2022 | consensus: the authors' cautions | settled, or a report (rule 6) |
 | CE4 | What ancient DNA adds, and what it does not | McColl and others 2026, abstract and discussion | consensus: the authors' cautions | settled, or a report (rule 6) |
 
-Counts: first table CE1 6, CE2 3, CE3 10, CE4 5 (24); second table CE1 7, CE2 20, CE4 41 (68), CE3 none. The Livy tag of CE4 is in both, so 91 tags changed. No citation was added or removed.
+Counts: first table CE1 6, CE2 3, CE3 10, CE4 5 (24); second table CE1 7, CE2 20, CE4 41 (68), CE3 none. The Livy tag of CE4 is in both, so 91 tags changed. The fresh review changed one more (CE1, Athenaeus on Posidonius, attested to later tradition, rule 4): 92. No citation was added or removed.
 
 CE1's key section, decision figure, witness matrix, second rule, order line and second carry-forward idea were corrected to the key; its self-test answers already agreed. The annal entries of 795, 1066, 1169 and 1171 stay attested by rule 3: CE3's working rule takes entries from the 660s on as probably contemporary, whatever the date of the manuscript.
 
@@ -120,7 +120,7 @@ A modern scholar's words on the ancient past are never attested (rule 2). Attest
 - **Gaps not stated in centuries.** Pausanias, Appian, Cassius Dio and the reporter of Pytheas have no date in an opened source of this course. CE7, CE8, CE10 and CE17 give the dates; the gaps are then added in CE2 and CE3.
 - **Pausanias 1.4.1** (CE2: the Gauls were "anciently" called Celts) stays attested: his date is not in the module and the time meant by "anciently" is not stated.
 - **Polybius 2.17** (CE1: unwalled villages, cattle and gold) stays attested: the module does not say which time he describes.
-- **Athenaeus on Posidonius** (CE1) stays attested under the exception in rule 4: Nash and Gieseke treat such passages as fragments, but no sentence of the module says that they accept this quotation as his words.
+- **Athenaeus on Posidonius** (CE1), decided by the fresh review: attested to later tradition (rule 4). Nash and Gieseke treat such passages as fragments, but no opened source accepts this quotation as the words of Posidonius, so the date of Athenaeus decides, about three centuries later.
 - **Forster and Toth 2003** (CE2) stays scientific, for the network on their 29 words. The key says that the grade never covers language; the result is about words, and opponents are named.
 - **The British periods of the Ashmolean Museum** (CE3) stay unsourced by the sourcing standard (an unsigned page), though the key accepts a holder's own record; CE16 sources them.
 - **Kaenel's split dates** "480/450" and "161/158" are written "480 or 450 BC" and "161 or 158 BC". The module does not say whether he means a range or two dates.

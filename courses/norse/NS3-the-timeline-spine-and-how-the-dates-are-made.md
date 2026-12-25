@@ -106,7 +106,7 @@ The lists below give only reigns that an opened source dates, each marked in one
 
 ### Denmark
 
-| King | Dates | Rests on | Grade |
+| King | Dates | Rests on | Mark |
 |---|---|---|---|
 | Godfred | Active 804 to 810 | Royal Frankish Annals, as module NS1 gives them through Gregersen | attested (through a reporter) |
 | Gorm | Died c. 958 | National Museum of Denmark; basis not stated; the North Mound chamber of 958 to 959 | uncertain |
@@ -122,7 +122,7 @@ Goeres and North warn that "there is little in the field that may be called secu
 
 ### Norway
 
-| King | Dates | Rests on | Grade |
+| King | Dates | Rests on | Mark |
 |---|---|---|---|
 | Harald Fairhair | The battle of Hafrsfjord between 872 and 900 | Stylegar 2023, 140, after Opedal 2016 and Ólafía Einarsdóttir 1968; the saga chronology | tradition; uncertain |
 | Harald Greycloak | A reign of between nine and fifteen years (Ágrip 15 or 12, Snorri 15, Theodoricus 12, Noregskonungatal nine, Historia Norvegiae fourteen), no calendar dates | Driscoll 2008, note 33, reporting the sources | tradition |
@@ -138,7 +138,7 @@ No opened source dates the reigns between Harald Fairhair and Olaf Tryggvason (E
 
 ### Sweden
 
-| King | Dates | Rests on | Grade |
+| King | Dates | Rests on | Mark |
 |---|---|---|---|
 | Olaf Skötkonung (*Óláfr*; museum: Olof) | 995 to 1022; coins struck at Sigtuna c. 995 | Swedish History Museum, "When Sweden became Sweden"; Museum of Gothenburg | consensus; the coin attests the king |
 | Anund Jakob (museum's form) | 1022 to 1050 | Swedish History Museum; basis not given | consensus |
