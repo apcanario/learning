@@ -139,6 +139,50 @@ Fifteen syllabus units: twelve core, three deep dives. "Takes" names the filed m
 | | DD-EG20 | The last afterlife texts | Breathing, Traversing Eternity | EG35, EG44 |
 | | DD-EG21 | What the Egyptians expected of death: the synthesis | Written last in the course | EG42 to EG46, DD-EG15 to DD-EG20 |
 
+### The start page
+
+The home of the course shows these sentences, parts and eras (row LEARN-4, 25 Dec 2026; data in `courses/egypt/course.toml`). The dates are those of module EG3; their places are in `courses/egypt/notes/records-evidence-key.md`, "Start page".
+
+| Unit | Sentence |
+|---|---|
+| 0 · Foundations | Three modules that settle the evidence, the land and the dates first, because every later claim in the course is graded and dated by them. |
+| 1 · Before the pyramids | How farming villages on the Nile became one kingdom, read from graves, labels and palettes, and what a king was held to be from then on. |
+| 2 · The Old Kingdom | Pyramids are the visible part. The unit asks who ruled, how the state fed and organised its workers, and why central rule gave way. |
+| 3 · The Middle Kingdom | A second united kingdom, with forts in Nubia, planned towns and the stories Egyptians read for centuries, and then the Hyksos in the north. |
+| 4 · The New Kingdom: empire | Kings from Thebes drive out the Hyksos and hold an empire from Nubia to the Levant, until Akhenaten closes the cult of Amun. |
+| 5 · The New Kingdom: Ramessides | Kadesh, the Libyans and the Sea Peoples as the kings told them, beside the strikes, quarrels and robbery trials that their workmen wrote down. |
+| 6 · The first millennium | Libyan, Kushite, Saite and Persian kings rule in turn. It ends with Herodotus, tested as a source against what the Egyptian evidence shows. |
+| 7 · Greek and Roman Egypt | Greek kings and then Roman prefects rule a country that goes on building temples in the old style, until Christianity and the closing of Philae. |
+| 8 · The gods | What the Egyptians meant by a god, several accounts of creation, and the Osiris story, which no Egyptian text tells whole. |
+| 9 · Death and the afterlife | What a person was made of, how a body was kept, how the dead were judged, and what one nearly intact royal tomb held. |
+| 10 · Temple and society | Behind the monuments: temples as houses and landowners, priests on duty, spells, marriages, wages in grain, and what Egyptians knew of number and medicine. |
+| 11 · Writing, art, legacy | How the scripts work and how they were read again, how to look at a statue or a tomb, and how Egypt reached you. Ends with the capstone. |
+| 12 · Deep dive I: the pyramids | Optional extension after unit 2. Seven modules on the building sequence, the stone, the ramps, the workers and the chambers, ending with an audit of popular claims. |
+| 13 · Deep dive II: Amarna | Optional extension after unit 4. Seven modules on Akhenaten's reign: the god, the city, the letters, the art, the succession and what later ages made of him. |
+| 14 · Deep dive III: the afterlife books | Optional extension after unit 9. Seven modules that read the funerary texts themselves, from the Pyramid Texts to the last Roman-period books, and compare them. |
+
+| Part | Title | Units | Dates | What it holds |
+|---|---|---|---|---|
+| I | Ground rules and the first kings | 0 to 1 | c. 4500 to 2670 BC | Where the evidence comes from, how the river shaped the country, how the dates are made, and how the first kingdom formed. |
+| II | The three kingdoms | 2 to 5 | c. 2670 to 1086 BC | The Old, Middle and New Kingdoms and the two divided periods between them: the pyramids, the Hyksos, the empire, Akhenaten and the Ramessides. |
+| III | Foreign kings and the last temples | 6 to 7 | c. 1086 BC to AD 642 | From the divided rule of Tanis and Thebes through Kush, Persia, the Ptolemies and Rome, to the end of the old religion and the Arab conquest. |
+| IV | Gods, the dead, society and legacy | 8 to 11 | across the whole span | What Egyptians did and wrote about gods and the dead, how temples and households ran, and how the scripts were lost and read again. Ends with the capstone exam. |
+| + | Deep dives | 12 to 14 | optional | The pyramids, Amarna and the afterlife books, taken to the depth the core could not reach. Best after the units they extend, or after the capstone. |
+
+| Era | From | To | Where |
+|---|---|---|---|
+| Predynastic | 4500 BC | 2950 BC | module EG4; its last two centuries are Dynasty 0 |
+| Early Dynastic | 2950 BC | 2670 BC | modules EG5 and EG6 |
+| Old Kingdom | 2670 BC | 2168 BC | unit 2 and deep dive 12 |
+| First Intermediate | 2168 BC | 2061 BC | module EG12 |
+| Middle Kingdom | 2061 BC | 1656 BC | modules EG13 to EG15 |
+| Second Intermediate | 1656 BC | 1548 BC | module EG16 |
+| New Kingdom | 1548 BC | 1086 BC | units 4 and 5, and deep dive 13 |
+| Third Intermediate | 1086 BC | 664 BC | modules EG27 and EG28 |
+| Late Period | 664 BC | 332 BC | modules EG29 to EG31 |
+| Ptolemaic | 332 BC | 30 BC | modules EG32 to EG34 |
+| Roman and Byzantine | 30 BC | 642 | module EG35 |
+
 ## 5 · Order, chats and search
 
 **Writing order** is the code order: EG1 to EG57, then DD-EG1 to DD-EG21. EG1 comes first because it sets the grade key. Each unit is written after every unit before it is filed, so the four units written from others (EG57, DD-EG7, DD-EG14, DD-EG21) already stand last in their groups.

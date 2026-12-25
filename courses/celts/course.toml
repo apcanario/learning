@@ -149,61 +149,126 @@ n = '0'
 name = 'Foundations'
 section = 'Core'
 modules = ['CE1', 'CE2', 'CE3']
+why = "What counts as evidence for people who left no story of their own, who was ever called a Celt, and how each date is made."
 [[pack.courses.syllabus_units]]
 n = '1'
 name = 'The Iron Age on the Continent'
 section = 'Core'
 modules = ['CE4', 'CE5', 'CE6', 'CE7', 'CE8', 'CE9']
+why = "The salt mines, princely graves and ornament of the Iron Age, the raids on Rome and Delphi, and the open question of where the languages began."
 [[pack.courses.syllabus_units]]
 n = '2'
 name = 'Gaul, Rome and the old religion'
 section = 'Core'
 modules = ['CE10', 'CE11', 'CE12', 'CE13', 'CE14', 'CE15']
+why = "The Celts as Greeks and Romans described them, the war that ended free Gaul, and what the druids and gods look like in the texts and the ground."
 [[pack.courses.syllabus_units]]
 n = '3'
 name = 'Britain and Ireland to the end of Rome'
 section = 'Core'
 modules = ['CE16', 'CE17', 'CE18', 'CE19']
+why = "Hillforts, chariots, Boudica and Mona, then nearly four centuries of Roman rule, beside an Ireland outside the empire with few La Tène finds."
 [[pack.courses.syllabus_units]]
 n = '4'
 name = 'The early medieval Celtic world'
 section = 'Core'
 modules = ['CE20', 'CE21', 'CE22', 'CE23', 'CE24', 'CE25', 'CE26']
+why = "Britain after Rome, Patrick, the Irish laws and the monasteries, up to the Normans. This is the Christian world in which the stories were written down."
 [[pack.courses.syllabus_units]]
 n = '5'
 name = 'How the texts were made'
 section = 'Core'
 modules = ['CE27', 'CE28']
+why = "Two modules on what a saga is: its manuscript, its language, its proposed date, and the quarrel over how much of an older world it keeps."
 [[pack.courses.syllabus_units]]
 n = '6'
 name = 'The gods and the Otherworld in Ireland'
 section = 'Core'
 modules = ['CE29', 'CE30', 'CE31', 'CE32', 'CE33', 'CE34']
+why = "The Book of Invasions, the Tuatha Dé Danann, the síd mounds and the four festivals, with the question of whether these figures were ever gods."
 [[pack.courses.syllabus_units]]
 n = '7'
 name = 'The heroic cycles of Ireland'
 section = 'Core'
 modules = ['CE35', 'CE36', 'CE37', 'CE38', 'CE39']
+why = "Conchobar's court, Cú Chulainn, the cattle raid of Cooley, the doomed kings and Finn's hunter-warriors, each read from a named text with its two dates."
 [[pack.courses.syllabus_units]]
 n = '8'
 name = 'Wales and Britain'
 section = 'Core'
 modules = ['CE40', 'CE41', 'CE42', 'CE43', 'CE44', 'CE45']
+why = "The Four Branches, the other tales, the oldest poetry and Arthur before the romances, with a test of the claim that Welsh heroes were once gods."
 [[pack.courses.syllabus_units]]
 n = '9'
 name = 'Legacy'
 section = 'Core'
 modules = ['CE46', 'CE47', 'CE48', 'CE49']
+why = "What folklore can prove, how the modern Celt was made from Lhuyd on, how to read the art and the sites, and the final examination."
 [[pack.courses.syllabus_units]]
 n = '10'
 name = 'Deep dive I: the Táin'
 section = 'Deep dives'
 modules = ['DD-CE1', 'DD-CE2', 'DD-CE3', 'DD-CE4', 'DD-CE5', 'DD-CE6']
+why = "Optional extension after module CE37. Six modules on the manuscripts, the fore-tales, the fords, Fer Diad, Medb, and what the Táin is evidence for."
 [[pack.courses.syllabus_units]]
 n = '11'
 name = 'Deep dive II: the druids'
 section = 'Deep dives'
 modules = ['DD-CE7', 'DD-CE8', 'DD-CE9', 'DD-CE10', 'DD-CE11', 'DD-CE12']
+why = "Optional extension after module CE14. Six modules on every ancient passage, Caesar's purposes, the archaeology of ritual, the druids of Irish texts and the modern orders."
+# LEARN-4 (25 Dec 2026): the start page: a sentence for each unit (`why`), the parts and the era ribbon; the source of
+# every date is in notes/records-evidence-key.md, "Start page".
+[[pack.courses.parts]]
+num = "I"
+title = "Ground rules"
+units = ["0"]
+when = "across the whole span, 800 BC to AD 1282"
+ctx = "The three kinds of evidence, the grade key, the names and the dates. Every later module leans on them."
+[[pack.courses.parts]]
+num = "II"
+title = "The Iron Age and Rome"
+units = ["1", "2", "3"]
+when = "800 BC to AD 409"
+ctx = "From Hallstatt to the end of Roman Britain: finds without words, and Greek and Roman writers who were outsiders and often enemies."
+[[pack.courses.parts]]
+num = "III"
+title = "The early medieval world"
+units = ["4", "5"]
+when = "AD 409 to 1282"
+ctx = "The kingdoms, churches and laws of Ireland, Wales and their neighbours, and how their books are dated."
+[[pack.courses.parts]]
+num = "IV"
+title = "The stories"
+units = ["6", "7", "8"]
+when = "in manuscripts from before 1106"
+ctx = "The gods, heroes and kings of Ireland and Wales, as Christian writers set them down centuries after the Iron Age."
+[[pack.courses.parts]]
+num = "V"
+title = "Legacy"
+units = ["9"]
+when = "from Lhuyd to today"
+ctx = "Folklore, the making of the modern Celt, and the art and sites as you can see them now. Ends with the capstone examination."
+[[pack.courses.parts]]
+num = "+"
+title = "Deep dives"
+units = ["10", "11"]
+when = "optional"
+ctx = "The Táin and the druids taken to the depth the core could not reach. Best after the modules they extend, or after the capstone."
+[pack.courses.era]
+title = "2,000 years, to scale"
+range = "800 BC → AD 1282"
+aria = "Timeline from 800 BC to AD 1282, to scale: Hallstatt and La Tène take just over a third; the oldest manuscript of the stories falls in the last tenth."
+note = "The Iron Age peoples that most readers mean by \"the Celts\" fill the first two bands and left no stories. The oldest manuscript of the Táin was written before 1106, in the purple band, more than eleven centuries after Caesar's war in Gaul."
+eras = [
+  ["Hallstatt", -800, -480, "var(--orange)", "module CE5; the origin of the languages, module CE4, reaches further back"],
+  ["La Tène", -480, -58, "var(--teal)", "modules CE6 to CE11, CE16 and CE19"],
+  ["Gaul and Britain under Rome", -58, 409, "var(--red)", "modules CE12 to CE15, CE17 and CE18"],
+  ["Early Christian kingdoms", 409, 795, "var(--blue)", "modules CE20 to CE23"],
+  ["Viking Age to the Normans", 795, 1169, "var(--purple)", "modules CE25 and CE26; the oldest manuscript of the Táin, before 1106"],
+  ["After the invasion", 1169, 1282, "var(--gold)", "module CE24, to the death of Llywelyn ap Gruffudd"],
+]
+# position: (years from 800 BC / 2082) x 100, one decimal
+ticks = [["800 BC", "0"], ["58 BC", "35.6%"], ["AD 409", "58.1%"], ["795", "76.6%"], ["1282", "100%"]]
 [[pack.courses.units]]
 code = "CE1"
 title = "How we know anything: three kinds of evidence and the evidence key"

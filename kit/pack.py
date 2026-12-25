@@ -55,6 +55,12 @@ The `[pack]` table (every key optional unless marked):
                                             `sunits` [(n, name, section, (codes))] and Academy groups the course's
                                             modules by unit, as a history course's are (kit/mdcourse.py, kit/build.py);
                                             without them nothing changes
+  why = "..."                               optional key of each of them (LEARN-4, 25 Dec 2026; all or none): the unit's
+                                            sentence on its tile, as a history course's syllabus has it
+  [[pack.courses.parts]]                    optional, with syllabus units only: the parts of the course home, as a history
+  num, title, units, when, ctx              course's `parts`; every syllabus unit in exactly one, in their order
+  [pack.courses.era]                        optional: the era ribbon of the course home, as a history course's era_*
+  title, range, aria, note, eras, ticks     keys, `eras` (rows name, from, to, colour, where) and `ticks` (label, place)
   [[pack.readings]]                         READINGS that are not a unit's: id, md (relative to notes/), course, title,
   id = "read-..."  md = "..."  ...          covers = [], name, intro
   [[pack.changelog]]                        CHANGELOG, newest first: date, text ({A}, {B} = course names); read by
@@ -223,7 +229,7 @@ def _sunits(c, sc, codes):
     one syllabus unit, in the units' order, each number once."""
     out = []
     for i, r in enumerate(sc['syllabus_units'], 1):
-        if not isinstance(r, dict) or set(r) != {'n', 'name', 'section', 'modules'}:
+        if not isinstance(r, dict) or set(r) - {'why'} != {'n', 'name', 'section', 'modules'}:
             got = ', '.join(r) if isinstance(r, dict) else type(r).__name__
             raise SystemExit(f'{c["data"]}: [[pack.courses.syllabus_units]] row {i} needs exactly the keys n, name, section and modules, not {got}')
         if not r['modules']:
@@ -235,6 +241,38 @@ def _sunits(c, sc, codes):
     if [m for u in out for m in u[3]] != codes:
         raise SystemExit(f'{c["data"]}: [[pack.courses.syllabus_units]] must hold every unit of [[pack.courses.units]] once, in '
                          'their order')
+    return out
+
+
+def _shome(c, sc, su):
+    """LEARN-4: what the home of a course with syllabus units shows beyond them, each optional: `swhy` {n: sentence},
+    `sparts` [(num, title, (n), when, ctx)] and `era` (its table). A half-filled one stops the build."""
+    ns, out = [u[0] for u in su], {}
+    why = {str(r['n']): r['why'] for r in sc['syllabus_units'] if r.get('why')}
+    if why:
+        if len(why) != len(ns):
+            raise SystemExit(f'{c["data"]}: syllabus unit {", ".join(n for n in ns if n not in why)} has no `why`, and others have one')
+        out['swhy'] = why
+    if sc.get('parts'):
+        for r in sc['parts']:
+            if set(r) != {'num', 'title', 'units', 'when', 'ctx'}:
+                raise SystemExit(f'{c["data"]}: [[pack.courses.parts]] needs exactly the keys num, title, units, when and ctx, not {", ".join(r)}')
+        out['sparts'] = [(r['num'], r['title'], tuple(r['units']), r['when'], r['ctx']) for r in sc['parts']]
+        if [n for p in out['sparts'] for n in p[2]] != ns or not all(p[2] for p in out['sparts']):
+            raise SystemExit(f'{c["data"]}: [[pack.courses.parts]] must hold every syllabus unit once, in their order')
+    if sc.get('era'):
+        E = sc['era']
+        if set(E) != {'title', 'range', 'aria', 'note', 'eras', 'ticks'}:
+            raise SystemExit(f'{c["data"]}: [pack.courses.era] needs exactly the keys title, range, aria, note, eras and ticks, not {", ".join(E)}')
+        rows = E['eras']
+        if any(len(x) != 5 or x[1] >= x[2] for x in rows) or any(a[2] != b[1] for a, b in zip(rows, rows[1:])):
+            raise SystemExit(f'{c["data"]}: [pack.courses.era] eras: each row is name, from, to, colour, where, and starts where the one before it ends')
+        at = [float(p.rstrip('%')) if re.fullmatch(r'0|\d+(\.\d+)?%', str(p)) else -1 for _, p in E['ticks']]
+        if not at or at[0] != 0 or at[-1] != 100 or any(a >= b for a, b in zip(at, at[1:])):
+            raise SystemExit(f'{c["data"]}: [pack.courses.era] ticks: places rise from "0" to "100%"')
+        if any(not re.fullmatch(r'var\(--[a-z]+\)', x[3]) for x in rows):
+            raise SystemExit(f'{c["data"]}: [pack.courses.era] eras: a colour is a theme colour, var(--name)')
+        out['era'] = E
     return out
 
 
@@ -270,9 +308,12 @@ def load(c):
             units.append((u['code'], u['title'], u['scope'], u['deliverable'], bf[u['code']]))
             if 'aim' in u:
                 d.AIMS[u['code']] = (u['aim'], u['takes'], u['gives'])
-        row = dict({k: v for k, v in sc.items() if k not in ('units', 'syllabus_units')}, units=units)
+        row = dict({k: v for k, v in sc.items() if k not in ('units', 'syllabus_units', 'parts', 'era')}, units=units)
         if 'syllabus_units' in sc:
             row['sunits'] = _sunits(c, sc, [u[0] for u in units])
+            row.update(_shome(c, sc, row['sunits']))
+        elif 'parts' in sc or 'era' in sc:
+            raise SystemExit(f'{c["data"]}: `parts` and `era` need [[pack.courses.syllabus_units]]')
         d.COURSES.append(row)
     codes = [u[0] for sc in d.COURSES for u in sc['units']]
     extra = [n for n in bf if n != 'Preamble' and n not in codes]

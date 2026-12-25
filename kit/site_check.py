@@ -8,7 +8,7 @@ P50, P84), the outline library and the relief mapping (P95, P96, S-NAV1 step G),
 (P55), the plain words of the Backlog and Changelog pages (S-PAGES), index_check, private terms and the rot check.
 It reads the built site and the sources; it builds nothing."""
 import sys, json, pathlib, re, html as H
-import index_check, private_terms, rot_check
+import index_check, pack, private_terms, rot_check
 from courses import COURSES, THEMES, EDITIONS, DEFAULT_EDITION, LOG_AREAS, brand, sub_pages as _sub_pages
 
 ALL_COURSES = list(COURSES)   # S-DEC4: every course of the repo, before the edition's filter below (the relief library serves them all)
@@ -442,6 +442,53 @@ def check_site_log_words(fails):
     fails += bad
     print(f'site log words (S-PAGES): {len(texts)} pages read, {len(bad)} faults')
 
+def check_unit_homes(fails):
+    """LEARN-4 (25 Dec 2026): the home of a markdown course with syllabus units shows what its pack gives it, as a history
+    course's home does: every unit's sentence, every part with its number, dates and sentence, and the era ribbon."""
+    bad, n = [], 0
+    for c in COURSES:
+        if c['family'] != 'markdown':
+            continue
+        for sc in pack.load(c).COURSES:
+            if not sc.get('sunits'):
+                continue
+            pid = f"{c.get('prefix', c['id'])}-{sc['key'].lower()}"
+            page, n, esc = (SITE / pid / 'home.html').read_text(encoding='utf-8'), n + 1, H.escape
+            want = [(f'the sentence of unit {u}', f'<p>{esc(w)}</p>') for u, w in sc.get('swhy', {}).items()]
+            for num, title, us, when, ctx in sc.get('sparts', []):
+                want.append((f'part {num}', f'<span>{esc(when)}</span></div><h2>{esc(title)}</h2><p>{esc(ctx)}</p>'))
+            if sc.get('sparts') and page.count('<section class="part') != len(sc['sparts']):
+                bad.append(f'{pid}: {page.count("<section class=" + chr(34) + "part")} parts, {len(sc["sparts"])} in the pack')
+            if sc.get('era'):
+                E = sc['era']
+                want += [('the era title', f'<h2>{esc(E["title"])}</h2>'), ('the era note', esc(E['note']))]
+                want += [(f'era {e[0]}', f'style="flex-grow:{e[2] - e[1]};--c:{e[3]}" title="{esc(e[0])}"') for e in E['eras']]
+                want += [(f'tick {t}', f'<span style="left:{at}">{esc(t)}</span>') for t, at in E['ticks']]
+            bad += [f'{pid}: {what} is not on the home' for what, frag in want if frag not in page]
+    fails += ['course home: ' + b for b in bad]
+    print(f'course homes with syllabus units: {n} read, {len(bad)} faults')
+
+
+def check_evidence_key(fails):
+    """LEARN-4: the History courses that grade their claims print one key: module 1's table has the grades of
+    docs/evidence-key.md in their order, with its definitions and tests word for word."""
+    rows = lambda t: [tuple(x.strip().strip('*') for x in l.strip().strip('|').split('|')[:3]) for l in t.split('\n') if l.startswith('|')]
+    key = [r for r in rows((R.parent / 'docs' / 'evidence-key.md').read_text(encoding='utf-8')) if r[0] not in ('Grade', '---')]
+    bad, n = [] if len(key) == 7 else [f'docs/evidence-key.md has {len(key)} grades, not 7'], 0
+    for c in COURSES:
+        if c['family'] == 'markdown' and any(sc.get('sunits') for sc in pack.load(c).COURSES):
+            first = next(iter(sorted((R.parent / c['vault']).glob('??1-*.md'))), None)
+            if first:
+                n += 1
+                got = [r for r in rows(first.read_text(encoding='utf-8')) if r[0] in {k[0] for k in key}]
+                if got != key:
+                    bad.append(f'{first.name}: its key is not the one of docs/evidence-key.md')
+            else:
+                bad.append(f'{c["id"]}: no module 1 found')
+    fails += ['evidence key: ' + b for b in bad]
+    print(f'evidence key: {n} courses read, {len(bad)} faults')
+
+
 def check_repo(fails):
     """index_check, the private terms of the edition and the rot check (standalone modules)."""
     ix = index_check.check()   # A5: docs/courses-index.md against the sources it summarises
@@ -483,6 +530,8 @@ def check_built(fails):
     check_relief_moves(fails)
     check_raises(fails)
     check_site_log_words(fails)
+    check_unit_homes(fails)
+    check_evidence_key(fails)
 
 def main():
     fails = []

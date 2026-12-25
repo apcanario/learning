@@ -572,6 +572,26 @@ def hero_layer(rises, tone, iv, specs, phase=0.0):
     return viz.render(dict(kind='contours', interval=iv, rises=rs, layouts=lays, phase=round(phase, 3)))
 
 
+def era_block(title, rng, aria, note, eras, ticks):
+    """The era ribbon of a course home: a history course's, and a markdown course's with syllabus units (LEARN-4)."""
+    ribbon = ''.join(f'<span class="seg" style="flex-grow:{e[2]-e[1]};--c:{e[3]}" title="{e[0]}"></span>' for e in eras)
+    legend = ''.join(f'<li style="--c:{e[3]}"><i></i><b>{e[0]}</b><span class="yr">{yr(e[1])} – {yr(e[2])}</span><span class="un2">{e[4]}</span></li>' for e in eras)
+    tick = ''.join(f'<span style="left:{p}">{t}</span>' for t, p in ticks)
+    return f'''<section class="era">
+    <div class="era-h"><h2>{title}</h2><span>{rng}</span></div>
+    <div class="ribbon" role="img" aria-label="{aria}">{ribbon}</div>
+    <div class="ticks" aria-hidden="true">{tick}</div>
+    <p class="era-note">{note}</p>
+    <ul class="legend">{legend}</ul>
+  </section>'''
+
+
+def part_section(num, title, span, nmods, when, ctx, tiles):
+    """One part of a course home (a history course's, and a markdown course's with parts, LEARN-4)."""
+    return (f'<section class="part{" deep" if num == "+" else ""}"><header class="phd"><span class="pnum">{num}</span><div class="ptx"><div class="pmeta"><span>{span}</span>'
+            f'<span>{nmods} modules</span><span>{when}</span></div><h2>{title}</h2><p>{ctx}</p></div></header><div class="cgrid">{tiles}</div></section>')
+
+
 def course_home(c):
     # P93: the hero's topography (one rise per unit of the course, as its tile's patch) and every unit a tile, each
     # drawing of the page starting at its own point of the cycle
@@ -585,11 +605,7 @@ def course_home(c):
         tiles = ''
         for u in us:
             tiles += unit_tile(c, u, ph[k]); k += 1
-        parts += f'<section class="part{" deep" if num == "+" else ""}"><header class="phd"><span class="pnum">{num}</span><div class="ptx"><div class="pmeta"><span>{"Unit " + us[0] if len(us) == 1 else "Units " + us[0] + "–" + us[-1]}</span><span>{nmods} modules</span><span>{when}</span></div><h2>{title}</h2><p>{ctx}</p></div></header><div class="cgrid">{tiles}</div></section>'
-    E = c['eras']
-    ribbon = ''.join(f'<span class="seg" style="flex-grow:{e[2]-e[1]};--c:{e[3]}" title="{e[0]}"></span>' for e in E)
-    legend = ''.join(f'<li style="--c:{e[3]}"><i></i><b>{e[0]}</b><span class="yr">{yr(e[1])} – {yr(e[2])}</span><span class="un2">{e[4]}</span></li>' for e in E)
-    ticks = ''.join(f'<span style="left:{p}">{t}</span>' for t, p in c['ticks'])
+        parts += part_section(num, title, 'Unit ' + us[0] if len(us) == 1 else f'Units {us[0]}–{us[-1]}', nmods, when, ctx, tiles)
     nunits = len(c['units']) - 1
     return f'''
 <section class="panel home" id="{c['home_id']}" data-ctx="{c['id']}" data-kind="course" data-split="home" data-t="{c['short']}" data-u="COURSE {c['num']}" data-c="{c['color']}" style="--cc:{c['color']}" hidden>
@@ -604,13 +620,7 @@ def course_home(c):
     {c['flag']}
   </header>
 
-  <section class="era">
-    <div class="era-h"><h2>{c['era_title']}</h2><span>{c['era_range']}</span></div>
-    <div class="ribbon" role="img" aria-label="{c['era_aria']}">{ribbon}</div>
-    <div class="ticks" aria-hidden="true">{ticks}</div>
-    <p class="era-note">{c['era_note']}</p>
-    <ul class="legend">{legend}</ul>
-  </section>
+  {era_block(c['era_title'], c['era_range'], c['era_aria'], c['era_note'], c['eras'], c['ticks'])}
   {viz.render(c['figure']) if c.get('figure') else ''}
 
   <details class="howto rules">
@@ -786,7 +796,7 @@ def md_courses(c):
 for c in MARKDOWN:
     load_markdown(c)
 MD = [m for c in MARKDOWN for m in md_courses(c)]
-MDKIT = dict(wc=wc, tile=tile, patch=patch_block, hero=hero_layer, hours=hours, phases=phases, tone=_TONE, topo=COURSE_TOPO, pill=status_pill, sep=sep_kit)
+MDKIT = dict(wc=wc, tile=tile, patch=patch_block, hero=hero_layer, hours=hours, phases=phases, tone=_TONE, topo=COURSE_TOPO, pill=status_pill, sep=sep_kit, era=era_block, part=part_section)
 for m in MD:
     m['panels'], m['nav'], m['nbib'] = mdcourse.build(m, crumbs, THEME, PILL_NEXT, ICON_CHEV, dict(MDKIT, topo=course_topo(m['sc']['intro'])))   # P-DEC5: the hero's layouts for its lede in the brand's face
     # P90 (4 Nov 2026): a markdown course's words, as a history course's are counted (wc, figures left out), for the

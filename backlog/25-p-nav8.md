@@ -2,13 +2,13 @@
 id: 25-p-nav8
 type: code
 size: M
-state: waiting
+state: ready
 blocked_by: []
 touches:
-needs_pedro: Do you want one layout chat for Academy (P-NAV8, 9, 10, 12 and 14)? Yes or no.
+needs_pedro:
 place:
 model:
-done_when: the sidebar shows at 900 to 1099 px, kit/tests pass, and each changed page is in the expected differences
+done_when: the sidebar shows at 900 to 1099 px, kit/tests pass, each changed page is in the expected differences, and Pedro has the pictures of 25 to 29
 claim:
 ---
 
@@ -20,10 +20,4 @@ Why: The spec puts a narrower sidebar from 900 px; today 900 to 1099 px keep the
 
 Place: One Academy layout chat, after Pedro has seen S-NAV2 live
 
-## For Pedro
-Device: laptop
-App: Chrome: https://apcanario.github.io/academy/
-Button: Make the window about 1000 px wide, open a unit, and look at the menu and the top bar
-Paste: nothing
-You see: the menu is a drawer and not a sidebar. Answer yes or no in the next chat
-Minutes: 3
+25 Dec 2026, decision of the restructure run (row LEARN-4), not words of Pedro: items 25 to 29 are one layout job, one branch and one pull request, ready to start. Pedro sees pictures of each change, before and after, at phone, tablet and desktop, before any publication.

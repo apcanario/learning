@@ -2,7 +2,7 @@
 id: 38-p-hist2-a
 type: text
 size: M
-state: waiting
+state: done
 blocked_by: []
 touches:
 needs_pedro: Do you want the design chat that writes the unit sentences, the dated parts and the era ribbon?
@@ -10,6 +10,7 @@ place:
 model:
 done_when: the four syllabuses hold a sentence for each unit, the parts with dates and the era ribbon, and the homes show them
 claim:
+closed: 2026-12-25
 ---
 
 # P-HIST2-A · the homes of four courses get what Greece and Rome have
@@ -20,13 +21,4 @@ Why: The four syllabuses have no text for them, and S-HIST2 invented none. With 
 
 Place: `docs/<course>-syllabus.md` section 4, `courses/<course>/course.toml`, `kit/mdcourse.py`
 
-## For Pedro
-Device: phone or laptop
-App: Claude, the Project "Learning"
-Button: New chat
-Paste: 
-```
-Clone apcanario/learning. Work the item p-hist2-a of backlog/: write the missing syllabus text for the homes of Egypt, Persia, Norse and Celts.
-```
-You see: the text for each home: read it and say yes or what to change
-Minutes: 15
+Done 25 Dec 2026 (row LEARN-4) after Pedro's yes to the tidy of five courses: the sentences, the parts and the era ribbon are in each `course.toml` and in section 4 of each syllabus; the source of each date is in `courses/<id>/notes/records-evidence-key.md`.

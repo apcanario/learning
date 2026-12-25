@@ -17,12 +17,12 @@ Scandinavian archaeology divides the first millennium AD into named periods, and
 | Period | Denmark (National Museum of Denmark) | Sweden (Swedish History Museum) | Norway (as Skare gives the Norwegian name) |
 |---|---|---|---|
 | Roman Iron Age | Early Roman Iron Age 1 to 200, Late Roman Iron Age 200 to 400 | Within the Early Iron Age, 500 BC to AD 400 | AD 1 to 400 (Skare, for all Scandinavia) |
-| Migration Period | Early Germanic Iron Age, 400 to 550 | Migration Period, 400 to 550 | Ends about 550 (Skare) |
-| Vendel or Merovingian Period | Late Germanic Iron Age, 550 to 800 | Vendel Period, 550 to 750 | Merovingian Period, about 550 to 750 or 800 |
-| Viking Age | About 790 to 1050 (Aarhus University) | 750 to 1100, the date "archaeologists prefer" | About 800 to 1100 (Skare, for Norway and Sweden together) |
+| Migration Period | Early Germanic Iron Age, 400 to 550 | Migration Period, 400 to 550 | Ends c. 550 (Skare) |
+| Vendel or Merovingian Period | Late Germanic Iron Age, 550 to 800 | Vendel Period, 550 to 750 | Merovingian Period, c. 550 to 750 or 800 |
+| Viking Age | c. 790 to 1050 (Aarhus University) | 750 to 1100, the date "archaeologists prefer" | c. 800 to 1100 (Skare, for Norway and Sweden together) |
 | Middle Ages | From 1050, after the end the Aarhus span gives | From 1100, when the museum ends the Iron Age | Not given for Norway alone in an opened source |
 
-*(Each cell: consensus, as the named institution or scholar gives it. Sources: National Museum of Denmark, "The Early Iron Age" and "The Late Iron Age"; Swedish History Museum, "Late Iron Age"; Aarhus University, danmarkshistorien.dk, module 1; Skare 2024. The Middle Ages row is this module's reading of where each span ends.)*
+*(Years are AD unless marked BC. Each cell: consensus, as the named institution or scholar gives it. Sources: National Museum of Denmark, "The Early Iron Age" and "The Late Iron Age"; Swedish History Museum, "Late Iron Age"; Aarhus University, danmarkshistorien.dk, module 1; Skare 2024. The Middle Ages row is this module's reading of where each span ends.)*
 
 The names are labels for bodies of objects, not for events: Skare writes that "Vendel Period" signifies the "artefacts and style" of Scandinavia in 550 to 750 or 800 (Skare 2024) *(consensus)*, and the dates attached to such a label come from the methods in the rest of this module. Skare argues that the Norwegian and Swedish names have national and historiographical roots rather than an archaeological justification (Skare 2024) *(conjecture by the key: his own argument)*. Module NS5 takes the Migration and Vendel periods; this module uses the names only to place things.
 
@@ -62,9 +62,9 @@ A sequence of tree rings of unknown age is dated by matching its pattern against
 
 ### Radiocarbon and its ranges
 
-Radiocarbon gives an age in radiocarbon years with an error; calibrated against a curve, it becomes a range of calendar years with a probability, never a single year (as Goodchild, Holm and Sindbæk report their dates, below) *(consensus)*. At Borgring two charred logs from the north gateway, sampled at their outermost rings, gave 1082 ± 25 and 1091 ± 25 radiocarbon years, which calibrate, with OxCal 4.2.3 and the IntCal13 curve, to 895 to 1017 and 893 to 1012 at 95 per cent probability (Goodchild, Holm and Sindbæk 2017, 1038 to 1039) *(scientific)*. The article printed the ranges as BC; an erratum of 2021 corrected them to AD (*Antiquity* 95, 1629) *(attested: the journal's own correction)*. A range of over a century is typical, and it is why Borgring is placed in Harald's reign by its likeness to the other fortresses, not by the radiocarbon alone.
+Radiocarbon gives an age in radiocarbon years with an error; calibrated against a curve, it becomes a range of calendar years with a probability, never a single year (as Goodchild, Holm and Sindbæk report their dates, below) *(consensus)*. At Borgring two charred logs from the north gateway, sampled at their outermost rings, gave 1082 ± 25 and 1091 ± 25 radiocarbon years, which calibrate, with OxCal 4.2.3 and the IntCal13 curve, to cal AD 895 to 1017 and cal AD 893 to 1012 at 95 per cent probability (Goodchild, Holm and Sindbæk 2017, 1038 to 1039) *(scientific)*. The article printed the ranges as BC; an erratum of 2021 corrected them to AD (*Antiquity* 95, 1629) *(consensus: the journal's own correction)*. A range of over a century is typical, and it is why Borgring is placed in Harald's reign by its likeness to the other fortresses, not by the radiocarbon alone.
 
-Radiocarbon can also mislead. At Repton the Great Army overwintered in 873 to 874, "according to the Anglo-Saxon Chronicle", above a charnel of at least 264 people (Jarman and others 2018, 183) *(attested for the winter, from the Chronicle; consensus for the count)*. Earlier radiocarbon dates on the bones had seemed too old; Jarman and others traced the offset to the lack of correction for the marine reservoir effect, the older carbon in the bodies of people who ate food from the sea. They dated eight samples, corrected them with δ13C values, and obtained a combined date of 779 to 887 at 95.4 per cent probability, consistent with a single late ninth-century event and with 872 to 874 (Jarman and others 2018, 184, 188 to 189, 195) *(scientific: eight samples, method stated)*. Five silver pennies in the charnel are datable to 872 to 874 (Jarman and others 2018, 186) *(consensus)*. Module NS11 takes Repton.
+Radiocarbon can also mislead. At Repton the Great Army overwintered in 873 to 874, "according to the Anglo-Saxon Chronicle", above a charnel of at least 264 people (Jarman and others 2018, 183) *(attested for the winter, from the Chronicle; consensus for the count)*. Earlier radiocarbon dates on the bones had seemed too old; Jarman and others traced the offset to the lack of correction for the marine reservoir effect, the older carbon in the bodies of people who ate food from the sea. They dated eight samples, corrected them with δ13C values, and obtained a combined date of cal AD 779 to 887 at 95.4 per cent probability, consistent with a single late ninth-century event and with 872 to 874 (Jarman and others 2018, 184, 188 to 189, 195) *(scientific: eight samples, method stated)*. Five silver pennies in the charnel are datable to 872 to 874 (Jarman and others 2018, 186) *(consensus)*. Module NS11 takes Repton.
 
 ### The spike of 993 and the year 1021
 
@@ -92,7 +92,7 @@ Ari built his dates in three ways. He listed every lawspeaker of Iceland to his 
 
 The calendar matters. Ari's year began on 1 September, so the events he dates to 870 "actually occurred in 869", and the conversion he dates to 1000 was an act of 999 (Sverrir Jakobsson 2017, 78 note 3, 79) *(consensus, after Ólafía Einarsdóttir as he cites her)*. This course writes such a year 869/870 or 999/1000. Ari also dates the founding of the Althing and its law code to 930 (Sverrir Jakobsson 2017, 78) *(later tradition)*. Even Ari errs: he names Pope Leo for the ordination of Bishop Ísleifr, but Leo IX died in 1054, two years before the date Ari assigns (Sverrir Jakobsson 2017, 79 and note 4) *(consensus)*.
 
-His best dates meet the ground. The tephra of 877 ± 1 with settlement above it, and a modelled start of 866 to 883, agree with Ari's 869/870 within a decade (Schmid and others 2018, 5, 10) *(scientific; Ari's year itself is later tradition)*. That is the model case: a saga-age date is graded as tradition until a measurement meets it, and then it carries both grades.
+His best dates meet the ground. The tephra of 877 ± 1 with settlement above it, and a modelled start of cal AD 866 to 883, agree with Ari's 869/870 within a decade (Schmid and others 2018, 5, 10) *(scientific; Ari's year itself is later tradition)*. That is the model case: a saga-age date is graded as tradition until a measurement meets it, and then it carries both grades.
 
 **Where sources disagree.** On where Ari found 870, Hermann Pálsson (1957) argued for a lost Old Icelandic saga of Edmund; Ben Allport replies that Hermann's view that Ari would not call a Latin passion a "saga" is contradicted by later usage, and argues that Ari drew on a manuscript joining Abbo's *Passio* of Edmund with Hermannus's *De miraculis* (Allport 2021, 61 to 62, 68, reporting Hermann). Allport also reports Einar Ól. Sveinsson's view that Ari's copy simply had the date, and Siân Grønlie's of a composite version (Allport 2021, 63, 66). The source is contested; that the date is a learned one is not.
 
@@ -106,12 +106,12 @@ The lists below give only reigns that an opened source dates, each marked in one
 
 ### Denmark
 
-| King | Dates | Rests on | Grade |
+| King | Dates | Rests on | Mark |
 |---|---|---|---|
 | Godfred | Active 804 to 810 | Royal Frankish Annals, as module NS1 gives them through Gregersen | attested (through a reporter) |
-| Gorm | Died around 958 | National Museum of Denmark; basis not stated; the North Mound chamber of 958 to 959 | uncertain |
-| Harald Bluetooth | 958 to 987 | National Museum of Denmark; basis not stated; the museum dates a certain Denmark from about 960, by the Jelling stone | uncertain at both ends |
-| Sveinn Forkbeard (*Sveinn*) | About 986 to 1014; died 2 or 3 February 1014 at Gainsborough | Goeres and North (that they rest on the Anglo-Saxon Chronicle D and E is unverified) | firm for the death; uncertain for the start |
+| Gorm | Died c. 958 | National Museum of Denmark; basis not stated; the North Mound chamber of 958 to 959 | uncertain |
+| Harald Bluetooth | 958 to 987 | National Museum of Denmark; basis not stated; the museum dates a certain Denmark from c. 960, by the Jelling stone | uncertain at both ends |
+| Sveinn Forkbeard (*Sveinn*) | c. 986 to 1014; died 2 or 3 February 1014 at Gainsborough | Goeres and North (that they rest on the Anglo-Saxon Chronicle D and E is unverified) | firm for the death; uncertain for the start |
 | Harald (Sveinn's son) | Held Denmark from July 1013 | Goeres and North | uncertain |
 | Cnut (*Knútr*) | King in England from the death of Edmund on 30 November 1016; formally king of Denmark in 1019; died at Shaftesbury, 12 November 1035 | Goeres and North | firm |
 | Harthacnut | Not dated in an opened source | none | unsourced |
@@ -122,7 +122,7 @@ Goeres and North warn that "there is little in the field that may be called secu
 
 ### Norway
 
-| King | Dates | Rests on | Grade |
+| King | Dates | Rests on | Mark |
 |---|---|---|---|
 | Harald Fairhair | The battle of Hafrsfjord between 872 and 900 | Stylegar 2023, 140, after Opedal 2016 and Ólafía Einarsdóttir 1968; the saga chronology | tradition; uncertain |
 | Harald Greycloak | A reign of between nine and fifteen years (Ágrip 15 or 12, Snorri 15, Theodoricus 12, Noregskonungatal nine, Historia Norvegiae fourteen), no calendar dates | Driscoll 2008, note 33, reporting the sources | tradition |
@@ -138,9 +138,9 @@ No opened source dates the reigns between Harald Fairhair and Olaf Tryggvason (E
 
 ### Sweden
 
-| King | Dates | Rests on | Grade |
+| King | Dates | Rests on | Mark |
 |---|---|---|---|
-| Olaf Skötkonung (*Óláfr*; museum: Olof) | 995 to 1022; coins struck at Sigtuna about 995 | Swedish History Museum, "When Sweden became Sweden"; Museum of Gothenburg | consensus; the coin attests the king |
+| Olaf Skötkonung (*Óláfr*; museum: Olof) | 995 to 1022; coins struck at Sigtuna c. 995 | Swedish History Museum, "When Sweden became Sweden"; Museum of Gothenburg | consensus; the coin attests the king |
 | Anund Jakob (museum's form) | 1022 to 1050 | Swedish History Museum; basis not given | consensus |
 | Emund the Elder (museum's form) | 1050 to 1060 | Swedish History Museum; basis not given | consensus |
 | Stenkil (museum's form) | 1060 to 1066 | Swedish History Museum; basis not given | consensus |
@@ -149,28 +149,26 @@ The Swedish History Museum itself warns that for early periods "written sources 
 
 ## The convention this course follows
 
-1. **Era.** BC and AD, as in the Greek, Roman, Egyptian and Persian courses. A year with no era is AD; BC is always written. Centuries are written in words (the ninth century).
+1. **Era.** BC after the year; AD before the year up to AD 499, once for a run of years; a bare year from 500. A section or table that says that its years are AD needs no AD at each year. Centuries are written in words (the ninth century).
 2. **Every date names what it rests on**, in the sentence or in its brackets, by one of these kinds: a tree-ring date (felling year, with or without bark edge), a radiocarbon range (with its probability), a coin (a date after which), a tephra layer (with its ice-core margin), an annal written at the time (with its side), a later text (with its date of writing and the gap in centuries), or a modern source that gives no basis (said in those words).
-3. **The forms of a date.**
+3. **The forms of a date**, the same in the four History courses.
    - A single year: 834. A season where the source gives it: summer 834.
-   - A range: 980 to 981; 893 to 1012 at 95 per cent probability. Ranges are written with "to", never with a dash.
-   - An approximate date from a source that says "about" or "around": around 965, or c. 965.
+   - A range has "to" and both years in full, never a dash: 980 to 981.
+   - About: "c." before the year, in text, tables and figures: c. 965. "About" and "around" may stand in a sentence and mean the same.
    - A date after which, from a coin or a tree without bark: after 966.
-   - Alternatives the source offers: 994 or 995.
-   - A year of Ari's Icelandic reckoning, which began on 1 September: 869/870, 999/1000. The slash is used for nothing else.
-   - A measured margin: 877 ± 1.
+   - Rival dates have "or", each with its source: 994 or 995.
+   - A year that runs across two of ours, as Ari's did from 1 September, has a slash and both years in full: 869/870, 999/1000. The slash is used for nothing else, except inside a quotation or the name of a scheme.
+   - A margin has ±: 877 ± 1. A calibrated radiocarbon range is "cal BC" or "cal AD", with its probability: cal AD 893 to 1012 at 95 per cent.
 4. **The margin is stated** where the source gives one: ± a number of years, a probability, a season, or "probably". Where the source gives none, the date is printed as the source prints it and the margin is "not given".
-5. **A date from a saga or a later history alone is tradition**, graded later tradition by module NS1's key, and the gap in centuries is stated. Where a measurement meets it, it carries both grades.
+5. **A date from a saga or a later history alone**, written more than 100 years after the thing, **is tradition**, graded later tradition by module NS1's key, and the gap in centuries is stated. Where a measurement meets it, it carries both grades.
 6. **A date given by a museum or a scholar without its basis** is consensus by the key, and the module says that the basis is not given.
 7. **Period names** are given with the country's own dates (the table in the first section): Late Germanic Iron Age in Denmark, Vendel Period in Sweden, Merovingian Period in Norway, for the centuries before the Viking Age.
 8. **The Viking Age** in this course means 793 to 1066 when the subject is the record of raids and kings, as the course goal sets it; when an object is placed, the module gives the span of the country it was found in. The spine runs to 1264, the last of the transfers of power in Iceland.
 9. **Regnal dates** are given as the opened source gives them and marked firm, uncertain or tradition as in the king lists above.
 
-Dates in modules NS1 and NS2 are in AD with what they rest on, in the forms this convention allows (around 965, c. 1220 to 1230, 877 ± 1, 999/1000); two places need a change, made when this module is filed: NS1's settlement year from Íslendingabók, 870, is written 869/870, and NS2's Lindisfarne row names the Anglo-Saxon Chronicle as the text that gives 8 June.
-
 ## The anchor-date table
 
-The deliverable. Thirty-eight dates from the Roman Iron Age to 1264, each with what it rests on, its margin and its grade by module NS1's key. Every row is sourced in the sections above, where its citation stands.
+The deliverable. Thirty-eight dates from the Roman Iron Age to 1264, all AD, each with what it rests on, its margin and its grade by module NS1's key. Every row is sourced in the sections above, where its citation stands.
 
 | Date | Event or find | Rests on | Margin | Grade |
 |---|---|---|---|---|
@@ -180,19 +178,19 @@ The deliverable. Thirty-eight dates from the Roman Iron Age to 1264, each with w
 | 550 | Vendel, Merovingian or Late Germanic Iron Age begins | Convention (Skare 2024; the museums) | A convention | consensus |
 | First years of the 700s | Ribe founded | Tree rings (Bencard and Bender Jørgensen 1990, abstract) | Not given in the abstract | scientific |
 | 737 | A phase of the Danevirke | Tree rings (Søvsø 2018); what it dates doubted (Tummuscheit and Witte 2018) | To the year for the wood | scientific; contested |
-| Around 750 | Salme ship burials | Ornament types (Price and others 2016) | Types dated 700 to 750 | consensus |
+| c. 750 | Salme ship burials | Ornament types (Price and others 2016) | Types dated 700 to 750 | consensus |
 | Summer 779 | Storhaug ship burial | Tree rings (Bonde and Stylegar 2016) | "Probably" | scientific |
 | 789 (787) | Three ships; the king's reeve killed | Anglo-Saxon Chronicle (Whitelock), compiled about a century later | Two years in the heading | later tradition |
 | 790 to 795 | Grønhaug ship burial | Tree rings (Bonde and Stylegar 2016) | Five years | scientific |
 | 8 June 793 | Lindisfarne raided | Anglo-Saxon Chronicle, compiled about a century later; Alcuin's letter for the raid | The day rests on the Chronicle alone | later tradition (day); consensus (year) |
 | 795 | Rechru burned by "heathens" | Annals of Ulster (module NS1) | None stated | attested |
 | 808 | Godfred's rampart | Royal Frankish Annals through Gregersen (module NS1) | None stated | attested (through a reporter) |
-| About 820 | Oseberg ship built | Tree rings (Bonde and Stylegar 2016) | "c." | scientific |
+| c. 820 | Oseberg ship built | Tree rings (Bonde and Stylegar 2016) | "c." | scientific |
 | Summer 834 | Oseberg burial | Tree rings (Bonde and Stylegar 2016) | To the season | scientific |
 | 869/870 | Settlement of Iceland begins, in Ari | Íslendingabók, written 1122 to 1133, about 250 years later (Allport 2021; Sverrir Jakobsson 2017) | Ari's year runs September to August | later tradition |
-| 866 to 883 | Start of Iceland's colonisation, modelled | Radiocarbon model (Schmid and others 2018) | 68 per cent probability | scientific |
+| cal AD 866 to 883 | Start of Iceland's colonisation, modelled | Radiocarbon model (Schmid and others 2018) | 68 per cent probability | scientific |
 | After 870 | Spillings hoard buried | Youngest coin (Swedish History Museum) | A floor only | consensus |
-| 872 to 874 | Repton charnel and coins | Radiocarbon, corrected, combined 779 to 887; five pennies (Jarman and others 2018) | The coins give two years | scientific |
+| 872 to 874 | Repton charnel and coins | Radiocarbon, corrected, combined cal AD 779 to 887 at 95.4 per cent; five pennies (Jarman and others 2018) | The coins give two years | scientific |
 | 873 to 874 | Great Army winters at Repton | Anglo-Saxon Chronicle (Jarman and others 2018) | One winter | attested |
 | 877 ± 1 | Landnám tephra | Greenland ice cores (Schmid and others 2018) | ± 1 year | scientific |
 | 872 to 900 | Battle of Hafrsfjord | Saga chronology, as Stylegar 2023 gives the range | Nearly three decades | later tradition |
@@ -202,10 +200,10 @@ The deliverable. Thirty-eight dates from the Roman Iron Age to 1264, each with w
 | 930 | Althing and law code | Íslendingabók (Sverrir Jakobsson 2017) | Not given | later tradition |
 | 939 | Eldgjá tephra | Ice cores (Schmid and others 2018) | Not given | scientific |
 | 958 to 959 | Jelling North Mound chamber | National Museum of Denmark; basis not given | Two years | consensus |
-| Around 970 | Jelling South Mound | National Museum of Denmark; basis not given | "Around" | consensus |
+| c. 970 | Jelling South Mound | National Museum of Denmark; basis not given | "Around" | consensus |
 | 980 to 981 | Trelleborg built | Tree rings (Christensen 2014) | Two years | scientific |
-| 893 to 1012 and 895 to 1017 | Borgring timbers | Radiocarbon, two samples (Goodchild, Holm and Sindbæk 2017; erratum 2021) | 95 per cent probability | scientific |
-| About 995 | First Swedish coins, Sigtuna | The coins (Museum of Gothenburg) | "About" | attested (the coin); consensus (the date) |
+| cal AD 893 to 1012 and cal AD 895 to 1017 | Borgring timbers | Radiocarbon, two samples (Goodchild, Holm and Sindbæk 2017; erratum 2021) | 95 per cent probability | scientific |
+| c. 995 | First Swedish coins, Sigtuna | The coins (Museum of Gothenburg) | "About" | attested (the coin); consensus (the date) |
 | 999/1000 | Iceland converts | Íslendingabók, about 120 to 130 years later (Sverrir Jakobsson 2017) | Ari's year runs September to August | later tradition |
 | 1021 | Wood cut at L'Anse aux Meadows | The 993 radiocarbon spike, three trees (Kuitems and others 2022) | To the year | scientific |
 | 29 July 1030 | Stiklestad | The traditional date, also in Ari and the Anglo-Saxon Chronicle E; 1028 (the Acta) and 1029 (Theodoricus) also given (Driscoll 2008, notes 95, 98) | Two years | later tradition; contested |
@@ -216,7 +214,7 @@ The deliverable. Thirty-eight dates from the Roman Iron Age to 1264, each with w
 The table drawn on one line: the period spans above, the dated events below.
 
 ```viz
-{"kind": "timeline", "start": 700, "end": 1280, "ticks": [700, 800, 900, 1000, 1100, 1200, 1280], "spans": [{"from": 700, "to": 750, "label": "Vendel (Sweden)", "tone": 2}, {"from": 793, "to": 1066, "label": "Viking Age (course span)", "tone": 1}, {"from": 1220, "to": 1264, "label": "Sturlung Age", "tone": 3}], "events": [{"at": 705, "label": "Ribe founded", "date": "first years of the eighth century"}, {"at": 737, "label": "Danevirke phase", "date": "737 (contested)"}, {"at": 750, "label": "Salme burials", "date": "around 750"}, {"at": 779, "label": "Storhaug burial", "date": "summer 779"}, {"at": 793, "label": "Lindisfarne", "date": "8 June 793"}, {"at": 834, "label": "Oseberg burial", "date": "summer 834"}, {"at": 870, "label": "Ari's settlement year", "date": "869/870"}, {"at": 873.5, "label": "Repton winter", "date": "873 to 874"}, {"at": 877, "label": "Landnám tephra", "date": "877 ± 1"}, {"at": 902.5, "label": "Gokstad burial", "date": "900 to 905"}, {"at": 930, "label": "Althing, in Ari", "date": "930"}, {"at": 958.5, "label": "Jelling North Mound", "date": "958 to 959"}, {"at": 980.5, "label": "Trelleborg built", "date": "980 to 981"}, {"at": 995, "label": "Sigtuna coins", "date": "about 995"}, {"at": 999.5, "label": "Iceland converts", "date": "999/1000"}, {"at": 1021, "label": "L'Anse aux Meadows wood", "date": "1021"}, {"at": 1030, "label": "Stiklestad", "date": "29 July 1030 (contested)"}, {"at": 1066, "label": "Stamford Bridge", "date": "25 September 1066"}, {"at": 1104, "label": "Hekla tephra", "date": "1104"}, {"at": 1263, "label": "Power transferred", "date": "1262 to 1264"}], "caption": "A selection of the anchor-date table, from the table and the sections it draws on: tree rings (Bencard and Bender Jørgensen 1990; Søvsø 2018; Bonde and Stylegar 2016; Christensen 2014), typology (Price and others 2016), annals (Anglo-Saxon Chronicle, trans. Whitelock; English Heritage 1995; Jarman and others 2018), Ari (Allport 2021; Sverrir Jakobsson 2017), tephra (Schmid and others 2018), the museum's Jelling date (National Museum of Denmark), coins (Museum of Gothenburg), the 993 spike (Kuitems and others 2022), Stiklestad (Driscoll 2008) and Iceland's submission (Sverrir Jakobsson 2023). A range is placed at its middle; the Vendel span is the Swedish History Museum's 550 to 750, cut at 700."}
+{"kind": "timeline", "start": 700, "end": 1280, "ticks": [700, 800, 900, 1000, 1100, 1200, 1280], "spans": [{"from": 700, "to": 750, "label": "Vendel (Sweden)", "tone": 2}, {"from": 793, "to": 1066, "label": "Viking Age (course span)", "tone": 1}, {"from": 1220, "to": 1264, "label": "Sturlung Age", "tone": 3}], "events": [{"at": 705, "label": "Ribe founded", "date": "first years of the eighth century"}, {"at": 737, "label": "Danevirke phase", "date": "737 (contested)"}, {"at": 750, "label": "Salme burials", "date": "c. 750"}, {"at": 779, "label": "Storhaug burial", "date": "summer 779"}, {"at": 793, "label": "Lindisfarne", "date": "8 June 793"}, {"at": 834, "label": "Oseberg burial", "date": "summer 834"}, {"at": 870, "label": "Ari's settlement year", "date": "869/870"}, {"at": 873.5, "label": "Repton winter", "date": "873 to 874"}, {"at": 877, "label": "Landnám tephra", "date": "877 ± 1"}, {"at": 902.5, "label": "Gokstad burial", "date": "900 to 905"}, {"at": 930, "label": "Althing, in Ari", "date": "930"}, {"at": 958.5, "label": "Jelling North Mound", "date": "958 to 959"}, {"at": 980.5, "label": "Trelleborg built", "date": "980 to 981"}, {"at": 995, "label": "Sigtuna coins", "date": "c. 995"}, {"at": 999.5, "label": "Iceland converts", "date": "999/1000"}, {"at": 1021, "label": "L'Anse aux Meadows wood", "date": "1021"}, {"at": 1030, "label": "Stiklestad", "date": "29 July 1030 (contested)"}, {"at": 1066, "label": "Stamford Bridge", "date": "25 September 1066"}, {"at": 1104, "label": "Hekla tephra", "date": "1104"}, {"at": 1263, "label": "Power transferred", "date": "1262 to 1264"}], "caption": "A selection of the anchor-date table, from the table and the sections it draws on: tree rings (Bencard and Bender Jørgensen 1990; Søvsø 2018; Bonde and Stylegar 2016; Christensen 2014), typology (Price and others 2016), annals (Anglo-Saxon Chronicle, trans. Whitelock; English Heritage 1995; Jarman and others 2018), Ari (Allport 2021; Sverrir Jakobsson 2017), tephra (Schmid and others 2018), the museum's Jelling date (National Museum of Denmark), coins (Museum of Gothenburg), the 993 spike (Kuitems and others 2022), Stiklestad (Driscoll 2008) and Iceland's submission (Sverrir Jakobsson 2023). A range is placed at its middle; the Vendel span is the Swedish History Museum's 550 to 750, cut at 700."}
 ```
 
 ## Self-test
@@ -239,11 +237,11 @@ The table drawn on one line: the period spans above, the dated events below.
 
 5. Why does the Borgring plank give only "after 966", and why are the Borgring radiocarbon dates ranges of over a century?
 
-    Answer: The plank kept no sapwood, so the felling year can only be said to be later than the last surviving ring. Radiocarbon gives an age with an error that must be calibrated against a curve, so the result is a range with a probability: 895 to 1017 and 893 to 1012 at 95 per cent.
+    Answer: The plank kept no sapwood, so the felling year can only be said to be later than the last surviving ring. Radiocarbon gives an age with an error that must be calibrated against a curve, so the result is a range with a probability: cal AD 895 to 1017 and cal AD 893 to 1012 at 95 per cent.
 
 6. Why did earlier radiocarbon dates from the Repton charnel look too old, and what did Jarman and others find?
 
-    Answer: The bones had not been corrected for the marine reservoir effect, the older carbon of food from the sea. With δ13C corrections on eight samples they obtained a combined 779 to 887, consistent with a single event and with 872 to 874, the years of the Chronicle's winter and of the five pennies.
+    Answer: The bones had not been corrected for the marine reservoir effect, the older carbon of food from the sea. With δ13C corrections on eight samples they obtained a combined cal AD 779 to 887, consistent with a single event and with 872 to 874, the years of the Chronicle's winter and of the five pennies.
 
 7. How did Kuitems and others get the year 1021 at L'Anse aux Meadows?
 
@@ -251,7 +249,7 @@ The table drawn on one line: the period spans above, the dated events below.
 
 8. What does the Landnám tephra date, and how does it bear on Ari's 869/870?
 
-    Answer: It is a layer of ash dated in the Greenland ice cores to 877 ± 1; only three sites show little sign of people below it and 81 settlement sites lie above it. With a radiocarbon model of 866 to 883, it agrees with Ari's 869/870 within a decade, so Ari's year carries both later tradition and a scientific grade.
+    Answer: It is a layer of ash dated in the Greenland ice cores to 877 ± 1; only three sites show little sign of people below it and 81 settlement sites lie above it. With a radiocarbon model of cal AD 866 to 883, it agrees with Ari's 869/870 within a decade, so Ari's year carries both later tradition and a scientific grade.
 
 9. Why does this course write 869/870 and 999/1000, and how did Ari build his chronology?
 

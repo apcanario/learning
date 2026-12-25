@@ -123,6 +123,45 @@ A fourth, smaller outcome: recognise La Tène ornament and name its style, and r
 |  | DD-CE11 | The druids since 1500 | How a lost priesthood became a living one | CE47, DD-CE8 |
 |  | DD-CE12 | What can be said about the druids: the synthesis | Written last in the course | DD-CE7 to DD-CE11 |
 
+### The start page
+
+The sentences, the parts and the era ribbon of the course's home (row LEARN-4, 25 Dec 2026), as `courses/celts/course.toml` holds them. The dates are CE3's; the source of each is in `courses/celts/notes/records-evidence-key.md`, "Start page".
+
+| Unit | Sentence |
+|---|---|
+| 0 · Foundations | What counts as evidence for people who left no story of their own, who was ever called a Celt, and how each date is made. |
+| 1 · The Iron Age on the Continent | The salt mines, princely graves and ornament of the Iron Age, the raids on Rome and Delphi, and the open question of where the languages began. |
+| 2 · Gaul, Rome and the old religion | The Celts as Greeks and Romans described them, the war that ended free Gaul, and what the druids and gods look like in the texts and the ground. |
+| 3 · Britain and Ireland to the end of Rome | Hillforts, chariots, Boudica and Mona, then nearly four centuries of Roman rule, beside an Ireland outside the empire with few La Tène finds. |
+| 4 · The early medieval Celtic world | Britain after Rome, Patrick, the Irish laws and the monasteries, up to the Normans. This is the Christian world in which the stories were written down. |
+| 5 · How the texts were made | Two modules on what a saga is: its manuscript, its language, its proposed date, and the quarrel over how much of an older world it keeps. |
+| 6 · The gods and the Otherworld in Ireland | The Book of Invasions, the Tuatha Dé Danann, the síd mounds and the four festivals, with the question of whether these figures were ever gods. |
+| 7 · The heroic cycles of Ireland | Conchobar's court, Cú Chulainn, the cattle raid of Cooley, the doomed kings and Finn's hunter-warriors, each read from a named text with its two dates. |
+| 8 · Wales and Britain | The Four Branches, the other tales, the oldest poetry and Arthur before the romances, with a test of the claim that Welsh heroes were once gods. |
+| 9 · Legacy | What folklore can prove, how the modern Celt was made from Lhuyd on, how to read the art and the sites, and the final examination. |
+| 10 · Deep dive I: the Táin | Optional extension after module CE37. Six modules on the manuscripts, the fore-tales, the fords, Fer Diad, Medb, and what the Táin is evidence for. |
+| 11 · Deep dive II: the druids | Optional extension after module CE14. Six modules on every ancient passage, Caesar's purposes, the archaeology of ritual, the druids of Irish texts and the modern orders. |
+
+| Part | Title | Units | Dates | Context |
+|---|---|---|---|---|
+| I | Ground rules | 0 | across the whole span, 800 BC to AD 1282 | The three kinds of evidence, the grade key, the names and the dates. Every later module leans on them. |
+| II | The Iron Age and Rome | 1, 2, 3 | 800 BC to AD 409 | From Hallstatt to the end of Roman Britain: finds without words, and Greek and Roman writers who were outsiders and often enemies. |
+| III | The early medieval world | 4, 5 | AD 409 to 1282 | The kingdoms, churches and laws of Ireland, Wales and their neighbours, and how their books are dated. |
+| IV | The stories | 6, 7, 8 | in manuscripts from before 1106 | The gods, heroes and kings of Ireland and Wales, as Christian writers set them down centuries after the Iron Age. |
+| V | Legacy | 9 | from Lhuyd to today | Folklore, the making of the modern Celt, and the art and sites as you can see them now. Ends with the capstone examination. |
+| + | Deep dives | 10, 11 | optional | The Táin and the druids taken to the depth the core could not reach. Best after the modules they extend, or after the capstone. |
+
+| Era | From | To | Where |
+|---|---|---|---|
+| Hallstatt | 800 BC | 480 BC | module CE5; the origin of the languages, module CE4, reaches further back |
+| La Tène | 480 BC | 58 BC | modules CE6 to CE11, CE16 and CE19 |
+| Gaul and Britain under Rome | 58 BC | AD 409 | modules CE12 to CE15, CE17 and CE18 |
+| Early Christian kingdoms | AD 409 | 795 | modules CE20 to CE23 |
+| Viking Age to the Normans | 795 | 1169 | modules CE25 and CE26; the oldest manuscript of the Táin, before 1106 |
+| After the invasion | 1169 | 1282 | module CE24, to the death of Llywelyn ap Gruffudd |
+
+Title: 2,000 years, to scale. Range: 800 BC → AD 1282. Ticks: 800 BC (0), 58 BC (35.6%), AD 409 (58.1%), 795 (76.6%), 1282 (100%). Note: The Iron Age peoples that most readers mean by "the Celts" fill the first two bands and left no stories. The oldest manuscript of the Táin was written before 1106, in the purple band, more than eleven centuries after Caesar's war in Gaul.
+
 ## 5 · Order, chats and search
 
 **Writing order** is the code order: CE1 to CE49, then DD-CE1 to DD-CE12. CE1 comes first because it sets the grade key. Each module is written after every module before it is filed, so the modules written from others (CE49 and the last module of each deep dive) already stand last in their groups.

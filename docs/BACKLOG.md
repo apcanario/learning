@@ -1127,6 +1127,40 @@ Celtic history and mythology, next bundle. Thin main chat on Sonnet 5.5; every a
 | W-DD-CE12 | Write, fresh-check and file unit DD-CE12, What can be said about the druids: the synthesis, of Celtic history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
 Celtic history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course celts --bundle 4` and work what it prints in full, unattended. |
 
+### 4n · Warehouse Automation and Robotics (designed 25 Dec 2026, backlog 40)
+
+WA · Warehouse Automation and Robotics (12 units), a public course adapted from nothing: no source units, a seed bibliography, the track's fictional case with two fictional suppliers (`docs/public-courses.md`; the syllabus is `docs/warehouse-automation-syllabus.md`). The fourth course of the Supply Chain track. In reading order, WA1 to WA10, then DD-WA1 and DD-WA2. `kit/next_prompt.py` prints each row's prompt from the template in `docs/warehouse-automation-prompts.md`. **The first step of W-WA1 reads the Crossref record of every seed reference; no unit is written before it.** No safety reader and no gate row: a read by the owner sits on a bundle boundary, and starting the next chat is the go. The rows run in three bundles, one chat each: the first row of each group holds the course's starter line, the others "runs in the chat of <first row>". Every chat after the first settles the open brief-change flags first. The last chat works every correction and flag still open itself.
+
+#### Bundle 1 · W-WA1 to W-WA4
+
+| # | Spec | Model | Prompt to paste |
+|---|---|---|---|
+| W-WA1 | Write, fresh-check and file unit WA1, The map, the words and the claim sheet, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
+Warehouse Automation and Robotics, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course warehouse-automation --bundle 4` and work what it prints in full, unattended. |
+| W-WA2 | Write, fresh-check and file unit WA2, Machines that carry, sort and store, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA1 |
+| W-WA3 | Write, fresh-check and file unit WA3, Robots that bring, follow and pick, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA1 |
+| W-WA4 | Write, fresh-check and file unit WA4, Which order profile suits which machine, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA1 |
+
+#### Bundle 2 · W-WA5 to W-WA8
+
+| # | Spec | Model | Prompt to paste |
+|---|---|---|---|
+| W-WA5 | Write, fresh-check and file unit WA5, The control layers, and who decides what, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
+Warehouse Automation and Robotics, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course warehouse-automation --bundle 4` and work what it prints in full, unattended. |
+| W-WA6 | Write, fresh-check and file unit WA6, Interfaces and standards between machines and software, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA5 |
+| W-WA7 | Write, fresh-check and file unit WA7, The person at the station and the exception screen, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA5 |
+| W-WA8 | Write, fresh-check and file unit WA8, Safety, pace and injury, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA5 |
+
+#### Bundle 3 · W-WA9, W-WA10, W-DD-WA1, W-DD-WA2 and the closing corrections
+
+| # | Spec | Model | Prompt to paste |
+|---|---|---|---|
+| W-WA9 | Write, fresh-check and file unit WA9, Money, flexibility and going live, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
+Warehouse Automation and Robotics, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course warehouse-automation --bundle 4` and work what it prints in full, unattended. |
+| W-WA10 | Write, fresh-check and file unit WA10, Capstone: one automation brief, argued, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA9 |
+| W-DD-WA1 | Write, fresh-check and file unit DD-WA1, Deep dive: automated sites as the record shows them, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA9 |
+| W-DD-WA2 | Write, fresh-check and file unit DD-WA2, Deep dive: the hard numbers, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA9 |
+
 ## Corrections (worked first by the next prompt)
 
 Corrections to filed units or records left open by an earlier chat. From W-PB7 on, every proposal a chat raises is dealt with in that chat before it closes (its step 7b), so this section holds only what a chat could not finish (a stopped row, or a correction still open after the check's second round); the next prompt works it at its step 1b, each change checked against its source and the syllabus before it is applied. P99 to P101 are the last rows left the old way (Pedro, 12 Nov 2026, 21:22 and 21:31; `docs/public-courses.md` §3 rule 12).
@@ -1154,20 +1188,6 @@ Done rows are in `CHANGELOG.md`.
 
 ## Waiting
 
-### 23-p-nav7 · P-NAV7 · the edge swipe leaves the artifact (S · needs Pedro · blocked by 22-p-nav11)
-
-*Query check done (S-HAND1, 13 Dec 2026, in the desktop app's browser): claude.ai drops the query. The artifact opened at `…/artifact/WwmQpUSqAUJvrcmLczppEH?debug`; the frame's address was `https://f27e8dc3-….frame.claudeusercontent.com/_f/1797151028-6a3d/` with no query, and no readout showed. So the readout cannot run in the artifact until P-NAV11 is built; the swipe on the phone stays with Pedro.* *Carried (Pedro, 22 Nov 2026 10:00; S-NAV2 Fix 2 built the readout).* The left-edge swipe works on Pages but leaves the artifact https://claude.ai/artifact/WwmQpUSqAUJvrcmLczppEH on his phone. S-NAV2 step B put a history readout behind `?debug` in `kit/shell.js` (history length, whether `pushState` threw, which branch `go()` took, each `popstate`, kept across a reload; `out/S-NAV2/step-B.md`). Waiting for Pedro's `?debug` readout from the artifact (Home › Area › Course › Unit, then swipe back), and for a check that claude.ai passes `?debug` from the artifact's address into the frame (the readout turns on from the frame's own `location.search` only; step B could not test it; if the frame drops the query, see P-NAV11). Then choose: `go()` also writes the location hash if `pushState` is refused in the frame; say so if the frame keeps entries but the swipe pops the wrong ones; or accept that the artifact is a preview and Pages is the site. Pages must keep working as now; the shell stays one build for both.
-
-⚠ A fix by hash routes changes `go()` and every in-page link in both artifacts (an expected-differences proof and a publish)
-
-#### For Pedro
-Device: iPhone
-App: Safari, the Academy artifact on claude.ai
-Button: Switch the readout on as P-NAV11 says, open Home, an area, a course, a unit, then swipe from the left edge
-Paste: nothing
-You see: the lines of the readout: send a screenshot to the next chat
-Minutes: 5
-
 ### 24-p-nav3 · P-NAV3 · the check on an iPhone (S · needs Pedro)
 
 *Proposed, for Pedro, by hand (S-NAV1 checker, minor 10, 11 and 15; reduced by S-NAV2 step D).* WebKit would not install here (the proxy blocks Playwright's download hosts, 403 on `cdn.playwright.dev`), so `verify.py`'s WebKit pass prints one line and checks nothing. Pedro's check on an iPhone: on Pages and in the artifact, Home › Area › Course › Unit, the left-edge swipe back, the scroll kept on return, the line drawings still when off screen. ⚠ None
@@ -1176,29 +1196,15 @@ Why: History, the scroll save and the pause observer are untested on Safari
 
 Place: Pedro, at the next publish
 
+25 Dec 2026: Pedro has no iPhone at hand ("I have no iPhone here"). The item stays open for another person who has one: the four points below are the same for anybody.
+
 #### For Pedro
-Device: iPhone
-App: Safari: https://apcanario.github.io/academy/ and then the Academy artifact
+Device: the iPhone of another person
+App: Safari: https://apcanario.github.io/academy/
 Button: Open Home, an area, a course, a unit, then swipe back from the left edge
 Paste: nothing
 You see: each page comes back where you left it, and no drawing moves when it is off the screen
 Minutes: 5
-
-### 25-p-nav8 · P-NAV8 · the layout chat: a sidebar from 900 px (M · needs Pedro)
-
-*Proposed (S-NAV2 step C, NEEDS PEDRO 1; checker note 8).* A sidebar at 900 to 1099 px, as the spec's tablet landscape asks: `kit/shell.js` makes the drawer a sidebar only at `matchMedia('(min-width:1100px)')` (`wide`, `syncWide`, `closeDrawer` set `aria-hidden` from it), so a CSS-only sidebar there would be visible but hidden from a screen reader. Change that query to 900 px and move the theme's sidebar rules to 900 px; `verify.py`'s `layout_of` and `side_px` move with it. ⚠ A `kit/shell.js` change moves the drawer's behaviour on every tablet from 900 to 1099 px in both artifacts and the editions (an expected-differences proof and a republish)
-
-Why: The spec puts a narrower sidebar from 900 px; today 900 to 1099 px keep the drawer
-
-Place: One Academy layout chat, after Pedro has seen S-NAV2 live
-
-#### For Pedro
-Device: laptop
-App: Chrome: https://apcanario.github.io/academy/
-Button: Make the window about 1000 px wide, open a unit, and look at the menu and the top bar
-Paste: nothing
-You see: the menu is a drawer and not a sidebar. Answer yes or no in the next chat
-Minutes: 3
 
 ### 36-p-rec2 · P-REC2 · the record rule in rstr and groovebox (S · waits for rstr: the record rule in its process file (groovebox: the same))
 
@@ -1207,84 +1213,6 @@ Minutes: 3
 Why: They were left alone because sessions were running there.
 
 Place: Their CLAUDE.md or process file, changelog, prompts
-
-### 37-p-hist-key · P-HIST-KEY · one evidence key for four courses (M · needs Pedro · blocked by 01-c-eg-len, 02-c-pe-len, 03-c-ns-len, 04-c-ce-len)
-
-*Proposed. For the owner (S-HIST1, 17 Dec 2026; `docs/syllabus-review-HIST-1.md` decision D11 and section 3.3).* One evidence key for Egypt, Persia, Norse and Celts. The four keys use the same seven grade names in four orders of testing, and "later tradition" starts at more than fifty years (Egypt), more than 100 years (Persia), at least a century (Celts) and more than about a generation (Norse); the date conventions write a range three ways. A design chat on Fable sets one order, one threshold and one set of date forms, as a page the four reference pages share; then a correction row a course regrades the filed claims that change. ⚠ Changes grades in every filed module of four courses and the deliverable of each module 1 and 3; the later it runs, the more modules it touches
-
-Why: The same word now means four things in four courses that one reader reads in a row
-
-Place: After C-EG-LEN, C-PE-LEN, C-NS-LEN and C-CE-LEN; Fable, then Sonnet 5.5 thin rows
-
-#### For Pedro
-Device: phone or laptop
-App: Claude, the Project "Learning"
-Button: New chat
-Paste: 
-```
-Clone apcanario/learning. Work the item p-hist-key of backlog/: design one evidence key for Egypt, Persia, Norse and Celts.
-```
-You see: a proposal of one key: read it and say yes or what to change
-Minutes: 15
-
-### 38-p-hist2-a · P-HIST2-A · the homes of four courses get what Greece and Rome have (M · needs Pedro)
-
-*Proposed. For the owner (S-HIST2, 18 Dec 2026; `docs/archive/2026-12-18-S-HIST2/README.md` section 5).* Give the homes of Egypt, Persia, Norse and Celts the three things a Greece or Rome home has and theirs do not: one sentence a unit (Greece's unit tile has its "why"; the four show the unit's module codes in its place), the parts with their dates (Greece I to IV; the four have Core and Deep dives only) and the era ribbon.
-
-Why: The four syllabuses have no text for them, and S-HIST2 invented none. With them the four homes match Greece and Rome line for line. ⚠ Syllabus text for four courses: one Fable design chat, no module changes.
-
-Place: `docs/<course>-syllabus.md` section 4, `courses/<course>/course.toml`, `kit/mdcourse.py`
-
-#### For Pedro
-Device: phone or laptop
-App: Claude, the Project "Learning"
-Button: New chat
-Paste: 
-```
-Clone apcanario/learning. Work the item p-hist2-a of backlog/: write the missing syllabus text for the homes of Egypt, Persia, Norse and Celts.
-```
-You see: the text for each home: read it and say yes or what to change
-Minutes: 15
-
-### 39-s-sp1 · S-SP1 · a syllabus review of Sport Psychology (M · needs Pedro)
-
-*Proposed. For Pedro (a brief or preamble change).* A syllabus review of Sport Psychology for Coaches for flags F13 (whether the brief's age bands stand as the course's convention or need a source), F14 (a clause in grade rule 2 for a consensus statement whose underlying studies could not be opened), and the grade-key conventions of F15, F47 and F48 (when a consensus statement is graded by rule 2 and when by rules 3 to 5, which SP1 and SP3 now state two ways, x9; and whether the label *inference* covers evidence from younger athletes applied to older ones, x10; both found by R-SP1's cross-unit check, `audits/sport-psychology/cross-unit-check-SP1-SP3-2026-11-17.md`). ⚠ Changes the preamble every later brief carries; units already written keep their grades until their next corrections pass
-
-Why: Briefs are changed only by a syllabus review Pedro confirms (`docs/public-courses.md` rules 6, 7, 12)
-
-Place: Before W-SP5 if Pedro wants the rule settled before more units are graded; Fable 5.2
-
-#### For Pedro
-Device: phone or laptop
-App: Claude, the Project "Learning"
-Button: New chat
-Paste: 
-```
-Clone apcanario/learning. Work the item s-sp1 of backlog/: the syllabus review of Sport Psychology for flags F13, F14, F15, F47 and F48.
-```
-You see: the proposed changes to the brief: say yes or no to each
-Minutes: 15
-
-### 40-p-sce10 · P-SCE10 · design chats for two courses that are listed as coming soon (M · needs Pedro)
-
-AI in Supply Chain Execution was set up on 23 Nov 2026 (S-AIE0), so two of the four remain: Warehouse Automation and Robotics, and Last Mile and Omni-channel Fulfilment.
-
-*Proposed (syllabus decision D12).* Each coming-soon course needs its own design chat on Fable before any row is queued for it; the listing promises a course, not a date. ⚠ A public page will name four courses that do not exist yet. The four are Supply Chain Planning for Product Teams, Warehouse Automation and Robotics, AI in Supply Chain Execution, and Last Mile and Omni-channel Fulfilment, listed in Academy as coming soon by S-SCE0; none has a data folder, a brief or a writing row. Answered for Supply Chain Planning for Product Teams by its design chat (Fable 5.2, 21 Nov 2026) and row S-SCP0 (22 Nov 2026), which queued its rows W-SCP1 to W-DD-SCP2 after the design; three courses remain.
-
-Why: A course is designed before it is queued (`new-course` skill)
-
-Place: One design chat per course, on Fable, each before any row of that course
-
-#### For Pedro
-Device: phone or laptop
-App: Claude, the Project "Learning"
-Button: New chat
-Paste: 
-```
-Clone apcanario/learning. Work the item p-sce10 of backlog/: design the course Warehouse Automation and Robotics (skill new-course).
-```
-You see: questions about the course, then a syllabus to read
-Minutes: 30
 
 ### 59-skills-say-branch-and-pull-request · The skills still say land.py and docs/BACKLOG.md (S · waits for personal-assistant-vault: the two skills name the branch, the pull request and backlog/)
 
@@ -1366,13 +1294,63 @@ Run `python3 kit/next_prompt.py --course celts --bundle 4` and work what it prin
 
 *Carried (W-SCE9, kit checker of P-HK5).* `kit/build.py` `new_fit` (What's new's interval, P-HK2) still scans upward one drawing per 100 words from NEW_INTERVAL to a tenth of the largest day: the same unbounded growth P-HK5 removed from the hero. Bound it the same way (a window, a bisection, a window below the fit), stating the trade-off. ⚠ None if the derived interval is unchanged (baseline byte-identical; `kit/build.py` only)
 
-### 22-p-nav11 · P-NAV11 · switch the debug readout on inside the artifact (S)
+### 25-p-nav8 · P-NAV8 · the layout chat: a sidebar from 900 px (M)
 
-*Proposed (S-NAV2 step B; checker should-fix 3).* A way to switch the `?debug` readout on inside the artifact if claude.ai's frame does not pass the artifact address's query into the frame (for example a long press on the brand, or a hash flag such as `#debug`, read once and kept in session storage). P-NAV7's check found the query dropped (S-HAND1, 13 Dec 2026), so this row is now needed before the readout can run in the artifact. ⚠ A `kit/shell.js` change in both artifacts; a new trigger must still add no element, listener or storage key when off (`check_debug`)
+*Proposed (S-NAV2 step C, NEEDS PEDRO 1; checker note 8).* A sidebar at 900 to 1099 px, as the spec's tablet landscape asks: `kit/shell.js` makes the drawer a sidebar only at `matchMedia('(min-width:1100px)')` (`wide`, `syncWide`, `closeDrawer` set `aria-hidden` from it), so a CSS-only sidebar there would be visible but hidden from a screen reader. Change that query to 900 px and move the theme's sidebar rules to 900 px; `verify.py`'s `layout_of` and `side_px` move with it. ⚠ A `kit/shell.js` change moves the drawer's behaviour on every tablet from 900 to 1099 px in both artifacts and the editions (an expected-differences proof and a republish)
 
-Why: Without it P-NAV7's readout cannot run in the artifact
+Why: The spec puts a narrower sidebar from 900 px; today 900 to 1099 px keep the drawer
 
-Place: After P-NAV7's check
+Place: One Academy layout chat, after Pedro has seen S-NAV2 live
+
+25 Dec 2026, decision of the restructure run (row LEARN-4), not words of Pedro: items 25 to 29 are one layout job, one branch and one pull request, ready to start. Pedro sees pictures of each change, before and after, at phone, tablet and desktop, before any publication.
+
+### 26-p-nav9 · P-NAV9 · subsections in a unit's outline (S · blocked by 25-p-nav8)
+
+Part of the layout job of P-NAV8 (item 25).
+
+*Proposed (S-NAV2 step C, NEEDS PEDRO 2; checker note 8).* The desktop outline at a unit's right lists the unit's sections (its h2, from the section menu `.secmenu` > `ol.seclist`), not its subsections: the h3 have no entries in any markup, so listing them needs a nested list built in `kit/mdcourse.py`'s `reading` (and the history equivalent). ⚠ A `kit/build.py`/`mdcourse.py` change alters every unit page's markup in every edition, so the reading pages are no longer byte-identical and the expected-differences proof must be rewritten for it; a republish
+
+Why: The spec asks for an outline made from the unit's headings
+
+Place: The same layout chat, or its own
+
+25 Dec 2026, decision of the restructure run (row LEARN-4), not words of Pedro: items 25 to 29 are one layout job, one branch and one pull request, ready to start. Pedro sees pictures of each change, before and after, at phone, tablet and desktop, before any publication.
+
+### 27-p-nav10 · P-NAV10 · a one-track home shows its tiles above the fold (S · blocked by 25-p-nav8)
+
+Part of the layout job of P-NAV8 (item 25).
+
+*Proposed (S-NAV2 step D, BUGS 1; checker should-fix 2).* A one-track edition's home (greece) shows its first tile's title and stats below the fold at tablet landscape: the row starts at 668 px and the stats end at 888 at 1024 x 768 (675 and 895 at 1280 x 800), because the track's band header (about 145 px) stands between the 388 to 394 px hero and the tiles; `verify.py` holds a one-track home only to its tile row starting 44 px above the fold. Compact the one-track band header at tablet landscape (for example the lede hidden from 900 px under 860 px tall) or lower the hero there, then make the fold rule strict for every edition. ⚠ A hero or header design change: every one-track edition's home changes at those sizes, and lowering the hero breaks P-HK1's bound (an expected-differences proof and a republish of greece)
+
+Why: The spec asks for the first tiles above the fold on a tablet landscape home
+
+Place: The same layout chat
+
+25 Dec 2026, decision of the restructure run (row LEARN-4), not words of Pedro: items 25 to 29 are one layout job, one branch and one pull request, ready to start. Pedro sees pictures of each change, before and after, at phone, tablet and desktop, before any publication.
+
+### 28-p-nav12 · P-NAV12 · the focus order on a desktop (S · blocked by 25-p-nav8)
+
+Part of the layout job of P-NAV8 (item 25).
+
+*Proposed (S-NAV2 checker note 7; step C).* On a desktop the focus order is the top bar's buttons (theme, previous, next), then the main nav, then the sidebar, then the content, while the main nav stands visually left of the buttons. Allowed by WCAG 2.4.3 if the order is meaningful; reorder the markup or accept and record it. ⚠ A markup change in `kit/build.py` moves every page's top bar in every edition (expected-differences proof and a republish); accepting it changes nothing
+
+Why: Keyboard order differs from visual order on a desktop
+
+Place: The same layout chat
+
+25 Dec 2026, decision of the restructure run (row LEARN-4), not words of Pedro: items 25 to 29 are one layout job, one branch and one pull request, ready to start. Pedro sees pictures of each change, before and after, at phone, tablet and desktop, before any publication.
+
+### 29-p-nav14 · P-NAV14 · the gap at the left of the top bar (S · blocked by 25-p-nav8)
+
+Part of the layout job of P-NAV8 (item 25).
+
+*Proposed (S-NAV2 checker note 8).* On a desktop home and its site pages (no sub-nav, so no sidebar) the main nav still starts at `--side`, leaving an empty brand-width gap at the left of the top bar (`/tmp/ck/1440x900-home-dark.png` in the checker's run). Start the main nav after the brand there, or keep it aligned with the other pages and record it. ⚠ A theme change moves the desktop top bar on the home, What's new, the Changelog, the Backlog and Figure kinds (an expected-differences proof and a republish)
+
+Why: Pedro's look at S-NAV2 live may want it
+
+Place: The same layout chat
+
+25 Dec 2026, decision of the restructure run (row LEARN-4), not words of Pedro: items 25 to 29 are one layout job, one branch and one pull request, ready to start. Pedro sees pictures of each change, before and after, at phone, tablet and desktop, before any publication.
 
 ### 30-p-nav13 · P-NAV13 · prove the home's frame budget (S · blocked by 50-c5-next-slice)
 
@@ -1464,6 +1442,14 @@ No change of the kit has run since, so its time is not measured.
 
 *From LEARN-3 (25 Dec 2026).* As item 69: after the merge the list `meant` has done its work. The new way to name a change that is on many pages (`back`) stays in kit/front/front.mjs.
 
+### 71-warehouse-automation-and-robotics-the-next-bundl · Warehouse Automation and Robotics · the next bundle, WA1 to WA4 (M)
+
+Row W-WA1 of the Queue (backlog/README.md, section 4n). Its first step is the check of the 49 seed references against their Crossref records: the design session could not open any page. Needs a place whose network allows api.crossref.org and doi.org.
+
+### 73-open-cases-of-the-one-evidence-key-and-of-the-sp · Open cases of the one evidence key and of the Sport Psychology rules (S)
+
+From LEARN-4 (25 Dec 2026). The cases stand under Open in courses/{egypt,persia,norse,celts}/notes/records-evidence-key.md; most need one source to be opened (the date of the common stock of the Anglo-Saxon Chronicle, the date of the copy of the Nabonidus Chronicle, a laboratory report for HK6). Sport Psychology: flags F235, F74, F76, F153 and F156.
+
 ## Inbox
 
 ### 20-p-dec28 · P-DEC28 · a mixed edition and the private-terms check
@@ -1477,46 +1463,6 @@ Not work now: the row waits for the first real mixed edition.
 Decided for now (W-SCE9): the pin stays. Nothing waits; it moves only on Pedro's word.
 
 *Carried (HK-2, P-DEC17 agent; W-SCE9 decision: the pin stays at 58f60538, no relief changes, no output change; move it only on Pedro's say).* Tabler's upstream has moved past the recorded commit 58f60538: `kit/p95_library.py` stays pinned there (all SVG and relief files came out byte-identical). Decide whether to move the pin, which would re-measure the Tabler outlines and may change reliefs. ⚠ A moved pin can change a relief on any page that uses a Tabler outline, hence built output and a publish.
-
-### 26-p-nav9 · P-NAV9 · subsections in a unit's outline (blocked by 25-p-nav8)
-
-Part of the layout chat of P-NAV8: ready when Pedro says yes there.
-
-*Proposed (S-NAV2 step C, NEEDS PEDRO 2; checker note 8).* The desktop outline at a unit's right lists the unit's sections (its h2, from the section menu `.secmenu` > `ol.seclist`), not its subsections: the h3 have no entries in any markup, so listing them needs a nested list built in `kit/mdcourse.py`'s `reading` (and the history equivalent). ⚠ A `kit/build.py`/`mdcourse.py` change alters every unit page's markup in every edition, so the reading pages are no longer byte-identical and the expected-differences proof must be rewritten for it; a republish
-
-Why: The spec asks for an outline made from the unit's headings
-
-Place: The same layout chat, or its own
-
-### 27-p-nav10 · P-NAV10 · a one-track home shows its tiles above the fold (blocked by 25-p-nav8)
-
-Part of the layout chat of P-NAV8: ready when Pedro says yes there.
-
-*Proposed (S-NAV2 step D, BUGS 1; checker should-fix 2).* A one-track edition's home (greece) shows its first tile's title and stats below the fold at tablet landscape: the row starts at 668 px and the stats end at 888 at 1024 x 768 (675 and 895 at 1280 x 800), because the track's band header (about 145 px) stands between the 388 to 394 px hero and the tiles; `verify.py` holds a one-track home only to its tile row starting 44 px above the fold. Compact the one-track band header at tablet landscape (for example the lede hidden from 900 px under 860 px tall) or lower the hero there, then make the fold rule strict for every edition. ⚠ A hero or header design change: every one-track edition's home changes at those sizes, and lowering the hero breaks P-HK1's bound (an expected-differences proof and a republish of greece)
-
-Why: The spec asks for the first tiles above the fold on a tablet landscape home
-
-Place: The same layout chat
-
-### 28-p-nav12 · P-NAV12 · the focus order on a desktop (blocked by 25-p-nav8)
-
-Part of the layout chat of P-NAV8: ready when Pedro says yes there.
-
-*Proposed (S-NAV2 checker note 7; step C).* On a desktop the focus order is the top bar's buttons (theme, previous, next), then the main nav, then the sidebar, then the content, while the main nav stands visually left of the buttons. Allowed by WCAG 2.4.3 if the order is meaningful; reorder the markup or accept and record it. ⚠ A markup change in `kit/build.py` moves every page's top bar in every edition (expected-differences proof and a republish); accepting it changes nothing
-
-Why: Keyboard order differs from visual order on a desktop
-
-Place: The same layout chat
-
-### 29-p-nav14 · P-NAV14 · the gap at the left of the top bar (blocked by 25-p-nav8)
-
-Part of the layout chat of P-NAV8: ready when Pedro says yes there.
-
-*Proposed (S-NAV2 checker note 8).* On a desktop home and its site pages (no sub-nav, so no sidebar) the main nav still starts at `--side`, leaving an empty brand-width gap at the left of the top bar (`/tmp/ck/1440x900-home-dark.png` in the checker's run). Start the main nav after the brand there, or keep it aligned with the other pages and record it. ⚠ A theme change moves the desktop top bar on the home, What's new, the Changelog, the Backlog and Figure kinds (an expected-differences proof and a republish)
-
-Why: Pedro's look at S-NAV2 live may want it
-
-Place: The same layout chat
 
 ### 43-g-r-scp · G-R-SCP · the reliefs of Supply Chain Planning
 
@@ -1592,6 +1538,10 @@ Place: After W-DD-CE12; Opus 5.5
 
 `design/tokens.json` was read from `design/theme.css` (step G2). `tools/tokens.mjs` compares a token file with a CSS that it built itself, so it cannot check a hand-written theme. The tool that can is `tokens/extract.py --check` of the toolkit.
 
+### 72-last-mile-and-omni-channel-fulfilment-the-design · Last Mile and Omni-channel Fulfilment · the design (M)
+
+The one course of the Supply Chain track that is still listed as coming soon (P-SCE10, syllabus decision D12). Pedro chose Warehouse Automation first (25 Dec 2026). It is designed with the skill new-course, then queued.
+
 ## Done
 
 ### 69-move-the-base-of-npm-run-front-to-the-merge-of-l · Move the base of npm run front to the merge of LEARN-2 (S · closed 2026-12-25)
@@ -1660,6 +1610,66 @@ Minutes: 5
 ### 50-c5-next-slice · C5 · verify.py, the next slice (M · closed 2026-12-22)
 
 Slice A0 or S3 of `docs/archive/2026-12-22-C5-plan.md` (S3: figures on phones). S0 to S2 are merged. One slice, one session, one pull request. After it, add the item for the slice that follows, up to S6.
+
+### 40-p-sce10 · P-SCE10 · design chats for two courses that are listed as coming soon (M · closed 2026-12-25)
+
+AI in Supply Chain Execution was set up on 23 Nov 2026 (S-AIE0), so two of the four remain: Warehouse Automation and Robotics, and Last Mile and Omni-channel Fulfilment.
+
+*Proposed (syllabus decision D12).* Each coming-soon course needs its own design chat on Fable before any row is queued for it; the listing promises a course, not a date. ⚠ A public page will name four courses that do not exist yet. The four are Supply Chain Planning for Product Teams, Warehouse Automation and Robotics, AI in Supply Chain Execution, and Last Mile and Omni-channel Fulfilment, listed in Academy as coming soon by S-SCE0; none has a data folder, a brief or a writing row. Answered for Supply Chain Planning for Product Teams by its design chat (Fable 5.2, 21 Nov 2026) and row S-SCP0 (22 Nov 2026), which queued its rows W-SCP1 to W-DD-SCP2 after the design; three courses remain.
+
+Why: A course is designed before it is queued (`new-course` skill)
+
+Place: One design chat per course, on Fable, each before any row of that course
+
+Done 25 Dec 2026 (row LEARN-4). Pedro chose Warehouse Automation: its syllabus, briefs and pack are filed (`docs/warehouse-automation-syllabus.md`), no unit is written. Last Mile and Omni-channel Fulfilment has an item of its own.
+
+### 39-s-sp1 · S-SP1 · a syllabus review of Sport Psychology (M · closed 2026-12-25)
+
+*Proposed. For Pedro (a brief or preamble change).* A syllabus review of Sport Psychology for Coaches for flags F13 (whether the brief's age bands stand as the course's convention or need a source), F14 (a clause in grade rule 2 for a consensus statement whose underlying studies could not be opened), and the grade-key conventions of F15, F47 and F48 (when a consensus statement is graded by rule 2 and when by rules 3 to 5, which SP1 and SP3 now state two ways, x9; and whether the label *inference* covers evidence from younger athletes applied to older ones, x10; both found by R-SP1's cross-unit check, `audits/sport-psychology/cross-unit-check-SP1-SP3-2026-11-17.md`). ⚠ Changes the preamble every later brief carries; units already written keep their grades until their next corrections pass
+
+Why: Briefs are changed only by a syllabus review Pedro confirms (`docs/public-courses.md` rules 6, 7, 12)
+
+Place: Before W-SP5 if Pedro wants the rule settled before more units are graded; Fable 5.2
+
+Done 25 Dec 2026 (row LEARN-4) after Pedro's yes to the tidy of five courses. Three rulings: the age bands are the course's convention (F13); a statement or a code is graded by what the writer opened (F14, F15, F47, F194); *inference* covers every group outside a study's sample (F48, F71, F77). The changed tags: `courses/sport-psychology/notes/records-grade-rules.md`. Two cases stay open as flag F235.
+
+### 38-p-hist2-a · P-HIST2-A · the homes of four courses get what Greece and Rome have (M · closed 2026-12-25)
+
+*Proposed. For the owner (S-HIST2, 18 Dec 2026; `docs/archive/2026-12-18-S-HIST2/README.md` section 5).* Give the homes of Egypt, Persia, Norse and Celts the three things a Greece or Rome home has and theirs do not: one sentence a unit (Greece's unit tile has its "why"; the four show the unit's module codes in its place), the parts with their dates (Greece I to IV; the four have Core and Deep dives only) and the era ribbon.
+
+Why: The four syllabuses have no text for them, and S-HIST2 invented none. With them the four homes match Greece and Rome line for line. ⚠ Syllabus text for four courses: one Fable design chat, no module changes.
+
+Place: `docs/<course>-syllabus.md` section 4, `courses/<course>/course.toml`, `kit/mdcourse.py`
+
+Done 25 Dec 2026 (row LEARN-4) after Pedro's yes to the tidy of five courses: the sentences, the parts and the era ribbon are in each `course.toml` and in section 4 of each syllabus; the source of each date is in `courses/<id>/notes/records-evidence-key.md`.
+
+### 37-p-hist-key · P-HIST-KEY · one evidence key for four courses (M · closed 2026-12-25)
+
+*Proposed. For the owner (S-HIST1, 17 Dec 2026; `docs/syllabus-review-HIST-1.md` decision D11 and section 3.3).* One evidence key for Egypt, Persia, Norse and Celts. The four keys use the same seven grade names in four orders of testing, and "later tradition" starts at more than fifty years (Egypt), more than 100 years (Persia), at least a century (Celts) and more than about a generation (Norse); the date conventions write a range three ways. A design chat on Fable sets one order, one threshold and one set of date forms, as a page the four reference pages share; then a correction row a course regrades the filed claims that change. ⚠ Changes grades in every filed module of four courses and the deliverable of each module 1 and 3; the later it runs, the more modules it touches
+
+Why: The same word now means four things in four courses that one reader reads in a row
+
+Place: After C-EG-LEN, C-PE-LEN, C-NS-LEN and C-CE-LEN; Fable, then Sonnet 5.5 thin rows
+
+Done 25 Dec 2026 (row LEARN-4) after Pedro's yes to the tidy of five courses: `docs/evidence-key.md` is the one key (order, 100 years, date forms), module 1 of each course prints it, and each changed grade is in `courses/<id>/notes/records-evidence-key.md`. Greece and Rome were found to have no grades; they stay so. It ran before the length corrections (items 01 to 04), which stay open.
+
+### 23-p-nav7 · P-NAV7 · the edge swipe leaves the artifact (S · blocked by 22-p-nav11 · closed 2026-12-25)
+
+*Query check done (S-HAND1, 13 Dec 2026, in the desktop app's browser): claude.ai drops the query. The artifact opened at `…/artifact/WwmQpUSqAUJvrcmLczppEH?debug`; the frame's address was `https://f27e8dc3-….frame.claudeusercontent.com/_f/1797151028-6a3d/` with no query, and no readout showed. So the readout cannot run in the artifact until P-NAV11 is built; the swipe on the phone stays with Pedro.* *Carried (Pedro, 22 Nov 2026 10:00; S-NAV2 Fix 2 built the readout).* The left-edge swipe works on Pages but leaves the artifact https://claude.ai/artifact/WwmQpUSqAUJvrcmLczppEH on his phone. S-NAV2 step B put a history readout behind `?debug` in `kit/shell.js` (history length, whether `pushState` threw, which branch `go()` took, each `popstate`, kept across a reload; `out/S-NAV2/step-B.md`). Waiting for Pedro's `?debug` readout from the artifact (Home › Area › Course › Unit, then swipe back), and for a check that claude.ai passes `?debug` from the artifact's address into the frame (the readout turns on from the frame's own `location.search` only; step B could not test it; if the frame drops the query, see P-NAV11). Then choose: `go()` also writes the location hash if `pushState` is refused in the frame; say so if the frame keeps entries but the swipe pops the wrong ones; or accept that the artifact is a preview and Pages is the site. Pages must keep working as now; the shell stays one build for both.
+
+⚠ A fix by hash routes changes `go()` and every in-page link in both artifacts (an expected-differences proof and a publish)
+
+Closed 25 Dec 2026 by a decision of the restructure run (row LEARN-4), not in Pedro's words: the copy on claude.ai is a preview, and the public Academy (https://apcanario.github.io/academy/) is the site that counts. This is the third of the three choices above. The edge swipe works on the public site, and no change of `go()` is made for the preview.
+
+### 22-p-nav11 · P-NAV11 · switch the debug readout on inside the artifact (S · closed 2026-12-25)
+
+*Proposed (S-NAV2 step B; checker should-fix 3).* A way to switch the `?debug` readout on inside the artifact if claude.ai's frame does not pass the artifact address's query into the frame (for example a long press on the brand, or a hash flag such as `#debug`, read once and kept in session storage). P-NAV7's check found the query dropped (S-HAND1, 13 Dec 2026), so this row is now needed before the readout can run in the artifact. ⚠ A `kit/shell.js` change in both artifacts; a new trigger must still add no element, listener or storage key when off (`check_debug`)
+
+Why: Without it P-NAV7's readout cannot run in the artifact
+
+Place: After P-NAV7's check
+
+Closed 25 Dec 2026 by a decision of the restructure run (row LEARN-4), not in Pedro's words: the copy on claude.ai is a preview, and the public Academy (https://apcanario.github.io/academy/) is the site that counts. The readout is not needed in the preview; `?debug` works on the public site.
 
 ### 17-p-ver1 · P-VER1 · the navigation walk counts written units only (closed 2026-12-13)
 

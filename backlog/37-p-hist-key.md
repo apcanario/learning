@@ -2,14 +2,15 @@
 id: 37-p-hist-key
 type: text
 size: M
-state: waiting
-blocked_by: [01-c-eg-len, 02-c-pe-len, 03-c-ns-len, 04-c-ce-len]
+state: done
+blocked_by: []
 touches:
 needs_pedro: Do you want one evidence key for the four history courses? Then start its design chat.
 place:
 model:
 done_when: one page with one order, one threshold and one set of date forms is filed, and each course has its correction row
 claim:
+closed: 2026-12-25
 ---
 
 # P-HIST-KEY · one evidence key for four courses
@@ -20,13 +21,4 @@ Why: The same word now means four things in four courses that one reader reads i
 
 Place: After C-EG-LEN, C-PE-LEN, C-NS-LEN and C-CE-LEN; Fable, then Sonnet 5.5 thin rows
 
-## For Pedro
-Device: phone or laptop
-App: Claude, the Project "Learning"
-Button: New chat
-Paste: 
-```
-Clone apcanario/learning. Work the item p-hist-key of backlog/: design one evidence key for Egypt, Persia, Norse and Celts.
-```
-You see: a proposal of one key: read it and say yes or what to change
-Minutes: 15
+Done 25 Dec 2026 (row LEARN-4) after Pedro's yes to the tidy of five courses: `docs/evidence-key.md` is the one key (order, 100 years, date forms), module 1 of each course prints it, and each changed grade is in `courses/<id>/notes/records-evidence-key.md`. Greece and Rome were found to have no grades; they stay so. It ran before the length corrections (items 01 to 04), which stay open.

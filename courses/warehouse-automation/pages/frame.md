@@ -1,0 +1,13 @@
+<h2 class="hsec">Frame</h2>
+<section class="howto edge" style="--hc:var(--red)"><h2>Pick</h2>
+  <p><strong>Follow the machine to the person: what it moves, who decides its next move, and what the person beside it sees when it stops.</strong></p>
+  <ul><li>The machines are few; the differences that matter to software are who walks, who decides and who waits.</li><li>The line between the warehouse system and the control software is drawn decision by decision, since no neutral source draws it.</li><li>The exception screen is where a software team meets the machine, so the course spends a full unit there.</li></ul>
+  <p class="over"><strong>Override if:</strong> you want to specify or buy equipment; then WA2 to WA4 need an engineer's course, and WA7 shrinks.</p>
+</section>
+<div class="report"><ul>
+  <li><strong>What the course is for.</strong> Being able to stand in an automated site, or in front of a supplier's offer, and say what the machine does, which orders it suits, which software decides, what the person sees, and what the site can no longer change. It is the fourth course of the Supply Chain track. No unit is interview preparation.</li>
+  <li><strong>Stands on its own files.</strong> It reuses the track's fictional case and assumes the ground of Supply Chain Execution for Product Teams, and it never points to that course's units by code.</li>
+  <li><strong>Out of scope.</strong> Manual picking and the warehouse system's own functions (the first course). Forecasts, stock levels and the network (the planning course). How optimisation, prediction and generative models work, and the law of work under algorithms (the AI course). Control engineering, equipment design, factories, drones and delivery robots.</li>
+  <li><strong>No real supplier is assessed.</strong> The track's rule, extended to makers of machines and robots. A fictional automation supplier and a fictional robot supplier join the case, with eight fictional claims to grade. One deep dive reads real sites, from audited filings and public authorities' reports only.</li>
+  <li><strong>Where the evidence pushes back.</strong> Much of the research on these machines is made of models and simulations. Field studies of people beside warehouse robots are few, and the best known ones may come from one company. Alarm and screen standards were written for process plants, so their use in a warehouse is an inference, which the units say. Standards are sold, so a unit can often report only their scope. Throughput, availability and payback figures come mostly from those who sell the machines; expect "vendor-reported" and "no independent source found" often.</li>
+</ul></div>
