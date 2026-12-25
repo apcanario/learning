@@ -115,7 +115,8 @@ To be appended to `docs/sourcing-standard.md` as written.
 - [ ] Every Sources entry matches its publisher's or Crossref's record: authors, title, journal, year, volume, pages, DOI.
 - [ ] Every technique and recommendation carries one of the five grades (strong, moderate, weak, contested, practice), and the grade follows SP1's key.
 - [ ] A study's finding states its sample (children, adolescents, students, adult athletes, non-athletes) and its design; a correlation is called a correlation.
-- [ ] A finding from adults, students or non-athletes applied to younger athletes is labelled as the unit's inference.
+- [ ] A finding applied to a group outside the study's sample is labelled as the unit's inference: adults, students or non-athletes applied to under-18s, and any age band, younger or older, outside the sampled ages.
+- [ ] A recommendation of a consensus statement, a position stand or a code is graded by what the writer opened (SP1, section 9): by rules 3 to 5, "as the statement reports", where the opened statement itself reports the studies that test it; [practice], "the studies behind it were not opened", where it does not; [practice], "a code; it names no study", for a code that names none.
 - [ ] An effect size is given in the source's own terms, with the sample it comes from, or not given.
 - [ ] A popular claim on the course's list is named as a claim and set against its evidence, or against "no peer-reviewed source found".
 - [ ] The unit stays inside the coach's part: nothing teaches assessment, diagnosis or treatment, and each topic of mental health, eating, injury or abuse says where the coach's part ends and who takes over.
