@@ -77,7 +77,7 @@ They need a new word in the markup, and they change what a screen reader or a ke
 ## The proof
 
 In `kit/`:
-- `npm run front`: the old site (0063c99, the same site as `main` at e72eb61) beside the new one. Each kind of page in 6 sizes, 360 px and 1366 px too, dark and light; what a reader does step by step; each address; no script. What is meant is in `front/known.json`, line by line; a line that is not seen fails the run too.
+- `npm run front`: the old site (0063c99, the same site as `main` at e72eb61) beside the new one. Each kind of page in 6 sizes, 360 px and 1366 px too, dark and light; what a reader does step by step; each address; no script. What was meant stood in `front/known.json`, line by line (at 0d4cac5); a line that is not seen fails the run too. Since the merge the base is 0d4cac5 and the list is empty: to compare with the site before, `git archive 0063c99 kit/academy` into a folder, then `npm run front -- --old <folder>/kit/academy` and `npm run kept -- <folder>/kit/academy`.
 - `npm run front -- plant`: 37 planted faults.
 - `npm run kept`: the old site is read for a while (groups of the menu, two sections, the last unit, the mode), then the new one comes at the same address in the same browser, and the other way round. The stored data, the places, the menu, the mode and the continue button stay. It also runs the site in a browser with no `checkVisibility()`.
 - `npm run parts`: each part alone, from `kit/lib/`.

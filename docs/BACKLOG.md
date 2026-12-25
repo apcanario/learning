@@ -1472,10 +1472,6 @@ No change of the kit has run since, so its time is not measured.
 
 *From LEARN-2 (25 Dec 2026).* The parts in kit/lib/ can do three things more, each for a new word in the markup (kit/shell.js, dress() and initSteps()): the element `said` in the copy box (a screen reader hears "copied"; the class .hsr hides it from the eye), tabindex="-1" on the heading of a section (the focus goes there when the link goes away), a name on a wide figure or table (a stop for the keyboard). What each does: kit/lib/copy.json, reader.json, wide.json.
 
-### 69-move-the-base-of-npm-run-front-to-the-merge-of-l · Move the base of npm run front to the merge of LEARN-2 (S)
-
-*From LEARN-2 (25 Dec 2026).* After the merge. The base is 0063c99 until then, so that the pull request can be compared with the site before it.
-
 ## Inbox
 
 ### 20-p-dec28 · P-DEC28 · a mixed edition and the private-terms check
@@ -1605,6 +1601,10 @@ Place: After W-DD-CE12; Opus 5.5
 `design/tokens.json` was read from `design/theme.css` (step G2). `tools/tokens.mjs` compares a token file with a CSS that it built itself, so it cannot check a hand-written theme. The tool that can is `tokens/extract.py --check` of the toolkit.
 
 ## Done
+
+### 69-move-the-base-of-npm-run-front-to-the-merge-of-l · Move the base of npm run front to the merge of LEARN-2 (S · closed 2026-12-25)
+
+*From LEARN-2 (25 Dec 2026).* After the merge. The base is 0063c99 until then, so that the pull request can be compared with the site before it.
 
 ### 66-the-closed-menu-out-of-the-way-of-the-tab-key · The closed menu out of the way of the Tab key (S · closed 2026-12-24)
 
