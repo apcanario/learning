@@ -39,6 +39,10 @@ export const PLANTS = [
   ['Space opens the list after "Whole unit" with a mouse', js("document.addEventListener('click',e=>{const w=e.target.closest('.whole');if(w)w.closest('.stepbar').querySelector('summary').focus()})"), 'the whole unit with a mouse'],
   ['the button of the open menu opens it again', js("const b=document.getElementById('menuB');b.addEventListener('click',()=>{if(b.getAttribute('aria-expanded')==='true')setTimeout(()=>b.click())})"), 'keys, the button of the menu'],
   ['"selected" stays on the button', js("const s=window.setTimeout;window.setTimeout=(f,t,...a)=>s(f,t===8000?60000:t,...a)"), 'copy, refused and left alone'],
+  ['a screen reader does not hear "copied"', js("new MutationObserver(()=>document.querySelectorAll('.pbox [role=status]').forEach(s=>{if(s.textContent)s.textContent=''})).observe(document,{subtree:true,childList:true,characterData:true})"), 'copy, copied'],
+  ['the focus does not go to the heading of the next section', js("document.addEventListener('focusin',e=>{if(e.target.matches('.sec h2'))e.target.blur()})"), 'keys, a small window'],
+  ['a wide figure has no name', js("setInterval(()=>document.querySelectorAll('.viz-scroll').forEach(f=>f.removeAttribute('aria-label')),5)"), 'wide figures, a finger'],
+  ['a wide figure is no stop for the keyboard', js("setInterval(()=>document.querySelectorAll('.viz-scroll').forEach(f=>f.tabIndex=-1),5)"), 'keys, the whole unit from the list'],
   ['an error in the page', js("setTimeout(()=>{throw new Error('planted')},0)"), 'theme of the system'],
   ['a section is not on paper', css('@media print{.report.steps>.sec:nth-child(4){display:none!important}}'), 'paper'],
   ['a word of a unit', word('greece/r-7.3.html', 'the ', 'a '), 'address #m73'],
@@ -53,7 +57,7 @@ export async function plant({ browser, folder, run, print, only }) {
   await Promise.all(Array.from({ length: 5 }, async () => {
     while (i < list.length) {
       const [name, [file, change], at] = list[i++], bad = await serve(folder, (f, t) => f === file ? change(t.toString()) : t);
-      const { found } = await run(browser, [good.url, bad.url], { only: at }), real = found.filter(f => !f.what.startsWith('the case itself'));
+      const { found } = await run(browser, [good.url, bad.url], { only: at, meant: [] }), real = found.filter(f => !f.what.startsWith('the case itself'));
       if (real.length) console.log(`found  ${name}: ${real[0].where}: ${real[0].what}, and ${real.length - 1} more`); else { lost.push(name); console.log(`LOST   ${name}`); found.forEach(print); }
       await bad.stop();
     }

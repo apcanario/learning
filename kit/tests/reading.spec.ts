@@ -1,13 +1,24 @@
 // The reading layout (P68; check_reading of verify.py, restructure C5, S2): on every unit and report of the run, at phone
 // width, STEP_JS (content first, process last, the stepper) and SRC_JS (the links into Sources); then, on one page of
 // each course, a deep link to a section, to Sources and to the opening note on a fresh load, and Continue and a reload
-// resuming at the section. The measuring code is lib/step.js, src.js and settle.js, moved here as it was.
+// resuming at the section. The measuring code is lib/step.js, src.js and settle.js, moved here as it was. At the end: what the ear and the keyboard find (backlog 67).
+import type { Page } from '@playwright/test';
 import { test, expect, routes, go, ready, fresh, lands } from './lib/site';
-import { js, call, runReports, guardPages, consoleErrors, shards, full } from './lib/reading';
+import { js, call, runReports, reports, guardPages, consoleErrors, shards, full } from './lib/reading';
 
 const STEP_JS = js('step'), SRC_JS = js('src'), SETTLE_JS = js('settle');
 const PHONE = { width: 390, height: 844, mobile: true };
 const SHARDS = shards(runReports.length, 8);
+/** Backlog 67: the name of each frame begins with what it is, and goes on with the title, the caption or the first row with words, from its first letter. */
+const NAMES = (id: string): string[] => {
+  const clean = (e?: Element | null) => (e?.textContent ?? '').replace(/[\s\u2060]+/g, ' ').trim();
+  return [...document.querySelectorAll<HTMLElement>(`#${id} .report :is(.viz-scroll, .tbl)`)].flatMap(f => {
+    const table = f.matches('.tbl'), fig = f.closest('figure');
+    const from = table ? [...f.querySelectorAll('tr')].map(r => [...r.children].map(clean).filter(Boolean).join(', ')).find(Boolean) ?? '' : clean(fig?.querySelector('.viz-title')) || clean(fig?.querySelector('figcaption'));
+    const name = f.ariaLabel ?? '', words = name.replace(/^(Table|Figure): /, '').replace(/…$/, '');
+    return name.startsWith(table ? 'Table: ' : 'Figure: ') && words.length > 1 && from.startsWith(words) && !(from[words.length] === '.' && /[\s(](c|[A-Z])$/.test(words)) ? [] : [`the name of a frame is "${name}", its words are "${from.slice(0, 80)}"`];
+  });
+};
 const NONE = 'no unit or report changed since the last passed run; left out of this scoped run';
 
 for (const shard of SHARDS) test(`reading: the stepper ${shard + 1}/${SHARDS.length}`, async ({ open }) => {
@@ -25,6 +36,7 @@ for (const shard of SHARDS) test(`reading: the stepper ${shard + 1}/${SHARDS.len
     const res = await call(page, STEP_JS, pid);
     sections += res.n;
     bad.push(...res.bad.slice(0, 4).map((b: string) => `${pid}: ${b}`));
+    bad.push(...(await page.evaluate(NAMES, pid)).slice(0, 4).map(b => `${pid}: ${b}`));
     bad.push(...(await call<string[]>(page, SRC_JS, pid)).map(b => `${pid}: ${b}`));
   }
   console.log(`reading ${shard + 1}/${SHARDS.length}: ${mine.length} units and reports, ${sections} sections`);
@@ -99,4 +111,70 @@ test('reading: deep links and Continue, one page of each course', async ({ open,
   expect(landed + bad.length, 'no deep link tried').toBeGreaterThan(0);
   expect(bad).toEqual([]);
   expect(errs, 'console errors').toEqual([]);
+});
+
+// Backlog 67: what the ear and the keyboard find. On the built pages of the site, in every run: the script of the page does it, for each page.
+const kinds = (page: Page, kind: string): Promise<string[]> => page.$$eval(`.panel[data-kind="${kind}"]`, ps => ps.map(p => p.id));
+const focused = (page: Page) => page.evaluate(() => { const a = document.activeElement!; return a === document.body ? 'nothing' : a.id || a.tagName; });
+
+for (const [answer, words] of [['takes it', 'copied'], ['refuses', 'selected, copy manually']] as const) test(`ear: a screen reader hears "${words}" when the browser ${answer}`, async ({ open }) => {
+  const page = await open({ ...PHONE, before: ctx => ctx.addInitScript(no => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => no ? Promise.reject(new Error('no')) : Promise.resolve() } }), answer === 'refuses') });
+  let box = page.locator('nothing');
+  for (const id of [...await kinds(page, 'syllabus'), ...await kinds(page, 'report')]) {
+    await go(page, id); await page.$$eval(`#${id} details:has(.pbox)`, ds => ds.forEach(d => { (d as HTMLDetailsElement).open = true; }));
+    box = page.locator(`#${id} .pbox`).filter({ visible: true }).first(); if (await box.count()) break;
+  }
+  test.skip(!await box.count(), 'this edition has no prompt to copy');
+  // a live region is heard only when it was there, and empty, before its words come
+  const said = box.getByRole('status');
+  await expect(said).toHaveCount(1);
+  await expect(said).toHaveText('');
+  await box.locator('.copy').tap();
+  await expect(said).toHaveText(words);
+  const seen = (await said.boundingBox())!;
+  expect(Math.max(seen.width, seen.height), 'the eye has the words of the button').toBeLessThanOrEqual(1);
+  await expect(said).toHaveText('', { timeout: 10_000 });
+});
+
+test('keyboard: the focus goes to the heading of the section', async ({ open }) => {
+  const page = await open({ width: 600, height: 900, mobile: false });
+  const pid = reports[0], sec = (n: number) => `#${pid} .report.steps > .sec:nth-child(${n})`, head = (n: number) => page.locator(`${sec(n)} h2`).first().getAttribute('id');
+  await go(page, pid);
+  expect(await page.locator(`#${pid} .report.steps > .sec`).count()).toBeGreaterThan(2);
+  const lands_ = async (n: number, how: string) => {
+    expect(await focused(page), `${how}: the focus`).toBe(await head(n));
+    const { top, high } = await page.locator(`${sec(n)} h2`).first().evaluate(h => ({ top: h.getBoundingClientRect().top, high: innerHeight }));
+    expect(top >= 0 && top < high, `${how}: the heading is in view (${top})`).toBe(true);
+  };
+  await page.locator(`${sec(1)} .snext`).focus(); await page.keyboard.press('Enter'); await lands_(2, 'next, with a key');
+  // the ring is the one of the site
+  expect(await page.evaluate(() => { const s = getComputedStyle(document.activeElement!); return `${s.outlineStyle} ${s.outlineWidth}`; }), 'a mark on it').toBe('solid 2px');
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(n => !!document.activeElement!.closest(n), sec(2)), 'the next Tab goes on in this section, or to what is after it').toBe(true);
+  await page.locator(`${sec(2)} .snext`).click(); await lands_(3, 'next, with the mouse');
+  await page.locator(`#${pid} .secmenu > summary`).click(); await page.locator(`#${pid} .seclist li:nth-child(2) a`).click(); await lands_(2, 'from the list');
+  await page.locator(`${sec(2)} .sprev`).click(); await lands_(1, 'back to the first');
+  expect(await page.evaluate(() => scrollY), 'the first section begins at the top of the page').toBe(0);
+});
+
+test('keyboard: a wide figure and a wide table are a stop, with a name, and the arrows scroll them', async ({ open }) => {
+  const page = await open(PHONE), found: Record<string, number> = { figure: 0, table: 0 }, bad: string[] = [];
+  for (const pid of reports) {
+    await go(page, pid);
+    await page.evaluate(id => document.querySelector<HTMLElement>(`#${id} .stepbar .whole`)!.click(), pid);
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    for (const f of await page.$$eval(`#${pid} :is(.viz-scroll, .report .tbl)`, fs => (fs as HTMLElement[]).filter(f => f.clientWidth).map((f, i) => ({ i, what: f.matches('.tbl') ? 'table' : 'figure', wide: f.scrollWidth > f.clientWidth + 1, stop: f.tabIndex === 0, role: f.getAttribute('role') })))) {
+      if (f.wide) found[f.what]++;
+      if (f.stop !== f.wide || f.role !== 'group') bad.push(`${pid}, frame ${f.i + 1}: ${JSON.stringify(f)}`);
+    }
+    if (found.figure && found.table) break;
+  }
+  // an edition can have one of the two
+  expect(found.figure + found.table, 'no wide figure and no wide table on any page').toBeGreaterThan(0);
+  expect(bad.slice(0, 10), `${bad.length} faults`).toEqual([]);
+  const frame = page.locator('.panel:not([hidden]) :is(.viz-scroll, .report .tbl)[tabindex="0"]').first(), left = () => frame.evaluate(f => f.scrollLeft);
+  await frame.evaluate(f => { f.scrollLeft = 0; }); await frame.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(left, { message: 'the arrow scrolls it' }).toBeGreaterThan(0);
+  expect(await frame.evaluate(f => { const s = getComputedStyle(f); return `${s.outlineStyle} ${s.outlineWidth} ${s.maskImage}`; }), 'a mark on it, on each side').toBe('solid 2px none');
 });

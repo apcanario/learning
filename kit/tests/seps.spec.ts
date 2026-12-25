@@ -36,11 +36,17 @@ function judge(bad: string[], errs: string[]) {
   expect(errs, 'console errors').toEqual([]);
 }
 
-test('separators: the sample names reading pages, two in each area', async ({ open }) => {
+test('separators: the sample names reading pages, two in each area, or the one that it has', async ({ open }) => {
   const page = await open({ width: 390, height: 844, mobile: true });
   await guardPages(page, reading.sample);
   expect(reading.tracks.length, 'the routes file names no area').toBeGreaterThan(0);
-  expect(new Set(reading.sample).size, 'the sample is not two pages an area').toBe(2 * reading.tracks.length);
+  // backlog 52: an area with one reading page gives that one
+  for (const area of reading.tracks) {
+    const has: string[] = reading.trackPages[area];
+    expect(has.length, `${area}: the routes file names no reading page`).toBeGreaterThan(0);
+    expect(new Set(reading.sample.filter((id: string) => has.includes(id))).size, `the sample of ${area}, which has ${has.length} reading pages`).toBe(Math.min(2, has.length));
+  }
+  expect(new Set(reading.sample).size, 'a page of the sample is in no area').toBe(reading.tracks.reduce((n: number, a: string) => n + Math.min(2, reading.trackPages[a].length), 0));
   expect(reading.poses.length, 'no pose').toBeGreaterThan(0);
 });
 

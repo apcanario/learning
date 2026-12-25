@@ -3,8 +3,10 @@
 (() => {
   const all = (root, sel) => [...root.querySelectorAll(sel)];
   const shown = el => el.checkVisibility({ visibilityProperty: true });
+  // a frame round a wide figure or table goes by what is in it here; the name that a screen reader finds is in the tree
+  const FRAME = '.viz-scroll,.tbl';
   const box = el => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(v => Math.round(v * 10) / 10).join(' '); };
-  const name = el => !el || el === document.body ? 'body' : el.id ? '#' + el.id : `${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40)}"`;
+  const name = el => !el || el === document.body ? 'body' : el.id ? '#' + el.id : `${el.tagName.toLowerCase()} "${(!el.matches(FRAME) && el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40)}"`;
   const panel = () => all(document, '.panel').find(p => !p.hidden);
   const dbg = () => document.querySelector('.dbg');
   const PSEUDO = ['::before', '::after'];

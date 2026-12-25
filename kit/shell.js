@@ -58,6 +58,16 @@
   function each(root,sel,f){[].slice.call(root.querySelectorAll(sel)).forEach(f);}
   function part(el,name){if(el)el.setAttribute('data-part',name);}
   function named(root,sel,name){each(root,sel,function(el){el.setAttribute('data-el',name);});}
+  // backlog 67: a wide figure or table that has a name is a stop for the keyboard while it scrolls (lib/wide.json). The name is of words
+  // that the reader sees: the title of the figure or the first sentence of its caption, the first row with words of a table.
+  // The role is group and not the region of the library: a name needs a role also while all is in view, and a page can have 28 of them, too many landmarks
+  function nameOf(f){
+    var fig=f.closest('figure'),kind=f.classList.contains('tbl')?'Table':'Figure',words='';
+    function text(el){return el?el.textContent.replace(/[\s\u2060]+/g,' ').trim():'';}
+    if(kind==='Table')[].some.call(f.querySelectorAll('tr'),function(r){return words=[].map.call(r.children,text).filter(Boolean).join(', ');});
+    else if(fig)words=text(fig.querySelector('.viz-title'))||text(fig.querySelector('figcaption')).replace(/^(.*?[^\s.(]{2})\.\s["“‘']?[A-Z].*$/,'$1').replace(/\.$/,'');   // "c. AD 10" and "D. R." end no sentence
+    if(words.length>110)words=words.slice(0,110).replace(/[\s,;:(]+\S*$/,'')+'…';
+    return kind+(words?': '+words:'');}
   function dress(root){
     // figure frames (P44, 29 Oct 2026): below 768 px a figure keeps its natural size and scrolls sideways in its .viz-scroll
     // frame; the theme fades the edges that data-more names, and the cue line shows only while the drawing is wider than the
@@ -69,8 +79,11 @@
       cue.setAttribute('data-el','cue');
       var sv=f.querySelector('svg[data-x0], svg[data-xr]'),vb=sv&&sv.viewBox&&sv.viewBox.baseVal;
       if(vb&&vb.width){sv.setAttribute('data-el','drawing');f.setAttribute('data-from',(+sv.getAttribute('data-x0')||0)/vb.width);f.setAttribute('data-to',(+sv.getAttribute('data-xr')||0)/vb.width);}
-      part(f,'wide');});
-    each(root,'.pbox',function(b){named(b,'pre','text');named(b,'.copy','button');b.setAttribute('data-words','copied|selected, copy manually');part(b,'copy');});
+      f.setAttribute('role','group');f.setAttribute('aria-label',nameOf(f));part(f,'wide');});
+    each(root,'.pbox',function(b){named(b,'pre','text');named(b,'.copy','button');b.setAttribute('data-words','copied|selected, copy manually');
+      // backlog 67: a screen reader hears here what the button says. It is there, and empty, before the words come
+      if(!b.querySelector('[data-el="said"]')){var s=document.createElement('span');s.className='hsr';s.setAttribute('role','status');s.setAttribute('data-el','said');b.appendChild(s);}
+      part(b,'copy');});
     each(root,'.hbtn.cont',function(b){var box=b.parentNode;b.setAttribute('data-el','link');named(b,'b','words');named(box,'.hbtn.start','start');part(box,'continue');});}
   // show a page's parts as they are now, before anything is measured or scrolled
   function bring(p){if(p){dress(p);parts.sync(p);}}
@@ -94,7 +107,8 @@
   function initSteps(p){
     var r=p&&p.querySelector('.report.steps'),bar=p&&p.querySelector('.stepbar');if(!r||!bar||p.getAttribute('data-part')==='reader')return;
     var n=0;[].slice.call(r.children).forEach(function(s){if(s.classList.contains('sec')){s.setAttribute('data-el','step');n++;}});
-    named(r,'h2.band','head');named(p,'.secnav a[data-step], .seclist a','link');named(p,'.process','end');
+    named(r,'h2.band','head');each(r,'h2.band',function(h){h.tabIndex=-1;});   // backlog 67: the focus goes to the heading when the link that was used goes away with its section
+    named(p,'.secnav a[data-step], .seclist a','link');named(p,'.process','end');
     named(bar,'.sof b','number');named(bar,'.stt','title');named(bar,'.seclist .t','words');named(bar,'.sprog i','progress');named(bar,'.secmenu','menu');
     named(bar,'.whole','whole');part(bar.querySelector('.whole'),'button');
     var list=bar.querySelector('.seclist');bar.setAttribute('data-el','bar');list.setAttribute('data-current','step');part(list,'contents');

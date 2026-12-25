@@ -1434,14 +1434,6 @@ Why: Reliefs wait for a later row, as for PB, BW and SP; until then the course's
 
 Place: After W-DD-SCE2; Opus 5.5
 
-### 52-seps-fails-with-one-reading-page · The separator test fails on a correct site when an area has one reading page (S)
-
-`kit/tests/seps.spec.ts:43` wants two sample pages for each area. An area with one reading page can give only one. Found in the review of slice S2.
-
-### 53-uses-json-alone-checks-no-relief · A change of uses.json alone checks no relief page (S)
-
-`design/outlines/uses.json` changed alone gives a scoped run with no relief page. The check `gate` runs `reliefs.spec.ts` on every page for that file; the scoped `kit/verify.py` does not. Found in the review of slice S2.
-
 ### 54-next-prompt-saves-into-the-view · next_prompt.py --save writes the generated file (S)
 
 `kit/next_prompt.py` `save()` and `kit/land.py` `resave_prompts()` write `docs/BACKLOG.md`, which `board.py view` makes. Until this is done: make the same change in `backlog/README.md`, then run `view`; the check `gate` fails when the two differ. Not done in step P12, to keep `kit/` as it is. Take it with the next change of `kit/`.
@@ -1468,9 +1460,9 @@ the browser parts as a matrix of two jobs (or a larger runner).
 *23 Dec 2026, later.* Guard v0.28.0 (pull request 17) changed `gate.yml`: the check `gate` can now run on several machines.
 No change of the kit has run since, so its time is not measured.
 
-### 67-what-the-library-has-for-the-ear-and-the-keyboar · What the library has for the ear and the keyboard: copied, the heading of a section, a wide figure (S)
+### 70-move-the-base-of-npm-run-front-to-the-merge-of-l · Move the base of npm run front to the merge of LEARN-3 (S)
 
-*From LEARN-2 (25 Dec 2026).* The parts in kit/lib/ can do three things more, each for a new word in the markup (kit/shell.js, dress() and initSteps()): the element `said` in the copy box (a screen reader hears "copied"; the class .hsr hides it from the eye), tabindex="-1" on the heading of a section (the focus goes there when the link goes away), a name on a wide figure or table (a stop for the keyboard). What each does: kit/lib/copy.json, reader.json, wide.json.
+*From LEARN-3 (25 Dec 2026).* As item 69: after the merge the list `meant` has done its work. The new way to name a change that is on many pages (`back`) stays in kit/front/front.mjs.
 
 ## Inbox
 
@@ -1606,6 +1598,10 @@ Place: After W-DD-CE12; Opus 5.5
 
 *From LEARN-2 (25 Dec 2026).* After the merge. The base is 0063c99 until then, so that the pull request can be compared with the site before it.
 
+### 67-what-the-library-has-for-the-ear-and-the-keyboar · What the library has for the ear and the keyboard: copied, the heading of a section, a wide figure (S · closed 2026-12-25)
+
+*From LEARN-2 (25 Dec 2026).* The parts in kit/lib/ can do three things more, each for a new word in the markup (kit/shell.js, dress() and initSteps()): the element `said` in the copy box (a screen reader hears "copied"; the class .hsr hides it from the eye), tabindex="-1" on the heading of a section (the focus goes there when the link goes away), a name on a wide figure or table (a stop for the keyboard). What each does: kit/lib/copy.json, reader.json, wide.json.
+
 ### 66-the-closed-menu-out-of-the-way-of-the-tab-key · The closed menu out of the way of the Tab key (S · closed 2026-12-24)
 
 *From LEARN-1 (24 Dec 2026).* On a phone and a small window the closed menu is only moved out of sight. From the top bar a keyboard goes through each of its links, unseen: the fifth Tab is in it. A finger sees no difference. The repair is one rule: `visibility: hidden` on the closed drawer under 1100 px, after the way out. It was not made, because the row had to change nothing.
@@ -1648,6 +1644,14 @@ sh guard/ruleset.sh --apply learning
 ```
 You see: the script says that the ruleset, the label and secret scanning are set
 Minutes: 5
+
+### 53-uses-json-alone-checks-no-relief · A change of uses.json alone checks no relief page (S · closed 2026-12-25)
+
+`design/outlines/uses.json` changed alone gives a scoped run with no relief page. The check `gate` runs `reliefs.spec.ts` on every page for that file; the scoped `kit/verify.py` does not. Found in the review of slice S2.
+
+### 52-seps-fails-with-one-reading-page · The separator test fails on a correct site when an area has one reading page (S · closed 2026-12-25)
+
+`kit/tests/seps.spec.ts:43` wants two sample pages for each area. An area with one reading page can give only one. Found in the review of slice S2.
 
 ### 51-relief-comment-swallows-a-check · A comment swallows one check of the drawings (S · closed 2026-12-22)
 

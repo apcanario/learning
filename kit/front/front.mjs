@@ -9,6 +9,7 @@
 // 3 minutes on 4 cores, 2 for the faults. A browser of the machine: CHROMIUM_PATH.
 // Parts: files (byte for byte), stills (each kind of page, 6 sizes, 2 modes: picture, text, tree, styles), cases (cases.mjs), walk (every address, one time), script (no script).
 // A difference that is meant is a line in known.json, with its reason. Exit 0: none but those, and each of those is there.
+//   is: words that the new one has. back: [pattern, words]: with that taken back in the new one, the old one is there, letter for letter; for a change that is on many pages.
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -37,8 +38,9 @@ async function pool(jobs, n = HANDS) { const out = []; let i = 0; await Promise.
 const sha = b => createHash('sha256').update(b).digest('hex').slice(0, 12);
 
 // ---- what is compared ----
-function tell(where, what, a, b) {
-  const known = KNOWN.meant.find(k => where.includes(k.where) && what.includes(k.what) && (!k.is || String(b).includes(k.is)));
+const meant = (where, what) => now_.getStore().meant.filter(k => where.includes(k.where) && what.includes(k.what));
+const back = (k, text) => String(text).replace(new RegExp(k.back[0], 'gm'), k.back[1]);
+function tell(where, what, a, b, known = meant(where, what).find(k => k.back ? back(k, b) === String(a) : !k.is || String(b).includes(k.is))) {
   if (known) known.used = (known.used ?? 0) + 1;
   now_.getStore().found.push({ where, what, a, b, known });
 }
@@ -48,7 +50,13 @@ function differ(where, a, b) {
   if (JSON.stringify(a) !== JSON.stringify(b)) tell(where, 'all', a, b);
 }
 const differ2 = (where, k, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) tell(where, String(k), JSON.stringify(a), JSON.stringify(b)); };
-const lines = (where, what, a, b) => { if (a.join('\n') === b.join('\n')) return; if (a.length === b.length) return a.forEach((l, n) => { if (l !== b[n]) tell(where, what, l, b[n]); }); const i = a.findIndex((l, n) => l !== b[n]); tell(where, what, a[i < 0 ? b.length : i] ?? '(nothing)', b[i < 0 ? a.length : i] ?? '(nothing)'); };
+const lines = (where, what, a, b) => {
+  if (a.join('\n') === b.join('\n')) return;
+  // what is meant is taken back in all the lines first: what is left is compared line by line
+  for (const k of meant(where, what).filter(k => k.back)) { const was = b.join('\n'), now = back(k, was); if (now !== was) { b = now.split('\n'); tell(where, what, k.back[1], k.back[0], k); } }
+  if (a.join('\n') === b.join('\n')) return;
+  if (a.length === b.length) return a.forEach((l, n) => { if (l !== b[n]) tell(where, what, l, b[n]); }); const i = a.findIndex((l, n) => l !== b[n]); tell(where, what, a[i < 0 ? b.length : i] ?? '(nothing)', b[i < 0 ? a.length : i] ?? '(nothing)');
+};
 // the browser draws the edge of a curve a hair lighter or darker from one time to the next (seen: 8 of 255): that is no difference
 const HAIR = 12;
 function alike(a, b) {
@@ -168,8 +176,8 @@ async function noScript(browser, urls) {
 SIZES.mouse = { viewport: { width: 600, height: 900 } };
 SIZES.turned = { viewport: { width: 740, height: 360 }, isMobile: true, hasTouch: true };
 /** Both sites, all parts or what `only` names. Most of the time is waiting, so the parts run beside each other. */
-export function run(browser, urls, { only, folders } = {}) {
-  const store = { only, found: [], total: { pictures: 0, links: 0, dead: 0 }, did: [], unsteady: 0 };
+export function run(browser, urls, { only, folders, meant = KNOWN.meant } = {}) {
+  const store = { only, meant, found: [], total: { pictures: 0, links: 0, dead: 0 }, did: [], unsteady: 0 };
   return now_.run(store, async () => {
     const part = async (name, jobs, n) => { const t0 = Date.now(), k = (await pool(jobs, n)).reduce((x, y) => x + y, 0); if (k) store.did.push(`${name}: ${k} in ${((Date.now() - t0) / 1000).toFixed(0)} s`); };
     if (folders) store.did.push(files(...folders));

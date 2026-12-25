@@ -2,12 +2,168 @@
   "base": "0d4cac5",
   "faults_of_today": [
     "The open menu does not hold the focus: Shift+Tab from its first button goes to the page behind it.",
-    "\"copied\" and \"selected, copy manually\" are not told to a screen reader.",
     "The button of the mode does not say which mode is on.",
     "A move from section to section does not change the address, so a reader cannot share the place from the address bar.",
     "With no script the page shows the top bar and nothing else: each page, the home too, is hidden in the markup until the script shows it."
   ],
-  "meant": [],
+  "meant": [
+    {
+      "where": "files",
+      "what": "index.html",
+      "why": "Backlog 67: the script and the CSS of the page. No other file is different."
+    },
+    {
+      "where": "copy, ",
+      "what": "tree",
+      "back": [
+        "\\nstatus \\| live=polite \\| atomic=true \\| relevant=additions text(\\nStaticText \\| (copied|selected, copy manually))$",
+        ""
+      ],
+      "why": "Backlog 67: a screen reader hears \"copied\" or \"selected, copy manually\" from an element that only it finds; it is there, and empty, at rest."
+    },
+    {
+      "where": "",
+      "what": "tree",
+      "back": [
+        "\\nstatus \\| live=polite \\| atomic=true \\| relevant=additions text$",
+        ""
+      ],
+      "why": "Backlog 67: a screen reader hears \"copied\" or \"selected, copy manually\" from an element that only it finds; it is there, and empty, at rest."
+    },
+    {
+      "where": "",
+      "what": "tree",
+      "back": [
+        "^(heading \\| .*?) \\| focusable=true",
+        "$1"
+      ],
+      "why": "Backlog 67: the heading of a section can take the focus, for the case that the link that was used goes away with its section."
+    },
+    {
+      "where": "",
+      "what": "tree",
+      "back": [
+        "^(heading \\| .*?) \\| focused=true",
+        "$1"
+      ],
+      "why": "Backlog 67: that link went away with its section, or with the list: the focus was on nothing. Now it is on the heading of the section, so a screen reader reads on there and the next Tab goes on from there."
+    },
+    {
+      "where": "",
+      "what": "tree",
+      "back": [
+        "^group \\| (Figure|Table): .*? \\| focusable=true",
+        "generic"
+      ],
+      "why": "Backlog 67: with that name it is a stop for the keyboard while it is wider than the screen."
+    },
+    {
+      "where": "",
+      "what": "tree",
+      "back": [
+        "^group \\| Figure: .*$",
+        "generic"
+      ],
+      "why": "Backlog 67: a wide figure or table has a name, of its title, the first sentence of its caption or its first row."
+    },
+    {
+      "where": "",
+      "what": "tree",
+      "back": [
+        "\\ngroup \\| Table: .*$",
+        ""
+      ],
+      "why": "Backlog 67: a wide figure or table has a name, of its title, the first sentence of its caption or its first row. The frame of a table was not in the tree before."
+    },
+    {
+      "where": "",
+      "what": "focus",
+      "back": [
+        "^\"#[a-z0-9-]+-\\d+\"$",
+        "\"body\""
+      ],
+      "why": "Backlog 67: that link went away with its section, or with the list: the focus was on nothing. Now it is on the heading of the section, so a screen reader reads on there and the next Tab goes on from there."
+    },
+    {
+      "where": "copy, ",
+      "what": "seen",
+      "why": "Backlog 67: a screen reader hears \"copied\" or \"selected, copy manually\" from an element that only it finds; it is there, and empty, at rest."
+    },
+    {
+      "where": "keys, a small window, step 9",
+      "what": "ring",
+      "is": "true",
+      "why": "Backlog 67: that link went away with its section, or with the list: the focus was on nothing. Now it is on the heading of the section, so a screen reader reads on there and the next Tab goes on from there."
+    },
+    {
+      "where": "keys, a small window, step 10",
+      "what": "ring",
+      "is": "true",
+      "why": "Backlog 67: that link went away with its section, or with the list: the focus was on nothing. Now it is on the heading of the section, so a screen reader reads on there and the next Tab goes on from there."
+    },
+    {
+      "where": "keys, a small window, step 10",
+      "what": "picture",
+      "why": "Backlog 67: that link went away with its section, or with the list: the focus was on nothing. Now it is on the heading of the section, so a screen reader reads on there and the next Tab goes on from there."
+    },
+    {
+      "where": "keys, the whole unit from the list, step 4",
+      "what": "frames",
+      "why": "Backlog 67: the focus is on a wide figure: the ring of the site, and no fade while it is there. Before, Chromium stopped there too, with its own ring under the fade and with no name."
+    },
+    {
+      "where": "keys, the whole unit from the list, step 5",
+      "what": "frames",
+      "why": "Backlog 67: the focus is on a wide figure: the ring of the site, and no fade while it is there. Before, Chromium stopped there too, with its own ring under the fade and with no name."
+    },
+    {
+      "where": "keys, the whole unit from the list, step 5",
+      "what": "picture",
+      "why": "Backlog 67: the focus is on a wide figure: the ring of the site, and no fade while it is there. Before, Chromium stopped there too, with its own ring under the fade and with no name."
+    },
+    {
+      "where": "reader, the whole unit with a mouse, then keys, step 5",
+      "what": "frames",
+      "why": "Backlog 67: the focus is on a wide figure: the ring of the site, and no fade while it is there. Before, Chromium stopped there too, with its own ring under the fade and with no name."
+    },
+    {
+      "where": "reader, the whole unit with a mouse, then keys, step 6",
+      "what": "frames",
+      "why": "Backlog 67: the focus is on a wide figure: the ring of the site, and no fade while it is there. Before, Chromium stopped there too, with its own ring under the fade and with no name."
+    },
+    {
+      "where": "reader, the whole unit with a mouse, then keys, step 6",
+      "what": "picture",
+      "why": "Backlog 67: the focus is on a wide figure: the ring of the site, and no fade while it is there. Before, Chromium stopped there too, with its own ring under the fade and with no name."
+    },
+    {
+      "where": "keys, a small window, step 10",
+      "what": "styles",
+      "why": "Backlog 67: that link went away with its section, or with the list: the focus was on nothing. Now it is on the heading of the section, so a screen reader reads on there and the next Tab goes on from there."
+    },
+    {
+      "where": "keys, the whole unit from the list, step 5",
+      "what": "tree",
+      "is": "focused=true",
+      "why": "Backlog 67: the focus is on a wide figure: the ring of the site, and no fade while it is there. Before, Chromium stopped there too, with its own ring under the fade and with no name."
+    },
+    {
+      "where": "keys, the whole unit from the list, step 5",
+      "what": "styles",
+      "why": "Backlog 67: the focus is on a wide figure: the ring of the site, and no fade while it is there. Before, Chromium stopped there too, with its own ring under the fade and with no name."
+    },
+    {
+      "where": "reader, the whole unit with a mouse, then keys, step 6",
+      "what": "tree",
+      "is": "focused=true",
+      "why": "Backlog 67: the focus is on a wide figure: the ring of the site, and no fade while it is there. Before, Chromium stopped there too, with its own ring under the fade and with no name."
+    },
+    {
+      "where": "reader, the whole unit with a mouse, then keys, step 6",
+      "what": "styles",
+      "why": "Backlog 67: the focus is on a wide figure: the ring of the site, and no fade while it is there. Before, Chromium stopped there too, with its own ring under the fade and with no name."
+    }
+  ],
   "meant_with_no_case": [],
   "unsteady": [
     "\"reader, wide, step 6\", picture: on a full machine the twelfth line of the list at the right can stand one pixel lower, box 1238 864 1379 900. Seen in the site of 9daef92 against itself too. Run it alone: --only \"reader, wide\"."

@@ -2,7 +2,7 @@
 id: 67-what-the-library-has-for-the-ear-and-the-keyboar
 type: code
 size: S
-state: ready
+state: done
 blocked_by: []
 touches:
 needs_pedro:
@@ -10,6 +10,7 @@ place:
 model:
 done_when: npm run front in kit/ names each difference in known.json, and "copied" is out of its faults_of_today
 claim:
+closed: 2026-12-25
 ---
 
 # What the library has for the ear and the keyboard: copied, the heading of a section, a wide figure

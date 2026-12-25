@@ -69,10 +69,14 @@ Then here: `take.py --into kit/lib`, `p.setAttribute('data-top','')` in `initSte
 
 ## What the library has and this row did not take
 
-They need a new word in the markup, and they change what a screen reader or a keyboard finds. Backlog 67.
+They need a new word in the markup, and they change what a screen reader or a keyboard finds. **Taken by backlog 67 (LEARN-3, 25 Dec 2026)**, in `dress()` and `initSteps()` of `kit/shell.js`:
 - `said` in the copy box: a screen reader hears "copied" and "selected, copy manually".
 - `tabindex="-1"` on the heading of a section: the focus goes there when the link that was used goes away.
-- a name on a wide figure or table: then the keyboard can stop there and scroll it.
+- a name on a wide figure or table: then the keyboard can stop there and scroll it. The name is of words that stand there: the title of the figure or the first sentence of its caption, the first row with words of a table.
+
+`design/theme.css` gives the two new stops the ring that the site has. The fade of a wide frame goes while the ring is on it.
+
+The role of a frame is `group` here, set before the library gives `region`. For the library, not done: with `region` a frame that fits has a name and no role, which ARIA does not allow, and a page with 28 wide figures has 28 landmarks.
 
 ## The proof
 
