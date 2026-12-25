@@ -5,10 +5,10 @@ size: S
 state: waiting
 blocked_by: []
 touches:
-needs_pedro: Does the site work in Safari on your iPhone: the way in, the swipe back, the kept scroll, the still drawings?
+needs_pedro: Do you know a person with an iPhone who can look at the four points in Safari?
 place:
 model:
-done_when: Pedro has said for each of the four points: good, or what is wrong
+done_when: a person with an iPhone has said for each of the four points: good, or what is wrong
 claim:
 ---
 
@@ -20,9 +20,11 @@ Why: History, the scroll save and the pause observer are untested on Safari
 
 Place: Pedro, at the next publish
 
+25 Dec 2026: Pedro has no iPhone at hand ("I have no iPhone here"). The item stays open for another person who has one: the four points below are the same for anybody.
+
 ## For Pedro
-Device: iPhone
-App: Safari: https://apcanario.github.io/academy/ and then the Academy artifact
+Device: the iPhone of another person
+App: Safari: https://apcanario.github.io/academy/
 Button: Open Home, an area, a course, a unit, then swipe back from the left edge
 Paste: nothing
 You see: each page comes back where you left it, and no drawing moves when it is off the screen

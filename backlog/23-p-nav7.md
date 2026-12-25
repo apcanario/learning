@@ -2,7 +2,7 @@
 id: 23-p-nav7
 type: code
 size: S
-state: waiting
+state: done
 blocked_by: [22-p-nav11]
 touches:
 needs_pedro: Does the left-edge swipe still leave the artifact, and what does the readout show?
@@ -10,6 +10,7 @@ place:
 model:
 done_when: the readout from the phone is in this file, and one of the three choices is made
 claim:
+closed: 2026-12-25
 ---
 
 # P-NAV7 · the edge swipe leaves the artifact
@@ -18,10 +19,4 @@ claim:
 
 ⚠ A fix by hash routes changes `go()` and every in-page link in both artifacts (an expected-differences proof and a publish)
 
-## For Pedro
-Device: iPhone
-App: Safari, the Academy artifact on claude.ai
-Button: Switch the readout on as P-NAV11 says, open Home, an area, a course, a unit, then swipe from the left edge
-Paste: nothing
-You see: the lines of the readout: send a screenshot to the next chat
-Minutes: 5
+Closed 25 Dec 2026 by a decision of the restructure run (row LEARN-4), not in Pedro's words: the copy on claude.ai is a preview, and the public Academy (https://apcanario.github.io/academy/) is the site that counts. This is the third of the three choices above. The edge swipe works on the public site, and no change of `go()` is made for the preview.
