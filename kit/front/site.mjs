@@ -67,5 +67,8 @@ export async function tree(page) {
   const cdp = await page.context().newCDPSession(page);
   const { nodes } = await cdp.send('Accessibility.getFullAXTree');
   await cdp.detach();
-  return nodes.filter(n => !n.ignored && !['InlineTextBox', 'none'].includes(n.role?.value)).map(n => [n.role?.value, n.name?.value, n.value?.value, ...(n.properties ?? []).filter(p => p.name !== 'url').map(p => `${p.name}=${p.value.value ?? (p.value.relatedNodes ?? []).length}`)].filter(x => x !== undefined && x !== '').join(' | '));
+  // Chromium gives them level by level: from the root down, each one with what is in it
+  const by = new Map(nodes.map(n => [n.nodeId, n])), inOrder = [], walk = n => { inOrder.push(n); for (const id of n.childIds ?? []) if (by.has(id)) walk(by.get(id)); };
+  nodes.filter(n => !by.has(n.parentId)).forEach(walk);
+  return inOrder.filter(n => !n.ignored && !['InlineTextBox', 'none'].includes(n.role?.value)).map(n => [n.role?.value, n.name?.value, n.value?.value, ...(n.properties ?? []).filter(p => p.name !== 'url').map(p => `${p.name}=${p.value.value ?? (p.value.relatedNodes ?? []).length}`)].filter(x => x !== undefined && x !== '').join(' | '));
 }

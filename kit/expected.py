@@ -197,7 +197,7 @@ def reading_expect():
     if MDNAV:   # each live sub-course's briefs page, at the brief of its second unit
         units = {sc['key']: sc['units'] for sc in pack.load(MDNAV).COURSES}
         split['briefs'] = [[ba + units[k][min(1, len(units[k]) - 1)][0].lower(), bp] for _, _, k, bp, ba in MDSUBS]
-    return {'tracks': sorted(by_track), 'sample': sample, 'reliefs': reliefs, 'relMax': viz.REL_MAX, 'poses': list(POSES), 'btime': BTIME,
+    return {'tracks': sorted(by_track), 'trackPages': {t: [pid for _, pid in sorted(ps)] for t, ps in sorted(by_track.items())}, 'sample': sample, 'reliefs': reliefs, 'relMax': viz.REL_MAX, 'poses': list(POSES), 'btime': BTIME,
             'pause': course, 'split': split,
             'contexts': [p for c in COURSES for p in sub_pages(c)]}
 
