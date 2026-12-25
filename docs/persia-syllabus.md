@@ -127,6 +127,44 @@ A fourth, smaller outcome: recognise an Achaemenid audience relief and a Sasania
 |  | DD-PE11 | Rostam and Esfandiyar, read closely | Two rights, and the end of the hero | PE47, DD-PE7 |
 |  | DD-PE12 | The Shahnameh after Ferdowsi: the synthesis | Manuscripts, painting, reciters and the poem's uses; written last in the course | DD-PE7 to DD-PE11, PE52 |
 
+### The start page
+
+The course home shows these (row LEARN-4, 25 Dec 2026): a sentence for each unit, the parts and an era ribbon. The data is in `courses/persia/course.toml`; the source of each date is in `courses/persia/notes/records-evidence-key.md`.
+
+| Unit | Sentence |
+|---|---|
+| 0 · Foundations | Three modules set the tools for the rest: what counts as evidence, where the places and names belong, and how each date is made. |
+| 1 · Before the empire | Elam, the Medes and the kings of Anshan, known mostly through Mesopotamian scribes and Herodotus, make the Iran that Cyrus came from. |
+| 2 · The conquest | From Cyrus to Darius I, Persia takes Media, Lydia, Babylon and Egypt, and Darius cuts his own account of the crisis into the rock at Bisotun. |
+| 3 · How the empire worked | Royal inscriptions say what a king should be; the Persepolis tablets record rations, roads and workers, and show how the empire ran from day to day. |
+| 4 · Persia and the Greeks | The Greeks wrote most of the story, so this unit weighs them as witnesses first, then follows the wars, the later kings and Alexander from the Persian side. |
+| 5 · Seleucids and Parthians | After Alexander come Greek kings and then the Arsacids, who fought Rome for three centuries and left coins and ostraca but no history of their own. |
+| 6 · The Sasanians | From Ardashir to the Arab conquest, eight modules on the dynasty that captured a Roman emperor, made Iran a political name and ended with Yazdgerd III. |
+| 7 · The religion | Zarathustra has no agreed century or country; the unit reads the Avesta, the gods, the rites and the end of the world, layer by layer. |
+| 8 · Myth and epic | The kings and heroes of the Shahnameh are traced back through the Pahlavi books to the Avesta, then the poem is tested as history. |
+| 9 · Writing, art and legacy | How Old Persian was read again, how to look at a relief or a site, how Persia reached later readers, and the capstone examination. |
+| 10 · Deep dive I: Persepolis | Six optional modules on one terrace: how it was built, its reliefs, palaces, tombs and tablets, the burning of 330 BC and the digging since. |
+| 11 · Deep dive II: reading the Shahnameh | Six optional modules on the poem itself: its form, four stories read closely, from Zahhak to Rostam and Esfandiyar, and its manuscripts, reciters and later uses. |
+
+| Part | Units | Dates | In a sentence or two |
+|---|---|---|---|
+| I · Before the empire | 0, 1 | c. 3200 to 550 BC | How the evidence, the names and the dates work, then Elam and the Medes, from whom the first Persian kings took lands and a royal title. |
+| II · The Achaemenid empire | 2, 3, 4 | 559 to 330 BC | From Cyrus to the death of Darius III: the conquests, the machinery behind them, and the wars that the Greeks described and Persia did not. |
+| III · Arsacids and Sasanians | 5, 6 | 330 BC to AD 651 | Greek kings, then the two Iranian dynasties that faced Rome on the western frontier, down to the Arab conquest. |
+| IV · Religion, epic and legacy | 7, 8, 9 | across the whole span | Zarathustra and the Avesta, the kings and heroes of the Shahnameh, and how the scripts, the art and the idea of Persia reached you. Ends with the capstone examination. |
+| + · Deep dives | 10, 11 | optional | Persepolis and the Shahnameh taken to the depth the core modules could not reach. Best after the units they extend, or after the capstone. |
+
+| Era | From | To | Where |
+|---|---|---|---|
+| Elam | c. 3200 BC | c. 700 BC | module PE4 |
+| Medes | c. 700 BC | 550 BC | module PE5 |
+| Achaemenids | 550 BC | 330 BC | units 2 to 4 |
+| Alexander and the Seleucids | 330 BC | 141 BC | modules PE22 and PE23 |
+| Arsacids | 141 BC | AD 224 | modules PE24 to PE26 |
+| Sasanians | AD 224 | 651 | unit 6 |
+
+The empire that the Greek writers made famous is the narrow blue slice: 220 years. The bands overlap in fact: Elam lasted to about 539 BC, after Cyrus had come to power, and the Arsacid era counts from 247 BC, while the Seleucids still held Babylonia.
+
 ## 5 · Order, chats and search
 
 **Writing order** is the code order: PE1 to PE53, then DD-PE1 to DD-PE12. PE1 comes first because it sets the grade key. Each module is written after every module before it is filed, so the modules written from others (PE53 and the last module of each deep dive) already stand last in their groups.

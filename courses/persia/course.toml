@@ -153,61 +153,119 @@ n = '0'
 name = 'Foundations'
 section = 'Core'
 modules = ['PE1', 'PE2', 'PE3']
+why = "Three modules set the tools for the rest: what counts as evidence, where the places and names belong, and how each date is made."
 [[pack.courses.syllabus_units]]
 n = '1'
 name = 'Before the empire'
 section = 'Core'
 modules = ['PE4', 'PE5', 'PE6']
+why = "Elam, the Medes and the kings of Anshan, known mostly through Mesopotamian scribes and Herodotus, make the Iran that Cyrus came from."
 [[pack.courses.syllabus_units]]
 n = '2'
 name = 'The conquest'
 section = 'Core'
 modules = ['PE7', 'PE8', 'PE9', 'PE10', 'PE11']
+why = "From Cyrus to Darius I, Persia takes Media, Lydia, Babylon and Egypt, and Darius cuts his own account of the crisis into the rock at Bisotun."
 [[pack.courses.syllabus_units]]
 n = '3'
 name = 'How the empire worked'
 section = 'Core'
 modules = ['PE12', 'PE13', 'PE14', 'PE15', 'PE16', 'PE17']
+why = "Royal inscriptions say what a king should be; the Persepolis tablets record rations, roads and workers, and show how the empire ran from day to day."
 [[pack.courses.syllabus_units]]
 n = '4'
 name = 'Persia and the Greeks'
 section = 'Core'
 modules = ['PE18', 'PE19', 'PE20', 'PE21', 'PE22']
+why = "The Greeks wrote most of the story, so this unit weighs them as witnesses first, then follows the wars, the later kings and Alexander from the Persian side."
 [[pack.courses.syllabus_units]]
 n = '5'
 name = 'Seleucids and Parthians'
 section = 'Core'
 modules = ['PE23', 'PE24', 'PE25', 'PE26']
+why = "After Alexander come Greek kings and then the Arsacids, who fought Rome for three centuries and left coins and ostraca but no history of their own."
 [[pack.courses.syllabus_units]]
 n = '6'
 name = 'The Sasanians'
 section = 'Core'
 modules = ['PE27', 'PE28', 'PE29', 'PE30', 'PE31', 'PE32', 'PE33', 'PE34']
+why = "From Ardashir to the Arab conquest, eight modules on the dynasty that captured a Roman emperor, made Iran a political name and ended with Yazdgerd III."
 [[pack.courses.syllabus_units]]
 n = '7'
 name = 'The religion'
 section = 'Core'
 modules = ['PE35', 'PE36', 'PE37', 'PE38', 'PE39', 'PE40', 'PE41', 'PE42', 'PE43', 'PE44']
+why = "Zarathustra has no agreed century or country; the unit reads the Avesta, the gods, the rites and the end of the world, layer by layer."
 [[pack.courses.syllabus_units]]
 n = '8'
 name = 'Myth and epic'
 section = 'Core'
 modules = ['PE45', 'PE46', 'PE47', 'PE48', 'PE49']
+why = "The kings and heroes of the Shahnameh are traced back through the Pahlavi books to the Avesta, then the poem is tested as history."
 [[pack.courses.syllabus_units]]
 n = '9'
 name = 'Writing, art and legacy'
 section = 'Core'
 modules = ['PE50', 'PE51', 'PE52', 'PE53']
+why = "How Old Persian was read again, how to look at a relief or a site, how Persia reached later readers, and the capstone examination."
 [[pack.courses.syllabus_units]]
 n = '10'
 name = 'Deep dive I: Persepolis'
 section = 'Deep dives'
 modules = ['DD-PE1', 'DD-PE2', 'DD-PE3', 'DD-PE4', 'DD-PE5', 'DD-PE6']
+why = "Six optional modules on one terrace: how it was built, its reliefs, palaces, tombs and tablets, the burning of 330 BC and the digging since."
 [[pack.courses.syllabus_units]]
 n = '11'
 name = 'Deep dive II: reading the Shahnameh'
 section = 'Deep dives'
 modules = ['DD-PE7', 'DD-PE8', 'DD-PE9', 'DD-PE10', 'DD-PE11', 'DD-PE12']
+why = "Six optional modules on the poem itself: its form, four stories read closely, from Zahhak to Rostam and Esfandiyar, and its manuscripts, reciters and later uses."
+# LEARN-4 (25 Dec 2026): the start page: a sentence for each unit (`why` above), the parts and the era ribbon. The source
+# of every date: notes/records-evidence-key.md, "Start page".
+[[pack.courses.parts]]
+num = "I"
+title = "Before the empire"
+units = ["0", "1"]
+when = "c. 3200 to 550 BC"
+ctx = "How the evidence, the names and the dates work, then Elam and the Medes, from whom the first Persian kings took lands and a royal title."
+[[pack.courses.parts]]
+num = "II"
+title = "The Achaemenid empire"
+units = ["2", "3", "4"]
+when = "559 to 330 BC"
+ctx = "From Cyrus to the death of Darius III: the conquests, the machinery behind them, and the wars that the Greeks described and Persia did not."
+[[pack.courses.parts]]
+num = "III"
+title = "Arsacids and Sasanians"
+units = ["5", "6"]
+when = "330 BC to AD 651"
+ctx = "Greek kings, then the two Iranian dynasties that faced Rome on the western frontier, down to the Arab conquest."
+[[pack.courses.parts]]
+num = "IV"
+title = "Religion, epic and legacy"
+units = ["7", "8", "9"]
+when = "across the whole span"
+ctx = "Zarathustra and the Avesta, the kings and heroes of the Shahnameh, and how the scripts, the art and the idea of Persia reached you. Ends with the capstone examination."
+[[pack.courses.parts]]
+num = "+"
+title = "Deep dives"
+units = ["10", "11"]
+when = "optional"
+ctx = "Persepolis and the Shahnameh taken to the depth the core modules could not reach. Best after the units they extend, or after the capstone."
+[pack.courses.era]
+title = "3,850 years, to scale"
+range = "3200 BC → AD 651"
+aria = "Timeline from 3200 BC to AD 651, to scale: Elam takes almost two thirds; the Achaemenid empire is a thin slice."
+note = "The empire that the Greek writers made famous is the narrow blue slice: 220 years. The bands overlap in fact: Elam lasted to about 539 BC, after Cyrus had come to power, and the Arsacid era counts from 247 BC, while the Seleucids still held Babylonia."
+eras = [
+  ["Elam", -3200, -700, "var(--orange)", "module PE4"],
+  ["Medes", -700, -550, "var(--gold)", "module PE5"],
+  ["Achaemenids", -550, -330, "var(--blue)", "units 2 to 4"],
+  ["Alexander and the Seleucids", -330, -141, "var(--dim)", "modules PE22 and PE23"],
+  ["Arsacids", -141, 224, "var(--teal)", "modules PE24 to PE26"],
+  ["Sasanians", 224, 651, "var(--purple)", "unit 6"],
+]
+ticks = [["3200 BC", "0"], ["2000 BC", "31.2%"], ["550 BC", "68.8%"], ["AD 1", "83.1%"], ["651", "100%"]]
 [[pack.courses.units]]
 code = "PE1"
 title = "How we know anything: the sources and the evidence key"
