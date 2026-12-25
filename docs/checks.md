@@ -72,6 +72,11 @@ was made before the text; each reads one section at a time, every section reache
 made" are closed accordions after the text, and Sources opens from its links; on one page of each course a deep link
 to a section and to Sources lands on a fresh load, and Continue and a reload resume at the section last read. The
 panel checks measure each reading page whole.
+The ear and the keyboard (backlog 67, 25 Dec 2026; the end of reading.spec.ts), in every run: in a copy box an element with
+role="status" is there and empty before a copy, says what the button says, "copied" or "selected, copy manually", and is empty
+again; next, back and the list of sections put the focus on the heading of the section, in view, with the ring of the site;
+each figure and table that is wider than the screen is a stop for the Tab key with a name, the arrows scroll it, and one that
+fits is no stop.
 Opening trees (P79): every tree wider than its 358-unit phone frame opens (at data-x0 or data-xr, as shell.js does)
 with its root box whole and a box of a lower level in view.
 Centred drawings (P50): every sitemap, objects, decision, states and wireflow figure whose drawing starts more than 12 units

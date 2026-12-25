@@ -34,6 +34,15 @@
       "where": "",
       "what": "tree",
       "back": [
+        "^(heading \\| .*?) \\| focused=true",
+        "$1"
+      ],
+      "why": "Backlog 67: that link went away with its section, or with the list: the focus was on nothing. Now it is on the heading of the section, so a screen reader reads on there and the next Tab goes on from there."
+    },
+    {
+      "where": "",
+      "what": "tree",
+      "back": [
         "^region \\| (Figure|Table): .*? \\| focusable=true",
         "generic"
       ],
@@ -117,12 +126,6 @@
       "where": "reader, the whole unit with a mouse, then keys, step 6",
       "what": "picture",
       "why": "Backlog 67: the focus is on a wide figure: the ring of the site, and no fade while it is there. Before, Chromium stopped there too, with its own ring under the fade and with no name."
-    },
-    {
-      "where": "keys, a small window, step 10",
-      "what": "tree",
-      "is": "focused=true",
-      "why": "Backlog 67: that link went away with its section, or with the list: the focus was on nothing. Now it is on the heading of the section, so a screen reader reads on there and the next Tab goes on from there."
     },
     {
       "where": "keys, a small window, step 10",
