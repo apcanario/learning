@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The parts that came out of this site, each alone: its first example as a person copies it, and its bare markup in a shadow root, as the pages of the library show it.
+// The parts that came out of this site, each alone, as kit/lib/ has it: its first example as a person copies it, and its bare markup in a shadow root, as the pages of the library show it.
 //   npm run parts      in kit/. Exit 0: each line is as it must be.
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { KIT } from './site.mjs';
 
 const { chromium } = createRequire(join(KIT, 'package.json'))('@playwright/test');
-const FROM = join(KIT, '..', 'docs/plans/learn-1/lib'), TYPES = { js: 'text/javascript', css: 'text/css' };
+const EXAMPLES = join(KIT, '..', 'docs/plans/learn-1/lib/parts'), TYPES = { js: 'text/javascript', css: 'text/css' };
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 let bad = 0, good = 0;
 const is = (what, got, want) => { if (JSON.stringify(got) === JSON.stringify(want)) good++; else { bad++; console.log(`WRONG  ${what}\n     is   ${JSON.stringify(got)}\n     must ${JSON.stringify(want)}`); } };
@@ -17,14 +17,14 @@ async function page(body, { width = 390, height = 640, light, refuse } = {}) {
   p.on('pageerror', e => is('no error', e.message, ''));
   await p.addInitScript(no => { window.copied = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => no ? Promise.reject(new Error('no')) : (window.copied.push(t), Promise.resolve()) } }); }, refuse);
   await p.route('http://copy.test/**', r => {
-    const name = new URL(r.request().url()).pathname.slice(1), file = [join(FROM, name.slice(4)), join(KIT, name)].find(existsSync);
-    return name === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><meta charset="utf-8"><title>part</title>${body}</html>` }) : name.startsWith('lib/') && file ? r.fulfill({ contentType: TYPES[name.split('.').pop()], body: readFileSync(file) }) : r.fulfill({ status: 404 });
+    const name = new URL(r.request().url()).pathname.slice(1), file = join(KIT, name);
+    return name === 'page.html' ? r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><meta charset="utf-8"><title>part</title>${body}</html>` }) : name.startsWith('lib/') && existsSync(file) ? r.fulfill({ contentType: TYPES[name.split('.').pop()], body: readFileSync(file) }) : r.fulfill({ status: 404 });
   });
   await p.goto('http://copy.test/page.html');
   const get = (fn, arg) => p.evaluate(fn, arg);
   return { p, get, rest: () => get(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 60))))), close: () => ctx.close() };
 }
-const file = name => readFileSync(join(FROM, 'parts', name), 'utf8');
+const file = name => readFileSync(join(EXAMPLES, name), 'utf8');
 /** The bare markup in a shadow root, with the look of nothing. */
 const shadow = (name, parts, style = '') => `<div id="host"></div><script type="module">${parts.map(n => `import './lib/${n}.js';`).join('')}import { mount } from './lib/core.js';
 const root = document.getElementById('host').attachShadow({ mode: 'open' }); root.innerHTML = ${JSON.stringify(`<style>${style}</style>${file(name)}`)}; window.root = root; window.heard = []; root.addEventListener('partchange', e => heard.push({ ...e.detail, group: e.detail.group && 1, link: undefined, closes: e.detail.closes?.length })); window.stop = mount(root);</script>`;

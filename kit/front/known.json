@@ -7,7 +7,165 @@
     "A move from section to section does not change the address, so a reader cannot share the place from the address bar.",
     "With no script the page shows the top bar and nothing else: each page, the home too, is hidden in the markup until the script shows it."
   ],
-  "meant": [],
+  "meant": [
+    {
+      "where": "files",
+      "what": "index.html",
+      "why": "LEARN-2: the script of the page has the parts of the library in it. No other file is different."
+    },
+    {
+      "where": "keys, the whole unit from the list, step 2",
+      "what": "focus",
+      "is": "\"summary \\\"Section 1 of 11",
+      "why": "LEARN-2: \"Whole unit\" with a key closes the list. The focus was on nothing; now it is on the bar that opens the list (the library, a repair). With a finger or a mouse all is as before."
+    },
+    {
+      "where": "keys, the whole unit from the list, step 2",
+      "what": "ring",
+      "is": "true",
+      "why": "LEARN-2: \"Whole unit\" with a key closes the list. The focus was on nothing; now it is on the bar that opens the list (the library, a repair). With a finger or a mouse all is as before."
+    },
+    {
+      "where": "keys, the whole unit from the list, step 3",
+      "what": "focus",
+      "is": "\"summary \\\"Section 1 of 11",
+      "why": "LEARN-2: \"Whole unit\" with a key closes the list. The focus was on nothing; now it is on the bar that opens the list (the library, a repair). With a finger or a mouse all is as before."
+    },
+    {
+      "where": "keys, the whole unit from the list, step 3",
+      "what": "ring",
+      "is": "true",
+      "why": "LEARN-2: \"Whole unit\" with a key closes the list. The focus was on nothing; now it is on the bar that opens the list (the library, a repair). With a finger or a mouse all is as before."
+    },
+    {
+      "where": "keys, the whole unit from the list, step 3",
+      "what": "tree",
+      "is": "DisclosureTriangle | SECTION 1 OF 11",
+      "why": "LEARN-2: \"Whole unit\" with a key closes the list. The focus was on nothing; now it is on the bar that opens the list (the library, a repair). With a finger or a mouse all is as before."
+    },
+    {
+      "where": "keys, the whole unit from the list, step 3",
+      "what": "picture",
+      "why": "LEARN-2: \"Whole unit\" with a key closes the list. The focus was on nothing; now it is on the bar that opens the list (the library, a repair). With a finger or a mouse all is as before."
+    },
+    {
+      "where": "keys, the whole unit from the list, step 3",
+      "what": "styles",
+      "why": "LEARN-2: \"Whole unit\" with a key closes the list. The focus was on nothing; now it is on the bar that opens the list (the library, a repair). With a finger or a mouse all is as before."
+    },
+    {
+      "where": "keys, the button of the menu while it is open, step 2",
+      "what": "focus",
+      "is": "\"#menuB\"",
+      "why": "LEARN-2: a keyboard can reach the menu button behind the open menu. It says \"expanded\", and now a press closes the menu (the library, a repair)."
+    },
+    {
+      "where": "keys, the button of the menu while it is open, step 2",
+      "what": "lock",
+      "is": "\"visible\"",
+      "why": "LEARN-2: a keyboard can reach the menu button behind the open menu. It says \"expanded\", and now a press closes the menu (the library, a repair)."
+    },
+    {
+      "where": "keys, the button of the menu while it is open, step 2",
+      "what": "drawer",
+      "is": "\"-367 360 true false 0\"",
+      "why": "LEARN-2: a keyboard can reach the menu button behind the open menu. It says \"expanded\", and now a press closes the menu (the library, a repair)."
+    },
+    {
+      "where": "keys, the button of the menu while it is open, step 2",
+      "what": "here",
+      "is": "[\"span \\\"Course 1 · Greece\\\" page\"]",
+      "why": "LEARN-2: a keyboard can reach the menu button behind the open menu. It says \"expanded\", and now a press closes the menu (the library, a repair)."
+    },
+    {
+      "where": "keys, the button of the menu while it is open, step 2",
+      "what": "seen",
+      "why": "LEARN-2: a keyboard can reach the menu button behind the open menu. It says \"expanded\", and now a press closes the menu (the library, a repair)."
+    },
+    {
+      "where": "keys, the button of the menu while it is open, step 3",
+      "what": "focus",
+      "is": "\"#menuB\"",
+      "why": "LEARN-2: a keyboard can reach the menu button behind the open menu. It says \"expanded\", and now a press closes the menu (the library, a repair)."
+    },
+    {
+      "where": "keys, the button of the menu while it is open, step 3",
+      "what": "lock",
+      "is": "\"visible\"",
+      "why": "LEARN-2: a keyboard can reach the menu button behind the open menu. It says \"expanded\", and now a press closes the menu (the library, a repair)."
+    },
+    {
+      "where": "keys, the button of the menu while it is open, step 3",
+      "what": "drawer",
+      "is": "\"-367 360 true false 0\"",
+      "why": "LEARN-2: a keyboard can reach the menu button behind the open menu. It says \"expanded\", and now a press closes the menu (the library, a repair)."
+    },
+    {
+      "where": "keys, the button of the menu while it is open, step 3",
+      "what": "here",
+      "is": "[\"span \\\"Course 1 · Greece\\\" page\"]",
+      "why": "LEARN-2: a keyboard can reach the menu button behind the open menu. It says \"expanded\", and now a press closes the menu (the library, a repair)."
+    },
+    {
+      "where": "keys, the button of the menu while it is open, step 3",
+      "what": "seen",
+      "why": "LEARN-2: a keyboard can reach the menu button behind the open menu. It says \"expanded\", and now a press closes the menu (the library, a repair)."
+    },
+    {
+      "where": "keys, the button of the menu while it is open, step 3",
+      "what": "tree",
+      "is": "main",
+      "why": "LEARN-2: a keyboard can reach the menu button behind the open menu. It says \"expanded\", and now a press closes the menu (the library, a repair)."
+    },
+    {
+      "where": "keys, the button of the menu while it is open, step 3",
+      "what": "picture",
+      "why": "LEARN-2: a keyboard can reach the menu button behind the open menu. It says \"expanded\", and now a press closes the menu (the library, a repair)."
+    },
+    {
+      "where": "keys, the button of the menu while it is open, step 3",
+      "what": "styles",
+      "why": "LEARN-2: a keyboard can reach the menu button behind the open menu. It says \"expanded\", and now a press closes the menu (the library, a repair)."
+    },
+    {
+      "where": "copy, refused and left alone, step 3",
+      "what": "tree",
+      "is": "copy prompt",
+      "why": "LEARN-2: \"selected, copy manually\" stayed on the button until the next copy that worked. Now the button has its own words again after 8 seconds (the library, a repair)."
+    },
+    {
+      "where": "copy, refused and left alone, step 3",
+      "what": "focus",
+      "is": "\"button \\\"copy prompt\\\"\"",
+      "why": "LEARN-2: \"selected, copy manually\" stayed on the button until the next copy that worked. Now the button has its own words again after 8 seconds (the library, a repair)."
+    },
+    {
+      "where": "copy, refused and left alone, step 3",
+      "what": "buttons",
+      "is": "[\"copy prompt",
+      "why": "LEARN-2: \"selected, copy manually\" stayed on the button until the next copy that worked. Now the button has its own words again after 8 seconds (the library, a repair)."
+    },
+    {
+      "where": "copy, refused and left alone, step 3",
+      "what": "picture",
+      "why": "LEARN-2: \"selected, copy manually\" stayed on the button until the next copy that worked. Now the button has its own words again after 8 seconds (the library, a repair)."
+    },
+    {
+      "where": "copy, refused and left alone, step 3",
+      "what": "high",
+      "why": "LEARN-2: \"selected, copy manually\" stayed on the button until the next copy that worked. Now the button has its own words again after 8 seconds (the library, a repair)."
+    },
+    {
+      "where": "copy, refused and left alone, step 3",
+      "what": "seen",
+      "why": "LEARN-2: \"selected, copy manually\" stayed on the button until the next copy that worked. Now the button has its own words again after 8 seconds (the library, a repair)."
+    },
+    {
+      "where": "copy, refused and left alone, step 3",
+      "what": "styles",
+      "why": "LEARN-2: \"selected, copy manually\" stayed on the button until the next copy that worked. Now the button has its own words again after 8 seconds (the library, a repair)."
+    }
+  ],
   "meant_with_no_case": [],
   "unsteady": [
     "\"reader, wide, step 6\", picture: on a full machine the twelfth line of the list at the right can stand one pixel lower, box 1238 864 1379 900. Seen in the site of 9daef92 against itself too. Run it alone: --only \"reader, wide\"."

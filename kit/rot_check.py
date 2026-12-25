@@ -4,7 +4,7 @@ python3 kit/rot_check.py     prints every failure and warning; exit 1 on a failu
 
 verify.py runs check() and fails the build on any failure; warnings are printed and never fail. Needs no browser.
   1. the theme copy: kit/shell.css is design/theme.css with design/tokens.css in it (kit/theme_css.py; the build inlines shell.css)
-  1b. the behaviour library: kit/lib/ is what its lock says, kit/parts/ a plain copy of docs/plans/learn-1/lib/ (kit/library.py)
+  1b. the behaviour library: kit/lib/ is what its lock says (kit/library.py)
   2. no live instruction names a retired thing (RETIRED below), in the files a chat is told to follow (LIVE below);
      records (changelogs, the backlog, audits, the vault, kit/archive, docs/archive) are not read
   3. staleness: every date in the index's "Staleness checks due" table that is past or within 30 days is a warning

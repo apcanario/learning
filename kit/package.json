@@ -5,6 +5,7 @@
   "scripts": {
     "test": "playwright test",
     "front": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON front/front.mjs",
+    "kept": "node front/kept.mjs",
     "parts": "node front/parts.mjs",
     "time": "node front/time.mjs"
   },

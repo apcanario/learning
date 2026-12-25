@@ -9,9 +9,9 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const PROBE = readFileSync(new URL('probe.js', import.meta.url), 'utf8');
 const FONTS = readFileSync(join(KIT, 'fonts', 'fonts.css'), 'utf8');
 
-/** change(file, text): what a planted fault does to a file as it is served. */
+/** change(file, text): what a planted fault does to a file as it is served. folder(other): the files of another site, at the same address. */
 export async function serve(folder, change) {
-  const root = resolve(folder);
+  let root = resolve(folder);
   const server = createServer((req, res) => {
     const name = decodeURIComponent(new URL(req.url, 'http://x').pathname).slice(1) || 'index.html', file = join(root, name);
     if (!file.startsWith(root + sep) || !existsSync(file) || !statSync(file).isFile()) return res.writeHead(404).end();
@@ -19,16 +19,18 @@ export async function serve(folder, change) {
     res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(change ? change(name, body.toString()) : body);
   });
   await new Promise(done => server.listen(0, '127.0.0.1', done));
-  return { url: `http://127.0.0.1:${server.address().port}/index.html`, stop: () => { server.closeAllConnections(); return new Promise(done => server.close(done)); } };
+  return { url: `http://127.0.0.1:${server.address().port}/index.html`, folder: other => { root = resolve(other); }, stop: () => { server.closeAllConnections(); return new Promise(done => server.close(done)); } };
 }
 
 export const SIZES = {
   phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+  small: { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true },
   tablet: { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true },
   side: { viewport: { width: 1180, height: 820 }, isMobile: true, hasTouch: true },
+  laptop: { viewport: { width: 1366, height: 768 } },
   wide: { viewport: { width: 1440, height: 900 } },
 };
-/** want: { size, light, motion, script: false, storage: 'blocked' | 'full' | {key: value}, clipboard: 'refused' | 'none', fail: a file that does not come, query } */
+/** want: { size, light, motion, script: false, storage: 'blocked' | 'full' | {key: value}, clipboard: 'refused' | 'none', without: a method of an element that the browser does not have, fail: a file that does not come, query } */
 export async function open(browser, url, want = {}) {
   const ctx = await browser.newContext({ ...SIZES[want.size ?? 'phone'], colorScheme: want.light ? 'light' : 'dark', reducedMotion: want.motion ? 'no-preference' : 'reduce', javaScriptEnabled: want.script !== false });
   await ctx.route('**/fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: FONTS }));
@@ -45,6 +47,7 @@ export async function open(browser, url, want = {}) {
     window.__copied = [];
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: clipboard === 'none' ? undefined : { writeText: t => clipboard === 'refused' ? Promise.reject(new DOMException('no', 'NotAllowedError')) : (window.__copied.push(t), Promise.resolve()) } });
   }, { storage: want.storage, clipboard: want.clipboard });
+  if (want.without) await ctx.addInitScript(name => { delete Element.prototype[name]; }, want.without);
   if (want.script !== false) await ctx.addInitScript(PROBE);
   const page = await ctx.newPage(), errors = [];
   page.setDefaultTimeout(15000);

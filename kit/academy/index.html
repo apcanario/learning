@@ -65,7 +65,7 @@
    address carries ?debug; without it no element has these classes and nothing on any page changes.
    Version 6.24, 24 Dec 2026 (backlog 66; Pedro: yes): under 1100 px the closed drawer is visibility: hidden, after its slide.
    Version 6.23, 24 Dec 2026 (LEARN-1): no visible change. What is open, folded, shown or copied is read from the state of the
-   library's parts (docs/plans/learn-1/lib/parts/<part>.json), no longer from classes of shell.js: [data-open] on the drawer
+   library's parts (kit/lib/<part>.json), no longer from classes of shell.js: [data-open] on the drawer
    and its backdrop, aria-expanded on .duh, [data-at], [data-whole] and [data-end] on a unit's panel with [data-on] on its
    sections, --at on the progress, [data-state="copied"] on .copy, [data-more] on a wide frame as before.
    Version 6.22, 22 Nov 2026 (S-NAV2 step C; Pedro, 21 Nov 2026: the desktop "just looks like a stretched out mobile"):
@@ -2321,7 +2321,7 @@ details.acc[open]>summary::after{content:"–"}
 <section class="panel" id="viz-examples" data-ctx="root" data-kind="figures" data-t="Figure kinds" data-u="ACADEMY" data-c="var(--blue)" data-src="viz-examples.html" data-anchors="vx-timeline vx-compare vx-tree vx-flow vizhead vx-sitemap vx-objects vx-decision vx-matrix vx-states vx-swimlanes vx-wireflow vx-line vx-bars vx-scatter vx-range vx-matrix-numeric vx-cases" hidden></section>
 </main>
 <script>(function(parts){
-  // LEARN-1 (24 Dec 2026): what a part does is the library's (kit/lib/, kit/parts/; kit/library.py puts them in this script as
+  // LEARN-1 (24 Dec 2026): what a part does is the library's (kit/lib/; kit/library.py puts them in this script as
   // `parts`): the menu, the reader bar, the list of sections, continue, the wide figure, the copy box and the theme button. Here
   // is what is the site's: its pages, addresses and history, what is stored, and the words. The library sends `partchange`
   // before a change; its state is in attributes, which design/theme.css draws.
@@ -2620,8 +2620,17 @@ details.acc[open]>summary::after{content:"–"}
   // a hash change popstate has not routed already (an older browser fires hashchange alone for a plain hash link)
   window.addEventListener('hashchange',function(e){if(DBG)dbg('hashchange '+String(e.oldURL||'').replace(/^[^#]*/,'')+' -> '+String(e.newURL||'').replace(/^[^#]*/,'')+(location.hash!==routed?', routed here':', already routed'));
     if(location.hash!==routed)routeTo(history.state);});
+  // LEARN-2: the library asks checkVisibility() before it gives the focus back; Safari has it since 17.4. Without it the menu and "Whole unit" would stop half way
+  if(!Element.prototype.checkVisibility)Element.prototype.checkVisibility=function(){return this.getClientRects().length>0&&getComputedStyle(this).visibility==='visible';};
   // the listeners of the library come last: a link that the site routes is routed by then
   parts.mount(document);
+  // LEARN-2: back to the first section is the top of the page here, with the unit's title, also when its heading is under the
+  // fold (102 of 270 units on a phone of 360 px). The library goes to the heading then. And after "Whole unit" with a finger or a mouse (detail
+  // is 0 for a key) the library puts the focus on the bar: Space would open the list and not scroll. docs/plans/learn-2/README.md has both changes
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-part="reader"] :is([data-el="link"],[data-el="whole"])');
+    if(!a||a.dataset.el==='link'&&!e.defaultPrevented)return;
+    var p=a.closest('[data-part="reader"]'),bar=p.querySelector('.secmenu>summary');if(e.detail&&a.dataset.el==='whole'&&document.activeElement===bar)bar.blur();
+    if(p.dataset.at==='1'&&!p.hasAttribute('data-whole'))window.scrollTo(0,0);});
   routeTo(history.state);
 })((() => { 'use strict'; const M = {};
 M['core'] = (() => {
@@ -2632,9 +2641,10 @@ M['core'] = (() => {
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
 const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
+const drawnOn = new WeakMap(); // part -> where a stroke begins on it: [{ what, side }]
 let ids = 0;
 
-/** A part file calls this one time. sync(el, root): bring one part in line with its markup. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
+/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow(); this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
 function define(name, part) { PARTS.set(name, part); }
 
 const all = (el, selector) => [...el.querySelectorAll(selector)];
@@ -2656,6 +2666,51 @@ const write = (el, text) => {
   const node = [...el?.childNodes ?? []].find(n => n.nodeType === 3);
   if (node && node.data !== text) node.data = text;
 };
+/** A finger that leaves the glass while it still moves is a throw for the browser, also where nothing scrolls, and the next tap on the page only ends it, with no click.
+ *  So a part that a finger draws on uses that way itself. what: where a stroke begins, the elements with touch-action: none.
+ *  side: only the way to the side counts, for elements with touch-action: pan-y; with pinch-zoom, two fingers stay with the browser.
+ *  A second call, from an app too, adds a place; the same call again adds nothing. Where the app has touch-action: none round the part, all of it counts. */
+function noThrow(part, what, side = false) {
+  const places = drawnOn.get(part) ?? [], heard = places.length;
+  if (!places.some(o => o.what === what && o.side === side)) places.push({ what, side });
+  if (heard) return;
+  drawnOn.set(part, places);
+  const from = new Map(); // finger -> where it came down, and in which places
+  const placesAt = el => places.filter(o => el.closest(o.what)), isMany = e => e.touches.length > 1;
+  const move = e => {
+    const two = isMany(e);
+    // far: it went anywhere; side: to the side, alone; both stay until it lifts. pair: it is to the side now, one of two that may not zoom (shut)
+    // One finger alone may tremble by 5 px in a tap. With a second one the first px counts: when that is let through, the browser asks no more
+    for (const t of e.changedTouches) {
+      const at = from.get(t.identifier), x = t.clientX - at?.x, y = t.clientY - at?.y;
+      if (!at || Math.hypot(x, y) <= (at.many || two ? 0 : 5)) continue;
+      at.far = true;
+      const lead = Math.abs(x) - Math.abs(y);
+      if (two) at.pair = at.shut && (lead > 0 || at.pair && lead > -5); else if (lead > 0) at.side = true;
+    }
+    if (!e.cancelable || e.defaultPrevented) return;
+    const goes = side => [...e.changedTouches].some(t => { const at = from.get(t.identifier) ?? { far: true, side: true }; return side ? two ? at.pair : at.side : at.far; });
+    if ((from.get(e.changedTouches[0].identifier)?.held ?? placesAt(e.target)).some(o => goes(o.side)) || goes(false) && isStuck(e.target.isConnected ? e.target : part)) e.preventDefault();
+  };
+  const second = e => { if (isMany(e)) for (const at of from.values()) at.many = true; }; // anywhere on the page
+  const leave = e => {
+    for (const t of e.changedTouches) from.delete(t.identifier);
+    if (!from.size) part.ownerDocument.removeEventListener('touchstart', second, true);
+    if (e.target === part || e.targetTouches.length) return;
+    hears(e.target, 'removeEventListener');
+  };
+  const hears = (el, how = 'addEventListener') => { el[how]('touchmove', move, { passive: false }); for (const end of ['touchend', 'touchcancel']) el[how](end, leave, { passive: true }); };
+  part.addEventListener('touchstart', e => {
+    const { target } = e, held = placesAt(target), shut = held.some(o => o.side) && isStuck(target, /^(none|pan[^z]*)$/);
+    for (const t of e.changedTouches) from.set(t.identifier, { x: t.clientX, y: t.clientY, held, many: isMany(e), shut });
+    part.ownerDocument.addEventListener('touchstart', second, { capture: true, passive: true });
+    // an app can draw the part anew under a finger, which still belongs to the old element
+    if (target !== part) hears(target);
+  }, { passive: true });
+  hears(part);
+}
+// this element, or one round it, has touch-action: none (or what `no` says)
+const isStuck = (el, no = /none/) => el?.nodeType === 1 && (no.test(getComputedStyle(el).touchAction) || isStuck(el.parentElement ?? el.getRootNode().host, no));
 /** A tap on a button that is on or off. */
 function turn(el, state) {
   if (!el || isOff(el)) return;
@@ -2663,8 +2718,7 @@ function turn(el, state) {
   if (send(el, { on })) set(el, state, on);
 }
 
-// A listener of the app can draw the part again: then what it drew is the state, and only the focus went with the old element.
-// Gives back true when that is so. find(part): the element that takes the focus.
+// True when a listener of the app drew the part again: then that is the state, and only the focus went with the old element. find(part): the element that takes it.
 function redrawn(el, item, id, root, focused, find) {
   const now = el.isConnected ? el : id && root.getElementById(id);
   if (now === el && el.contains(item)) return false;
@@ -2704,7 +2758,38 @@ function arrows(e, group, root, kind) {
   if (!kind.many) pick(group, goal, root, kind);
 }
 
-const look = (el, root) => { if (!isControlled(el)) PARTS.get(el.dataset.part)?.sync?.(el, root); };
+// One input with a label, a hint and an error: field and select
+const judge = (el, late) => {
+  const input = el && named(el, 'input'), error = el && named(el, 'error');
+  if (!input || !error) return;
+  const valid = input.validity.valid;
+  // a person who still types is not told of an error; one that is there goes when it is repaired
+  if (valid !== error.hidden && (valid || late) && send(el, { valid })) error.hidden = valid;
+};
+
+/** `name`: the data-part. */
+const entry = name => ({
+  sync(el, root) {
+    const input = named(el, 'input'), label = named(el, 'label'), error = named(el, 'error');
+    if (!input) return;
+    if (label?.localName === 'label' && !label.contains(input)) give(label, 'for', idOf(input, root));
+    const wrong = !!error && !error.hidden && error.textContent.trim() !== '';
+    if (error) give(error, 'role', 'alert');
+    // words that the app tied to the input itself stay
+    const own = [named(el, 'hint'), error].filter(Boolean).map(x => idOf(x, root)), others = (input.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(id => id && !own.includes(id));
+    const ids = [...others, ...own.filter(id => { const x = root.getElementById(id); return x && !x.hidden && x.textContent.trim(); })].join(' ');
+    if (ids) set(input, 'aria-describedby', ids); else input.removeAttribute('aria-describedby');
+    if (error) set(input, 'aria-invalid', wrong);
+  },
+  on: {
+    input(e) { judge(partOf(e, name), false); },
+    change(e) { judge(partOf(e, name), true); },
+    invalid(e) { judge(partOf(e, name), true); },
+    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${name}"]`)) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+  },
+});
+
+const look = (el, root) => { const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
   const root = el.getRootNode();
@@ -2725,7 +2810,7 @@ function mount(root = document) {
   sync(root);
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
-    // `added` is new with all that is in it. Of `changed`, the parts round a change, only the part itself is looked at: an app may write a word for each step of a drag
+    // `added`: new, with all that is in it. `changed`: only the part itself is looked at, for an app may write a word for each step of a drag
     const added = new Set(), changed = new Set();
     const round = el => { for (let up = el?.closest(EACH); up; up = up.parentElement?.closest(EACH)) changed.add(up); };
     // an output outside the part: its words are of the part that has its `for`
@@ -2737,14 +2822,14 @@ function mount(root = document) {
       for (const node of r.addedNodes) if (node.nodeType === 1) { added.add(node); within(node, 'output[for]').forEach(spoken); }
     }
     // sync goes down: what is in an added element is done with it
-    const inAdded = el => { for (let up = el; up; up = up.parentElement) if (added.has(up)) return true; return false; };
+    const inAdded = el => !!el && (added.has(el) || inAdded(el.parentElement));
     for (const el of added) if (el.isConnected && !inAdded(el.parentElement)) sync(el);
     for (const el of changed) if (el.isConnected && !inAdded(el)) look(el, root);
   });
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isOff, isControlled, send, write, noThrow, turn, redrawn, chosen, rove, pick, arrows, entry, sync, mount };
 })();
 M['button'] = (() => {
 // Button: native. The library adds one thing: a button with aria-pressed turns on and off.
@@ -2762,9 +2847,13 @@ M['contents'] = (() => {
 const { all, define, isControlled, send, set } = M['core'];
 
 const PART = 'contents', SLACK = 40; // px: a place that is this near under the line is read already
-const following = new Set(), panes = new WeakSet();
+const following = new Set(), roots = new WeakSet();
 const linksOf = el => all(el, '[data-el="link"]');
-const placeOf = (link, root) => root.getElementById(link.getAttribute('href')?.slice(1) ?? '');
+/** The place in the page that a link goes to: as the browser finds it, by the name as it is written, or with its signs read (caf%C3%A9). */
+function placeOf(link, root) {
+  const name = link.getAttribute('href')?.slice(1) ?? '';
+  try { return root.getElementById(name) ?? root.getElementById(decodeURIComponent(name)); } catch { return null; }
+}
 
 function mark(el) {
   linksOf(el).forEach((link, i) => {
@@ -2789,26 +2878,24 @@ function follow(root) {
     if (at && at !== +el.dataset.at && send(el, { at, link: linksOf(el)[at - 1], by: 'scroll' })) { el.dataset.at = at; mark(el); }
   }
 }
-// a pane that scrolls in the page: its event does not go up, so the pane itself is heard
-function hear(el, root) {
-  for (let up = linksOf(el).map(link => placeOf(link, root)).find(Boolean)?.parentElement; up && up !== document.body; up = up.parentElement) {
-    if (!/auto|scroll/.test(getComputedStyle(up).overflowY)) continue;
-    if (!panes.has(up)) { panes.add(up); up.addEventListener('scroll', () => follow(root), { passive: true }); }
-    return;
-  }
+// a pane that scrolls in the page: its event does not go up, so it is heard on the way down. A text that comes later has its pane then
+function hear(root) {
+  if (roots.has(root)) return;
+  roots.add(root);
+  root.addEventListener('scroll', e => { if (e.target !== root && following.size) follow(root); }, { capture: true, passive: true });
 }
 
 define(PART, {
   sync(el, root = el.getRootNode()) {
     if (el.hasAttribute('data-follow') && !isControlled(el)) {
-      if (!following.has(el)) { following.add(el); hear(el, root); }
+      if (!following.has(el)) { following.add(el); hear(root); }
       if (!el.hasAttribute('data-at')) el.dataset.at = read(el, root) || 1;
     } else following.delete(el);
     if (el.hasAttribute('data-at')) mark(el);
   },
   on: { scroll(e, root) { if (following.size) follow(root); } },
 });
-return {  };
+return { placeOf };
 })();
 M['continue'] = (() => {
 // Continue: a link back to the last page that a person read, or a link to begin when there is none. What is kept, and where, is the app's.
@@ -2836,8 +2923,9 @@ M['copy'] = (() => {
 //   import './copy.js'; import { mount } from './core.js'; mount(document);
 const { define, isOff, named, partOf, send } = M['core'];
 
-const PART = 'copy', SAID = 1600; // ms that the button says it
-const own = new WeakMap(); // button -> its words at rest
+const PART = 'copy', SAID = 1600, HELD = 8000; // ms that the button says it: done, and refused, for then a person has something to do
+const shown = new WeakMap(); // button -> what it says now for a while: { words, own: its words at rest, timer }
+const waits = new WeakSet(); // the clipboard has not answered yet
 
 // the first words in the button: a sign beside them stays
 function wordsIn(button) {
@@ -2845,25 +2933,38 @@ function wordsIn(button) {
   while (texts.nextNode()) { const text = /** @type {Text} */ (texts.currentNode); if (text.data.trim()) return text; }
   return null;
 }
-function say(button, state, words) {
-  const text = wordsIn(button);
-  if (text && !own.has(button)) own.set(button, text.data);
-  if (state) button.dataset.state = state; else delete button.dataset.state;
-  if (text) text.data = words ?? own.get(button);
+function say(el, button, state, words) {
+  const text = wordsIn(button), was = shown.get(button);
+  clearTimeout(was?.timer);
+  if (state) {
+    button.dataset.state = state;
+    shown.set(button, { words, own: was ? was.own : text?.data, timer: setTimeout(() => say(el, button), state === 'copied' ? SAID : HELD) });
+    if (text) text.data = words;
+  } else {
+    delete button.dataset.state;
+    shown.delete(button);
+    // new words that the app wrote meanwhile stay
+    if (text && text.data === was?.words) text.data = was.own;
+  }
+  // a screen reader hears it from a live region; not each one reads a button again
+  const said = named(el, 'said');
+  if (said) said.textContent = words ?? '';
 }
 
 define(PART, {
   on: {
     click(e) {
       const el = partOf(e, PART), button = el && e.target.closest('[data-el="button"]'), from = button && named(el, 'text');
-      if (!from || isOff(button) || button.dataset.state === 'copied') return;
+      if (!from || isOff(button) || button.dataset.state === 'copied' || waits.has(button)) return;
       const text = from.value ?? from.textContent, [done, refused] = (el.dataset.words ?? 'Copied|Selected: copy it by hand').split('|');
       if (!send(el, { text })) return;
-      const ok = () => { say(button, 'copied', done); setTimeout(() => say(button), SAID); };
+      const ok = () => { waits.delete(button); say(el, button, 'copied', done); };
       const no = () => {
+        waits.delete(button);
         if (from.select) from.select(); else getSelection().selectAllChildren(from);
-        say(button, 'refused', refused);
+        say(el, button, 'refused', refused);
       };
+      waits.add(button);
       if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(ok, no); else no();
     },
   },
@@ -2879,6 +2980,7 @@ const { all, define, give, isControlled, named, partOf, send, set, within } = M[
 
 const PART = 'drawer', OPEN = `[data-part="${PART}"][data-open]`;
 const heard = new WeakMap(); // root -> the media queries that it hears
+const used = new WeakMap(); // drawer -> the opener that a person used
 const isSide = el => !!el.dataset.side && matchMedia(el.dataset.side).matches;
 const headOf = group => named(group, 'head'), isUnfolded = group => headOf(group)?.getAttribute('aria-expanded') === 'true';
 const of = (root, name, el) => all(root, `[data-${name}="${CSS.escape(el.id)}"]`);
@@ -2904,7 +3006,7 @@ function shut(el) {
   draw(el, el.getRootNode(), false);
   return true;
 }
-const back = (el, root) => { if (shut(el)) of(root, 'drawer', el)[0]?.focus(); };
+const back = (el, root) => { if (shut(el)) [used.get(el), ...of(root, 'drawer', el)].find(opener => opener?.isConnected && opener.checkVisibility({ visibilityProperty: true }))?.focus(); };
 // the other groups that must close when this one opens
 const others = group => { const set_ = group.closest('[data-accordion]'); return set_ ? all(set_, '[data-el="group"]').filter(other => !other.contains(group) && isUnfolded(other)) : []; };
 /** Open the group of the page that one is on: no event, for no person asked for it. */
@@ -2916,11 +3018,11 @@ function unfold(group) {
 define(PART, {
   sync(el, root = el.getRootNode()) {
     const media = el.dataset.side, known = heard.get(root) ?? heard.set(root, new Set()).get(root);
-    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, `[data-part="${PART}"]`)) if (one.dataset.side === media && !shut(one)) draw(one, root, false); }); }
+    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, `[data-part="${PART}"]`)) if (one.dataset.side === media && !shut(one) && !isControlled(one) && !one.hasAttribute('data-open')) draw(one, root, false); }); }
     if (isSide(el) && el.hasAttribute('data-open')) shut(el);
     draw(el, root, el.hasAttribute('data-open'));
     for (const group of all(el, '[data-el="group"]')) if (headOf(group)) give(headOf(group), 'aria-expanded', false);
-    for (const one of all(el, '[data-accordion]')) all(one, '[data-el="group"]').filter(isUnfolded).slice(1).forEach(group => set(headOf(group), 'aria-expanded', false));
+    for (const one of within(el, '[data-accordion]')) all(one, '[data-el="group"]').filter(isUnfolded).slice(1).forEach(group => set(headOf(group), 'aria-expanded', false));
   },
   // an opener or a scrim that came after the drawer
   opens(el, root) {
@@ -2931,8 +3033,13 @@ define(PART, {
       const at = e.target.closest?.('[data-drawer], [data-scrim]');
       if (at) {
         const el = root.getElementById(at.dataset.drawer ?? at.dataset.scrim);
-        if (el?.dataset.part === PART) at.dataset.drawer ? open(el, root) : back(el, root);
-        return;
+        // its drawer was taken out of the page while it was open: what it left goes too
+        if (!el) { at.removeAttribute('data-open'); if (at.dataset.drawer) set(at, 'aria-expanded', false); return; }
+        if (el.dataset.part !== PART) return;
+        // the keyboard can reach an opener behind the open drawer: there it closes
+        if (!at.dataset.drawer || el.hasAttribute('data-open')) return back(el, root);
+        used.set(el, at);
+        return open(el, root);
       }
       const el = partOf(e, PART), head = el && e.target.closest('[data-el="head"]'), group = head?.closest('[data-el="group"]');
       if (!el) return;
@@ -2943,7 +3050,10 @@ define(PART, {
       // a link goes to another place: the drawer is out of its way
       } else if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.target.closest('a[href]')) shut(el);
     },
-    keydown(e, root) { if (e.key === 'Escape' && !e.defaultPrevented) for (const el of all(root, OPEN)) back(el, root); },
+    keydown(e, root) {
+      // a dialog over it takes Escape for itself
+      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog:modal') && !root.querySelector('dialog:modal')) for (const el of all(root, OPEN)) back(el, root);
+    },
   },
 });
 return { shut, unfold };
@@ -2951,13 +3061,17 @@ return { shut, unfold };
 M['reader'] = (() => {
 // Reader: a long text in steps. It shows one step at a time or the whole, says which one is read and how far that is, and finds the step of a link.
 // It comes from the reading layout of github.com/apcanario/learning at 9daef92: kit/shell.js:107 to :169.
-//   import './button.js'; import './contents.js'; import './reader.js'; import { mount } from './core.js'; mount(document);
+//   import './reader.js'; import { mount } from './core.js'; mount(document);   the list of the steps (contents) and the button of the whole come with it
 //   el.addEventListener('partchange', e => { if (e.target === el && e.detail.at) localStorage.setItem('page', e.detail.at); });   data-at="3" is where it begins
+
+const { placeOf } = M['contents'];
 const { all, define, named, partOf, send, set, sync, write } = M['core'];
 
 const PART = 'reader', STEP = '[data-el="step"]';
 const drawn = new WeakMap(); // reader -> the place, the whole and the count that it shows: what a link opened after the last step stays open until one of them changes
-const stepsOf = el => all(el, STEP), isWhole = el => el.hasAttribute('data-whole');
+// a pager in the text has steps too: those of this reader stand in no other part
+const stepsOf = el => all(el, STEP).filter(step => step.parentElement.closest('[data-part]') === el), isWhole = el => el.hasAttribute('data-whole');
+const stepOf = (el, target) => stepsOf(el).find(step => step.contains(target));
 const shut = el => { const menu = named(el, 'menu'); if (menu?.open) menu.open = false; };
 
 /** The step at the head of the page: the first one from the top of what scrolls, each other one from its heading. */
@@ -2967,6 +3081,19 @@ function head(el) {
   let pane = step.parentElement;
   while (pane && pane !== document.body && !/auto|scroll/.test(getComputedStyle(pane).overflowY)) pane = pane.parentElement;
   (pane && pane !== document.body ? pane : window).scrollTo(0, 0);
+  // something stands over the reader, and its first step is not there yet
+  const top = (named(step, 'head') ?? step).getBoundingClientRect().top;
+  if (top > (pane && pane !== document.body ? pane.getBoundingClientRect().bottom : innerHeight)) (named(step, 'head') ?? step).scrollIntoView();
+}
+/** Was the focus on something that is not shown now? */
+function lost(el) {
+  const at = /** @type {any} */ (el.getRootNode()).activeElement;
+  return !!at && at !== document.body && !at.checkVisibility({ visibilityProperty: true });
+}
+/** The link that was used went away with its step or with the list. A heading that can take the focus (tabindex="-1") gets it: a screen reader reads on there. */
+function follow(el, step) {
+  const at = step && named(step, 'head');
+  if (at?.hasAttribute('tabindex') && lost(el)) at.focus({ preventScroll: true });
 }
 function move(el, to, by) {
   const count = stepsOf(el).length, at = Math.min(Math.max(to, 1), count);
@@ -2983,16 +3110,18 @@ function turnWhole(el, on) {
   el.toggleAttribute('data-whole', on);
   shut(el);
   sync(el);
+  // the button can stand in the list that is closed now: then the way into the list has the focus
+  if (lost(el)) named(el, 'menu')?.querySelector('summary')?.focus({ preventScroll: true });
   if (!on || +el.dataset.at > 1) head(el);
   return true;
 }
 /** Show what an element sits in, its step and each details round it, and bring it into view. It works for an element in no reader too. */
 function reveal(target) {
-  const el = target.closest(`[data-part="${PART}"]`), step = target.closest(STEP);
+  const el = target.closest(`[data-part="${PART}"]`), step = el && stepOf(el, target);
   if (el && step && !isWhole(el)) { const at = stepsOf(el).indexOf(step) + 1; if (at && at !== +el.dataset.at && !move(el, at, 'link')) return; }
   if (el && target.closest('[data-el="end"]')) el.setAttribute('data-end', '');
   for (let round = target.closest('details'); round; round = round.parentElement?.closest('details')) round.open = true;
-  if (el) shut(el);
+  if (el) { shut(el); follow(el, step); }
   target.scrollIntoView();
 }
 
@@ -3002,6 +3131,8 @@ define(PART, {
     if (!count) return;
     const at = Math.min(Math.max(Math.trunc(el.dataset.at) || 1, 1), count), whole = isWhole(el), contents = el.querySelector('[data-part="contents"]');
     set(el, 'data-at', at);
+    // from here on only the step that is on is shown
+    set(el, 'data-count', count);
     steps.forEach((step, i) => step.toggleAttribute('data-on', whole || i + 1 === at));
     if (contents) { set(contents, 'data-at', at); contents.toggleAttribute('data-follow', whole); sync(contents); }
     const link = contents && all(contents, '[data-el="link"]')[at - 1];
@@ -3017,13 +3148,13 @@ define(PART, {
       // a tap beside the open list closes it
       for (const menu of all(root, `[data-part="${PART}"] [data-el="menu"][open]`)) if (!menu.contains(e.target) && !menu.closest('[hidden]')) menu.open = false;
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const link = e.target.closest?.('a[href^="#"]'), el = link && partOf(e, PART), target = el && root.getElementById(link.getAttribute('href').slice(1));
+      const link = e.target.closest?.('a[href^="#"]'), el = link && partOf(e, PART), target = el && placeOf(link, root);
       if (!target || !el.contains(target)) return;
       e.preventDefault();
-      const at = link.dataset.el === 'link' ? stepsOf(el).indexOf(target.closest(STEP)) + 1 : 0;
+      const at = link.dataset.el === 'link' ? stepsOf(el).indexOf(stepOf(el, target)) + 1 : 0;
       if (!at || isWhole(el)) return reveal(target);
       shut(el);
-      if (move(el, at, 'link')) head(el);
+      if (move(el, at, 'link')) { follow(el, stepsOf(el)[at - 1]); head(el); }
     },
     partchange(e) {
       const el = partOf(e, PART), { on, at } = e.detail ?? {};
@@ -3038,6 +3169,8 @@ return { reveal };
 })();
 M['theme'] = (() => {
 // Theme: a button that turns a page from dark to light and back. With no choice yet it begins at what the system asks for.
+// The page has the mode in data-theme, or in the attribute that data-attribute names: the looks of this library read data-mode.
+// With data-attribute a page that says no mode gets the one of the system at mount(): those looks know no system.
 // The library keeps nothing: the app stores the choice, and writes it on the page before the first picture, or the page flashes.
 // It comes from github.com/apcanario/learning at 9daef92: kit/shell.js:343 to :345.
 //   import './theme.js'; import { mount } from './core.js'; mount(document);
@@ -3046,15 +3179,20 @@ const { define, isOff, partOf, send, set } = M['core'];
 
 const PART = 'theme', MODES = ['dark', 'light'];
 const pageOf = (el, root) => (el.dataset.for && root.getElementById(el.dataset.for)) || document.documentElement;
+const bySystem = () => matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 
 define(PART, {
+  sync(el, root = el.getRootNode()) {
+    const page = pageOf(el, root), name = el.dataset.attribute;
+    if (name && !MODES.includes(page.getAttribute(name))) set(page, name, bySystem());
+  },
   on: {
     click(e, root) {
       const el = partOf(e, PART);
       if (!el || isOff(el)) return;
-      const page = pageOf(el, root), chosen = page.dataset.theme, now = MODES.includes(chosen) ? chosen : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      const page = pageOf(el, root), name = el.dataset.attribute ?? 'data-theme', chosen = page.getAttribute(name), now = MODES.includes(chosen) ? chosen : bySystem();
       const value = now === 'dark' ? 'light' : 'dark';
-      if (send(el, { value })) set(page, 'data-theme', value);
+      if (send(el, { value })) set(page, name, value);
     },
   },
 });
@@ -3064,10 +3202,10 @@ M['wide'] = (() => {
 // Wide: a frame in which a drawing or a table that is wider than the screen scrolls sideways. It says on which side there is more, shows a line of words only then, and opens where the drawing begins.
 // It comes from the figures of github.com/apcanario/learning at 9daef92: kit/shell.js:75 to :106.
 //   import './wide.js'; import { mount } from './core.js'; mount(document);
-const { define, isControlled, named, set } = M['core'];
+const { define, give, isControlled, named, set } = M['core'];
 
 const PART = 'wide', AIR = 12; // px of the empty margin that stay in view before the drawing
-const seen = new WeakSet();
+const seen = new WeakSet(), stops = new WeakSet(); // the frames that are heard; those that this file made a stop for the keyboard
 const cueOf = el => el.nextElementSibling?.dataset.el === 'cue' ? el.nextElementSibling : null;
 
 function edges(el) {
@@ -3089,6 +3227,9 @@ function measure(el) {
   if (!el.clientWidth) return;
   const more = el.scrollWidth > el.clientWidth + 1, cue = cueOf(el);
   if (cue && cue.hidden === more) cue.hidden = !more;
+  // the arrows scroll it: a stop for the keyboard, when the app gave it a name
+  if (more && !el.hasAttribute('tabindex') && (el.ariaLabel || el.hasAttribute('aria-labelledby'))) { stops.add(el); set(el, 'tabindex', 0); give(el, 'role', 'region'); }
+  else if (!more && stops.delete(el)) el.removeAttribute('tabindex');
   if (more) begin(el);
   edges(el);
 }

@@ -7,8 +7,8 @@
 //   npm run front -- --only "reader"     the stills, cases or walk with this in the name (address: the walk alone)
 //   npm run front -- all                 each difference, not the first 40
 // 3 minutes on 4 cores, 2 for the faults. A browser of the machine: CHROMIUM_PATH.
-// Parts: files (byte for byte), stills (each kind of page, 4 sizes, 2 modes: picture, text, tree, styles), cases (cases.mjs), walk (every address, one time), script (no script).
-// A difference that is meant is a line in known.json, with its reason. Exit 0: none but those.
+// Parts: files (byte for byte), stills (each kind of page, 6 sizes, 2 modes: picture, text, tree, styles), cases (cases.mjs), walk (every address, one time), script (no script).
+// A difference that is meant is a line in known.json, with its reason. Exit 0: none but those, and each of those is there.
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -48,7 +48,7 @@ function differ(where, a, b) {
   if (JSON.stringify(a) !== JSON.stringify(b)) tell(where, 'all', a, b);
 }
 const differ2 = (where, k, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) tell(where, String(k), JSON.stringify(a), JSON.stringify(b)); };
-const lines = (where, what, a, b) => { if (a.join('\n') === b.join('\n')) return; const i = a.findIndex((l, n) => l !== b[n]); tell(where, what, a[i < 0 ? b.length : i] ?? '(nothing)', b[i < 0 ? a.length : i] ?? '(nothing)'); };
+const lines = (where, what, a, b) => { if (a.join('\n') === b.join('\n')) return; if (a.length === b.length) return a.forEach((l, n) => { if (l !== b[n]) tell(where, what, l, b[n]); }); const i = a.findIndex((l, n) => l !== b[n]); tell(where, what, a[i < 0 ? b.length : i] ?? '(nothing)', b[i < 0 ? a.length : i] ?? '(nothing)'); };
 // the browser draws the edge of a curve a hair lighter or darker from one time to the next (seen: 8 of 255): that is no difference
 const HAIR = 12;
 function alike(a, b) {
@@ -88,7 +88,7 @@ async function compare(where, a, b, sa, sb) {
 }
 const kinds = Object.entries(KINDS);
 function stills(browser, urls) {
-  const jobs = Object.keys(SIZES).filter(s => s !== 'mouse').flatMap(size => [false, true].map(light => async () => {
+  const jobs = Object.keys(SIZES).filter(s => !['mouse', 'turned'].includes(s)).flatMap(size => [false, true].map(light => async () => {
     const all = kinds.filter(([k]) => wants(`${k}, ${size}, ${light ? 'light' : 'dark'}`));
     if (!all.length) return 0;
     const both = await Promise.all(urls.map(u => open(browser, u, { size, light, at: 'home' })));
@@ -166,6 +166,7 @@ async function noScript(browser, urls) {
 }
 
 SIZES.mouse = { viewport: { width: 600, height: 900 } };
+SIZES.turned = { viewport: { width: 740, height: 360 }, isMobile: true, hasTouch: true };
 /** Both sites, all parts or what `only` names. Most of the time is waiting, so the parts run beside each other. */
 export function run(browser, urls, { only, folders } = {}) {
   const store = { only, found: [], total: { pictures: 0, links: 0, dead: 0 }, did: [], unsteady: 0 };
@@ -192,10 +193,13 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
     new_.slice(0, args.includes('all') ? undefined : 40).forEach(print);
     for (const k of KNOWN.meant) console.log(`meant (${k.used ?? 0} times): ${k.where} ${k.what}: ${k.why}`);
     console.log(did.join('\n'));
+    // a line of a whole run that meets nothing: what was meant is not there any more
+    const idle = flag('--only') || args.includes('twice') || flag('--old') ? [] : KNOWN.meant.filter(k => !k.used);
+    idle.forEach(k => console.log(`NOT THERE  meant, and not seen: ${k.where} ${k.what}`));
     if (total.links) console.log(`${total.pictures} pictures, ${total.links} links, ${total.dead} of them to nowhere`);
     if (unsteady) console.log(`${unsteady} seen one time and not the second`);
     console.log(new_.length ? `${new_.length} differences` : `0 differences${found.length ? ` but ${found.length} that are meant` : ''}`);
-    process.exitCode = new_.length ? 1 : 0;
+    process.exitCode = new_.length || idle.length ? 1 : 0;
     await Promise.all(sites.map(s => s.stop()));
   }
   await browser.close();

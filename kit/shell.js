@@ -1,5 +1,5 @@
 (function(parts){
-  // LEARN-1 (24 Dec 2026): what a part does is the library's (kit/lib/, kit/parts/; kit/library.py puts them in this script as
+  // LEARN-1 (24 Dec 2026): what a part does is the library's (kit/lib/; kit/library.py puts them in this script as
   // `parts`): the menu, the reader bar, the list of sections, continue, the wide figure, the copy box and the theme button. Here
   // is what is the site's: its pages, addresses and history, what is stored, and the words. The library sends `partchange`
   // before a change; its state is in attributes, which design/theme.css draws.
@@ -298,7 +298,16 @@
   // a hash change popstate has not routed already (an older browser fires hashchange alone for a plain hash link)
   window.addEventListener('hashchange',function(e){if(DBG)dbg('hashchange '+String(e.oldURL||'').replace(/^[^#]*/,'')+' -> '+String(e.newURL||'').replace(/^[^#]*/,'')+(location.hash!==routed?', routed here':', already routed'));
     if(location.hash!==routed)routeTo(history.state);});
+  // LEARN-2: the library asks checkVisibility() before it gives the focus back; Safari has it since 17.4. Without it the menu and "Whole unit" would stop half way
+  if(!Element.prototype.checkVisibility)Element.prototype.checkVisibility=function(){return this.getClientRects().length>0&&getComputedStyle(this).visibility==='visible';};
   // the listeners of the library come last: a link that the site routes is routed by then
   parts.mount(document);
+  // LEARN-2: back to the first section is the top of the page here, with the unit's title, also when its heading is under the
+  // fold (102 of 270 units on a phone of 360 px). The library goes to the heading then. And after "Whole unit" with a finger or a mouse (detail
+  // is 0 for a key) the library puts the focus on the bar: Space would open the list and not scroll. docs/plans/learn-2/README.md has both changes
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-part="reader"] :is([data-el="link"],[data-el="whole"])');
+    if(!a||a.dataset.el==='link'&&!e.defaultPrevented)return;
+    var p=a.closest('[data-part="reader"]'),bar=p.querySelector('.secmenu>summary');if(e.detail&&a.dataset.el==='whole'&&document.activeElement===bar)bar.blur();
+    if(p.dataset.at==='1'&&!p.hasAttribute('data-whole'))window.scrollTo(0,0);});
   routeTo(history.state);
 })(__PARTS__);

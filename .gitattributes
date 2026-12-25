@@ -1,4 +1,2 @@
-# The files of kit/lib/ and kit/parts/ are copies, held by their bytes (kit/library.py)
+# The files of kit/lib/ are copies, held by their bytes (kit/library.py)
 kit/lib/* -text
-kit/parts/* -text
-docs/plans/learn-1/lib/* -text
