@@ -16,7 +16,7 @@ const NAMES = (id: string): string[] => {
     const table = f.matches('.tbl'), fig = f.closest('figure');
     const from = table ? [...f.querySelectorAll('tr')].map(r => [...r.children].map(clean).filter(Boolean).join(', ')).find(Boolean) ?? '' : clean(fig?.querySelector('.viz-title')) || clean(fig?.querySelector('figcaption'));
     const name = f.ariaLabel ?? '', words = name.replace(/^(Table|Figure): /, '').replace(/…$/, '');
-    return name.startsWith(table ? 'Table: ' : 'Figure: ') && words.length > 1 && from.startsWith(words) && !/\s(c|[A-Z])$/.test(words) ? [] : [`the name of a frame is "${name}", its words are "${from.slice(0, 80)}"`];
+    return name.startsWith(table ? 'Table: ' : 'Figure: ') && words.length > 1 && from.startsWith(words) && !(from[words.length] === '.' && /[\s(](c|[A-Z])$/.test(words)) ? [] : [`the name of a frame is "${name}", its words are "${from.slice(0, 80)}"`];
   });
 };
 const NONE = 'no unit or report changed since the last passed run; left out of this scoped run';
