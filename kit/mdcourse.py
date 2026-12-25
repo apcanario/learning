@@ -586,10 +586,14 @@ def build(m, crumbs, theme, pill_next, chev, kit):
         # (the course and the unit) with its status pill, the unit's name, its modules' codes, three stats (modules
         # written, in all, hours of reading) and its patch (its modules as rises by their words, one not yet written
         # flat). A written module's row opens its reading page, another's its brief. The units stand under the
-        # syllabus's own headings (Core, Deep dives), each a part as a history course home has them.
+        # syllabus's own headings (Core, Deep dives), each a part as a history course home has them. LEARN-4 (25 Dec
+        # 2026): where the pack gives them, the tile has the unit's sentence in place of its modules' codes, and the
+        # units stand under the pack's parts, with their number, dates and sentence.
         urow = {u[0]: u for u in sc['units']}
         parts, secs = '', []
+        part_of = {n: p for p in sc.get('sparts', []) for n in p[2]}
         for n, name, sec, ms in SU:
+            sec = part_of.get(n, sec)
             if not secs or secs[-1][0] != sec:
                 secs.append((sec, []))
             secs[-1][1].append((n, name, ms))
@@ -608,7 +612,7 @@ def build(m, crumbs, theme, pill_next, chev, kit):
                         rows += f'<a class="hrow soon" href="#{BP}{x.lower()}" data-target="{BP}{x.lower()}"><span class="n">{x}</span><span class="t">{e(title)}<small>{e(scope)}</small></span>{pill_next if x == d.NEXT_UNIT else SOON}</a>'
                 words = sum(m['wby'][x] for x in have)
                 span = ms[0] if len(ms) == 1 else f'{ms[0]} to {ms[-1]}'
-                ut += kit['tile']([m['short'], f'Unit {n}'], col, name, e(f'Module{"" if len(ms) == 1 else "s"} {span}'),
+                ut += kit['tile']([m['short'], f'Unit {n}'], col, name, e(sc.get('swhy', {}).get(n) or f'Module{"" if len(ms) == 1 else "s"} {span}'),
                                   stats=[(len(have), 'modules written'), (len(ms), 'in all'), (kit['hours'](words), 'h of reading')],
                                   pill=kit['pill'](status), patch=kit['patch']([(x, m['wby'].get(x) if x in read_of else None) for x in ms], pt(col), ph[k]),
                                   disclosure=f'<div class="hrows">{rows}</div>', cls='' if have else ' pending',
@@ -616,6 +620,10 @@ def build(m, crumbs, theme, pill_next, chev, kit):
                 k += 1
             nm = sum(len(ms) for _, _, ms in us)
             span = f'Unit {us[0][0]}' if len(us) == 1 else f'Units {us[0][0]}–{us[-1][0]}'
+            if part_of:
+                num, title, _, when, ctx_line = sec
+                parts += kit['part'](num, e(title), span, nm, e(when), e(ctx_line), ut)
+                continue
             parts += (f'<section class="part{" deep" if sec.lower().startswith("deep") else ""}"><header class="phd"><div class="ptx"><div class="pmeta"><span>{span}</span>'
                       f'<span>{nm} modules</span></div><h2>{e(sec)}</h2></div></header><div class="cgrid">{ut}</div></section>')
         listing = parts
@@ -626,6 +634,8 @@ def build(m, crumbs, theme, pill_next, chev, kit):
     start = (f'<a class="hbtn start" href="#{read_of[first[0]]["id"]}" data-target="{read_of[first[0]]["id"]}"><span>Start the course</span><b>{e(first[0] + " " + first[1])}</b></a>' if first
              else f'<a class="hbtn start" href="#{BR}" data-target="{BR}"><span>Open the course</span><b>No {NOUN} written yet · the briefs</b></a>')
     frame = getattr(d, 'FRAME', '') if sc is courses[0] else ''      # the frame is shown on the data file's first course
+    E = sc.get('era')
+    era = kit['era'](*(e(E[k]) for k in ('title', 'range', 'aria', 'note')), E['eras'], E['ticks']) + '\n  ' if E else ''
     P.insert(0, panel(ctx, 'course', f'''
   <header class="hero has-topo">
     {layer}
@@ -637,7 +647,7 @@ def build(m, crumbs, theme, pill_next, chev, kit):
     <div class="hlinks"><a class="hbtn cont" href="#{ctx}" data-course="{ctx}" hidden><span>Continue</span><b></b></a>{start}<a class="hbtn alt" href="#{BR}" data-target="{BR}"><span>Briefs</span><b>Every {NOUN}'s brief, copyable</b></a></div>
   </header>
   <section class="howto edge" style="--hc:var(--blue)"><h2>What you will be able to do</h2><p>{e(sc['goal'][0].upper() + sc['goal'][1:])}</p><ul>{sc['outcomes']}</ul><p class="over">{d.COURSE_NOTE}</p></section>
-  {listing}
+  {era}{listing}
   {frame}
   <a class="hbtn alt wide" href="#{ctx}-build" data-target="{ctx}-build"><span>How it is built</span><b>Method, build order, briefs, sources, changelog.</b></a>
   <a class="hbtn alt wide" href="#{ctx}-built" data-target="{ctx}-built"><span>How it was built</span><b>The model behind each {NOUN}, every check with its verdict, the flags still open.</b></a>
