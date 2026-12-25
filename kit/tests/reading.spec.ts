@@ -9,6 +9,16 @@ import { js, call, runReports, reports, guardPages, consoleErrors, shards, full 
 const STEP_JS = js('step'), SRC_JS = js('src'), SETTLE_JS = js('settle');
 const PHONE = { width: 390, height: 844, mobile: true };
 const SHARDS = shards(runReports.length, 8);
+/** Backlog 67: the name of each frame begins with what it is, and goes on with the title, the caption or the first row with words, from its first letter. */
+const NAMES = (id: string): string[] => {
+  const clean = (e?: Element | null) => (e?.textContent ?? '').replace(/[\s\u2060]+/g, ' ').trim();
+  return [...document.querySelectorAll<HTMLElement>(`#${id} .report :is(.viz-scroll, .tbl)`)].flatMap(f => {
+    const table = f.matches('.tbl'), fig = f.closest('figure');
+    const from = table ? [...f.querySelectorAll('tr')].map(r => [...r.children].map(clean).filter(Boolean).join(', ')).find(Boolean) ?? '' : clean(fig?.querySelector('.viz-title')) || clean(fig?.querySelector('figcaption'));
+    const name = f.ariaLabel ?? '', words = name.replace(/^(Table|Figure): /, '').replace(/…$/, '');
+    return name.startsWith(table ? 'Table: ' : 'Figure: ') && words.length > 1 && from.startsWith(words) && !/\s(c|[A-Z])$/.test(words) ? [] : [`the name of a frame is "${name}", its words are "${from.slice(0, 80)}"`];
+  });
+};
 const NONE = 'no unit or report changed since the last passed run; left out of this scoped run';
 
 for (const shard of SHARDS) test(`reading: the stepper ${shard + 1}/${SHARDS.length}`, async ({ open }) => {
@@ -26,6 +36,7 @@ for (const shard of SHARDS) test(`reading: the stepper ${shard + 1}/${SHARDS.len
     const res = await call(page, STEP_JS, pid);
     sections += res.n;
     bad.push(...res.bad.slice(0, 4).map((b: string) => `${pid}: ${b}`));
+    bad.push(...(await page.evaluate(NAMES, pid)).slice(0, 4).map(b => `${pid}: ${b}`));
     bad.push(...(await call<string[]>(page, SRC_JS, pid)).map(b => `${pid}: ${b}`));
   }
   console.log(`reading ${shard + 1}/${SHARDS.length}: ${mine.length} units and reports, ${sections} sections`);
@@ -109,7 +120,10 @@ const focused = (page: Page) => page.evaluate(() => { const a = document.activeE
 for (const [answer, words] of [['takes it', 'copied'], ['refuses', 'selected, copy manually']] as const) test(`ear: a screen reader hears "${words}" when the browser ${answer}`, async ({ open }) => {
   const page = await open({ ...PHONE, before: ctx => ctx.addInitScript(no => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => no ? Promise.reject(new Error('no')) : Promise.resolve() } }), answer === 'refuses') });
   let box = page.locator('nothing');
-  for (const id of await kinds(page, 'syllabus')) { await go(page, id); box = page.locator(`#${id} .pbox`).filter({ visible: true }).first(); if (await box.count()) break; }
+  for (const id of [...await kinds(page, 'syllabus'), ...await kinds(page, 'report')]) {
+    await go(page, id); await page.$$eval(`#${id} details:has(.pbox)`, ds => ds.forEach(d => { (d as HTMLDetailsElement).open = true; }));
+    box = page.locator(`#${id} .pbox`).filter({ visible: true }).first(); if (await box.count()) break;
+  }
   test.skip(!await box.count(), 'this edition has no prompt to copy');
   // a live region is heard only when it was there, and empty, before its words come
   const said = box.getByRole('status');
@@ -149,9 +163,9 @@ test('keyboard: a wide figure and a wide table are a stop, with a name, and the 
     await go(page, pid);
     await page.evaluate(id => document.querySelector<HTMLElement>(`#${id} .stepbar .whole`)!.click(), pid);
     await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-    for (const f of await page.$$eval(`#${pid} :is(.viz-scroll, .report .tbl)`, fs => (fs as HTMLElement[]).filter(f => f.clientWidth).map((f, i) => ({ i, what: f.matches('.tbl') ? 'table' : 'figure', wide: f.scrollWidth > f.clientWidth + 1, stop: f.tabIndex === 0, name: f.ariaLabel ?? '', role: f.getAttribute('role') })))) {
+    for (const f of await page.$$eval(`#${pid} :is(.viz-scroll, .report .tbl)`, fs => (fs as HTMLElement[]).filter(f => f.clientWidth).map((f, i) => ({ i, what: f.matches('.tbl') ? 'table' : 'figure', wide: f.scrollWidth > f.clientWidth + 1, stop: f.tabIndex === 0, role: f.getAttribute('role') })))) {
       if (f.wide) found[f.what]++;
-      if (f.stop !== f.wide || f.wide && f.role !== 'region' || f.name.length < 8 || f.name.length > 130) bad.push(`${pid}, frame ${f.i + 1}: ${JSON.stringify(f)}`);
+      if (f.stop !== f.wide || f.role !== 'group') bad.push(`${pid}, frame ${f.i + 1}: ${JSON.stringify(f)}`);
     }
     if (found.figure && found.table) break;
   }

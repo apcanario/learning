@@ -76,7 +76,7 @@ They need a new word in the markup, and they change what a screen reader or a ke
 
 `design/theme.css` gives the two new stops the ring that the site has. The fade of a wide frame goes while the ring is on it.
 
-For the library, not done: a frame that fits the screen keeps its name and has no role, and ARIA allows no name on an element with no role. `kit/lib/wide.js` can give the name and the role together, only while there is more (the app writes the name in `data-name`, for example), and take both away again.
+The role of a frame is `group` here, set before the library gives `region`. For the library, not done: with `region` a frame that fits has a name and no role, which ARIA does not allow, and a page with 28 wide figures has 28 landmarks.
 
 ## The proof
 

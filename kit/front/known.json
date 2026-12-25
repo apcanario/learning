@@ -13,10 +13,19 @@
       "why": "Backlog 67: the script and the CSS of the page. No other file is different."
     },
     {
+      "where": "copy, ",
+      "what": "tree",
+      "back": [
+        "\\nstatus \\| live=polite \\| atomic=true \\| relevant=additions text(\\nStaticText \\| (copied|selected, copy manually))$",
+        ""
+      ],
+      "why": "Backlog 67: a screen reader hears \"copied\" or \"selected, copy manually\" from an element that only it finds; it is there, and empty, at rest."
+    },
+    {
       "where": "",
       "what": "tree",
       "back": [
-        "\\nstatus \\| live=polite \\| atomic=true \\| relevant=additions text(\\nStaticText \\| (copied|selected, copy manually))?$",
+        "\\nstatus \\| live=polite \\| atomic=true \\| relevant=additions text$",
         ""
       ],
       "why": "Backlog 67: a screen reader hears \"copied\" or \"selected, copy manually\" from an element that only it finds; it is there, and empty, at rest."
@@ -43,7 +52,7 @@
       "where": "",
       "what": "tree",
       "back": [
-        "^region \\| (Figure|Table): .*? \\| focusable=true",
+        "^group \\| (Figure|Table): .*? \\| focusable=true",
         "generic"
       ],
       "why": "Backlog 67: with that name it is a stop for the keyboard while it is wider than the screen."
@@ -52,7 +61,7 @@
       "where": "",
       "what": "tree",
       "back": [
-        "^(generic|region) \\| Figure: .*$",
+        "^group \\| Figure: .*$",
         "generic"
       ],
       "why": "Backlog 67: a wide figure or table has a name, of its title, the first sentence of its caption or its first row."
@@ -61,7 +70,7 @@
       "where": "",
       "what": "tree",
       "back": [
-        "\\n(generic|region) \\| Table: .*$",
+        "\\ngroup \\| Table: .*$",
         ""
       ],
       "why": "Backlog 67: a wide figure or table has a name, of its title, the first sentence of its caption or its first row. The frame of a table was not in the tree before."

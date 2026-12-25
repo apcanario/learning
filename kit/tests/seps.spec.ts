@@ -46,6 +46,7 @@ test('separators: the sample names reading pages, two in each area, or the one t
     expect(has.length, `${area}: the routes file names no reading page`).toBeGreaterThan(0);
     expect(new Set(reading.sample.filter((id: string) => has.includes(id))).size, `the sample of ${area}, which has ${has.length} reading pages`).toBe(Math.min(2, has.length));
   }
+  expect(new Set(reading.sample).size, 'a page of the sample is in no area').toBe(reading.tracks.reduce((n: number, a: string) => n + Math.min(2, reading.trackPages[a].length), 0));
   expect(reading.poses.length, 'no pose').toBeGreaterThan(0);
 });
 
