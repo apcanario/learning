@@ -153,68 +153,132 @@ outcomes = "<li><strong>Outcome 1.</strong> Place any event, find or king of the
 [[pack.courses.syllabus_units]]
 n = '0'
 name = 'Foundations'
+why = "Three modules that settle what counts as evidence, where the places are and how a date is made, before any raid is told."
 section = 'Core'
 modules = ['NS1', 'NS2', 'NS3']
 [[pack.courses.syllabus_units]]
 n = '1'
 name = 'Before the Vikings'
+why = "The north before the raids: carved ships, bog finds, gold, halls and the first runes, with almost no text to explain any of them."
 section = 'Core'
 modules = ['NS4', 'NS5', 'NS6']
 [[pack.courses.syllabus_units]]
 n = '2'
 name = 'The Viking Age opens: the west'
+why = "Why the raids began, the ships that made them possible, and what they did to Britain, Ireland and Francia, told mostly by the people raided."
 section = 'Core'
 modules = ['NS7', 'NS8', 'NS9', 'NS10', 'NS11', 'NS12']
 [[pack.courses.syllabus_units]]
 n = '3'
 name = 'East and far'
+why = "The rivers to Kiev and Byzantium, the silver of the Caliphate, and the sea road to Iceland, Greenland and Vinland."
 section = 'Core'
 modules = ['NS13', 'NS14', 'NS15', 'NS16']
 [[pack.courses.syllabus_units]]
 n = '4'
 name = 'Society'
+why = "How people lived at home: chieftains and law, farms and slaves, women, towns, weapons, art, and what was done with the dead."
 section = 'Core'
 modules = ['NS17', 'NS18', 'NS19', 'NS20', 'NS21', 'NS22', 'NS23']
 [[pack.courses.syllabus_units]]
 n = '5'
 name = 'Kingdoms and conversion'
+why = "Denmark, Norway and Sweden become kingdoms and turn Christian, Cnut rules England, and Iceland, without a king, writes much of it down."
 section = 'Core'
 modules = ['NS24', 'NS25', 'NS26', 'NS27', 'NS28', 'NS29', 'NS30']
 [[pack.courses.syllabus_units]]
 n = '6'
 name = 'The texts'
+why = "The books the myths come from, taken one by one before the gods: who wrote each, when, and how far from the pagan age."
 section = 'Core'
 modules = ['NS31', 'NS32', 'NS33', 'NS34', 'NS35']
 [[pack.courses.syllabus_units]]
 n = '7'
 name = 'Cosmos and gods'
+why = "The creation, the tree, the gods one at a time, Baldr's death and Ragnarok, each element traced to its earliest witness."
 section = 'Core'
 modules = ['NS36', 'NS37', 'NS38', 'NS39', 'NS40', 'NS41', 'NS42', 'NS43', 'NS44', 'NS45', 'NS46']
 [[pack.courses.syllabus_units]]
 n = '8'
 name = 'Practice and belief'
+why = "Religion as something done: sacrifice, sacred places, seeresses and burial, and what people said about death, fate and a good name."
 section = 'Core'
 modules = ['NS47', 'NS48', 'NS49', 'NS50']
 [[pack.courses.syllabus_units]]
 n = '9'
 name = 'Heroic legend'
+why = "Sigurd and the Volsungs, then Helgi, Völund, Starkad and Ragnar: legends followed from the first carving or verse to the late sagas."
 section = 'Core'
 modules = ['NS51', 'NS52']
 [[pack.courses.syllabus_units]]
 n = '10'
 name = 'Legacy'
+why = "How the Vikings were remade from the antiquarians to the screen, how to read a stone or a museum case, and the final examination."
 section = 'Core'
 modules = ['NS53', 'NS54', 'NS55']
 [[pack.courses.syllabus_units]]
 n = '11'
 name = 'Deep dive I: the ship'
+why = "Six modules on the ship: how it was built and sailed, the great ship graves, the Skuldelev wrecks, and the ship as an image."
 section = 'Deep dives'
 modules = ['DD-NS1', 'DD-NS2', 'DD-NS3', 'DD-NS4', 'DD-NS5', 'DD-NS6']
 [[pack.courses.syllabus_units]]
 n = '12'
 name = 'Deep dive II: reading the sagas'
+why = "Six modules on how a saga works, with close readings of Egil, Njál, Laxdæla and Gísli, then what sagas can prove."
 section = 'Deep dives'
 modules = ['DD-NS7', 'DD-NS8', 'DD-NS9', 'DD-NS10', 'DD-NS11', 'DD-NS12']
+# LEARN-4 (25 Dec 2026): the parts and the era ribbon of the course home, in the form Greece and Rome have; the source of
+# each date is in notes/records-evidence-key.md, "Start page".
+[[pack.courses.parts]]
+num = "I"
+title = "Ground rules"
+units = ["0", "1"]
+when = "before 793"
+ctx = "How the evidence, the map and the dates work, then the long prehistory that ends with the first raids. Almost all of it comes from the ground."
+[[pack.courses.parts]]
+num = "II"
+title = "Out of Scandinavia"
+units = ["2", "3"]
+when = "793 to 1066"
+ctx = "The raids and settlements in the west, the river roads in the east, and the crossing to Iceland and beyond. Most of the writers were on the receiving end."
+[[pack.courses.parts]]
+num = "III"
+title = "At home"
+units = ["4", "5"]
+when = "793 to 1264"
+ctx = "How society worked, how three kingdoms formed and turned Christian, and how the age ended. Iceland carries the story on to 1264."
+[[pack.courses.parts]]
+num = "IV"
+title = "The gods and the heroes"
+units = ["6", "7", "8", "9"]
+when = "pagan stories, written down from 1122 to c. 1270"
+ctx = "The texts first, then the gods, the cult and the legends. Most of the writers were Christians, two to three centuries after the conversion."
+[[pack.courses.parts]]
+num = "V"
+title = "Legacy"
+units = ["10"]
+when = "after 1264"
+ctx = "What later centuries made of the Vikings, how to look at what survives, and the capstone examination."
+[[pack.courses.parts]]
+num = "+"
+title = "Deep dives"
+units = ["11", "12"]
+when = "optional"
+ctx = "The ship, and the reading of sagas, taken further than the core modules could. Best after the units they extend, or after the capstone."
+[pack.courses.era]
+title = "Nearly 1,300 years, to scale"
+range = "AD 1 → 1264"
+aria = "Timeline from AD 1 to 1264, to scale: the Viking Age, 793 to 1066, takes about a fifth; the two centuries after it hold most of the writing."
+note = "The Viking Age is the teal band: 273 years between two dates from England. Most of what is told about its gods was written in the purple band, by Christians. The Bronze Age finds of module NS4 run off the left-hand edge."
+eras = [
+  ["Roman Iron Age", 1, 400, "var(--orange)", "module NS4"],
+  ["Migration Period", 400, 550, "var(--gold)", "module NS5"],
+  ["Vendel or Merovingian Period", 550, 793, "var(--blue)", "modules NS5 to NS7"],
+  ["Viking Age", 793, 1066, "var(--teal)", "units 2 to 5"],
+  ["After the Viking Age", 1066, 1264, "var(--purple)", "modules NS29 and NS30, and the texts of unit 6"],
+]
+ticks = [["AD 1", "0"], ["400", "31.6%"], ["793", "62.7%"], ["1066", "84.3%"], ["1264", "100%"]]
 [[pack.courses.units]]
 code = "NS1"
 title = "How we know anything: the sources and the evidence key"

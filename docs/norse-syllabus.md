@@ -129,6 +129,45 @@ A fourth, smaller outcome: read a rune-stone memorial formula in transliteration
 |  | DD-NS11 | The Vinland sagas and Heimskringla, read as history | Testing saga against spade and annal | NS16, NS25, DD-NS7 |
 |  | DD-NS12 | What the sagas are evidence for: the synthesis | Written last in the course | DD-NS7 to DD-NS11, NS34 |
 
+### The start page
+
+The course home shows these sentences, parts and eras (row LEARN-4, 25 Dec 2026; `courses/norse/course.toml`). The source of each date is in `courses/norse/notes/records-evidence-key.md`.
+
+| Unit | Sentence |
+|---|---|
+| 0 · Foundations | Three modules that settle what counts as evidence, where the places are and how a date is made, before any raid is told. |
+| 1 · Before the Vikings | The north before the raids: carved ships, bog finds, gold, halls and the first runes, with almost no text to explain any of them. |
+| 2 · The Viking Age opens: the west | Why the raids began, the ships that made them possible, and what they did to Britain, Ireland and Francia, told mostly by the people raided. |
+| 3 · East and far | The rivers to Kiev and Byzantium, the silver of the Caliphate, and the sea road to Iceland, Greenland and Vinland. |
+| 4 · Society | How people lived at home: chieftains and law, farms and slaves, women, towns, weapons, art, and what was done with the dead. |
+| 5 · Kingdoms and conversion | Denmark, Norway and Sweden become kingdoms and turn Christian, Cnut rules England, and Iceland, without a king, writes much of it down. |
+| 6 · The texts | The books the myths come from, taken one by one before the gods: who wrote each, when, and how far from the pagan age. |
+| 7 · Cosmos and gods | The creation, the tree, the gods one at a time, Baldr's death and Ragnarok, each element traced to its earliest witness. |
+| 8 · Practice and belief | Religion as something done: sacrifice, sacred places, seeresses and burial, and what people said about death, fate and a good name. |
+| 9 · Heroic legend | Sigurd and the Volsungs, then Helgi, Völund, Starkad and Ragnar: legends followed from the first carving or verse to the late sagas. |
+| 10 · Legacy | How the Vikings were remade from the antiquarians to the screen, how to read a stone or a museum case, and the final examination. |
+| 11 · Deep dive I: the ship | Six modules on the ship: how it was built and sailed, the great ship graves, the Skuldelev wrecks, and the ship as an image. |
+| 12 · Deep dive II: reading the sagas | Six modules on how a saga works, with close readings of Egil, Njál, Laxdæla and Gísli, then what sagas can prove. |
+
+| Part | Title | Units | When | Sentence |
+|---|---|---|---|---|
+| I | Ground rules | 0, 1 | before 793 | How the evidence, the map and the dates work, then the long prehistory that ends with the first raids. Almost all of it comes from the ground. |
+| II | Out of Scandinavia | 2, 3 | 793 to 1066 | The raids and settlements in the west, the river roads in the east, and the crossing to Iceland and beyond. Most of the writers were on the receiving end. |
+| III | At home | 4, 5 | 793 to 1264 | How society worked, how three kingdoms formed and turned Christian, and how the age ended. Iceland carries the story on to 1264. |
+| IV | The gods and the heroes | 6, 7, 8, 9 | pagan stories, written down from 1122 to c. 1270 | The texts first, then the gods, the cult and the legends. Most of the writers were Christians, two to three centuries after the conversion. |
+| V | Legacy | 10 | after 1264 | What later centuries made of the Vikings, how to look at what survives, and the capstone examination. |
+| + | Deep dives | 11, 12 | optional | The ship, and the reading of sagas, taken further than the core modules could. Best after the units they extend, or after the capstone. |
+
+| Era | From | To | Where |
+|---|---|---|---|
+| Roman Iron Age | AD 1 | AD 400 | module NS4 |
+| Migration Period | AD 400 | 550 | module NS5 |
+| Vendel or Merovingian Period | 550 | 793 | modules NS5 to NS7 |
+| Viking Age | 793 | 1066 | units 2 to 5 |
+| After the Viking Age | 1066 | 1264 | modules NS29 and NS30, and the texts of unit 6 |
+
+Ribbon: "Nearly 1,300 years, to scale", AD 1 to 1264. Note: The Viking Age is the teal band: 273 years between two dates from England. Most of what is told about its gods was written in the purple band, by Christians. The Bronze Age finds of module NS4 run off the left-hand edge.
+
 ## 5 · Order, chats and search
 
 **Writing order** is the code order: NS1 to NS55, then DD-NS1 to DD-NS12. NS1 comes first because it sets the grade key. Each module is written after every module before it is filed, so the modules written from others (NS55 and the last module of each deep dive) already stand last in their groups.
@@ -210,7 +249,7 @@ Every writing chat starts from the same two lines, the starter (prompts §6), wh
 | D7 | No audit unit (S-NOAUDIT) | design |
 | D8 | Setup alone, then 17 chats of four modules with `--bundle 4`; one two-line starter; no gate rows; the last chat works the closing corrections; a reply ends with the starter | the owner, run plan of 21 Nov 2026 |
 | D9 | The search flag means "owes a staleness check"; on for 9 modules | design |
-| D10 | The same seven evidence grades as Egypt, defined again by NS1 with examples of this culture, so the History track reads on one key | design |
+| D10 | The same seven evidence grades as Egypt, given by NS1 with examples of this culture, so the History track reads on one key (since 25 Dec 2026, row LEARN-4, the key of `docs/evidence-key.md`, word for word) | design |
 | D11 | Faith, people and identity questions are treated as evidence with named positions (flag F5) | design |
 | D12 | The seed bibliography's existence check is the setup row's work, before the first module is written; this chat saw only the entries marked "seen" | design, to save Fable |
 | D13 | The design is filed in the repo under `inbox/`, not kept in a chat artifact (the record rule, 6 Dec 2026) | design |

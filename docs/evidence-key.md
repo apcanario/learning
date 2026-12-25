@@ -21,7 +21,7 @@ Apply the tests from top to bottom. The first test that the claim passes gives i
 ## The rules that go with the key
 
 1. **Grade the claim as it is written,** not the event behind it. "Herodotus says X" is a claim about Herodotus's text; "X happened" is another claim.
-2. **A writer attests his own statement.** Within 100 years of the thing his statement is attested as his, and the sentence names him. The tag says so where he did not see the thing (`[attested: his figure]`). The fact itself needs its own evidence.
+2. **A writer attests his own statement.** Within 100 years of the thing his statement is attested as his, and the sentence names him. The tag says so where he did not see the thing (`[attested: his figure]`). The fact itself needs its own evidence. A modern scholar is no witness of the ancient thing: "Karl says X" is an interpretation, and takes contested, consensus or conjecture, with the scholar's name in the sentence or the tag (`[conjecture: Koch's reading]`).
 3. **The date of the witness decides, not the date of its copy,** when an opened source gives the date of the original. If only the copy has a date, the copy's date decides.
 4. **A text known through a later writer** takes the date of that later writer, unless he quotes the words of the older one and an opened source accepts the quotation.
 5. **An object attests what is on it, and where and with what it was found,** as its excavator, its museum or its study records. A claim about practice from objects is an interpretation (consensus, contested or conjecture) or a measurement (scientific). A claim about belief from an object without words is conjecture, unless an opened specialist source states it as settled.
@@ -33,7 +33,7 @@ Apply the tests from top to bottom. The first test that the claim passes gives i
 
 - **100 years.** Persia and Celts had it already. It lets a witness, or a person who spoke with a witness, stand behind an attested claim. A shorter limit (50 years, a generation) made Egypt and Norse call a source "later tradition" that the other two called "attested".
 - **The order.** The two tests of publication come first, then the two of the witness, then the three of interpretation. Contested comes before conjecture, so that a "maybe" with a named opponent is shown as a dispute.
-- **The modern record is consensus.** Three of the four courses did this. "Attested" then means one thing only: a witness of the time.
+- **The modern record is consensus.** Three of the four courses did this, and three gave a modern scholar's own words the grade of an interpretation. "Attested" then means one thing only: a witness of the time.
 
 ## The forms of a date
 
