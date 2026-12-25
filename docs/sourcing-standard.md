@@ -340,3 +340,33 @@ A **checkable claim** is any sentence that carries a number, a date, a named sou
 - [ ] Where the search flag is on, every current fact carries the date it was read.
 - [ ] Every Self-test answer agrees with the body; the deliverable adds no unsourced claim.
 - [ ] Links are given as links, the DOI address for a paper.
+
+## Part 16 · Warehouse Automation and Robotics (from section 7 of `docs/warehouse-automation-syllabus.md`)
+
+- [ ] Every claim that carries a number, a mechanism or a recommendation is sourced where it is made.
+- [ ] Each source is one of: peer-reviewed research, including peer-reviewed proceedings named as such; a preprint, labelled; a standard textbook cited by edition and chapter; a standards body's own page; the text of a law or regulation at its issuing body's page, or a regulator's own release, manual or order; official statistics; a public authority's own report; an industry association's report, guideline or survey with its sample and year; a research report of a university centre or an independent research organisation, labelled as a report, with its method; an analyst report, release or signed article by firm, title and date; an audited company filing; a supplier's, a vendor's or a consultancy's own page, documentation or survey, dated.
+- [ ] No video, podcast, social-media post, unsigned blog, comparison or lead-generation site, summary of a law or a standard by a law firm, a supplier or a consultancy, or press report of a study or a release is cited as a source; one may be named only as the claim under examination.
+- [ ] Every claim carries one of the four grades (independent, analyst, vendor-reported, practice), and the grade follows WA1's key. A study by a supplier's own staff is vendor-reported for its results.
+- [ ] Every claim about performance carries one setting tag (field trial, field observation, simulation, benchmark, demonstration, none), and the tag follows WA1's key. No queueing model, simulation, emulation, contest or laboratory result is written as if it had been measured in an operation.
+- [ ] A study's finding states its setting, sample, design, what was compared with what, the period and who measured; the effect is in the source's own terms; an association is called an association.
+- [ ] A finding from another kind of work (a control room, a cockpit, a factory, a process plant) applied to a warehouse is labelled as the unit's inference.
+- [ ] A rate says its unit, its conditions and its period; an availability says its definition; a density says what it is compared with; a payback says its inputs. Where the source does not say, the unit says so.
+- [ ] Every machine is named by WA1's map and every layer of software by WA5's names; a decision is given to a layer only on a source, on the case register, or as the unit's inference.
+- [ ] A standard is cited with its edition, date and scope as its issuing body's page shows them, and the unit says whether the text was read. No copy on a third-party site is opened, and no text whose owner bars its use in AI tools.
+- [ ] A safety point names its jurisdiction and is put as a question with the competent person or body to consult; nothing tells a site that it is safe; nothing shows how to bypass, shorten or defeat a safety function; the unit says it is information, not safety or legal advice.
+- [ ] A claim about jobs, pace, injury or monitoring rests on peer-reviewed work, a regulator, official statistics or a named report with its method. A study with results in both directions is reported in both. Nothing teaches covert monitoring of an identified worker or the avoidance of a duty to inform or consult.
+- [ ] No real supplier, robot maker or vendor is assessed, ranked, compared or recommended, and no real product line is mapped. A machine is called by its generic name.
+- [ ] A real company is named only to attribute a dated public statement to it, graded vendor-reported; as an entry in a dated list from a named analyst report or an audited filing, every entry alike; as the setting a study names; or, in DD-WA1, as the operator of a site in its own filing or in a public authority's report, with nothing said beyond that document.
+- [ ] Worked examples use only the fictional companies and claims of `case-facts.md`, labelled "(fictional)"; none is said or hinted to stand for a real one; no fictional claim is repeated as a finding; every fictional figure in a sum is marked.
+- [ ] A number says whose figure it is, the sample and the year. No price, revenue or win rate of a private company appears unless that company published it.
+- [ ] A common claim on the course's list is named as a claim and set against its evidence, or against "no independent source found"; a circulating number is traced to the work that first reported it.
+- [ ] Every reference in Sources is in the unit's source log with the address opened, what was read and the date; a claim that rests on an abstract alone says so.
+- [ ] Every Sources entry matches its publisher's or Crossref's record: authors, title, journal, year, volume, pages, DOI.
+- [ ] Every fact about Corvane, Ostrel Foods, Tandric Logistics, Halvern Systems, Varnby Software, Kestrow, Tessholm and Quernby is labelled "(fictional)" on first use, agrees with `case-facts.md`, and is never used as evidence.
+- [ ] Nothing about the Project's owner, his employer, its products, his role or his work appears (`python3 kit/private_terms.py` prints OK).
+- [ ] No unit points to a unit of another course by code or teaches again what the track's other courses teach; no unit is framed as interview preparation; no control engineering, algorithm, design or sales method is taught; no mathematics beyond arithmetic and no code.
+- [ ] Where the search flag is on, every law, standard, statistic, filing, analyst figure and supplier's statement carries the date it was read.
+- [ ] The deliverable is built in full on the case the brief names and then given as a template whose blanks say what goes in them.
+- [ ] "On an automated site" and "Self-check" are present, and every Self-check answer agrees with the body.
+- [ ] The unit does not read as advice without evidence. (If it does, the unit fails.)
+- [ ] Links are given as links, the DOI address for a paper.

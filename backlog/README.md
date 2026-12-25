@@ -1124,6 +1124,40 @@ Celtic history and mythology, next bundle. Thin main chat on Sonnet 5.5; every a
 | W-DD-CE12 | Write, fresh-check and file unit DD-CE12, What can be said about the druids: the synthesis, of Celtic history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
 Celtic history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course celts --bundle 4` and work what it prints in full, unattended. |
 
+### 4n · Warehouse Automation and Robotics (designed 25 Dec 2026, backlog 40)
+
+WA · Warehouse Automation and Robotics (12 units), a public course adapted from nothing: no source units, a seed bibliography, the track's fictional case with two fictional suppliers (`docs/public-courses.md`; the syllabus is `docs/warehouse-automation-syllabus.md`). The fourth course of the Supply Chain track. In reading order, WA1 to WA10, then DD-WA1 and DD-WA2. `kit/next_prompt.py` prints each row's prompt from the template in `docs/warehouse-automation-prompts.md`. **The first step of W-WA1 reads the Crossref record of every seed reference; no unit is written before it.** No safety reader and no gate row: a read by the owner sits on a bundle boundary, and starting the next chat is the go. The rows run in three bundles, one chat each: the first row of each group holds the course's starter line, the others "runs in the chat of <first row>". Every chat after the first settles the open brief-change flags first. The last chat works every correction and flag still open itself.
+
+#### Bundle 1 · W-WA1 to W-WA4
+
+| # | Spec | Model | Prompt to paste |
+|---|---|---|---|
+| W-WA1 | Write, fresh-check and file unit WA1, The map, the words and the claim sheet, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
+Warehouse Automation and Robotics, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course warehouse-automation --bundle 4` and work what it prints in full, unattended. |
+| W-WA2 | Write, fresh-check and file unit WA2, Machines that carry, sort and store, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA1 |
+| W-WA3 | Write, fresh-check and file unit WA3, Robots that bring, follow and pick, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA1 |
+| W-WA4 | Write, fresh-check and file unit WA4, Which order profile suits which machine, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA1 |
+
+#### Bundle 2 · W-WA5 to W-WA8
+
+| # | Spec | Model | Prompt to paste |
+|---|---|---|---|
+| W-WA5 | Write, fresh-check and file unit WA5, The control layers, and who decides what, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
+Warehouse Automation and Robotics, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course warehouse-automation --bundle 4` and work what it prints in full, unattended. |
+| W-WA6 | Write, fresh-check and file unit WA6, Interfaces and standards between machines and software, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA5 |
+| W-WA7 | Write, fresh-check and file unit WA7, The person at the station and the exception screen, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA5 |
+| W-WA8 | Write, fresh-check and file unit WA8, Safety, pace and injury, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA5 |
+
+#### Bundle 3 · W-WA9, W-WA10, W-DD-WA1, W-DD-WA2 and the closing corrections
+
+| # | Spec | Model | Prompt to paste |
+|---|---|---|---|
+| W-WA9 | Write, fresh-check and file unit WA9, Money, flexibility and going live, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
+Warehouse Automation and Robotics, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course warehouse-automation --bundle 4` and work what it prints in full, unattended. |
+| W-WA10 | Write, fresh-check and file unit WA10, Capstone: one automation brief, argued, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA9 |
+| W-DD-WA1 | Write, fresh-check and file unit DD-WA1, Deep dive: automated sites as the record shows them, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA9 |
+| W-DD-WA2 | Write, fresh-check and file unit DD-WA2, Deep dive: the hard numbers, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA9 |
+
 ## Corrections (worked first by the next prompt)
 
 Corrections to filed units or records left open by an earlier chat. From W-PB7 on, every proposal a chat raises is dealt with in that chat before it closes (its step 7b), so this section holds only what a chat could not finish (a stopped row, or a correction still open after the check's second round); the next prompt works it at its step 1b, each change checked against its source and the syllabus before it is applied. P99 to P101 are the last rows left the old way (Pedro, 12 Nov 2026, 21:22 and 21:31; `docs/public-courses.md` §3 rule 12).

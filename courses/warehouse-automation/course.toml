@@ -1,0 +1,182 @@
+# warehouse-automation: one Academy course, read by kit/courses.py. The keys are the course dict build.py reads;
+# kit/courses.py turns `parts`, `eras` and `ticks` rows and `tracks` values into tuples. Text fields may use the
+# placeholders {content_mods} {total_mods} {nrep} {kwords} (kit/courses.py docstring).
+#
+# A public course, the fourth of the Supply Chain track (designed 25 Dec 2026; docs/warehouse-automation-syllabus.md):
+# written for a design leader, product manager or designer in supply chain software who knows the ground of the track's first
+# course, adapted from nothing. Like the track's other courses: no source units, a seed bibliography, its own prompts document.
+# It gives no dated list that may name a private term, so the key for such lists is not set. `reliefs` is not set: the
+# outlines wait for a later row (syllabus decision D11).
+
+id = "warehouse-automation"
+family = "markdown"
+short = "Warehouse Automation and Robotics (public)"
+label = "WAREHOUSE AUTOMATION AND ROBOTICS"
+name = "Warehouse Automation and Robotics"
+color = "var(--orange)"
+home_id = "warehouse-automation"
+status = "in progress"
+tracks.WA = ["supply-chain", "Warehouse automation · public"]
+tiles.WA = "Conveyors, sorters, goods-to-person systems and mobile robots, and the control software between the machines and the warehouse system."
+# the course data: the [pack] table below, read by kit/pack.py
+data = "courses/warehouse-automation/course.toml"
+vault = "courses/warehouse-automation"
+sourcing_part = "Part 16"
+source_units = false
+# kit/next_prompt.py prints this course's rows from the template there
+prompts_doc = "docs/warehouse-automation-prompts.md"
+eyebrow = "WAREHOUSE AUTOMATION AND ROBOTICS"
+
+# ---- the pack: the course data, read by kit/pack.py (its docstring is the schema) -------
+# Everything below sits under [pack]; kit/courses.py strips it from the registry dict. Also in the pack: briefs.md
+# (the preamble and every brief, word for word), pages/*.md (the long HTML blocks), notes/ (bibliography, case, syllabus flags).
+# Derived, not typed here: STATUS, NEXT_UNIT, the units' READINGS, VERSION (the top changelog row).
+# kit/pack.py has no part field, so the parts (syllabus section 4) are in pages/order-notes.md.
+[pack]
+
+course_note = "Every unit is sourced to peer-reviewed research, standards bodies' and regulators' own pages, official statistics, the text of laws at their issuing bodies' pages, textbooks, audited filings and suppliers' own dated pages, grades every claim (independent, analyst, vendor-reported, practice), tags every claim about performance by its setting, assesses no real supplier or vendor, and ends with a deliverable built in full on the fictional case and then as a template."
+order_lede = 'One row per unit in writing order, which is the reading order. Opus 5.5 writes; a fresh Opus 5.5 context checks each unit before filing. "Search" means the unit is written with web search on because its facts are current.'
+order_foot = 'The count starts at {start}.'
+title = 'Warehouse Automation and Robotics'
+bar = 'WAREHOUSE AUTOMATION AND ROBOTICS'
+brand_html = 'WAREHOUSE AUTOMATION <span>/</span> AND ROBOTICS'
+out = 'warehouse-automation.html'
+theme_key = 'warehouse-automation-theme'
+learn_c = 'var(--orange)'
+build_c = 'var(--gold)'
+home_lede = 'For design leaders, product managers and designers in supply chain software who know how a warehouse works: the main kinds of warehouse machine and robot, which orders each one suits, which layer of software decides what, what the person beside the machine sees and does, and what a site gives up when it automates. Every claim sourced, graded and tagged by its setting.'
+home_h1 = 'Warehouse Automation and Robotics'
+learn_note = 'Order of writing: the ten core units in reading order, WA1 to WA10, then DD-WA1 and DD-WA2; WA1, WA6, WA8, WA9, DD-WA1 and DD-WA2 with search on.'
+template_lede = 'What a course needs before the first unit is written: see the new-course skill and design/README.md.'
+template_note = ''
+learn_tile = ['The course', 'Goal, outcomes, units, and the written material to read.']
+build_tile = ['How the course gets made', 'Procedure, model rules, every brief, bibliography, changelog.']
+# writing order: (code, model, search)
+order = [
+  ['WA1', 'Opus 5.5', 'on'],
+  ['WA2', 'Opus 5.5', 'off'],
+  ['WA3', 'Opus 5.5', 'off'],
+  ['WA4', 'Opus 5.5', 'off'],
+  ['WA5', 'Opus 5.5', 'off'],
+  ['WA6', 'Opus 5.5', 'on'],
+  ['WA7', 'Opus 5.5', 'off'],
+  ['WA8', 'Opus 5.5', 'on'],
+  ['WA9', 'Opus 5.5', 'on'],
+  ['WA10', 'Opus 5.5', 'off'],
+  ['DD-WA1', 'Opus 5.5', 'on'],
+  ['DD-WA2', 'Opus 5.5', 'on'],
+]
+
+# STATUS where the typed string is not "written <d Mon>" of the unit's front matter `written`
+[pack.status]
+
+[[pack.courses]]
+key = 'WA'
+name = 'Warehouse Automation and Robotics'
+color = 'var(--orange)'
+slug = 'wa'
+goal = "By the end, the reader can take any automated site, offer or feature and say which kind of machine it is, which order profile it suits, which layer of software makes each decision, what the person beside it sees and does, how good the supplier's claims are, and what the site gives up in flexibility."
+tile = 'For design leaders, product managers and designers in supply chain software who know how a warehouse works: the main kinds of warehouse machine and robot, which orders each one suits, which layer of software decides what, what the person beside the machine sees and does, and what a site gives up when it automates. Every claim sourced, graded and tagged by its setting.'
+intro = "Learning warehouse automation from the side of the software and the people who use it: the machines that carry, sort and store, the robots that bring, follow and pick, the order profile each one needs, the control layers and who decides what, the interfaces, the station and the exception screen, safety, pace and injury, and money, flexibility and going live. No engineering is assumed and none is taught; no real supplier is assessed; the worked examples use the track's three fictional operations and three fictional software vendors, with a fictional automation supplier, a fictional robot supplier and eight fictional claims to grade. Ten core units in an opening and three parts, and two deep dives."
+outcomes = "<li><strong>Outcome 1.</strong> Given a site or an offer, names each kind of machine, says what it takes from the person and which order profile it needs, and says when no machine is the better answer (WA1 to WA4).</li><li><strong>Outcome 2.</strong> For one automated flow, writes which layer holds each decision, what passes between the layers, and the screens, exceptions and alarms for the people beside the machines, with the safety and work questions still open (WA5 to WA8).</li><li><strong>Outcome 3.</strong> Grades a supplier's claim on the claim sheet, sets out cost and flexibility given up, plans a pilot that could show the idea wrong, and writes a brief that rests on all three (WA1, WA9, WA10, DD-WA1, DD-WA2).</li>"
+[[pack.courses.units]]
+code = 'WA1'
+title = 'The map, the words and the claim sheet'
+scope = "The kinds of warehouse automation on one map, the keys every later unit grades by, and the parts of a supplier's claim."
+deliverable = 'automation map + grade and setting key + claim sheet + working glossary'
+aim = "place a machine on the path of goods, and take a supplier's claim apart"
+takes = 'none'
+gives = 'the map, the grade and setting key, the claim sheet and the glossary that every later unit uses'
+[[pack.courses.units]]
+code = 'WA2'
+title = 'Machines that carry, sort and store'
+scope = 'Conveyors, sorters, cranes, shuttles and cube storage: what each moves, what limits it, and how it stops.'
+deliverable = 'machine sheets for five kinds'
+aim = 'describe a fixed system by what it moves, what feeds it, what limits it and what happens when it stops'
+takes = 'WA1'
+gives = 'the machine sheet form and five sheets for WA3, WA4, WA5 and WA10'
+[[pack.courses.units]]
+code = 'WA3'
+title = 'Robots that bring, follow and pick'
+scope = "Shelf-carrying robots, mobile robots beside pickers and robotic arms, and what the person's work becomes."
+deliverable = 'machine sheets for four kinds + who-does-what table'
+aim = 'tell the kinds of robot apart by what they take from the person and what they leave'
+takes = 'WA1, WA2'
+gives = 'four sheets and the who-does-what table for WA4, WA5, WA7 and WA8'
+[[pack.courses.units]]
+code = 'WA4'
+title = 'Which order profile suits which machine'
+scope = 'The features of orders and items that favour or rule out each kind, the peak day, and when to automate nothing.'
+deliverable = 'decision table worked on five flows + station arithmetic'
+aim = 'match a machine to an order profile, and say when none fits'
+takes = 'WA1, WA2, WA3'
+gives = 'the decision table and the station arithmetic for WA9 and WA10'
+[[pack.courses.units]]
+code = 'WA5'
+title = 'The control layers, and who decides what'
+scope = 'The software between the order and the motor, layer by layer, and which layer owns which decision.'
+deliverable = 'decision ownership table for two systems + layer maps'
+aim = 'draw the line between the warehouse system and the control software, decision by decision'
+takes = 'WA1, WA2, WA3'
+gives = 'the ownership table WA6 and WA7 build on, and the layer maps for WA10'
+[[pack.courses.units]]
+code = 'WA6'
+title = 'Interfaces and standards between machines and software'
+scope = 'What passes between the layers, what the open standards cover and leave out, and what happens when no answer comes.'
+deliverable = 'interface sheet for two flows + table of standards'
+aim = 'read an interface as a conversation, and say what a standard does and does not promise'
+takes = 'WA1, WA5'
+gives = 'the interface sheet and the failure cases WA7 turns into exceptions'
+[[pack.courses.units]]
+code = 'WA7'
+title = 'The person at the station and the exception screen'
+scope = 'The work at a station, the other screens of an automated site, exceptions, and alarms that mean something.'
+deliverable = 'screen inventory + exception catalogue + alarm rules'
+aim = 'say what each person beside a machine must see, decide and do when it goes wrong'
+takes = 'WA3, WA5, WA6'
+gives = 'the inventory, the catalogue and the alarm rules for WA8, WA9 and WA10'
+[[pack.courses.units]]
+code = 'WA8'
+title = 'Safety, pace and injury'
+scope = 'The hazards and the standards for them, the injury evidence in both directions, and who sets the pace.'
+deliverable = 'safety and work question sheet + job sheet for one station'
+aim = 'ask the right person the right safety question, and report the injury evidence as it stands'
+takes = 'WA2, WA3, WA7'
+gives = 'the question sheet and the job sheet for WA9, WA10 and DD-WA2'
+[[pack.courses.units]]
+code = 'WA9'
+title = 'Money, flexibility and going live'
+scope = 'The cost lines, what a payback rests on, the flexibility given up, the pilot, the acceptance test and the first weeks.'
+deliverable = 'cost and flexibility sheet + pilot plan + go-live readiness sheet'
+aim = 'say what an automated site costs, what it can no longer change, and what must be proved before it opens'
+takes = 'WA1, WA4, WA7, WA8'
+gives = 'the three sheets for WA10, and the questions DD-WA1 puts to the record'
+[[pack.courses.units]]
+code = 'WA10'
+title = 'Capstone: one automation brief, argued'
+scope = "One brief for a software team at the edge of an automated system, argued from the course's own evidence."
+deliverable = 'worked automation brief with eight graded claims + template + checklist'
+aim = 'write a brief that a site manager, a controls engineer and a finance lead can each check'
+takes = 'WA1 to WA9'
+gives = "the course's closing artefact"
+[[pack.courses.units]]
+code = 'DD-WA1'
+title = 'Deep dive: automated sites as the record shows them'
+scope = "Four to six automated sites read in filings, authorities' reports and case studies: what was reported, and by whom."
+deliverable = 'table of sites + filing reading sheet'
+aim = 'read what a primary document says about an automated site, and stop where it stops'
+takes = 'WA1, WA4, WA9'
+gives = 'the sites and figures DD-WA2 may use'
+[[pack.courses.units]]
+code = 'DD-WA2'
+title = 'Deep dive: the hard numbers'
+scope = 'The numbers that circulate about robots and warehouses, each traced to its origin, and the numbers nobody has.'
+deliverable = 'evidence ledger + list of missing numbers'
+aim = 'say of any robot number where it comes from and what may be said with it'
+takes = 'WA1 to WA9, DD-WA1'
+gives = "the course's last unit; its row also works every open correction and flag"
+
+# newest first
+[[pack.changelog]]
+date = '2026-12-25 22:30'
+text = "v1. Course created (new-course skill; backlog 40) from the design of 25 Dec 2026: frame, goal and three outcomes, 12 units with one brief each and their Aim, Takes and Gives lines, the shared preamble with the reader persona, the case register (the track's three fictional operations and three fictional software vendors, with a fictional automation supplier, a fictional robot supplier and eight fictional claims; both new company names searched once, no match), a seed bibliography of 49 references (39 seen as a search listing on 25 Dec 2026, 10 carried from the track's earlier courses, 0 pages read; the Crossref record of each is still to be read before the first unit), the syllabus-flags file. No unit written."

@@ -1127,6 +1127,40 @@ Celtic history and mythology, next bundle. Thin main chat on Sonnet 5.5; every a
 | W-DD-CE12 | Write, fresh-check and file unit DD-CE12, What can be said about the druids: the synthesis, of Celtic history and mythology (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
 Celtic history and mythology, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course celts --bundle 4` and work what it prints in full, unattended. |
 
+### 4n · Warehouse Automation and Robotics (designed 25 Dec 2026, backlog 40)
+
+WA · Warehouse Automation and Robotics (12 units), a public course adapted from nothing: no source units, a seed bibliography, the track's fictional case with two fictional suppliers (`docs/public-courses.md`; the syllabus is `docs/warehouse-automation-syllabus.md`). The fourth course of the Supply Chain track. In reading order, WA1 to WA10, then DD-WA1 and DD-WA2. `kit/next_prompt.py` prints each row's prompt from the template in `docs/warehouse-automation-prompts.md`. **The first step of W-WA1 reads the Crossref record of every seed reference; no unit is written before it.** No safety reader and no gate row: a read by the owner sits on a bundle boundary, and starting the next chat is the go. The rows run in three bundles, one chat each: the first row of each group holds the course's starter line, the others "runs in the chat of <first row>". Every chat after the first settles the open brief-change flags first. The last chat works every correction and flag still open itself.
+
+#### Bundle 1 · W-WA1 to W-WA4
+
+| # | Spec | Model | Prompt to paste |
+|---|---|---|---|
+| W-WA1 | Write, fresh-check and file unit WA1, The map, the words and the claim sheet, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
+Warehouse Automation and Robotics, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course warehouse-automation --bundle 4` and work what it prints in full, unattended. |
+| W-WA2 | Write, fresh-check and file unit WA2, Machines that carry, sort and store, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA1 |
+| W-WA3 | Write, fresh-check and file unit WA3, Robots that bring, follow and pick, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA1 |
+| W-WA4 | Write, fresh-check and file unit WA4, Which order profile suits which machine, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA1 |
+
+#### Bundle 2 · W-WA5 to W-WA8
+
+| # | Spec | Model | Prompt to paste |
+|---|---|---|---|
+| W-WA5 | Write, fresh-check and file unit WA5, The control layers, and who decides what, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
+Warehouse Automation and Robotics, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course warehouse-automation --bundle 4` and work what it prints in full, unattended. |
+| W-WA6 | Write, fresh-check and file unit WA6, Interfaces and standards between machines and software, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA5 |
+| W-WA7 | Write, fresh-check and file unit WA7, The person at the station and the exception screen, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA5 |
+| W-WA8 | Write, fresh-check and file unit WA8, Safety, pace and injury, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA5 |
+
+#### Bundle 3 · W-WA9, W-WA10, W-DD-WA1, W-DD-WA2 and the closing corrections
+
+| # | Spec | Model | Prompt to paste |
+|---|---|---|---|
+| W-WA9 | Write, fresh-check and file unit WA9, Money, flexibility and going live, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | Clone apcanario/learning (shallow, push access).
+Warehouse Automation and Robotics, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course warehouse-automation --bundle 4` and work what it prints in full, unattended. |
+| W-WA10 | Write, fresh-check and file unit WA10, Capstone: one automation brief, argued, of Warehouse Automation and Robotics (search off) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA9 |
+| W-DD-WA1 | Write, fresh-check and file unit DD-WA1, Deep dive: automated sites as the record shows them, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA9 |
+| W-DD-WA2 | Write, fresh-check and file unit DD-WA2, Deep dive: the hard numbers, of Warehouse Automation and Robotics (search on) | Sonnet 5.5 (thin main chat; writer, fresh checker, applier, filer and corrections checker each a fresh Opus 5.5 agent) | runs in the chat of W-WA9 |
+
 ## Corrections (worked first by the next prompt)
 
 Corrections to filed units or records left open by an earlier chat. From W-PB7 on, every proposal a chat raises is dealt with in that chat before it closes (its step 7b), so this section holds only what a chat could not finish (a stopped row, or a correction still open after the check's second round); the next prompt works it at its step 1b, each change checked against its source and the syllabus before it is applied. P99 to P101 are the last rows left the old way (Pedro, 12 Nov 2026, 21:22 and 21:31; `docs/public-courses.md` §3 rule 12).
@@ -1179,65 +1213,6 @@ Minutes: 5
 Why: They were left alone because sessions were running there.
 
 Place: Their CLAUDE.md or process file, changelog, prompts
-
-### 37-p-hist-key · P-HIST-KEY · one evidence key for four courses (M · needs Pedro · blocked by 01-c-eg-len, 02-c-pe-len, 03-c-ns-len, 04-c-ce-len)
-
-*Proposed. For the owner (S-HIST1, 17 Dec 2026; `docs/syllabus-review-HIST-1.md` decision D11 and section 3.3).* One evidence key for Egypt, Persia, Norse and Celts. The four keys use the same seven grade names in four orders of testing, and "later tradition" starts at more than fifty years (Egypt), more than 100 years (Persia), at least a century (Celts) and more than about a generation (Norse); the date conventions write a range three ways. A design chat on Fable sets one order, one threshold and one set of date forms, as a page the four reference pages share; then a correction row a course regrades the filed claims that change. ⚠ Changes grades in every filed module of four courses and the deliverable of each module 1 and 3; the later it runs, the more modules it touches
-
-Why: The same word now means four things in four courses that one reader reads in a row
-
-Place: After C-EG-LEN, C-PE-LEN, C-NS-LEN and C-CE-LEN; Fable, then Sonnet 5.5 thin rows
-
-#### For Pedro
-Device: phone or laptop
-App: Claude, the Project "Learning"
-Button: New chat
-Paste: 
-```
-Clone apcanario/learning. Work the item p-hist-key of backlog/: design one evidence key for Egypt, Persia, Norse and Celts.
-```
-You see: a proposal of one key: read it and say yes or what to change
-Minutes: 15
-
-### 38-p-hist2-a · P-HIST2-A · the homes of four courses get what Greece and Rome have (M · needs Pedro)
-
-*Proposed. For the owner (S-HIST2, 18 Dec 2026; `docs/archive/2026-12-18-S-HIST2/README.md` section 5).* Give the homes of Egypt, Persia, Norse and Celts the three things a Greece or Rome home has and theirs do not: one sentence a unit (Greece's unit tile has its "why"; the four show the unit's module codes in its place), the parts with their dates (Greece I to IV; the four have Core and Deep dives only) and the era ribbon.
-
-Why: The four syllabuses have no text for them, and S-HIST2 invented none. With them the four homes match Greece and Rome line for line. ⚠ Syllabus text for four courses: one Fable design chat, no module changes.
-
-Place: `docs/<course>-syllabus.md` section 4, `courses/<course>/course.toml`, `kit/mdcourse.py`
-
-#### For Pedro
-Device: phone or laptop
-App: Claude, the Project "Learning"
-Button: New chat
-Paste: 
-```
-Clone apcanario/learning. Work the item p-hist2-a of backlog/: write the missing syllabus text for the homes of Egypt, Persia, Norse and Celts.
-```
-You see: the text for each home: read it and say yes or what to change
-Minutes: 15
-
-### 40-p-sce10 · P-SCE10 · design chats for two courses that are listed as coming soon (M · needs Pedro)
-
-AI in Supply Chain Execution was set up on 23 Nov 2026 (S-AIE0), so two of the four remain: Warehouse Automation and Robotics, and Last Mile and Omni-channel Fulfilment.
-
-*Proposed (syllabus decision D12).* Each coming-soon course needs its own design chat on Fable before any row is queued for it; the listing promises a course, not a date. ⚠ A public page will name four courses that do not exist yet. The four are Supply Chain Planning for Product Teams, Warehouse Automation and Robotics, AI in Supply Chain Execution, and Last Mile and Omni-channel Fulfilment, listed in Academy as coming soon by S-SCE0; none has a data folder, a brief or a writing row. Answered for Supply Chain Planning for Product Teams by its design chat (Fable 5.2, 21 Nov 2026) and row S-SCP0 (22 Nov 2026), which queued its rows W-SCP1 to W-DD-SCP2 after the design; three courses remain.
-
-Why: A course is designed before it is queued (`new-course` skill)
-
-Place: One design chat per course, on Fable, each before any row of that course
-
-#### For Pedro
-Device: phone or laptop
-App: Claude, the Project "Learning"
-Button: New chat
-Paste: 
-```
-Clone apcanario/learning. Work the item p-sce10 of backlog/: design the course Warehouse Automation and Robotics (skill new-course).
-```
-You see: questions about the course, then a syllabus to read
-Minutes: 30
 
 ### 59-skills-say-branch-and-pull-request · The skills still say land.py and docs/BACKLOG.md (S · waits for personal-assistant-vault: the two skills name the branch, the pull request and backlog/)
 
@@ -1467,6 +1442,14 @@ No change of the kit has run since, so its time is not measured.
 
 *From LEARN-3 (25 Dec 2026).* As item 69: after the merge the list `meant` has done its work. The new way to name a change that is on many pages (`back`) stays in kit/front/front.mjs.
 
+### 71-warehouse-automation-and-robotics-the-next-bundl · Warehouse Automation and Robotics · the next bundle, WA1 to WA4 (M)
+
+Row W-WA1 of the Queue (backlog/README.md, section 4n). Its first step is the check of the 49 seed references against their Crossref records: the design session could not open any page. Needs a place whose network allows api.crossref.org and doi.org.
+
+### 73-open-cases-of-the-one-evidence-key-and-of-the-sp · Open cases of the one evidence key and of the Sport Psychology rules (S)
+
+From LEARN-4 (25 Dec 2026). The cases stand under Open in courses/{egypt,persia,norse,celts}/notes/records-evidence-key.md; most need one source to be opened (the date of the common stock of the Anglo-Saxon Chronicle, the date of the copy of the Nabonidus Chronicle, a laboratory report for HK6). Sport Psychology: flags F235, F74, F76, F153 and F156.
+
 ## Inbox
 
 ### 20-p-dec28 · P-DEC28 · a mixed edition and the private-terms check
@@ -1555,6 +1538,10 @@ Place: After W-DD-CE12; Opus 5.5
 
 `design/tokens.json` was read from `design/theme.css` (step G2). `tools/tokens.mjs` compares a token file with a CSS that it built itself, so it cannot check a hand-written theme. The tool that can is `tokens/extract.py --check` of the toolkit.
 
+### 72-last-mile-and-omni-channel-fulfilment-the-design · Last Mile and Omni-channel Fulfilment · the design (M)
+
+The one course of the Supply Chain track that is still listed as coming soon (P-SCE10, syllabus decision D12). Pedro chose Warehouse Automation first (25 Dec 2026). It is designed with the skill new-course, then queued.
+
 ## Done
 
 ### 69-move-the-base-of-npm-run-front-to-the-merge-of-l · Move the base of npm run front to the merge of LEARN-2 (S · closed 2026-12-25)
@@ -1624,6 +1611,18 @@ Minutes: 5
 
 Slice A0 or S3 of `docs/archive/2026-12-22-C5-plan.md` (S3: figures on phones). S0 to S2 are merged. One slice, one session, one pull request. After it, add the item for the slice that follows, up to S6.
 
+### 40-p-sce10 · P-SCE10 · design chats for two courses that are listed as coming soon (M · closed 2026-12-25)
+
+AI in Supply Chain Execution was set up on 23 Nov 2026 (S-AIE0), so two of the four remain: Warehouse Automation and Robotics, and Last Mile and Omni-channel Fulfilment.
+
+*Proposed (syllabus decision D12).* Each coming-soon course needs its own design chat on Fable before any row is queued for it; the listing promises a course, not a date. ⚠ A public page will name four courses that do not exist yet. The four are Supply Chain Planning for Product Teams, Warehouse Automation and Robotics, AI in Supply Chain Execution, and Last Mile and Omni-channel Fulfilment, listed in Academy as coming soon by S-SCE0; none has a data folder, a brief or a writing row. Answered for Supply Chain Planning for Product Teams by its design chat (Fable 5.2, 21 Nov 2026) and row S-SCP0 (22 Nov 2026), which queued its rows W-SCP1 to W-DD-SCP2 after the design; three courses remain.
+
+Why: A course is designed before it is queued (`new-course` skill)
+
+Place: One design chat per course, on Fable, each before any row of that course
+
+Done 25 Dec 2026 (row LEARN-4). Pedro chose Warehouse Automation: its syllabus, briefs and pack are filed (`docs/warehouse-automation-syllabus.md`), no unit is written. Last Mile and Omni-channel Fulfilment has an item of its own.
+
 ### 39-s-sp1 · S-SP1 · a syllabus review of Sport Psychology (M · closed 2026-12-25)
 
 *Proposed. For Pedro (a brief or preamble change).* A syllabus review of Sport Psychology for Coaches for flags F13 (whether the brief's age bands stand as the course's convention or need a source), F14 (a clause in grade rule 2 for a consensus statement whose underlying studies could not be opened), and the grade-key conventions of F15, F47 and F48 (when a consensus statement is graded by rule 2 and when by rules 3 to 5, which SP1 and SP3 now state two ways, x9; and whether the label *inference* covers evidence from younger athletes applied to older ones, x10; both found by R-SP1's cross-unit check, `audits/sport-psychology/cross-unit-check-SP1-SP3-2026-11-17.md`). ⚠ Changes the preamble every later brief carries; units already written keep their grades until their next corrections pass
@@ -1633,6 +1632,26 @@ Why: Briefs are changed only by a syllabus review Pedro confirms (`docs/public-c
 Place: Before W-SP5 if Pedro wants the rule settled before more units are graded; Fable 5.2
 
 Done 25 Dec 2026 (row LEARN-4) after Pedro's yes to the tidy of five courses. Three rulings: the age bands are the course's convention (F13); a statement or a code is graded by what the writer opened (F14, F15, F47, F194); *inference* covers every group outside a study's sample (F48, F71, F77). The changed tags: `courses/sport-psychology/notes/records-grade-rules.md`. Two cases stay open as flag F235.
+
+### 38-p-hist2-a · P-HIST2-A · the homes of four courses get what Greece and Rome have (M · closed 2026-12-25)
+
+*Proposed. For the owner (S-HIST2, 18 Dec 2026; `docs/archive/2026-12-18-S-HIST2/README.md` section 5).* Give the homes of Egypt, Persia, Norse and Celts the three things a Greece or Rome home has and theirs do not: one sentence a unit (Greece's unit tile has its "why"; the four show the unit's module codes in its place), the parts with their dates (Greece I to IV; the four have Core and Deep dives only) and the era ribbon.
+
+Why: The four syllabuses have no text for them, and S-HIST2 invented none. With them the four homes match Greece and Rome line for line. ⚠ Syllabus text for four courses: one Fable design chat, no module changes.
+
+Place: `docs/<course>-syllabus.md` section 4, `courses/<course>/course.toml`, `kit/mdcourse.py`
+
+Done 25 Dec 2026 (row LEARN-4) after Pedro's yes to the tidy of five courses: the sentences, the parts and the era ribbon are in each `course.toml` and in section 4 of each syllabus; the source of each date is in `courses/<id>/notes/records-evidence-key.md`.
+
+### 37-p-hist-key · P-HIST-KEY · one evidence key for four courses (M · closed 2026-12-25)
+
+*Proposed. For the owner (S-HIST1, 17 Dec 2026; `docs/syllabus-review-HIST-1.md` decision D11 and section 3.3).* One evidence key for Egypt, Persia, Norse and Celts. The four keys use the same seven grade names in four orders of testing, and "later tradition" starts at more than fifty years (Egypt), more than 100 years (Persia), at least a century (Celts) and more than about a generation (Norse); the date conventions write a range three ways. A design chat on Fable sets one order, one threshold and one set of date forms, as a page the four reference pages share; then a correction row a course regrades the filed claims that change. ⚠ Changes grades in every filed module of four courses and the deliverable of each module 1 and 3; the later it runs, the more modules it touches
+
+Why: The same word now means four things in four courses that one reader reads in a row
+
+Place: After C-EG-LEN, C-PE-LEN, C-NS-LEN and C-CE-LEN; Fable, then Sonnet 5.5 thin rows
+
+Done 25 Dec 2026 (row LEARN-4) after Pedro's yes to the tidy of five courses: `docs/evidence-key.md` is the one key (order, 100 years, date forms), module 1 of each course prints it, and each changed grade is in `courses/<id>/notes/records-evidence-key.md`. Greece and Rome were found to have no grades; they stay so. It ran before the length corrections (items 01 to 04), which stay open.
 
 ### 23-p-nav7 · P-NAV7 · the edge swipe leaves the artifact (S · blocked by 22-p-nav11 · closed 2026-12-25)
 

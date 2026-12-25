@@ -8,7 +8,7 @@ P50, P84), the outline library and the relief mapping (P95, P96, S-NAV1 step G),
 (P55), the plain words of the Backlog and Changelog pages (S-PAGES), index_check, private terms and the rot check.
 It reads the built site and the sources; it builds nothing."""
 import sys, json, pathlib, re, html as H
-import index_check, private_terms, rot_check
+import index_check, pack, private_terms, rot_check
 from courses import COURSES, THEMES, EDITIONS, DEFAULT_EDITION, LOG_AREAS, brand, sub_pages as _sub_pages
 
 ALL_COURSES = list(COURSES)   # S-DEC4: every course of the repo, before the edition's filter below (the relief library serves them all)
@@ -453,7 +453,7 @@ def check_unit_homes(fails):
             if not sc.get('sunits'):
                 continue
             pid = f"{c.get('prefix', c['id'])}-{sc['key'].lower()}"
-            page, n, esc = (SITE / pid / 'home.html').read_text(encoding='utf-8'), n + 1, html.escape
+            page, n, esc = (SITE / pid / 'home.html').read_text(encoding='utf-8'), n + 1, H.escape
             want = [(f'the sentence of unit {u}', f'<p>{esc(w)}</p>') for u, w in sc.get('swhy', {}).items()]
             for num, title, us, when, ctx in sc.get('sparts', []):
                 want.append((f'part {num}', f'<span>{esc(when)}</span></div><h2>{esc(title)}</h2><p>{esc(ctx)}</p>'))
