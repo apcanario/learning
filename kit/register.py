@@ -1,6 +1,6 @@
 """Register written reports: copy title and prompt from the course syllabus into its prompts index and record provenance.
 
-python3 register.py rome "Opus 5.5" 0.1 0.2 1.4
+python3 register.py rome "Opus 5.6" 0.1 0.2 1.4
 Refuses any id whose vault file (courses/<course>/<id>-<slug>.md, P71-3) is missing or fails check.py.
 P91 (4 Nov 2026): it also records the day it registers a report in provenance.json's `written` map (the date What's new
 and the course's "How it was built" page show), unless the report already has one; `--date YYYY-MM-DD` gives another day.

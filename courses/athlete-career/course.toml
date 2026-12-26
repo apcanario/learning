@@ -40,7 +40,7 @@ eyebrow = "ATHLETE'S CAREER"
 # The design gave each unit a `part` key; kit/pack.py has no part field, so the parts are in pages/order-notes.md.
 [pack]
 course_note = "Every unit is sourced to peer-reviewed research, rule-makers' own texts, legislation and official guidance at the issuing body's page, court judgments, funders' and organisers' own figures and surveys, grades every claim (research, rule, data, interested party, practice), states no rule as the reader's, gives no legal, tax or financial advice, assesses no real agent, agency or sponsor, and ends with a deliverable built in full on the fictional case and then as a template."
-order_lede = 'One row per unit in writing order, which is the reading order but for the deep dives (DD-AC2 is written before DD-AC1). Opus 5.5 writes; a fresh Opus 5.5 context checks each unit before filing. "Search" means the unit is written with web search on because its facts are current.'
+order_lede = 'One row per unit in writing order, which is the reading order but for the deep dives (DD-AC2 is written before DD-AC1). Opus 5.6 writes; a fresh Opus 5.6 context checks each unit before filing. "Search" means the unit is written with web search on because its facts are current.'
 order_foot = 'The count starts at {start}.'
 # not read by any kit/ script (the v5.1 standalone hub's identity and tiles); kept as the record. TEMPLATE_BLOCKS was [].
 title = "Managing an Athlete's Career"
@@ -59,24 +59,24 @@ learn_tile = ['The course', 'Goal, outcomes, units, and the written material to 
 build_tile = ['How the course gets made', 'Procedure, model rules, every brief, bibliography, changelog.']
 # writing order: (code, model, search)
 order = [
-  ['AC1', 'Opus 5.5', 'on'],
-  ['AC2', 'Opus 5.5', 'on'],
-  ['AC3', 'Opus 5.5', 'on'],
-  ['AC4', 'Opus 5.5', 'on'],
-  ['AC5', 'Opus 5.5', 'on'],
-  ['AC6', 'Opus 5.5', 'off'],
-  ['AC7', 'Opus 5.5', 'off'],
-  ['AC8', 'Opus 5.5', 'on'],
-  ['AC9', 'Opus 5.5', 'on'],
-  ['AC10', 'Opus 5.5', 'off'],
-  ['AC11', 'Opus 5.5', 'on'],
-  ['AC12', 'Opus 5.5', 'on'],
-  ['AC13', 'Opus 5.5', 'on'],
-  ['AC14', 'Opus 5.5', 'on'],
-  ['AC15', 'Opus 5.5', 'off'],
-  ['DD-AC2', 'Opus 5.5', 'on'],
-  ['DD-AC1', 'Opus 5.5', 'on'],
-  ['DD-AC3', 'Opus 5.5', 'on'],
+  ['AC1', 'Opus 5.6', 'on'],
+  ['AC2', 'Opus 5.6', 'on'],
+  ['AC3', 'Opus 5.6', 'on'],
+  ['AC4', 'Opus 5.6', 'on'],
+  ['AC5', 'Opus 5.6', 'on'],
+  ['AC6', 'Opus 5.6', 'off'],
+  ['AC7', 'Opus 5.6', 'off'],
+  ['AC8', 'Opus 5.6', 'on'],
+  ['AC9', 'Opus 5.6', 'on'],
+  ['AC10', 'Opus 5.6', 'off'],
+  ['AC11', 'Opus 5.6', 'on'],
+  ['AC12', 'Opus 5.6', 'on'],
+  ['AC13', 'Opus 5.6', 'on'],
+  ['AC14', 'Opus 5.6', 'on'],
+  ['AC15', 'Opus 5.6', 'off'],
+  ['DD-AC2', 'Opus 5.6', 'on'],
+  ['DD-AC1', 'Opus 5.6', 'on'],
+  ['DD-AC3', 'Opus 5.6', 'on'],
 ]
 
 # STATUS where the typed string is not "written <d Mon>" of the unit's front matter `written`

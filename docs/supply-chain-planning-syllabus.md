@@ -82,7 +82,7 @@ SCP1 to SCP16 in reading order, then DD-SCP1, then DD-SCP2. No interleaving: no 
 
 ### Chats
 
-The owner's instruction of 21 Nov 2026: as many units a chat as is reasonable, as little by hand as possible, and then less risk. One setup chat and five writing chats, each a thin Sonnet 5.5 chat with fresh Opus 5.5 agents. A writing chat runs its units one after the other (`kit/next_prompt.py --bundle 4`; method §4, P31); each unit is checked, filed, landed and published before the next begins, so a chat that stops strands nothing.
+The owner's instruction of 21 Nov 2026: as many units a chat as is reasonable, as little by hand as possible, and then less risk. One setup chat and five writing chats, each a thin chat with fresh agents, all on Opus 5.6, effort medium. A writing chat runs its units one after the other (`kit/next_prompt.py --bundle 4`; method §4, P31); each unit is checked, filed, landed and published before the next begins, so a chat that stops strands nothing.
 
 1. Setup: row S-SCP0 alone. It writes no unit and touches the prompt printer only to add the course to its queue.
 2. Chat 1: SCP1 to SCP4.
@@ -93,7 +93,7 @@ The owner's instruction of 21 Nov 2026: as many units a chat as is reasonable, a
 
 The writing chats start from one starter that never changes; `--course` finds the course's first unit not yet filed, so the same starter also resumes a chat that stopped part-way:
 
-`Clone apcanario/learning (shallow, push access). Supply Chain Planning, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course supply-chain-planning --bundle 4` and work what it prints in full, unattended.`
+`Clone apcanario/learning (shallow, push access). Supply Chain Planning, next bundle. Thin main chat; the chat and every agent (each a fresh one) on Opus 5.6, effort medium. Run `python3 kit/next_prompt.py --course supply-chain-planning --bundle 4` and work what it prints in full, unattended.`
 
 The `--course` option, the clone line in other courses' prompts and the bundle hand-over are the work of a separate row, S-PROMPT1, run on its own so that a mistake in the printer cannot land inside a course's setup. If S-PROMPT1 has not run when setup ends, setup's reply gives the starter with `--row W-SCP1` instead.
 
@@ -142,7 +142,7 @@ Added to `docs/sourcing-standard.md` as Part 9:
 
 - This syllabus: Fable 5.2, as the Project sets for course design.
 - The setup row, S-SCP0: a thin main chat on Sonnet 5.5 that launches fresh Opus 5.5 agents.
-- Every writing row: a thin main chat on Sonnet 5.5. Writer, fresh checker, applier, filer and corrections checker are each a fresh Opus 5.5 agent.
+- Every writing row: a thin main chat on Opus 5.6, effort medium. Writer, fresh checker, applier, filer and corrections checker are each a fresh Opus 5.6 agent.
 - No safety reader: this course has no unit where a mistake could harm a person.
 - Cost: eighteen units at five agents or more each, in five writing chats after the setup chat. The boundary after SCP8 exists so that depth and cost are judged on eight units before ten more are paid for.
 

@@ -20,4 +20,4 @@ Not work now: the course still has units to write.
 
 Why: `kit/next_prompt.py` already names row G-R-SCP on the course's last row; reliefs wait, as for PB, BW, SP and SCE
 
-Place: After W-DD-SCP2 (or once ten filed units name ten objects); Opus 5.5
+Place: After W-DD-SCP2 (or once ten filed units name ten objects); Opus 5.6, effort medium

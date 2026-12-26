@@ -64,9 +64,9 @@ learn_tile = ['The courses', 'Goals, outcomes, units, and the written material t
 build_tile = ['How the courses get made', 'Procedure, model rules, every brief, bibliography, changelog.']
 # writing order: (code, model, search). The remaining count is derived by kit/mdcourse.py from ORDER and STATUS; do not type it
 order = [
-  ['A1', 'Opus 5.5', 'off'],
-  ['A2', 'Opus 5.5', 'on'],
-  ['DD-A1', 'Opus 5.5', 'off'],
+  ['A1', 'Opus 5.6', 'off'],
+  ['A2', 'Opus 5.6', 'on'],
+  ['DD-A1', 'Opus 5.6', 'off'],
 ]
 
 # STATUS where the text is not "written <d Mon>" of the unit's front matter `written`

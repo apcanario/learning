@@ -162,4 +162,10 @@ planned = [
   ],
 ]
 
-
+# The one model of the writing method, for every chat and every agent: writer, fresh checker, applier, filer, corrections
+# checker, course design. `kit/next_prompt.py` puts it into every prompt ({MODEL}, {MODELID}, {EFFORT} in a template);
+# `docs/method.md` §4 is the rule. The unwritten rows of a course's `order` and of docs/courses-index.md carry the name too.
+[model]
+name = "Opus 5.6"
+id = "claude-opus-5-6"
+effort = "medium"

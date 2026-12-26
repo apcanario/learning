@@ -41,7 +41,7 @@ eyebrow = "AI IN SUPPLY CHAIN EXECUTION"
 [pack]
 
 course_note = "Every unit is sourced to peer-reviewed research, standards bodies' and regulators' own pages, the text of laws at their issuing bodies' pages, analyst reports, surveys, audited filings and vendors' and model providers' own dated pages, grades every claim (independent, analyst, vendor-reported, practice), tags every claim about performance by its setting, assesses no real vendor or model provider, and ends with a deliverable built in full on the fictional case and then as a template."
-order_lede = 'One row per unit in writing order, which is the reading order. Opus 5.5 writes; a fresh Opus 5.5 context checks each unit before filing. "Search" means the unit is written with web search on because its facts are current.'
+order_lede = 'One row per unit in writing order, which is the reading order. Opus 5.6 writes; a fresh Opus 5.6 context checks each unit before filing. "Search" means the unit is written with web search on because its facts are current.'
 order_foot = 'The count starts at {start}.'
 # not read by any kit/ script (the v5.1 standalone hub's identity and tiles); kept as the record. TEMPLATE_BLOCKS was [].
 title = 'AI in Supply Chain Execution'
@@ -60,20 +60,20 @@ learn_tile = ['The course', 'Goal, outcomes, units, and the written material to 
 build_tile = ['How the course gets made', 'Procedure, model rules, every brief, bibliography, changelog.']
 # writing order: (code, model, search)
 order = [
-  ['AIE1', 'Opus 5.5', 'on'],
-  ['AIE2', 'Opus 5.5', 'off'],
-  ['AIE3', 'Opus 5.5', 'off'],
-  ['AIE4', 'Opus 5.5', 'on'],
-  ['AIE5', 'Opus 5.5', 'off'],
-  ['AIE6', 'Opus 5.5', 'off'],
-  ['AIE7', 'Opus 5.5', 'off'],
-  ['AIE8', 'Opus 5.5', 'off'],
-  ['AIE9', 'Opus 5.5', 'off'],
-  ['AIE10', 'Opus 5.5', 'on'],
-  ['AIE11', 'Opus 5.5', 'on'],
-  ['AIE12', 'Opus 5.5', 'on'],
-  ['AIE13', 'Opus 5.5', 'off'],
-  ['DD-AIE1', 'Opus 5.5', 'on'],
+  ['AIE1', 'Opus 5.6', 'on'],
+  ['AIE2', 'Opus 5.6', 'off'],
+  ['AIE3', 'Opus 5.6', 'off'],
+  ['AIE4', 'Opus 5.6', 'on'],
+  ['AIE5', 'Opus 5.6', 'off'],
+  ['AIE6', 'Opus 5.6', 'off'],
+  ['AIE7', 'Opus 5.6', 'off'],
+  ['AIE8', 'Opus 5.6', 'off'],
+  ['AIE9', 'Opus 5.6', 'off'],
+  ['AIE10', 'Opus 5.6', 'on'],
+  ['AIE11', 'Opus 5.6', 'on'],
+  ['AIE12', 'Opus 5.6', 'on'],
+  ['AIE13', 'Opus 5.6', 'off'],
+  ['DD-AIE1', 'Opus 5.6', 'on'],
 ]
 
 # STATUS where the typed string is not "written <d Mon>" of the unit's front matter `written`
