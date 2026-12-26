@@ -1,6 +1,6 @@
 # Records: PE4 · Elam
 
-Row C-PE-LEN, 26 Dec 2026: the module came from 5,047 to 4,469 reading words (limit 5,000; `docs/syllabus-review-HIST-1.md` §3.4). Below is every passage that was cut or shortened, word for word as it stood before the cut, with its section and its old line numbers, the reason, and what the module no longer says. The check of the cuts: `audits/persia/corrections-2026-12-26-LEN-PE4.md`.
+Row C-PE-LEN, 26 Dec 2026: the module came from 5,047 to 4,470 reading words (limit 5,000; `docs/syllabus-review-HIST-1.md` §3.4). Below is every passage that was cut or shortened, word for word as it stood before the cut, with its section and its old line numbers, the reason, and what the module no longer says. The check of the cuts: `audits/persia/corrections-2026-12-26-LEN-PE4.md`.
 
 ## Cut text
 
@@ -42,7 +42,7 @@ A dispute box has at most 90 words.
 
 ### C5 · The name and the two poles, line 23
 
-A dispute box has at most 90 words. Not in the module any more: module PE2's phrase "the core of Elam" after Brunner (2004), and that both readings qualify it; that the two readings agree on the facts of the bricks
+A dispute box has at most 90 words. Not in the module any more: that the two readings agree on the facts of the bricks
 
 >  Module PE2 calls Khuzestan "the core of Elam" after Brunner (2004); both readings here qualify that phrase. The two readings agree on the facts of the bricks and differ on whether a single core existed.
 
@@ -387,3 +387,9 @@ PE2 states "the core of Elam" as consensus, in the text and in Self-test 3; the 
 The text names these works and the Sources have no entry (older than the cut, but for Brunner, who comes back with R1). The words before:
 
 > the chapters of Stronach, Garrison, Henkelman and Potts are cited through Zournatzi 2013.
+
+### R7 · after the fresh check, in the module
+
+The old box graded the dispute contested; the last review asked for the grade. The words before:
+
+> which is disputed (Zournatzi 2013), are module

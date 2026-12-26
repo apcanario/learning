@@ -180,7 +180,7 @@ A dispute box has at most 90 words. Not in the module any more: Herodotus's Baby
 
 ### C29 · Herodotus's Median history against the record, line 91
 
-Module PE1 carries Herodotus as a source. The passages of the cut list alone do not reach the target. Not in the module any more: that he was a Greek of the Persian empire's western fringe; that he is a source for how fifth-century Greeks reasoned, never a neutral record
+Module PE1 carries Herodotus as a source. The passages of the cut list alone do not reach the target. Not in the module any more: that he came from the Persian empire's western fringe; that he is a source for how fifth-century Greeks reasoned, never a neutral record
 
 > Herodotus's Median story (1.95 to 1.130) is, in Zournatzi's words, "the only extant connected account" of early Median history (Zournatzi 2021, *The Herodotus Encyclopedia*) [consensus]. He wrote in the 420s BC (module PE1), about three centuries after the Deioces he describes, two centuries after the fall of Nineveh and more than a century after Astyages; he was a Greek of the Persian empire's western fringe who did not reach Persia proper (module PE1) [consensus]. He holds it his business "to set down that which is told me" but not to believe it (7.152.3, trans. Godley), and is a source for how fifth-century Greeks reasoned, never a neutral record. Every statement of his below is graded later tradition, because he saw none of it.
 
