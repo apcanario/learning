@@ -787,7 +787,20 @@ aim = "Manuscripts, painting, reciters and the poem's uses; written last in the 
 takes = "DD-PE7 to DD-PE11, PE52"
 gives = "Self-test and Carry forward"
 
+[[pack.readings]]
+id = 'read-reference-pe'
+md = 'reference.md'
+course = 'PE'
+title = 'Reference: evidence key, names, places, kings, dates'
+covers = []
+name = 'Reference'
+intro = 'The tables to look up while you read: the evidence key, the outside observers, the rules and forms of names, the gazetteer of twenty places, the date convention, the four king lists and the thirty-two anchor dates.'
+
 # newest first
+[[pack.changelog]]
+date = '2026-12-26 20:30'
+text = 'v7. PE1 to PE5 brought to the length limit of 5,000 reading words (row C-PE-LEN): PE1 7,506 to 4,952, PE2 6,797 to 4,986, PE3 7,806 to 4,949, PE4 5,047 to 4,470, PE5 7,004 to 4,960. New page Reference (the evidence key, the outside observers, the rules and forms of names, the gazetteer of 20 places, the date convention, the four king lists, the 32 anchor dates with their timeline). Every cut passage is kept word for word in `courses/persia/notes/records-<code>.md`. Five fresh agents cut, five others checked each change, and one more read the fixes; reports `audits/persia/corrections-2026-12-26-LEN-*.md`. F53, F74, F91 and F103 resolved, F105 to F108 raised. 5 of 65 written.'
+
 [[pack.changelog]]
 date = '2026-12-14 03:20'
 text = "v6. PE5 written and filed (row W-PE5): The Iranians arrive: Indo-Iranians and the Medes, the migration models and what archaeology and ancient DNA show, Parsua and the Medes in the Assyrian records, Esarhaddon's succession treaty, the fall of Nineveh in the Babylonian chronicle, Herodotus's Median history against the record, the Median-empire debate, Ecbatana, Tepe Nush-i Jan and Godin Tepe, and the magi, with a table, two figures and nine dispute boxes; writer, fresh checker, applier and filer each Opus 5.5, main chat Sonnet 5.5; fresh check fix (3 errors, 17 should-fix, 11 minor), its 31 findings applied in the same chat; 13 syllabus flags raised (F81 to F93), F2, F16 and F22 carried. 5 of 65 written."

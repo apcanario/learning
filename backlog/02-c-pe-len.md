@@ -2,7 +2,7 @@
 id: 02-c-pe-len
 type: text
 size: M
-state: ready
+state: done
 blocked_by: []
 touches:
 needs_pedro:
@@ -10,6 +10,7 @@ place:
 model:
 done_when: python3 kit/length_check.py --course persia prints OK for each filed module, and the corrections checks are saved in audits/persia/
 claim:
+closed: 2026-12-26
 ---
 
 # C-PE-LEN · Persia, the length correction
