@@ -787,6 +787,15 @@ aim = "Manuscripts, painting, reciters and the poem's uses; written last in the 
 takes = "DD-PE7 to DD-PE11, PE52"
 gives = "Self-test and Carry forward"
 
+[[pack.readings]]
+id = 'read-reference'
+md = 'reference.md'
+course = 'PE'
+title = 'Reference: evidence key, names, places, kings, dates'
+covers = []
+name = 'Reference'
+intro = 'The tables to look up while you read: the evidence key, the outside observers, the rules and forms of names, the gazetteer of twenty places, the date convention, the four king lists and the thirty-two anchor dates.'
+
 # newest first
 [[pack.changelog]]
 date = '2026-12-14 03:20'
