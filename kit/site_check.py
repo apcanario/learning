@@ -492,7 +492,7 @@ def check_evidence_key(fails):
 def check_page_ids(fails):
     """LE-4: each page of the shell has an id of its own. A link finds its page by the id, so of two pages with one id the
     second can never be opened (Egypt's and Persia's Reference were both read-reference)."""
-    ids = re.findall(r'<section class="panel"[^>]*? id="([^"]+)"', (SITE / 'index.html').read_text(encoding='utf-8'))
+    ids = re.findall(r'<section class="panel\b[^>]*? id="([^"]+)"', (SITE / 'index.html').read_text(encoding='utf-8'))
     bad = [f'{ids.count(i)} pages have the id {i}' for i in sorted(set(ids)) if ids.count(i) > 1]
     bad += [] if ids else ['no page found in the shell']
     fails += ['page ids: ' + b for b in bad]
