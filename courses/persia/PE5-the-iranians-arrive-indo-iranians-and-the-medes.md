@@ -88,7 +88,7 @@ The chronicle's name for the Medes in the fourteenth year is *Umman-manda*, for 
 
 ## Herodotus's Median history against the record
 
-Herodotus's Median story (1.95 to 1.130) is "the only extant connected account" of early Median history (Zournatzi 2021, *The Herodotus Encyclopedia*) [consensus]. He wrote in the 420s BC, about three centuries after the Deioces he describes, two centuries after the fall of Nineveh and more than a century after Astyages, and did not reach Persia proper (module PE1) [consensus]. He holds it his business "to set down that which is told me" but not to believe it (7.152.3, trans. Godley). Every statement of his below is graded later tradition, because he saw none of it.
+Herodotus's Median story (1.95 to 1.130) is "the only extant connected account" of early Median history (Zournatzi 2021, *The Herodotus Encyclopedia*) [consensus]. A Greek, he wrote in the 420s BC, about three centuries after the Deioces he describes, two centuries after the fall of Nineveh and more than a century after Astyages, and did not reach Persia proper (module PE1) [consensus]. He holds it his business "to set down that which is told me" but not to believe it (7.152.3, trans. Godley). Every statement of his below is graded later tradition, because he saw none of it.
 
 ### The story
 
@@ -258,6 +258,7 @@ The Iranian evidence for magi begins under the Persians: in DB the usurper of 52
 - Sancisi-Weerdenburg, H. "Was There Ever a Median Empire?" *Achaemenid History* III (1988), 197–212: through Kuhrt 2009 and Zournatzi 2013; not opened.
 - Lanfranchi, G. B., Roaf, M., and Rollinger, R. (eds). *Continuity of Empire (?). Assyria, Media, Persia*. S.a.r.g.o.n., Padova, 2003: through Muhly 2004, Rollinger 2003b and Kuhrt 2009; not opened.
 - Wiseman, D. J. "The Vassal-Treaties of Esarhaddon." *Iraq* 20/1 (1958): as cited by Delaunay 1987; not opened.
+- Dandamayev and Medvedskaya 2006: through module PE3; de Planhol 2000: through module PE2; the entries are in the Sources of those modules.
 - The claim that the Aryans were native to the Iranian plateau: nationalist and online writing, named as the claim under examination; no source of it cited.
 
 ## Unsure list
@@ -281,4 +282,4 @@ Fresh check 2026-12-14 (Opus 5.5): fix · 3 errors, 17 should-fix, 11 minor; rep
 
 Correction (W-PE6, 14 Dec 2026): changes 1 to 38 of audits/persia/corrections-2026-12-14-PE5-qr.md applied after the quality review of PE5 (audits/persia/quality-review-PE5-2026-12-14.md), each checked by a fresh Opus 5.5 agent.
 
-Correction 26 Dec 2026, row C-PE-LEN (the length limit): cut from 7,004 to 4,958 reading words by a fresh agent, each change checked by a second one, report `audits/persia/corrections-2026-12-26-LEN-PE5.md`, its fixes checked by a third, report `audits/persia/corrections-2026-12-26-LEN-recheck.md`. The cut passages, word for word: `courses/persia/notes/records-PE5.md`.
+Correction 26 Dec 2026, row C-PE-LEN (the length limit): cut from 7,004 to 4,960 reading words by a fresh agent, each change checked by a second one, report `audits/persia/corrections-2026-12-26-LEN-PE5.md`, its fixes checked by a third, report `audits/persia/corrections-2026-12-26-LEN-recheck.md`. The cut passages, word for word: `courses/persia/notes/records-PE5.md`.

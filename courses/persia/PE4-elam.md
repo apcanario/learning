@@ -22,6 +22,8 @@ Vallat (1998, EIr "Elam i") draws the consequence that "Susa and Elam were disti
 
 **Where sources disagree.** Where was the centre of Elam? Vallat (1998) argues that Elam was the highland and Susa a lowland city often outside it, making Anshan the heart and Susiana an appendage until the first millennium. Potts (2016, ch. 1) accepts that Malyan is Anshan but calls equating Elam with Anshan alone a misreading, like the older equation with Khuzestan: his Elam joined the south-western Zagros, the Fars coast and the Karun and Karkheh plain, with no fixed limits [contested]. The two differ on whether a single core existed.
 
+Module PE2 calls Khuzestan "the core of Elam" after Brunner (2004); both readings qualify that phrase.
+
 ## Writing before cuneiform: Proto-Elamite and Linear Elamite
 
 ### Proto-Elamite
@@ -215,6 +217,7 @@ The opened evidence supports three statements of different strength. Elamite was
 - Windfuhr, G. "Iran vii (3). Elamite, with a Linguistic Sketch." *Encyclopaedia Iranica* XIII/4, 386–390; 15 Dec 2006, updated 14 May 2018. https://iranicaonline.org/articles/iran-vii3-elamite
 - Zournatzi, A. Review of J. Álvarez-Mon and M. B. Garrison (eds), *Elam and Persia* (Eisenbrauns, 2011). *American Journal of Archaeology* 117.1 (January 2013). https://doi.org/10.3764/ajaonline1171.Zournatzi. Read at https://helios.eie.gr/helios/bitstream/10442/13904/1/Zournatzi_AJA_review2013.pdf
 - Álvarez-Mon, J., and Garrison, M. B. (eds). *Elam and Persia*. Eisenbrauns, Winona Lake, 2011. ISBN 978-1-57506-166-5; https://doi.org/10.5325/j.ctv18r6qxh. Publisher's record and contents only; the chapters of Stronach, Garrison, Henkelman and Potts are cited through Zournatzi 2013.
+- Brunner 2004 and Jacobs 2006: through module PE2; Schmitt 1983: through module PE3; the entries are in the Sources of those modules.
 
 ## Unsure list
 
@@ -237,4 +240,4 @@ Fresh check 2026-12-14 (claude-opus-5-5): fix · 2 errors, 7 should-fix, 12 mino
 
 Correction 14 Dec 2026, found by the quality review of PE4 (audits/persia/quality-review-PE4-2026-12-14.md)
 
-Correction 26 Dec 2026, row C-PE-LEN (the length limit): cut from 5,047 to 4,453 reading words by a fresh agent, each change checked by a second one, report `audits/persia/corrections-2026-12-26-LEN-PE4.md`, its fixes checked by a third, report `audits/persia/corrections-2026-12-26-LEN-recheck.md`. The cut passages, word for word: `courses/persia/notes/records-PE4.md`.
+Correction 26 Dec 2026, row C-PE-LEN (the length limit): cut from 5,047 to 4,469 reading words by a fresh agent, each change checked by a second one, report `audits/persia/corrections-2026-12-26-LEN-PE4.md`, its fixes checked by a third, report `audits/persia/corrections-2026-12-26-LEN-recheck.md`. The cut passages, word for word: `courses/persia/notes/records-PE4.md`.

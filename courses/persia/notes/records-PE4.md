@@ -1,6 +1,6 @@
 # Records: PE4 · Elam
 
-Row C-PE-LEN, 26 Dec 2026: the module came from 5,047 to 4,453 reading words (limit 5,000; `docs/syllabus-review-HIST-1.md` §3.4). Below is every passage that was cut or shortened, word for word as it stood before the cut, with its section and its old line numbers, the reason, and what the module no longer says. The check of the cuts: `audits/persia/corrections-2026-12-26-LEN-PE4.md`.
+Row C-PE-LEN, 26 Dec 2026: the module came from 5,047 to 4,469 reading words (limit 5,000; `docs/syllabus-review-HIST-1.md` §3.4). Below is every passage that was cut or shortened, word for word as it stood before the cut, with its section and its old line numbers, the reason, and what the module no longer says. The check of the cuts: `audits/persia/corrections-2026-12-26-LEN-PE4.md`.
 
 ## Cut text
 
@@ -375,3 +375,15 @@ The dispute of Quintana and Waters left the box; the module must still say in a 
 "doubts" lost its object "it"; this form keeps the box at 90 words. The words before:
 
 > Zournatzi doubts: the Anshanite dynastic tradition
+
+### R1 · after the fresh check, in the module
+
+PE2 states "the core of Elam" as consensus, in the text and in Self-test 3; the box in PE4 disputes it, and the sentence that joined the two went with the cut. Old words, as a paragraph of its own because the box has 90 words. The words before:
+
+> The two differ on whether a single core existed.
+
+### R4 · after the fresh check, in the module
+
+The text names these works and the Sources have no entry (older than the cut, but for Brunner, who comes back with R1). The words before:
+
+> the chapters of Stronach, Garrison, Henkelman and Potts are cited through Zournatzi 2013.

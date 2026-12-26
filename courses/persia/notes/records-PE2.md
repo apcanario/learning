@@ -359,3 +359,9 @@ Not each name has each form: many cells are blank, and Rostam has none. The word
 PE2 has three parts on the page. The words before:
 
 > are the two parts of PE2 on this page
+
+### R3 · after the fresh check, in the module
+
+The old text says it of the date of the invention; "its dating", after "clearly dated channels", reads as if the dated channels could not be dated. The box keeps 90 words. The words before:
+
+> finds no archaeological evidence for qanats in Iran before the Islamic period, takes clearly dated channels at Ayn Manawir in Egypt (525 to 404 BC) as showing the technique "already perfectly mastered in the Iranian lands", and calls its dating "practically insoluble"

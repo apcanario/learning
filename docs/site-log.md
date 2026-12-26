@@ -323,6 +323,7 @@ Rules for an entry (`docs/method.md` §8):
 
 | Date | Code | Area | What happened |
 |---|---|---|---|
+| 2026-12-26 | C-PE-LEN | Mythology | The first five modules of Persia are shorter, and a new reference page holds the evidence key, the outside observers, the names, the places, the king lists and the anchor dates. |
 | 2026-12-26 | C-EG-LEN | Mythology | The first four modules of Egypt are shorter, and a new reference page holds the evidence key, the anchor dates and the gazetteer of places. |
 | 2026-12-25 | LEARN-4 | Mythology | Egypt, Persia, Norse and Celts now grade their evidence by one shared key, and their home pages show the parts, a sentence for each unit and a timeline, as Greece and Rome do. |
 | 2026-12-25 | SP-KEY | Sports | Sport Psychology for Coaches now says plainly how a consensus statement and a finding from another age group are graded. |

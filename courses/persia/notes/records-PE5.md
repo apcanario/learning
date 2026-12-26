@@ -1,6 +1,6 @@
 # Records: PE5 · The Iranians arrive: Indo-Iranians and the Medes
 
-Row C-PE-LEN, 26 Dec 2026: the module came from 7,004 to 4,958 reading words (limit 5,000; `docs/syllabus-review-HIST-1.md` §3.4). Below is every passage that was cut or shortened, word for word as it stood before the cut, with its section and its old line numbers, the reason, and what the module no longer says. The check of the cuts: `audits/persia/corrections-2026-12-26-LEN-PE5.md`.
+Row C-PE-LEN, 26 Dec 2026: the module came from 7,004 to 4,960 reading words (limit 5,000; `docs/syllabus-review-HIST-1.md` §3.4). Below is every passage that was cut or shortened, word for word as it stood before the cut, with its section and its old line numbers, the reason, and what the module no longer says. The check of the cuts: `audits/persia/corrections-2026-12-26-LEN-PE5.md`.
 
 ## Cut text
 
@@ -370,3 +370,15 @@ The first mention of Delaunay had moved here without year and work. The words be
 The work now stands at the first mention. The words before:
 
 > Delaunay (EIr "Assarhaddon") reports, with no year,
+
+### R2 · after the fresh check, in the module
+
+PE1 and rule 8 of the convention ask for the side of the writer; the cut took "he was a Greek ..." here and "a Greek writing about two centuries later" in the box on Nineveh, and nothing in the module says any more that Herodotus was a Greek. The words before:
+
+> He wrote in the 420s BC, about three centuries after the Deioces he describes
+
+### R5 · after the fresh check, in the module
+
+The text names both works, one of them twice since PE5-F4, and the Sources have no entry (older than the cut). The words before:
+
+> - The claim that the Aryans were native to the Iranian plateau: nationalist and online writing
