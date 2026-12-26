@@ -106,7 +106,7 @@ Fifteen core units in five parts and three deep dives. The briefs are in `briefs
 
 ## 5 · Writing order and chats
 
-Six chats: the setup alone, then five bundles of four units in writing order, the last taking what is left. Each bundle is a thin Sonnet 5.5 main chat with fresh Opus 5.5 agents. Search on for fourteen units.
+Six chats: the setup alone, then five bundles of four units in writing order, the last taking what is left. Each bundle is a thin main chat with fresh agents, all on Opus 5.6, effort medium. Search on for fourteen units.
 
 | Chat | Units | Pasted to start it |
 |---|---|---|
@@ -121,29 +121,29 @@ The starter is the same two lines every time, and it also resumes a chat that st
 
 ```
 Clone apcanario/learning (shallow, push access).
-Managing an Athlete's Career, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course athlete-career --bundle 4` and work what it prints in full, unattended.
+Managing an Athlete's Career, next bundle. Thin main chat; the chat and every agent (each a fresh one) on Opus 5.6, effort medium. Run `python3 kit/next_prompt.py --course athlete-career --bundle 4` and work what it prints in full, unattended.
 ```
 
 | # | Chat | Row | Unit | Title | Model | Search | Path |
 |---|---|---|---|---|---|---|---|
-| 1 | Bundle 1 | W-AC1 | AC1 | The job, the map and the evidence | Opus 5.5 | on | `courses/athlete-career/AC1-the-job-the-map-and-the-evidence.md` |
-| 2 | Bundle 1 | W-AC2 | AC2 | Three hats: coach, sponsor, representative | Opus 5.5 | on | `courses/athlete-career/AC2-three-hats-coach-sponsor-representative.md` |
-| 3 | Bundle 1 | W-AC3 | AC3 | The rules that bind what an athlete may sell | Opus 5.5 | on | `courses/athlete-career/AC3-the-rules-that-bind-what-an-athlete-may-sell.md` |
-| 4 | Bundle 1 | W-AC4 | AC4 | The minor first | Opus 5.5 | on | `courses/athlete-career/AC4-the-minor-first.md` |
-| 5 | Bundle 2 | W-AC5 | AC5 | Funding and the season's money | Opus 5.5 | on | `courses/athlete-career/AC5-funding-and-the-seasons-money.md` |
-| 6 | Bundle 2 | W-AC6 | AC6 | What the athlete has to sell | Opus 5.5 | off | `courses/athlete-career/AC6-what-the-athlete-has-to-sell.md` |
-| 7 | Bundle 2 | W-AC7 | AC7 | Building marketability without building a persona | Opus 5.5 | off | `courses/athlete-career/AC7-building-marketability-without-building-a-persona.md` |
-| 8 | Bundle 2 | W-AC8 | AC8 | What a sponsor buys | Opus 5.5 | on | `courses/athlete-career/AC8-what-a-sponsor-buys.md` |
-| 9 | Bundle 3 | W-AC9 | AC9 | Being the sponsor: a small brand's athlete programme | Opus 5.5 | on | `courses/athlete-career/AC9-being-the-sponsor-a-small-brands-athlete-programme.md` |
-| 10 | Bundle 3 | W-AC10 | AC10 | Finding other sponsors for the athlete | Opus 5.5 | off | `courses/athlete-career/AC10-finding-other-sponsors-for-the-athlete.md` |
-| 11 | Bundle 3 | W-AC11 | AC11 | Closing and keeping a sponsor | Opus 5.5 | on | `courses/athlete-career/AC11-closing-and-keeping-a-sponsor.md` |
-| 12 | Bundle 3 | W-AC12 | AC12 | Contracts and image rights as questions | Opus 5.5 | on | `courses/athlete-career/AC12-contracts-and-image-rights-as-questions.md` |
-| 13 | Bundle 4 | W-AC13 | AC13 | Agents: the profession, the handover, and where your help stops | Opus 5.5 | on | `courses/athlete-career/AC13-agents-the-profession-the-handover-and-where-your-help-stops.md` |
-| 14 | Bundle 4 | W-AC14 | AC14 | The career alongside and after sport | Opus 5.5 | on | `courses/athlete-career/AC14-the-career-alongside-and-after-sport.md` |
-| 15 | Bundle 4 | W-AC15 | AC15 | Capstone: the one-year career plan | Opus 5.5 | off | `courses/athlete-career/AC15-capstone-the-one-year-career-plan.md` |
-| 16 | Bundle 4 | W-DD-AC2 | DD-AC2 | Deep dive: hard numbers, what the money is | Opus 5.5 | on | `courses/athlete-career/DD-AC2-deep-dive-hard-numbers-what-the-money-is.md` |
-| 17 | Bundle 5 | W-DD-AC1 | DD-AC1 | Deep dive: comparables, documented careers below the agency level | Opus 5.5 | on | `courses/athlete-career/DD-AC1-deep-dive-comparables-documented-careers-below-the-agency-level.md` |
-| 18 | Bundle 5 | W-DD-AC3 | DD-AC3 | Deep dive: Portugal, end to end | Opus 5.5 | on | `courses/athlete-career/DD-AC3-deep-dive-portugal-end-to-end.md` |
+| 1 | Bundle 1 | W-AC1 | AC1 | The job, the map and the evidence | Opus 5.6 | on | `courses/athlete-career/AC1-the-job-the-map-and-the-evidence.md` |
+| 2 | Bundle 1 | W-AC2 | AC2 | Three hats: coach, sponsor, representative | Opus 5.6 | on | `courses/athlete-career/AC2-three-hats-coach-sponsor-representative.md` |
+| 3 | Bundle 1 | W-AC3 | AC3 | The rules that bind what an athlete may sell | Opus 5.6 | on | `courses/athlete-career/AC3-the-rules-that-bind-what-an-athlete-may-sell.md` |
+| 4 | Bundle 1 | W-AC4 | AC4 | The minor first | Opus 5.6 | on | `courses/athlete-career/AC4-the-minor-first.md` |
+| 5 | Bundle 2 | W-AC5 | AC5 | Funding and the season's money | Opus 5.6 | on | `courses/athlete-career/AC5-funding-and-the-seasons-money.md` |
+| 6 | Bundle 2 | W-AC6 | AC6 | What the athlete has to sell | Opus 5.6 | off | `courses/athlete-career/AC6-what-the-athlete-has-to-sell.md` |
+| 7 | Bundle 2 | W-AC7 | AC7 | Building marketability without building a persona | Opus 5.6 | off | `courses/athlete-career/AC7-building-marketability-without-building-a-persona.md` |
+| 8 | Bundle 2 | W-AC8 | AC8 | What a sponsor buys | Opus 5.6 | on | `courses/athlete-career/AC8-what-a-sponsor-buys.md` |
+| 9 | Bundle 3 | W-AC9 | AC9 | Being the sponsor: a small brand's athlete programme | Opus 5.6 | on | `courses/athlete-career/AC9-being-the-sponsor-a-small-brands-athlete-programme.md` |
+| 10 | Bundle 3 | W-AC10 | AC10 | Finding other sponsors for the athlete | Opus 5.6 | off | `courses/athlete-career/AC10-finding-other-sponsors-for-the-athlete.md` |
+| 11 | Bundle 3 | W-AC11 | AC11 | Closing and keeping a sponsor | Opus 5.6 | on | `courses/athlete-career/AC11-closing-and-keeping-a-sponsor.md` |
+| 12 | Bundle 3 | W-AC12 | AC12 | Contracts and image rights as questions | Opus 5.6 | on | `courses/athlete-career/AC12-contracts-and-image-rights-as-questions.md` |
+| 13 | Bundle 4 | W-AC13 | AC13 | Agents: the profession, the handover, and where your help stops | Opus 5.6 | on | `courses/athlete-career/AC13-agents-the-profession-the-handover-and-where-your-help-stops.md` |
+| 14 | Bundle 4 | W-AC14 | AC14 | The career alongside and after sport | Opus 5.6 | on | `courses/athlete-career/AC14-the-career-alongside-and-after-sport.md` |
+| 15 | Bundle 4 | W-AC15 | AC15 | Capstone: the one-year career plan | Opus 5.6 | off | `courses/athlete-career/AC15-capstone-the-one-year-career-plan.md` |
+| 16 | Bundle 4 | W-DD-AC2 | DD-AC2 | Deep dive: hard numbers, what the money is | Opus 5.6 | on | `courses/athlete-career/DD-AC2-deep-dive-hard-numbers-what-the-money-is.md` |
+| 17 | Bundle 5 | W-DD-AC1 | DD-AC1 | Deep dive: comparables, documented careers below the agency level | Opus 5.6 | on | `courses/athlete-career/DD-AC1-deep-dive-comparables-documented-careers-below-the-agency-level.md` |
+| 18 | Bundle 5 | W-DD-AC3 | DD-AC3 | Deep dive: Portugal, end to end | Opus 5.6 | on | `courses/athlete-career/DD-AC3-deep-dive-portugal-end-to-end.md` |
 
 - **One unit at a time.** Each unit is checked, filed, landed and published before the next begins, so a chat that stops strands nothing. No units are written in parallel.
 - **No gate rows.** A point where the owner reads before more is written sits on a bundle boundary; starting the next chat is the go. After bundle 1 the grade key, the roles declaration, the rules register and the minor's protocol exist.

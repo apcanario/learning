@@ -35,7 +35,7 @@ eyebrow = "WAREHOUSE AUTOMATION AND ROBOTICS"
 [pack]
 
 course_note = "Every unit is sourced to peer-reviewed research, standards bodies' and regulators' own pages, official statistics, the text of laws at their issuing bodies' pages, textbooks, audited filings and suppliers' own dated pages, grades every claim (independent, analyst, vendor-reported, practice), tags every claim about performance by its setting, assesses no real supplier or vendor, and ends with a deliverable built in full on the fictional case and then as a template."
-order_lede = 'One row per unit in writing order, which is the reading order. Opus 5.5 writes; a fresh Opus 5.5 context checks each unit before filing. "Search" means the unit is written with web search on because its facts are current.'
+order_lede = 'One row per unit in writing order, which is the reading order. Opus 5.6 writes; a fresh Opus 5.6 context checks each unit before filing. "Search" means the unit is written with web search on because its facts are current.'
 order_foot = 'The count starts at {start}.'
 title = 'Warehouse Automation and Robotics'
 bar = 'WAREHOUSE AUTOMATION AND ROBOTICS'
@@ -53,18 +53,18 @@ learn_tile = ['The course', 'Goal, outcomes, units, and the written material to 
 build_tile = ['How the course gets made', 'Procedure, model rules, every brief, bibliography, changelog.']
 # writing order: (code, model, search)
 order = [
-  ['WA1', 'Opus 5.5', 'on'],
-  ['WA2', 'Opus 5.5', 'off'],
-  ['WA3', 'Opus 5.5', 'off'],
-  ['WA4', 'Opus 5.5', 'off'],
-  ['WA5', 'Opus 5.5', 'off'],
-  ['WA6', 'Opus 5.5', 'on'],
-  ['WA7', 'Opus 5.5', 'off'],
-  ['WA8', 'Opus 5.5', 'on'],
-  ['WA9', 'Opus 5.5', 'on'],
-  ['WA10', 'Opus 5.5', 'off'],
-  ['DD-WA1', 'Opus 5.5', 'on'],
-  ['DD-WA2', 'Opus 5.5', 'on'],
+  ['WA1', 'Opus 5.6', 'on'],
+  ['WA2', 'Opus 5.6', 'off'],
+  ['WA3', 'Opus 5.6', 'off'],
+  ['WA4', 'Opus 5.6', 'off'],
+  ['WA5', 'Opus 5.6', 'off'],
+  ['WA6', 'Opus 5.6', 'on'],
+  ['WA7', 'Opus 5.6', 'off'],
+  ['WA8', 'Opus 5.6', 'on'],
+  ['WA9', 'Opus 5.6', 'on'],
+  ['WA10', 'Opus 5.6', 'off'],
+  ['DD-WA1', 'Opus 5.6', 'on'],
+  ['DD-WA2', 'Opus 5.6', 'on'],
 ]
 
 # STATUS where the typed string is not "written <d Mon>" of the unit's front matter `written`

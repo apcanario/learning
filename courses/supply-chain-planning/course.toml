@@ -37,7 +37,7 @@ eyebrow = "SUPPLY CHAIN PLANNING"
 # The design gave each unit a `part` key; kit/pack.py has no part field, so the parts are in pages/order-notes.md.
 [pack]
 course_note = "Every unit is sourced to operations and forecasting research, forecasting competitions, standard textbooks, industry surveys, analyst reports, audited filings and vendors' own dated pages, grades every claim (independent, analyst, vendor-reported, practice), carries no calculation, assesses no real vendor, and ends with a deliverable built in full on the fictional case and then as a template."
-order_lede = 'One row per unit in writing order, which is the reading order. Opus 5.5 writes; a fresh Opus 5.5 context checks each unit before filing. "Search" means the unit is written with web search on because its facts are current.'
+order_lede = 'One row per unit in writing order, which is the reading order. Opus 5.6 writes; a fresh Opus 5.6 context checks each unit before filing. "Search" means the unit is written with web search on because its facts are current.'
 order_foot = 'The count starts at {start}.'
 # not read by any kit/ script (the v5.1 standalone hub's identity and tiles); kept as the record. TEMPLATE_BLOCKS was [].
 title = 'Supply Chain Planning for Product Teams'
@@ -56,24 +56,24 @@ learn_tile = ['The course', 'Goal, outcomes, units, and the written material to 
 build_tile = ['How the course gets made', 'Procedure, model rules, every brief, bibliography, changelog.']
 # writing order: (code, model, search)
 order = [
-  ['SCP1', 'Opus 5.5', 'on'],
-  ['SCP2', 'Opus 5.5', 'off'],
-  ['SCP3', 'Opus 5.5', 'off'],
-  ['SCP4', 'Opus 5.5', 'off'],
-  ['SCP5', 'Opus 5.5', 'off'],
-  ['SCP6', 'Opus 5.5', 'off'],
-  ['SCP7', 'Opus 5.5', 'off'],
-  ['SCP8', 'Opus 5.5', 'off'],
-  ['SCP9', 'Opus 5.5', 'off'],
-  ['SCP10', 'Opus 5.5', 'off'],
-  ['SCP11', 'Opus 5.5', 'off'],
-  ['SCP12', 'Opus 5.5', 'off'],
-  ['SCP13', 'Opus 5.5', 'on'],
-  ['SCP14', 'Opus 5.5', 'off'],
-  ['SCP15', 'Opus 5.5', 'on'],
-  ['SCP16', 'Opus 5.5', 'off'],
-  ['DD-SCP1', 'Opus 5.5', 'on'],
-  ['DD-SCP2', 'Opus 5.5', 'on'],
+  ['SCP1', 'Opus 5.6', 'on'],
+  ['SCP2', 'Opus 5.6', 'off'],
+  ['SCP3', 'Opus 5.6', 'off'],
+  ['SCP4', 'Opus 5.6', 'off'],
+  ['SCP5', 'Opus 5.6', 'off'],
+  ['SCP6', 'Opus 5.6', 'off'],
+  ['SCP7', 'Opus 5.6', 'off'],
+  ['SCP8', 'Opus 5.6', 'off'],
+  ['SCP9', 'Opus 5.6', 'off'],
+  ['SCP10', 'Opus 5.6', 'off'],
+  ['SCP11', 'Opus 5.6', 'off'],
+  ['SCP12', 'Opus 5.6', 'off'],
+  ['SCP13', 'Opus 5.6', 'on'],
+  ['SCP14', 'Opus 5.6', 'off'],
+  ['SCP15', 'Opus 5.6', 'on'],
+  ['SCP16', 'Opus 5.6', 'off'],
+  ['DD-SCP1', 'Opus 5.6', 'on'],
+  ['DD-SCP2', 'Opus 5.6', 'on'],
 ]
 
 # STATUS where the typed string is not "written <d Mon>" of the unit's front matter `written`

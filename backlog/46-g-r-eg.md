@@ -20,4 +20,4 @@ Not work now: the course still has units to write.
 
 Why: Reliefs wait for a later row; until then the course's pages show no relief
 
-Place: After W-DD-EG21; Opus 5.5
+Place: After W-DD-EG21; Opus 5.6, effort medium

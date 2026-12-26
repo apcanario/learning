@@ -108,12 +108,12 @@ Briefs are in `briefs.md`. Every unit ends with its deliverable built in full on
 
 ```
 Clone apcanario/learning (shallow, push access).
-AI in Supply Chain Execution, next bundle. Thin main chat on Sonnet 5.5; every agent a fresh Opus 5.5 agent. Run `python3 kit/next_prompt.py --course ai-in-supply-chain-execution --bundle 4` and work what it prints in full, unattended.
+AI in Supply Chain Execution, next bundle. Thin main chat; the chat and every agent (each a fresh one) on Opus 5.6, effort medium. Run `python3 kit/next_prompt.py --course ai-in-supply-chain-execution --bundle 4` and work what it prints in full, unattended.
 ```
 
   If `kit/next_prompt.py` has no `--course` option when setup runs, the setup row's reply gives the same two lines with `--row W-AIE1 --bundle 4`, and each later reply names its own first row.
 - **Every pasted prompt opens with** `Clone apcanario/learning (shallow, push access).` and says nothing else about cloning.
-- **Each chat** is a thin Sonnet 5.5 main chat with fresh Opus 5.5 agents. Each unit is checked, filed, landed and published before the next begins, so a chat that stops strands nothing. The bundle boundaries are the course's parts, so every chat starts where its units' dependencies are already filed.
+- **Each chat** is a thin main chat with fresh agents, all on Opus 5.6, effort medium. Each unit is checked, filed, landed and published before the next begins, so a chat that stops strands nothing. The bundle boundaries are the course's parts, so every chat starts where its units' dependencies are already filed.
 - **No gate rows.** A point where Pedro reads before more is written sits on a bundle boundary; his starting the next chat is the go. Nothing for him to close by hand.
 - **Closing.** The last chat works every correction and flag still open itself, and delivers a closing prompt only if something remains, saying why.
 - **Replies.** A chat's one reply ends with the starter in a code block, not a long prompt. A task is left for Pedro only where no agent can do it. Proposals are worked in the next row unless he vetoes them.
@@ -156,7 +156,7 @@ To be added to `docs/sourcing-standard.md` as the next free part by the setup ro
 ## 7 · Models and chats
 
 - This syllabus: Fable 5.2, as the Project sets for course design.
-- The setup chat and every writing chat: a thin main chat on Sonnet 5.5. Registrar, registration checker, writer, fresh checker, applier, filer and corrections checker are each a fresh Opus 5.5 agent on a packet.
+- The setup chat and every writing chat: a thin main chat on Opus 5.6, effort medium. Registrar, registration checker, writer, fresh checker, applier, filer and corrections checker are each a fresh Opus 5.6 agent on a packet.
 - No safety reader: no unit teaches anything that could harm a person. DD-AIE1's two prohibitions are in the preamble and in the checker's passes.
 - Rule 13 of `docs/public-courses.md` (the quality review) applies and runs inside the bundle when a unit's flags call for it.
 - Cost: fourteen writing rows at five agents or more, in four writing chats after one setup chat. AIE5 exists to make the later rows cheaper.

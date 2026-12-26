@@ -38,7 +38,7 @@ The `[pack]` table (every key optional unless marked):
                                             template names it in a comment, the key left out)
   learn_tile = ["...", "..."]               an array of strings: a tuple
   version = "v1 · 1 Jan 2027"               only where the top changelog row does not start "v<n>. " (below)
-  order = [["B1", "Opus 5.5", "off"], ...]  ORDER: (code, model, search) rows, writing order          (required)
+  order = [["B1", "Opus 5.6", "off"], ...]  ORDER: (code, model, search) rows, writing order          (required)
   done_rows = [[...6 cells...], ...]        DONE_ROWS: earlier material, rows of six cells
   [pack.status]                             STATUS overrides, only where the derived string is not the typed one; a
                                             code that is no unit, or has no file in the vault, stops the build

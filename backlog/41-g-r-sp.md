@@ -20,4 +20,4 @@ Every unit of the course is filed (`python3 kit/next_prompt.py --list`), so its 
 
 Why: Reliefs wait for a later row, as for PB and BW (row G-R); until then the course's pages show no relief
 
-Place: After W-DD-SP3; Opus 5.5
+Place: After W-DD-SP3; Opus 5.6, effort medium

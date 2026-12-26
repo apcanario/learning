@@ -187,7 +187,7 @@ The home of the course shows these sentences, parts and eras (row LEARN-4, 25 De
 
 **Writing order** is the code order: EG1 to EG57, then DD-EG1 to DD-EG21. EG1 comes first because it sets the grade key. Each unit is written after every unit before it is filed, so the four units written from others (EG57, DD-EG7, DD-EG14, DD-EG21) already stand last in their groups.
 
-**Chats.** Setup runs alone and writes no unit. Then the course is written in chats of four units each, in writing order; the last chat takes what is left and works the closing corrections. Each is a thin Sonnet 5.5 main chat with fresh Opus 5.5 agents, run with `python3 kit/next_prompt.py --bundle 4`: each unit is checked, filed, landed and published before the next begins, so a chat that stops strands nothing.
+**Chats.** Setup runs alone and writes no unit. Then the course is written in chats of four units each, in writing order; the last chat takes what is left and works the closing corrections. Each is a thin main chat with fresh agents, all on Opus 5.6, effort medium, run with `python3 kit/next_prompt.py --bundle 4`: each unit is checked, filed, landed and published before the next begins, so a chat that stops strands nothing.
 
 | Chat | Rows | Units |
 |---|---|---|
@@ -250,8 +250,8 @@ Every writing chat starts from the same two lines, the starter (prompts §6), wh
 | This design chat | Fable 5.2 |
 | S-EG0, registration: the chat | Sonnet 5.5, thin |
 | S-EG0: the registrar and its checker | fresh Opus 5.5 agents |
-| Bundles 1 to 20: the chat | Sonnet 5.5, thin |
-| Writer, fresh checker, applier, filer (one each per unit), corrections checker | fresh Opus 5.5 agents |
+| Bundles 1 to 20: the chat | Opus 5.6, effort medium, thin |
+| Writer, fresh checker, applier, filer (one each per unit), corrections checker | fresh agents, Opus 5.6, effort medium |
 
 ## 8 · Decisions taken in this chat
 

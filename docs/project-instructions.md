@@ -11,11 +11,11 @@
 **Method.** `method.md` is the method; follow it and the skills `write-unit`, `audit-units`, `file-unit` and `new-course`. One chat per unit (an isolated agent context counts as its own chat), models and the thin main chat: §4. Fresh check: §5. Staleness check: §6. Filing and figures: §7. Backlog and changelog: §8.
 
 **Rules.**
-- **Models.** Main chat of a writing or filing row: Sonnet 5.5, thin. Writer, fresh checker, applier, filer and corrections checker: each a fresh Opus 5.5 agent. Course design and syllabus chats: Fable. Record the model that actually ran.
+- **Model.** Opus 5.6, effort medium, for every chat and every agent (`docs/method.md` §4). The main chat of a writing or filing row is thin. Writer, fresh checker, applier, filer and corrections checker: each a fresh agent. Record the model that actually ran.
 - **Briefs.** Use a brief as written, from the course's Briefs page in Academy; never reword it.
 - **Completeness.** A unit is written in full, with its deliverable built in full.
 - **Sourcing.** `sourcing-standard.md` Part 1 plus the course's part. No invented citation, name, handle or number; a claim that cannot be sourced is said to be unsourced or left out.
-- **Review.** Every unit gets an Opus 5.5 fresh check before filing, its findings applied in the same chat. No new unit while a REWRITE verdict is open.
+- **Review.** Every unit gets a fresh check before filing, its findings applied in the same chat. No new unit while a REWRITE verdict is open.
 - **Design.** Every page is built by `kit/build.py` from `design/theme.css`; no page gets its own CSS. A token value goes into `design/tokens.json`, a rule into `theme.css` (`design/README.md`); then rebuild, verify, republish.
 - **Publishing.** Academy is one site, published twice every time: the artifact https://claude.ai/artifact/WwmQpUSqAUJvrcmLczppEH (read it first, publish once to its url, never a new artifact, never forced, sha256 read back), then `kit/deploy.sh` → https://apcanario.github.io/academy/.
 - **Backlog.** Nothing is done that is not an item of `backlog/` or a row of its Queue (`docs/BACKLOG.md` is made from them), and nothing done stays open; close every row by §8. Pedro does not confirm proposals; he vetoes.

@@ -10,9 +10,9 @@
   </ol>
   <h2>Models</h2>
   <ul>
-    <li><strong>Syllabus: Fable 5.2</strong>, as the Project sets for course design.</li>
-    <li><strong>Writing: Opus 5.5</strong> for every unit. The deliverable is written in the same context as its unit.</li>
-    <li><strong>Fresh check: Opus 5.5</strong>, in a separate context.</li>
+    <li><strong>Syllabus: Fable 5.2</strong>.</li>
+    <li><strong>Writing: Opus 5.6</strong> for every unit. The deliverable is written in the same context as its unit.</li>
+    <li><strong>Fresh check: Opus 5.6</strong>, in a separate context.</li>
     <li><strong>Not Sonnet or Haiku</strong> for units or checks.</li>
   </ul>
 </div>

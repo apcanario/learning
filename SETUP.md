@@ -26,7 +26,7 @@ In the vault repository, create `courses/brand-ai/`, `courses/rome/` and `course
 Every course is read in Academy, https://claude.ai/artifact/WwmQpUSqAUJvrcmLczppEH and https://apcanario.github.io/academy/, built by `kit/build.py` on `design/theme.css`. The Brand + AI hub and the Audience Growth artifacts were absorbed at A3 (`docs/academy.md`) and deleted.
 
 ## 6. Writing a unit
-One new chat per unit, model **Opus 5.5** (the build order names any exception).
+One new chat per unit, model **Opus 5.6**, effort medium (`docs/method.md` §4).
 - **Brand + AI:** paste the unit's brief from the course's Briefs page in Academy (course home → How it is built → Briefs; the Copy brief button). Turn web search on if the unit's search flag is on (the Search column of `courses-index.md`). Attach nothing else. The `write-unit` skill runs.
 - **Personal Mythology:** clone `apcanario/learning` and work in `kit/` (the reports named in the module's lane note and the quality-bar reports `greece/r-4.2.html`, `r-6.3.html`, `r-8.1.html` are there). Paste the module's prompt from the syllabus and its lane note from `kit/archive/LANES.md`. Search stays off except to verify a doubtful point.
 
@@ -36,7 +36,7 @@ The chat ends by sending the unit file(s). It does not file them.
 A new chat, any writing model. Attach the unit file(s); the chat clones `apcanario/learning`. The `file-unit` skill saves to the vault (for Brand + AI that file is what Academy renders), updates the course's data file and `courses-index.md`, rebuilds Academy, checks it (`verify.py`, which also checks `courses-index.md` with `kit/index_check.py`) and publishes it (the artifact, then `kit/deploy.sh` to GitHub Pages), and commits and pushes. Re-upload the changed knowledge files (step 2).
 
 ## 8. Staleness checks
-No audit runs: the Fable stage closed on 15 Nov 2026 (`docs/method.md` §6). Every unit gets its fresh check before filing (§5). When a staleness date in `courses-index.md` has come (six months after a search-on unit was written): a new chat on **Opus 5.5** with web search on. The chat clones `apcanario/learning`; the `audit-units` skill uses the staleness prompt in `method.md` §6 verbatim and records the result.
+No audit runs: the Fable stage closed on 15 Nov 2026 (`docs/method.md` §6). Every unit gets its fresh check before filing (§5). When a staleness date in `courses-index.md` has come (six months after a search-on unit was written): a new chat on **Opus 5.6**, effort medium, with web search on. The chat clones `apcanario/learning`; the `audit-units` skill uses the staleness prompt in `method.md` §6 verbatim and records the result.
 
 ## 9. After a theme change
 A change to `design/theme.css` reaches a page only when the page is rebuilt and republished.

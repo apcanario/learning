@@ -1,7 +1,7 @@
 """The scripts of the thin main chat (S-BW1, 15 Nov 2026; docs/method.md §4 and §8).
 
-A writing row's chat runs on Sonnet 5.5 and never opens a unit, a source unit, a report or a brief. It stages packets, launches
-Opus 5.5 agents, and reads only each agent's reply (at most six lines) and its out/stats.json. Everything that needs a decision
+A writing row's chat never opens a unit, a source unit, a report or a brief. It stages packets, launches
+fresh agents (the model of all: docs/method.md §4), and reads only each agent's reply (at most six lines) and its out/stats.json. Everything that needs a decision
 is an agent's; everything that changes a file is one of these commands, which checks its own result and refuses to leave a
 half-done change.
 
