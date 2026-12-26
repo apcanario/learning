@@ -180,3 +180,30 @@ small = {}
 [quarantine]
 parts = []
 tests = []
+
+# Seconds on GitHub on 25 Dec 2026. Three browser parts ran together on each machine: each has a third of their time (an estimate).
+[split.seconds]
+fast = 7
+split = 119
+topbar = 119
+swell = 119
+figures = 125
+nav = 125
+home = 125
+harness = 144
+reliefs = 144
+walk = 144
+site-log = 146
+seps = 146
+columns = 146
+coming = 153
+sweep = 153
+smoke = 153
+phone-figures = 159
+history = 159
+topo = 159
+reading = 244
+layouts = 244
+pause = 163
+debug = 163
+motion = 163
