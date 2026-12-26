@@ -756,6 +756,12 @@ def build(m, crumbs, theme, pill_next, chev, kit):
                     body += f'<div class="dsoon"><span class="n">{x}</span><span class="t">{e(titles[x])}</span>{pill_next if x == d.NEXT_UNIT else SOON}</div>'
             ugroups += (f'<div class="dunit" data-el="group" data-unit="{ctx}:u{n}" data-ulabel="{ulabel} · UNIT {n}" style="--c:{col}"><button class="duh" type="button" data-el="head" aria-expanded="false">'
                         f'<span class="un">UNIT {n}</span><span class="ut">{e(name)}</span><span class="cnt">{f"{have}/{len(ms)}" if have < len(ms) else len(ms)}</span>{chev}</button><div class="ditems">{body}</div></div>')
+        # LE-3: the readings that cover no unit (a course's reference page) have a group of their own after the units; the
+        # shell takes the title of the Next link from the drawer, so a page without an item there stopped its pager
+        extra = [r for r in readings if not r['covers']]
+        if extra:
+            ugroups += group('ref', 'Reference', str(len(extra)), ''.join(
+                f'<a class="ditem" href="#{r["id"]}" data-target="{r["id"]}"><span class="n">·</span><span class="t">{e(r["title"])}</span></a>' for r in extra), False)
         ugroups += '<div class="dsec">Build</div>'
     nav = (f'<div class="sub-sec" data-navctx="{ctx}"{" data-accordion" if SU else ""} role="group" aria-label="{e(m["short"])} course" hidden>'
            f'<div class="dtop"><a class="ditem dhome" href="#{ctx}" data-target="{ctx}"><span class="n">⌂</span><span class="t">{e(m["short"])}: course home</span></a></div>'

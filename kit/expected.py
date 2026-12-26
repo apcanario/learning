@@ -72,7 +72,8 @@ HOME_TRACKS = [t['name'] + ':' + ','.join(
     ['#' + c['home_id'] for c in COURSES if c['family'] == 'history' and c['theme'] == t['id']]
     + ['#' + f"{c.get('prefix', c['id'])}-{k.lower()}" for c in COURSES if c['family'] == 'markdown'
        for k, (tr, _) in c['tracks'].items() if tr == t['id'] and _live(c, k)]) for t in THEMES]
-SU_NAMES = {f"{MDSU.get('prefix', MDSU['id'])}-{sc['key'].lower()}": [u[1] for u in sc.get('sunits', [])] for sc in pack.load(MDSU).COURSES} if MDSU else {}
+_SUPACK = pack.load(MDSU) if MDSU else None
+SU_NAMES = {f"{MDSU.get('prefix', MDSU['id'])}-{sc['key'].lower()}": [u[1] for u in sc.get('sunits', [])] + ['Reference'] * any(not r['covers'] and r['course'] == sc['key'] for r in _SUPACK.READINGS) for sc in _SUPACK.COURSES} if MDSU else {}   # LE-3: a reading that covers no unit has the group Reference after the units
 HIST_HOMES = {c['home_id'] for c in HIST}
 # S-NAV1 step B (21 Nov 2026): an edition of two or more tracks has an area page per track, track-<id> (build.py
 # area pages), between the home and its courses: the home shows one tile per track, each area page its courses' tiles,
