@@ -5,7 +5,7 @@ verify.py imports it and runs the same functions before and after its browser ch
 
 The split on disk and the size table (check_files), figure keys (P52), opening notes (P73), figure rules (P58, P63, P79,
 P50, P84), the outline library and the relief mapping (P95, P96, S-NAV1 step G), the blocks that must stop the build
-(P55), the plain words of the Backlog and Changelog pages (S-PAGES), index_check, private terms and the rot check.
+(P55), the plain words of the Backlog and Changelog pages (S-PAGES), the page ids (LE-4), index_check, private terms and the rot check.
 It reads the built site and the sources; it builds nothing."""
 import sys, json, pathlib, re, html as H
 import index_check, pack, private_terms, rot_check
@@ -489,6 +489,16 @@ def check_evidence_key(fails):
     print(f'evidence key: {n} courses read, {len(bad)} faults')
 
 
+def check_page_ids(fails):
+    """LE-4: each page of the shell has an id of its own. A link finds its page by the id, so of two pages with one id the
+    second can never be opened (Egypt's and Persia's Reference were both read-reference)."""
+    ids = re.findall(r'<section class="panel"[^>]*? id="([^"]+)"', (SITE / 'index.html').read_text(encoding='utf-8'))
+    bad = [f'{ids.count(i)} pages have the id {i}' for i in sorted(set(ids)) if ids.count(i) > 1]
+    bad += [] if ids else ['no page found in the shell']
+    fails += ['page ids: ' + b for b in bad]
+    print(f'page ids: {len(ids)} pages read, {len(bad)} faults')
+
+
 def check_repo(fails):
     """index_check, the private terms of the edition and the rot check (standalone modules)."""
     ix = index_check.check()   # A5: docs/courses-index.md against the sources it summarises
@@ -532,6 +542,7 @@ def check_built(fails):
     check_site_log_words(fails)
     check_unit_homes(fails)
     check_evidence_key(fails)
+    check_page_ids(fails)
 
 def main():
     fails = []
