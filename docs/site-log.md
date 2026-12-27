@@ -323,6 +323,7 @@ Rules for an entry (`docs/method.md` §8):
 
 | Date | Code | Area | What happened |
 |---|---|---|---|
+| 2026-12-27 | C-CE-LEN | Mythology | The first four modules of Celtic history are shorter, and a new reference page holds the evidence key, the places, the languages, the names and the anchor dates. |
 | 2026-12-27 | C-NS-LEN | Mythology | The first four modules of Viking and Norse history are shorter, and a new reference page holds the evidence key, the names, the places, the king lists and the anchor dates. |
 | 2026-12-26 | C-PE-LEN | Mythology | The first five modules of Persia are shorter, and a new reference page holds the evidence key, the outside observers, the names, the places, the king lists and the anchor dates. |
 | 2026-12-26 | C-EG-LEN | Mythology | The first four modules of Egypt are shorter, and a new reference page holds the evidence key, the anchor dates and the gazetteer of places. |

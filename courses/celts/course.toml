@@ -758,7 +758,20 @@ aim = "Written last in the course"
 takes = "DD-CE7 to DD-CE11"
 gives = "Self-test and Carry forward"
 
+[[pack.readings]]
+id = 'read-reference-ce'
+md = 'reference.md'
+course = 'CE'
+title = 'Reference: evidence key, places, languages, names, dates'
+covers = []
+name = 'Reference'
+intro = 'The tables to look up while you read: the evidence key, the rules for names, the gazetteer of twenty-two places, the Celtic languages, the forty name forms, the date convention and the thirty-three anchor dates.'
+
 # newest first
+[[pack.changelog]]
+date = '2026-12-27 08:20'
+text = 'v6. CE1 to CE4 brought to the length limit of 5,000 reading words (row C-CE-LEN): CE1 7,451 to 4,987, CE2 6,445 to 4,980, CE3 6,666 to 4,987, CE4 5,832 to 4,981. New page Reference (the evidence key, the rules for names, the gazetteer of 22 places, the table of the languages, the 40 name forms, the date convention, the 33 anchor dates with their timeline). Every cut passage is kept word for word in `courses/celts/notes/records-<code>.md`. Four fresh agents cut, four others checked each change, and one more read the fixes; reports `audits/celts/corrections-2026-12-27-LEN-*.md`. F9, F11, F13, F42, F49, F71 and F85 resolved, F87 to F89 raised. 4 of 61 written.'
+
 [[pack.changelog]]
 date = '2026-12-17 20:35'
 text = "v5. CE4 filed (row W-CE4): Where the Celtic languages came from, with its deliverable, a matrix of the three models (with the Bronze Age eastern variant of 2026) and a range figure of the proposed windows; search on; fresh check fix · 1 error, 17 should-fix, 14 minor; 30 of 32 findings applied (10 with the applier's corrected text), f10 and f27 held, and 9 extra fixes applied. In the same row, first, the corrections to CE1, CE2 and CE3 (13 changes, each checked PASS before it was applied; report `audits/celts/corrections-2026-12-17-CE3-C1-C3.md`): CE1 and CE2 put on CE3's date convention, Máel Muire mac Céilechair given as one of three main scribes of Lebor na hUidre, and CE3's page for Thurneysen's date corrected (F10, F60, F62 and F65 resolved). 4 of 61 written."
