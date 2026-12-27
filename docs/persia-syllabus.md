@@ -42,7 +42,7 @@ Override if: bundle 1's reply shows writers could not open enough sources to cov
 
 | # | Outcome | Measured by | Modules |
 |---|---|---|---|
-| 1 | Place any king, monument or text within its dynasty and century, and say how firm the date is | PE53's examination, sections 1 and 2; the anchor-date table of PE3 from memory | PE2 to PE34 |
+| 1 | Place any king, monument or text within its dynasty and century, and say how firm the date is | PE53's examination, sections 1 and 2; the short anchor-date table of PE3 from memory | PE2 to PE34 |
 | 2 | Give the main beings, the creation, the afterlife and the end of the world of Zoroastrianism, and the main figures of the epic, naming the layer (Old Avesta, Young Avesta, Pahlavi books, Shahnameh) each element rests on | PE53, section 3; the three-layer table of PE45 | PE35 to PE49, DD-PE7 to DD-PE12 |
 | 3 | Grade a claim about ancient Persia on the seven-grade key, say whose side its source stood on, and name what would change the grade | PE53, section 4; the evidence matrix of PE42 | PE1, PE8, PE18, PE42, PE52, DD-PE1 to DD-PE6 |
 

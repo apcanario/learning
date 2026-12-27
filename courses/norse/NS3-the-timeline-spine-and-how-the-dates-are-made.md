@@ -144,7 +144,7 @@ The Swedish History Museum, which gives the Swedish reigns, itself warns that fo
 
 ## The anchor-date table
 
-The deliverable. Thirty-eight dates from the Roman Iron Age to 1264, all AD, each with what it rests on, its margin and its grade by module NS1's key, stand with a timeline on the Reference page of the course. Twelve of them are below; each is sourced in the sections above, where its citation stands.
+The deliverable. Thirty-eight dates from the Roman Iron Age to 1264, all AD, each with what it rests on, its margin and its grade by module NS1's key, stand with a timeline on the Reference page of the course. Twelve of them are below, to memorise; each is sourced in the sections above, where its citation stands.
 
 | Date | Event or find | Rests on | Margin | Grade |
 |---|---|---|---|---|

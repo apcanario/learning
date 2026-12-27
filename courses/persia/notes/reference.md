@@ -229,7 +229,7 @@ The dates are each entry's [consensus], with the marks [contested]. The entries 
 
 The 32 anchor dates of the course, each with the system it rests on and its margin, and a timeline drawn from them. Module PE3 keeps ten of them to memorise. The sections and the spine figure that the text and the caption name, also where the text says "the sections above", and the Sources with the works named, are in module PE3; the margins are defined in rule 6 of the date convention.
 
-About thirty dates to memorise, with what each rests on and how firm it is. Years without BC are AD. Grades follow the sections above; "Module" names where the course takes each date further.
+The 32 dates, with what each rests on and how firm it is. Years without BC are AD. Grades follow the sections above; "Module" names where the course takes each date further.
 
 | # | Date | Event | Rests on | Margin | Grade | Source | Module |
 |---|---|---|---|---|---|---|---|

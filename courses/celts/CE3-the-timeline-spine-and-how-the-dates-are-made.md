@@ -181,7 +181,7 @@ Every date in the course is written as follows. The four History courses share r
 
 ## The anchor-date table
 
-Thirty-three anchors, each with what it rests on, its margin, its grade and its source, stand with a timeline on the Reference page of the course. Nine of them are below, with their numbers there. "Kind" is the kind of evidence that carries the date (A: Iron Age archaeology or inscription, with laboratory dating; G: Greek or Roman writer; M: medieval text or later record). Each is sourced in the sections above.
+Thirty-three anchors, each with what it rests on, its margin, its grade and its source, stand with a timeline on the Reference page of the course. Nine of them are below, to memorise, with their numbers there. "Kind" is the kind of evidence that carries the date (A: Iron Age archaeology or inscription, with laboratory dating; G: Greek or Roman writer; M: medieval text or later record). Each is sourced in the sections above.
 
 | # | Date | Anchor | Kind | What it rests on | Margin | Grade | Source |
 |---|---|---|---|---|---|---|---|

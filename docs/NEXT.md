@@ -1,9 +1,9 @@
-LE-2b (five skill lines name the model of `docs/method.md`): DONE, the pull request is open
+LE-dates (outcome 1 means the short table of the module; flags F69, F105, F68, F87): DONE, the pull request is open
 Ran in: C-cloud
-Did: `write-unit`, `audit-units` and `file-unit` name the model of `docs/method.md` §4 (Opus 5.6, effort medium), in `.claude/skills/` and `.agents/skills/`; `.agent/skills.lock` holds the hashes of the vault's source. Proof: the two folders are identical, and the five lines are those of pull request 29.
+Did: outcome 1 of Egypt, Persia, Norse and Celts names the short anchor-date table (10, 10, 12 and 9 dates), after Pedro's answer of 27 December, "ten dates"; the four flags are resolved. A raw `<code>` in four changelog lines had set 212 of the 397 pages, all from Persia on, in the code font: escaped, with a new check. Proof: `cd kit && python3 check.py --site` passes, `audits/<course>/corrections-2026-12-27-dates-*.md`.
 State: 269 units filed. 17 courses: 9 finished (252 units), 4 begun (Egypt 4, Persia 5, Norse 4, Celts 4), 4 not begun. W-EG5, W-PE6, W-NS5 and W-CE5 are free.
-Not verified: no writing row has run on the new lines. The three hashes in `.agent/skills.lock` against the vault: they were given by the conductor, this repo cannot compute them. The facts of the Celts modules CE1 to CE4 against their sources (LE-6 only cut; the old text was the measure).
-For Pedro: merge the pull request of LE-2b (the check `guard` needs the label `guard-change`), then publish Academy (`docs/method.md` section 10, step 6): the publish carries LE-3 to LE-6 if they are not published yet. Nothing to answer: the question of outcome 1 (flags F69 Egypt, F105 Persia, F68 Norse, F87 Celts) has your answer of 27 December, "ten dates", the short table in the module. The row LE-dates, a pull request of its own, applies it; until that lands the four flags stay open.
+Not verified: no writing row has run on the five skill lines of LE-2b. The facts of the Celts modules CE1 to CE4 against their sources (LE-6 only cut; the old text was the measure). Safari on an iPhone.
+For Pedro: merge the pull request of LE-dates, then publish Academy (`docs/method.md` section 10, step 6): the publish carries LE-3 to LE-6 if they are not published yet. If they are, the public site has the wrong font from Persia on until this publish.
 Open: backlog 73 (cases that need a source), 25 to 29 (one layout job, pictures before a publication), 24 (a person with an iPhone).
 NEXT: 12-w-eg-next-bundle: Egypt, the next bundle, W-EG5 to W-EG8.
 Where: C-cloud | Model: Opus 5.6, effort medium | Other place: none
