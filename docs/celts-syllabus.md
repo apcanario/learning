@@ -42,7 +42,7 @@ Override if: bundle 1's reply shows writers could not open enough sources to cov
 
 | # | Outcome | Measured by | Modules |
 |---|---|---|---|
-| 1 | Place any find, people, writer or text within its region and century, and give a medieval text both its dates | CE49's examination, sections 1 and 2; the anchor-date table of CE3 from memory | CE2 to CE26 |
+| 1 | Place any find, people, writer or text within its region and century, and give a medieval text both its dates | CE49's examination, sections 1 and 2; the short anchor-date table of CE3 from memory | CE2 to CE26 |
 | 2 | Give the main figures and stories of the Irish and Welsh traditions as the texts state them, naming the text, its date and any Iron Age evidence that stands beside it | CE49, section 3; the field guide of CE31 and the table of CE43 | CE27 to CE45, DD-CE1 to DD-CE6 |
 | 3 | Grade a claim about the Celts or the druids on the seven-grade key, say which of the three kinds of evidence it rests on, and name what would change the grade | CE49, section 4; the dossier of DD-CE7 | CE1, CE10, CE14, CE34, CE47, DD-CE7 to DD-CE12 |
 

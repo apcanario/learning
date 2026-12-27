@@ -41,7 +41,7 @@ Override if: bundle 1's reply shows writers could not open enough sources to cov
 
 | # | Outcome | Measured by | Modules |
 |---|---|---|---|
-| 1 | Place any king, monument or text within its period and dynasty, and say how firm the date is | EG57's examination, sections 1 and 2; the anchor-date table of EG3 from memory | EG2 to EG35 |
+| 1 | Place any king, monument or text within its period and dynasty, and say how firm the date is | EG57's examination, sections 1 and 2; the short anchor-date table of EG3 from memory | EG2 to EG35 |
 | 2 | Give the main gods, the creation accounts, the Osiris cycle and the afterlife as Egyptian sources state them, naming the earliest source for each element | EG57, section 3; the source table of EG39 | EG36 to EG49, DD-EG15 to DD-EG21 |
 | 3 | Grade a claim about Egypt on the seven-grade key, and name what would change the grade | EG57, section 4; the claims audit of DD-EG7 | EG1, EG31, EG56, DD-EG1 to DD-EG14 |
 

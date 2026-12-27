@@ -42,7 +42,7 @@ Override if: bundle 1's reply shows writers could not open enough sources to cov
 
 | # | Outcome | Measured by | Modules |
 |---|---|---|---|
-| 1 | Place any event, find or king of the Viking Age within its region and half-century, and say what the date rests on | NS55's examination, sections 1 and 2; the anchor-date table of NS3 from memory | NS2 to NS30 |
+| 1 | Place any event, find or king of the Viking Age within its region and half-century, and say what the date rests on | NS55's examination, sections 1 and 2; the short anchor-date table of NS3 from memory | NS2 to NS30 |
 | 2 | Give the cosmos, the main gods and the main myths as the sources state them, naming for each element its earliest witness and whether Snorri stands alone | NS55, section 3; the source tables of NS37 and NS45 | NS31 to NS52 |
 | 3 | Grade a claim about the Vikings or the Norse gods on the seven-grade key, and name what would change the grade | NS55, section 4; the saga table of NS34 | NS1, NS34, NS53, DD-NS1 to DD-NS12 |
 
