@@ -1,7 +1,8 @@
 """One part of the gate (.agent/gate.toml starts it, the part is in GATE_PART).
 
   GATE_PART=fast python3 tools/gate_part.py      the checks with no browser, on the committed site: index_check, rot_check,
-                                                 private_terms, check.py --site (it needs requirements.txt)
+                                                 private_terms, check.py --site (it needs requirements.txt), and the
+                                                 tests of the tools of kit/ (tools/tests/, 15 s)
   GATE_PART=<name> python3 tools/gate_part.py    kit/tests/<name>.spec.ts on every page of the committed site
   GATE_PART=build python3 tools/gate_part.py     a fresh build is the committed site (nightly run only: 4 minutes)
 
@@ -43,6 +44,7 @@ def markdown():
 
 def fast():
     good = [run(sys.executable, f'kit/{name}.py') for name in ('index_check', 'rot_check', 'private_terms')]
+    good.append(run(sys.executable, '-m', 'unittest', 'discover', '-s', 'tools/tests'))
     if shutil.which('node'):   # design/tokens.css is what design/tokens.json gives
         good.append(run('node', 'tools/tokens.mjs', 'design/tokens.json', 'design/tokens.css'))
     elif CI:

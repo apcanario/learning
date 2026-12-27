@@ -2,7 +2,7 @@
 id: 35-p-rec1
 type: code
 size: S
-state: ready
+state: done
 blocked_by: []
 touches:
 needs_pedro:
@@ -10,6 +10,7 @@ place:
 model:
 done_when: python3 kit/next_prompt.py --course egypt --row W-EG5 prints the RULE line under the clone line
 claim:
+closed: 2026-12-27
 ---
 
 # P-REC1 · next_prompt.py prints the RULE line

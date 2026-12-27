@@ -3,7 +3,8 @@
 python3 kit/next_prompt.py                 the next row: the first unit, in queue order, with no file in its vault
 python3 kit/next_prompt.py --row W-PB3     that row
 python3 kit/next_prompt.py --list          every row with its unit, search flag and whether it is filed
-python3 kit/next_prompt.py --save          also write the prompt into the row's prompt cell in docs/BACKLOG.md
+python3 kit/next_prompt.py --save          also write the prompt into the row's prompt cell in backlog/README.md, and make
+                                           docs/BACKLOG.md again from it (.agent/board.py view)
 python3 kit/next_prompt.py --bundle 2      the next two rows of one course in one unattended chat: the clone line, a preface, the first
                                            row's prompt and a tail that has the chat print and work each following row after the one before
                                            is closed, and end its one reply with the course's starter line in a code block
@@ -14,7 +15,8 @@ python3 kit/next_prompt.py --starter supply-chain-execution
                                            the course's starter line (exits saying so when no unit of it is left)
 
 S-PROMPT1 (22 Nov 2026; Pedro, 21 Nov 2026): the first line of everything printed is CLONE, `Clone apcanario/learning (shallow,
-push access).`, and nothing else is said about cloning, attaching the repo or approval. A bundle holds rows of one course only and
+push access).`; the second line of a prompt is RULE, the record rule (LE-7, 27 Dec 2026; docs/method.md §9; a starter line has it not:
+the prompt that the chat prints first has it); and nothing else is said about cloning, attaching the repo or approval. A bundle holds rows of one course only and
 stops before a row in GATES or HOLDS (a gate row may start a bundle; a hold that is still open refuses to start, as before). Its
 tail names the course's starter line (`--starter`), never a bare `--bundle <n>`, unless a hold follows (then the review row's saved
 prompt). The layout in docs/BACKLOG.md: a course's writing rows grouped in fours from its first unit not filed, the first row of each
@@ -35,7 +37,7 @@ S-SCE0 (19 Nov 2026): supply-chain-execution, rows W-SCE1 to W-DD-SCE2, from doc
 template with no safety reader is allowed; a row in GATES opened with a line saying it waits for its gate row while that
 row was still in docs/BACKLOG.md (replaced by S-PROMPT1, above).
 """
-import importlib.util, pathlib, re, sys, tomllib
+import importlib.util, pathlib, re, subprocess, sys, tomllib
 
 R = pathlib.Path(__file__).resolve().parent
 ROOT = R.parent
@@ -49,6 +51,8 @@ GATES = {'W-SCE7': 'P-SCE6'}   # S-SCE0: a gate row (a task for Pedro, under Pro
 _M = tomllib.loads((ROOT / 'catalog.toml').read_text(encoding='utf-8'))['model']   # LE-2 (25 Dec 2026): the one place that names the model of every chat and agent
 MODEL, MODELID, EFFORT = _M['name'], _M['id'], _M['effort']
 CLONE = 'Clone apcanario/learning (shallow, push access).'   # S-PROMPT1 (Pedro, 21 Nov 2026): the first line of everything this script prints
+RULE = ("RULE: record everything (`docs/method.md` §9, the record rule): a `docs/CHANGELOG.md` entry in the same commit as every change, "
+        "and every artifact the chat produces saved dated under `docs/archive/`.")   # LE-7 (P-REC1): the line under CLONE in every prompt
 SRC = ROOT / 'courses' / 'brand-ai'                      # the private source units
 ACADEMY = EDITIONS[DEFAULT_EDITION]['artifact']   # S-DEC3: the default edition's artifact (editions/<name>.toml)
 NOTES = {   # what one row needs beyond the template
@@ -312,9 +316,15 @@ def prompt_doc(r, nxt):
 
 
 def prompt(r, nxt):
+    """The prompt of row r, from its course's template: the clone line, the RULE line, the work."""
+    head, _, work = (prompt_doc if r['c'].get('prompts_doc') else prompt_own)(r, nxt).partition('\n')
+    if head != CLONE:
+        raise SystemExit(f"{r['row']}: the template of its course does not open with the clone line")
+    return f'{CLONE}\n{RULE}\n{work}'
+
+
+def prompt_own(r, nxt):
     c, d, u, code = r['c'], r['d'], r['unit'], r['code']
-    if c.get('prompts_doc'):
-        return prompt_doc(r, nxt)
     cid, data, vault = c['id'], pack.data_dir(c), c['vault']
     takes = d.AIMS[code][1]
     src = sources(takes)
@@ -403,13 +413,14 @@ RUNS_IN = 'runs in the chat of '
 
 
 def save(row, text, force=False):
-    """Write text into the row's prompt cell of docs/BACKLOG.md. S-PROMPT1: unless force, a cell reading "runs in the chat of <row>"
+    """Write text into the row's prompt cell of backlog/README.md, then make docs/BACKLOG.md from it (LE-7). S-PROMPT1: unless force, a cell reading "runs in the chat of <row>"
     is kept, and a cell holding the course's starter line gets the starter line again, never the long prompt."""
-    p = ROOT / 'docs' / 'BACKLOG.md'
-    lines = p.read_text(encoding='utf-8').split('\n')
+    p = ROOT / 'backlog' / 'README.md'
+    before = p.read_text(encoding='utf-8')
+    lines = before.split('\n')
     starts = [i for i, ln in enumerate(lines) if ln.startswith(f'| {row} |')]
     if len(starts) != 1:
-        raise SystemExit(f'{row}: {len(starts)} rows in docs/BACKLOG.md, expected one')
+        raise SystemExit(f'{row}: {len(starts)} rows in backlog/README.md, expected one')
     i = starts[0]
     j = i
     while not lines[j].rstrip().endswith('|'):      # a saved prompt spans lines up to the one that closes the cell
@@ -424,6 +435,10 @@ def save(row, text, force=False):
         text = starter(next(r['c']['id'] for r in rows() if r['row'] == row))
     lines[i:j + 1] = (head + ' | ' + text + ' |').split('\n')
     p.write_text('\n'.join(lines), encoding='utf-8')
+    v = subprocess.run([sys.executable, str(ROOT / '.agent' / 'board.py'), '--repo', str(ROOT), 'view'], capture_output=True, text=True)
+    if v.returncode:
+        p.write_text(before, encoding='utf-8')
+        raise SystemExit(f'{row}: not saved, board.py view failed: {(v.stderr or v.stdout).strip()}')
 
 
 if __name__ == '__main__':
@@ -485,8 +500,9 @@ if __name__ == '__main__':
                     "the start build for its publish is the build the row before published; clone nothing again. "
                     f"After {todo[-1]['row']} is closed, stop. The next prompt is " + nextp
                     + ". **One reply for the whole chat:** per row, what its own Reply paragraph asks, under the row's name; then the backlog hand-off and the next prompt in a code block.")
-            body = text[len(CLONE) + 1:] if text.startswith(CLONE + '\n') else text
-            text = CLONE + '\n' + pre + '\n\n' + body + '\n\n' + tail
+            top = f'{CLONE}\n{RULE}\n'
+            body = text.removeprefix(top)
+            text = top + pre + '\n\n' + body + '\n\n' + tail
     if '--save' in sys.argv:
         if '--bundle' in sys.argv: save(first['row'], starter(first['c']['id']), force=True)   # S-PROMPT1: a bundle's first row holds the starter line
         else: save(first['row'], text)

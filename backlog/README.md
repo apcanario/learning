@@ -2,7 +2,7 @@ Made by `python3 .agent/board.py view` from `backlog/`: never edit `docs/BACKLOG
 
 **What is work.** The items below (Waiting, Ready, Inbox) are the work, one file each in `backlog/`. `python3 .agent/board.py next --agent` names the next one, `claim` and `done` move it, `add` makes a new one; then run `view`.
 
-**What the Queue is.** The tables of the Queue are the index of the units still to write, with the prompt of each group. `kit/next_prompt.py` reads them here in `docs/BACKLOG.md`: their form (`| W-EG5 | ...`), the heading "Queue" and the headings of the three sections after it stay as they are. A change of a row is made in `backlog/README.md`, then `view`.
+**What the Queue is.** The tables of the Queue are the index of the units still to write, with the prompt of each group. `kit/next_prompt.py` reads them here in `docs/BACKLOG.md`: their form (`| W-EG5 | ...`), the heading "Queue" and the headings of the three sections after it stay as they are. A change of a row is made in `backlog/README.md`, then `view`; `kit/next_prompt.py --save` does both.
 
 **One item for each course: its next bundle.** When a bundle closes, its rows leave the Queue for `docs/CHANGELOG.md`, its item is `done`, and `board.py add "<course> · the next bundle, <first> to <last>" --size M --done-when "python3 kit/next_prompt.py --list shows them as filed"` makes the next. The rows of a length correction (`C-EG-LEN` and the like) leave the Queue in the same way: until then `kit/next_prompt.py` holds the course.
 

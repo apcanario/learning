@@ -1,20 +1,29 @@
-"""Land a chat's commits on origin/main safely while other chats land theirs (docs/parallel-landing.md; method.md §10).
+"""Land a chat's commits safely while other chats land theirs (docs/parallel-landing.md; method.md §10): by a branch and a pull
+request where main refuses a direct push (exit 4), on origin/main itself where main takes it (exit 0).
 
   python3 kit/land.py start <row>                  once, right after cloning: records origin/main as the start commit
                                                    in .git/land/started/<row>.json (never committed; a gitignored copy in
                                                    out/<row>/land-start.json) and installs the pre-push guard that
                                                    refuses a bare push to main (--reset replaces the record)
-  python3 kit/land.py land <row> [--expected FILE] the one way a chat pushes to main (never a bare `git push`)
+  python3 kit/land.py land <row> [--expected FILE] [--title T]
+                                                   the one way a chat lands (never a bare `git push` to main)
   python3 kit/land.py status [<row>]               lock holder, upstream commits since the start, ahead/behind
   python3 kit/land.py unlock <row> [--force]       removes docs/landing.lock from main if it names <row> and this clone
                                                    holds its token (after a killed landing); --force is for a human who
                                                    made sure the holder is dead (a stale lock is taken over anyway)
 
-land, in order: refuse a dirty tree, a rebase in progress or conflict markers; take the landing lock (docs/landing.lock
+land where main refuses a direct push (LE-8, 27 Dec 2026: the GitHub ruleset; seen by the answer to the push of the lock): no
+lock, no push to main. origin/main is taken in by a merge commit (never a rebase, so a branch that was pushed stays whole), with
+the same resolutions and the same checks as below; then the branch is pushed plainly and a pull request to main is opened with
+`gh api` (an open one is kept). Commits made on a local main go to the branch <row>. The report is the text of the pull request
+and out/<row>/landing-report.md, in the branch. Exit 4: the pull request is open; nothing is on main and Academy is not published
+until it is merged.
+
+land where main takes the push, in order: refuse a dirty tree, a rebase in progress or conflict markers; take the landing lock (docs/landing.lock
 pushed alone to main: the first push wins); rebase on origin/main, resolving by script only the conflicts listed in
-docs/parallel-landing.md (add-only union for docs/*.md; docs/BACKLOG.md by record, "Next up" kept from upstream with
+docs/parallel-landing.md (add-only union for docs/*.md; backlog/README.md by record, "Next up" kept from upstream with
 ours in out/<row>/land-notes.md; catalog.toml arrays and kit/next_prompt.py constants merged as data;
-docs/site-log.md Next merged by code and renumbered, Done by date and code; kit/baseline.json by key, a same-key
+docs/site-log.md Next merged by code and renumbered, Done by date and code; docs/BACKLOG.md made again from backlog/; kit/baseline.json by key, a same-key
 conflict on a build-output key (BUILD_OUTPUT_KEY) taken from upstream and rebuilt, on a source key a stop; build output
 regenerated); after a merge, saved row prompts that were purely generated are
 re-saved from the merged tree (kit/next_prompt.py --row/--save); the preservation check (every line and file upstream added since the start is still in HEAD);
@@ -27,10 +36,10 @@ whole `baseline.py --check` line) is an output the row is expected to change. `d
 upstream line no longer in HEAD was removed on purpose by this row.
 
 Exit codes: 0 landed (or nothing to land; warnings may follow, e.g. a lock not released), 2 stopped for a human, nothing
-landed (an unexpected error is a clean 2 too), 3 lock wait timed out. The lock is re-touched every 5 min while held
+landed (an unexpected error is a clean 2 too), 4 the pull request is open (not on main yet: do not publish), 3 lock wait timed out. The lock is re-touched every 5 min while held
 (heartbeat) and is stale after 25 min untouched; the wait gives up after 40.
 Test-only flags (--no-build, --no-verify, timings) need LAND_TEST=1 in the environment and are refused with LAND_REAL=1.
-Standard library and git only. Does not edit kit/baseline.py or kit/verify*.py; runs them.
+Standard library, git and, for the pull request, gh. Does not edit kit/baseline.py or kit/verify*.py; runs them.
 """
 import argparse, ast, collections, datetime, difflib, json, os, pathlib, random, re, signal, socket, subprocess, sys, time
 import shutil, threading, tomllib, uuid
@@ -45,12 +54,14 @@ GENERATED = re.compile(r'^(kit/academy/|kit/bibliography/|kit/README\.md$|kit/ve
 # changes that cannot change build output (build.py does not read them); anything else triggers the build check
 # S-LAND1 (13 Dec 2026): docs/project-instructions.md, docs/pm-status-2026-10-28.md, docs/p30-b4-fixes.md and
 # docs/archive/ joined the list: no build script, catalog, edition, brand or course.toml names them (grep, 13 Dec 2026);
+# LE-7 (27 Dec 2026): backlog/, the source of docs/BACKLOG.md, which was on the list (grep: no build script reads either).
 # rot_check.py reads project-instructions.md, and the light checks below run it. Add a path here only with that proof.
 NOBUILD = re.compile(r'^(out/|docs/landing\.lock$|docs/BACKLOG\.md$|docs/CHANGELOG\.md$|kit/CHANGELOG\.md$|'
-                     r'kit/baseline\.json$|kit/verify-hashes\.json$|docs/parallel-landing\.md$|'
+                     r'backlog/|kit/baseline\.json$|kit/verify-hashes\.json$|docs/parallel-landing\.md$|'
                      r'docs/project-instructions\.md$|docs/pm-status-2026-10-28\.md$|docs/p30-b4-fixes\.md$|docs/archive/)')
 OURS_FIRST = {'docs/CHANGELOG.md'}   # newest first: the landing chat's row goes on top
-KEYED = {'docs/BACKLOG.md'}
+KEYED = {'backlog/README.md'}
+VIEW = 'docs/BACKLOG.md'             # made from backlog/ by .agent/board.py view: never merged, made again
 BASELINE = 'kit/baseline.json'
 # baseline.json keys (kit-relative, as baseline.py records them) that are build OUTPUT: the site pages, the greece
 # edition, the bibliography READMEs, the size table and biblio.py's unit-<n>.md. A same-key conflict on one of these is
@@ -59,7 +70,9 @@ BASELINE = 'kit/baseline.json'
 BUILD_OUTPUT_KEY = re.compile(r'^(academy/|editions/|bibliography/|README\.md$|\.\./courses/[^/]+/bibliography/unit-[^/]+\.md$)')
 SITE_LOG = 'docs/site-log.md'
 M_OPEN, M_MID, M_CLOSE = '<' * 7, '=' * 7, '>' * 7
-EXIT_OK, EXIT_STOP, EXIT_TIMEOUT = 0, 2, 3
+EXIT_OK, EXIT_STOP, EXIT_TIMEOUT, EXIT_PULL = 0, 2, 3, 4
+# the server's answer when a rule forbids the push (GitHub's ruleset or branch protection, a hook, no right to push), not a lost race
+REFUSED = re.compile(r'\[remote rejected\][^\n]*declined|GH006|GH013|returned error: 403')
 STALE_MIN, WAIT_MIN, HEARTBEAT_S = 25, 40, 300   # a live landing re-touches its lock every 5 min; 25 min untouched = stale
 GITNET = threading.RLock()                       # fetches and pushes of the main thread and the heartbeat, one at a time
 PRE_PUSH = '''#!/bin/sh
@@ -84,6 +97,10 @@ class Stop(Exception):
     def __init__(self, what, todo=''):
         super().__init__(what)
         self.what, self.todo = what, todo
+
+
+class Refused(Stop):
+    """main refuses a direct push: a rule of the server, not a race."""
 
 
 class Timeout(Exception):
@@ -268,6 +285,8 @@ def install_hook():
 def push(rev):
     with GITNET:
         r = git('push', '-q', 'origin', f'{rev}:refs/heads/main', check=False, env={'LAND_PUSH_TOKEN': push_token()})
+    if r.returncode and REFUSED.search(r.stderr):
+        raise Refused('main refuses a direct push:\n  ' + r.stderr.strip()[:400].replace('\n', '\n  '), 'land by a pull request: python3 kit/land.py land <row>')
     return r.returncode == 0, (r.stderr.strip().splitlines() or [''])[-1]
 
 
@@ -406,17 +425,19 @@ class Ctx:
     def __init__(self, row):
         self.row, self.notes, self.superseded, self.regen_rows = row, [], set(), set()
         self.need_build, self.baseline_taken = False, []
+        self.flushed = 0
 
     def note(self, text):
         self.notes.append(f'## {now().isoformat(timespec="seconds")}\n\n{text}\n\n')
 
     def flush(self):
         # written after the run (not during the rebase, which needs a clean tree)
-        if self.notes:
+        if self.notes[self.flushed:]:
             f = rowdir(self.row) / 'land-notes.md'
             f.parent.mkdir(parents=True, exist_ok=True)
             with f.open('a', encoding='utf-8') as fh:
-                fh.write(''.join(self.notes))
+                fh.write(''.join(self.notes[self.flushed:]))
+            self.flushed = len(self.notes)
 
 
 def ops(a, b):
@@ -553,7 +574,7 @@ def keyed_resolver(ctx):
                 res[k] = uv
                 say('BACKLOG "Next up" line rewritten on both sides: upstream\'s kept, ours saved in '
                     f'out/{ctx.row}/land-notes.md for a human to reconcile')
-                ctx.note(f'docs/BACKLOG.md "Next up": upstream\'s line was kept. Ours was:\n\n{ov.rstrip()}\n\n'
+                ctx.note(f'backlog/README.md "Next up": upstream\'s line was kept. Ours was:\n\n{ov.rstrip()}\n\n'
                          f'Upstream\'s:\n\n{uv.rstrip()}')
             elif bv and uv and ov and first_cells(uv) == first_cells(bv) == first_cells(ov):
                 # both sides changed only the row's prompt cell (each re-saved it): upstream's for now, regenerated from
@@ -562,20 +583,20 @@ def keyed_resolver(ctx):
                 ctx.regen_rows.add(k)
                 say(f'BACKLOG row {k}: prompt cell changed on both sides: regenerated after the merge; ours saved in '
                     f'out/{ctx.row}/land-notes.md')
-                ctx.note(f'docs/BACKLOG.md row {k}: prompt cell changed on both sides; regenerated by next_prompt.py '
+                ctx.note(f'backlog/README.md row {k}: prompt cell changed on both sides; regenerated by next_prompt.py '
                          f'on the merged tree. Ours was:\n\n{ov.rstrip()}')
             elif bv and ov is None and uv:
                 # we closed (removed) the row, upstream edited it: upstream's record is kept, for a human to reconcile
                 res[k] = uv
                 say(f'BACKLOG row {k}: removed by us but edited upstream: upstream\'s record kept; see '
                     f'out/{ctx.row}/land-notes.md')
-                ctx.note(f'docs/BACKLOG.md row {k}: we removed it, but upstream edited it, so upstream\'s record was '
+                ctx.note(f'backlog/README.md row {k}: we removed it, but upstream edited it, so upstream\'s record was '
                          f'kept. Close it again if it is done:\n\n{uv.rstrip()}')
             elif bv and uv is None and ov and first_cells(ov) == first_cells(bv):
                 # upstream closed the row, we only refreshed its prompt cell: the removal stands, ours to the notes
                 res[k] = None
                 say(f'BACKLOG row {k}: removed upstream, prompt changed by us: removed; ours in out/{ctx.row}/land-notes.md')
-                ctx.note(f'docs/BACKLOG.md row {k} was removed upstream; we had changed its prompt cell to:\n\n{ov.rstrip()}')
+                ctx.note(f'backlog/README.md row {k} was removed upstream; we had changed its prompt cell to:\n\n{ov.rstrip()}')
             else:
                 raise Unresolvable(f'row {k} changed on both sides:\n    upstream: {(uv or "(removed)").strip()[:160]}'
                                    f'\n    ours:     {(ov or "(removed)").strip()[:160]}')
@@ -921,6 +942,9 @@ def resolve_file(path, ctx):
             raise Unresolvable('build output deleted upstream and changed by us')
         (ROOT / path).write_bytes(stages[2])
         return 'regenerate'
+    if path == VIEW and stages[2] is not None:
+        (ROOT / path).write_bytes(stages[2])
+        return 'made again from backlog/'
     if None in stages.values():
         raise Unresolvable('one side deleted the file, the other changed it')
     if path == BASELINE:
@@ -995,12 +1019,61 @@ def both_sides(path):
     return res + ['  --- conflict hunks ---'] + ['  ' + ln for ln in conflict]
 
 
+def resolve(un, build_allowed, ctx, merged):
+    """Resolve the conflicted files `un` by script (into merged); returns (regenerate?, why it must stop, both sides' texts)."""
+    regen, stops, details = False, [], []
+    for p in un:
+        try:
+            how = resolve_file(p, ctx)
+        except Unresolvable as e:
+            stops.append(f'{p}: {e}')
+            details += both_sides(p)
+            continue
+        if how == 'regenerate' or ctx.need_build:
+            regen = True
+        merged[p] = how
+        git('add', '--', p)
+    if regen and not build_allowed and not stops:
+        stops.append('build output conflicted; it can only be regenerated with the build check (no --no-build)')
+    return regen, stops, details
+
+
+def conflict_stop(stops, details):
+    return Stop('conflict with main that the script may not resolve:\n  ' + '\n  '.join(stops) + '\n' + '\n'.join(details),
+                'make the two changes agree by hand in your clone (keep upstream\'s lines), commit, then land again')
+
+
+def unmerged():
+    return [p for p in git('diff', '--name-only', '-z', '--diff-filter=U').stdout.split('\0') if p]
+
+
+def merge_onto(up, build_allowed, ctx):
+    """Take `up` in by a merge commit on the current branch, with the resolutions of rebase_onto (LE-8). The merge itself is made
+    on a detached `up`, so that stage 2 is upstream and stage 3 is ours, as in the rebase; the commit's parents are (ours, up)."""
+    ours, branch, merged, regen = out('rev-parse', 'HEAD'), out('symbolic-ref', 'HEAD'), {}, False
+    end = ours
+    try:
+        git('checkout', '-q', '--detach', up)
+        r = git('merge', '-q', '--no-commit', '--no-ff', ours, check=False)
+        un = unmerged()
+        if r.returncode and not un:
+            raise Stop(f'merge failed: {(r.stderr or r.stdout).strip()[:400]}', 'fix the cause (named above), then land again')
+        regen, stops, details = resolve(un, build_allowed, ctx, merged)
+        if stops:
+            raise conflict_stop(stops, details)
+        end = out('commit-tree', out('write-tree'), '-p', ours, '-p', up, '-m', f'land {ctx.row}: merge of origin/main')
+    finally:
+        git('symbolic-ref', 'HEAD', branch)
+        git('reset', '-q', '--hard', end)
+    return merged, regen
+
+
 def rebase_onto(up, build_allowed, ctx):
     """git rebase up, resolving the allowed conflicts by script; returns ({file: how}, regenerate?)."""
     merged, regen = {}, False
     r = git('rebase', '--empty=drop', up, check=False)
     while rebase_dir():
-        un = [p for p in git('diff', '--name-only', '-z', '--diff-filter=U').stdout.split('\0') if p]
+        un = unmerged()
         if not un:
             staged = git('diff', '--cached', '--quiet', check=False).returncode
             r = git('rebase', '--continue', check=False) if staged else git('rebase', '--skip', check=False)
@@ -1008,24 +1081,11 @@ def rebase_onto(up, build_allowed, ctx):
                 git('rebase', '--abort', check=False)
                 raise Stop(f'rebase stopped: {r.stderr.strip()[:300]}', 'land again; if it repeats, rebase by hand')
             continue
-        stops, details = [], []
-        for p in un:
-            try:
-                how = resolve_file(p, ctx)
-            except Unresolvable as e:
-                stops.append(f'{p}: {e}')
-                details += both_sides(p)
-                continue
-            if how == 'regenerate' or ctx.need_build:
-                regen = True
-            merged[p] = how
-            git('add', '--', p)
-        if regen and not build_allowed and not stops:
-            stops.append('build output conflicted; it can only be regenerated with the build check (no --no-build)')
+        again, stops, details = resolve(un, build_allowed, ctx, merged)
+        regen = regen or again
         if stops:
             git('rebase', '--abort', check=False)
-            raise Stop('rebase conflict the script may not resolve:\n  ' + '\n  '.join(stops) + '\n' + '\n'.join(details),
-                       'make the two changes agree by hand in your clone (keep upstream\'s lines), commit, then land again')
+            raise conflict_stop(stops, details)
     if r.returncode and not is_ancestor(up, 'HEAD'):
         raise Stop(f'rebase failed: {(r.stderr or r.stdout).strip()[:400]}', 'fix the cause (named above), then land again')
     return merged, regen
@@ -1048,13 +1108,23 @@ def generated(tree, row):
     return r.stdout[:-1] if r.returncode == 0 and r.stdout.endswith('\n') else None
 
 
+def view_again(row):
+    """docs/BACKLOG.md from the merged backlog/ (.agent/board.py view), in a commit of its own when it differs."""
+    if not (ROOT / '.agent' / 'board.py').exists() or not (ROOT / 'backlog').is_dir():
+        return
+    r = run([sys.executable, '.agent/board.py', 'view'], timeout=60)
+    if r.returncode:
+        raise Stop('board.py view failed on the combined tree:\n' + (r.stdout + r.stderr)[-1500:], 'fix backlog/, commit, land again')
+    commit_all(f'land {row}: {VIEW} made again from backlog/')
+
+
 def supersede_records(up, rws, ctx):
     """A regenerated prompt replaces upstream's record on purpose: its lines count as preserved."""
-    ul = (text(up, 'docs/BACKLOG.md') or '').split('\n')
+    ul = (text(up, 'backlog/README.md') or '').split('\n')
     for rw in rws:
         for l in (record_of(ul, rw) or '').split('\n'):
             if keep(l):
-                ctx.superseded.add(('docs/BACKLOG.md', l.strip()))
+                ctx.superseded.add(('backlog/README.md', l.strip()))
 
 
 def resave_prompts(row, lock_row, up, rep, ctx):
@@ -1131,7 +1201,7 @@ def preservation(start, up, head, drops, auto=frozenset()):
         if st in 'ARC' and git('cat-file', '-e', f'{head}:{new}', check=False).returncode:
             res['gone'].append(f'{new} (upstream {"added" if st != "R" else "renamed it from " + old}) is not in HEAD')
             continue
-        if st not in 'AMRC' or GENERATED.match(new) or new == BASELINE:
+        if st not in 'AMRC' or GENERATED.match(new) or new in (BASELINE, VIEW):
             continue
         U = counts(text(up, new))
         S = counts(text(start, old)) if st in 'MR' else collections.Counter()
@@ -1220,12 +1290,13 @@ def commit_all(msg):
     return False
 
 
-def integrate(row, start, up, o, expected, drops, rep, ctx, lock_row, orig):
-    """Rebase on up and run every check; leaves HEAD ready to push or raises Stop."""
+def integrate(row, start, up, o, expected, drops, rep, ctx, lock_row, orig, take_in=rebase_onto):
+    """Take `up` in (rebase_onto, or merge_onto for a branch of its own) and run every check; leaves HEAD ready to push or raises Stop."""
     if not is_ancestor(up, 'HEAD'):
-        merged, regen = rebase_onto(up, not o.no_build, ctx)
+        merged, regen = take_in(up, not o.no_build, ctx)
         rep['merged'].update(merged)
         rep['regen'] = rep['regen'] or regen
+        view_again(row)
         if merged:
             resave_prompts(row, lock_row, up, rep, ctx)
     ours = changed(up, 'HEAD')
@@ -1483,7 +1554,7 @@ def cmd_land(a):
     lock = Lock(a.row, a)
     ctx = Ctx(a.row)
     hb = Heartbeat(lock, a.heartbeat_seconds)
-    pushed = None
+    pushed = refused = None
     late = []
     try:
         lock.acquire()
@@ -1528,6 +1599,10 @@ def cmd_land(a):
             time.sleep(random.uniform(*a.jitter))
         else:
             raise Stop(f'{MAX_ATTEMPTS} pushes rejected', 'someone is pushing without the lock: find out who, then land again')
+    except Refused as e:                               # LE-8: a rule on main, as a rule at the push of the lock
+        refused = e
+        if out('rev-parse', 'HEAD') != orig:
+            git('reset', '-q', '--hard', orig)
     except BaseException as e:
         if pushed is None:
             if rebase_dir():
@@ -1552,6 +1627,8 @@ def cmd_land(a):
             if pushed is None:
                 raise
             late.append(f'out/{a.row}/land-notes.md could not be written ({e.__class__.__name__}: {str(e)[:120]})')
+    if refused:
+        return land_by_pull(a, start, src, orig, branch, expected, drops, refused)
     # landed: from here nothing may turn the exit code into a failure, only into a warning
     try:
         return after_push(a, start, src, rep, ctx, lock, rel, pushed, late)
@@ -1559,6 +1636,103 @@ def cmd_land(a):
         say(f'landed {pushed[:9]}; WARNING (landed anyway): stopped while finishing ({e.__class__.__name__}); '
             'run `python3 kit/land.py status` and `git pull --ff-only`')
         return EXIT_OK
+
+
+# -- main refuses a direct push: a branch and a pull request (LE-8)
+
+def land_by_pull(a, start, src, orig, branch, expected, drops, why):
+    """Take origin/main in, run every check, push the branch and leave a pull request open. Nothing is pushed before the checks
+    pass; whatever stops it before the push leaves the clone at its own commit."""
+    target = a.row if branch == 'main' else branch
+    say(f'{why.what.splitlines()[0]} landing by the branch {target} and a pull request')
+    there = remote_tip(target)
+    if there and not is_ancestor(there, orig):
+        raise Stop(f'the branch {target} on origin has commits that this clone lacks',
+                   f'git fetch origin {target} && git merge --no-edit FETCH_HEAD, then land again')
+    if branch == 'main' and git('rev-parse', '-q', '--verify', f'refs/heads/{target}', check=False).returncode == 0 \
+            and not is_ancestor(f'refs/heads/{target}', orig):
+        raise Stop(f'this clone has a branch {target} with other commits', 'check it out and merge main into it, or rename it; then land again')
+    own = [s for s in out('log', '--reverse', '--no-merges', '--format=%s', f'{upstream()}..{orig}').splitlines()
+           if not s.startswith(f'land {a.row}: ')]
+    title = a.title or (own[0] if own else a.row)
+    if a.row.lower() not in title.lower():
+        title = f'{a.row}: {title}'
+    reported = f'land {a.row}: report'
+    if there == orig and is_ancestor(upstream(), orig) and out('log', '-1', '--format=%s', orig) == reported:
+        say(f'nothing new since the last landing of row {a.row}: its checks are not run again')
+        last = (rowdir(a.row) / 'landing-report.md').read_text(encoding='utf-8').rpartition('## land ')
+        return open_pull(a.row, target, title, last[1] + last[2])
+    rep = {'merged': {}, 'regen': False}
+    ctx = Ctx(a.row)
+    try:
+        for _ in range(MAX_ATTEMPTS):
+            up = upstream()
+            integrate(a.row, start, up, a, expected, drops, rep, ctx, a.row, orig, merge_onto)
+            hook('before_push')
+            fetch()
+            if all(NOBUILD.match(p) for p in changed(up, upstream())):
+                break                                 # main did not move, or in records only: the checks still hold
+            say('main moved in a path that the build reads: going round again')
+        else:
+            raise Stop(f'main moved in each of {MAX_ATTEMPTS} rounds', 'land again when it is quiet')
+        rep['up'] = up
+        ctx.flush()
+        lines = report(a, start, src, rep, ctx, [f'- branch: {target}, checked at {out("rev-parse", "HEAD")}', ''])
+        f = rowdir(a.row) / 'landing-report.md'
+        f.parent.mkdir(parents=True, exist_ok=True)
+        with f.open('a', encoding='utf-8') as fh:
+            fh.write('\n'.join(lines) + '\n')
+        git('add', '--', *[str(x.relative_to(ROOT)) for x in (f, f.with_name('land-notes.md')) if x.exists()])
+        git('commit', '-q', '--no-verify', '-m', reported)
+        with GITNET:
+            r = git('push', '-q', 'origin', f'HEAD:refs/heads/{target}', check=False)
+        if r.returncode:
+            raise Stop(f'the push of {target} was refused:\n{r.stderr.strip()[:600]}', 'fix the cause (named above), then land again')
+    except BaseException:
+        if out('rev-parse', 'HEAD') != orig:
+            git('reset', '-q', '--hard', orig)
+            say(f'branch {branch} restored to {orig[:9]}')
+        raise
+    print('\n'.join(lines), flush=True)
+    if branch == 'main':                              # the commits live on the branch of the row; main follows origin again
+        git('checkout', '-q', '-B', target)
+        git('branch', '-q', '-f', 'main', 'refs/remotes/origin/main')
+        say(f'your commits are on the branch {target} now, and main is origin/main')
+    return open_pull(a.row, target, title, '\n'.join(lines))
+
+
+def remote_tip(name):
+    """The commit of origin's branch `name`, fetched, or None."""
+    if not out('ls-remote', 'origin', f'refs/heads/{name}'):
+        return None
+    git('fetch', '-q', 'origin', f'+refs/heads/{name}:refs/remotes/origin/{name}')
+    return out('rev-parse', f'refs/remotes/origin/{name}')
+
+
+def open_pull(row, target, title, body):
+    """Open the pull request target -> main, or find the open one. The branch is pushed already: a failure here stops with the
+    address where a person opens it, and the next `land` tries only this step again."""
+    m = re.search(r'([^/:]+)/([^/]+?)(?:\.git)?/*$', out('remote', 'get-url', 'origin'))
+    owner, name = m.groups() if m else ('<owner>', '<repo>')
+    title = title[:250]                                # GitHub takes 256 characters, and 65,536 of text
+    if len(body) > 60000:
+        body = body[:60000] + f'\n\n(cut here; the whole report is in out/{row}/landing-report.md)'
+
+    def gh(*args, inp=None):
+        r = subprocess.run(['gh', 'api', *args], cwd=ROOT, input=inp, capture_output=True, text=True, timeout=120)
+        if r.returncode:
+            raise ValueError((r.stderr or r.stdout).strip()[:400])
+        return json.loads(r.stdout)
+    try:
+        known = gh('-X', 'GET', f'repos/{owner}/{name}/pulls', '-f', f'head={owner}:{target}', '-f', 'base=main', '-f', 'state=open')
+        pull = known[0] if known else gh('-X', 'POST', f'repos/{owner}/{name}/pulls', '--input', '-', inp=json.dumps(
+            {'title': title, 'head': target, 'base': 'main', 'body': body}))
+        say(f"pull request {'already open, its branch is up to date' if known else 'opened'}: {pull['html_url']} ({target} at {out('rev-parse', '--short', 'HEAD')})")
+    except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as e:
+        raise Stop(f'the branch {target} is pushed, but no pull request could be opened: {e}',
+                   f'open it at https://github.com/{owner}/{name}/compare/main...{target}, or run land again (it only tries this step)')
+    say('NOT ON MAIN YET: it lands when the pull request is merged; publish Academy only after that (docs/method.md section 10, step 6)')
+    return EXIT_PULL
 
 
 def after_push(a, start, src, rep, ctx, lock, rel, pushed, late):
@@ -1572,7 +1746,10 @@ def after_push(a, start, src, rep, ctx, lock, rel, pushed, late):
     except Exception as e:
         warnings.append(f'could not fetch after landing ({str(e)[:120]}): run `git pull --ff-only` before publishing')
     try:
-        lines = report(a, start, src, rep, ctx, lock, rel, pushed)
+        lines = report(a, start, src, rep, ctx, [
+            f'- lock: {"took over a stale lock of row " + str(lock.took_over.get("row")) + " (" + str(lock.took_over.get("age_min")) + " min old); " if lock.took_over else ""}{rel}'
+            + (f'; moved onto {rep["beats_rebased"]} of our own lock heartbeats before the push' if rep.get('beats_rebased') else ''),
+            f'- push attempts: {rep["attempts"]}', f'- pushed: {pushed}', ''])
         print('\n'.join(lines), flush=True)
         f = rowdir(a.row) / 'landing-report.md'
         f.parent.mkdir(parents=True, exist_ok=True)
@@ -1624,7 +1801,7 @@ def file_records(row):
     return None
 
 
-def report(a, start, src, rep, ctx, lock, rel, pushed):
+def report(a, start, src, rep, ctx, end):
     pv = rep.get('preserved', {})
     absorbed = [s for s in subjects(start, rep['up']) if not re.match(r'^\w+ land [^ ]+: (un)?lock', s)]
     return [f'## land {a.row} · {now().isoformat(timespec="seconds")}', '',
@@ -1641,18 +1818,16 @@ def report(a, start, src, rep, ctx, lock, rel, pushed):
             f'- baseline: {rep.get("baseline")}' + (f'; same-key build outputs taken from upstream and rebuilt: {", ".join(ctx.baseline_taken)}' if ctx.baseline_taken else ''),
             f'- index_check: {rep.get("index", "not present")}',
             f'- verify: {rep.get("verify")}',
-            f'- lock: {"took over a stale lock of row " + str(lock.took_over.get("row")) + " (" + str(lock.took_over.get("age_min")) + " min old); " if lock.took_over else ""}{rel}'
-            + (f'; moved onto {rep["beats_rebased"]} of our own lock heartbeats before the push' if rep.get('beats_rebased') else ''),
-            f'- push attempts: {rep["attempts"]}', f'- pushed: {pushed}', '']
+            *end]
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog='kit/land.py', description='safe landing on main for parallel chats')
+    p = argparse.ArgumentParser(prog='kit/land.py', description='safe landing for parallel chats')
     sub = p.add_subparsers(dest='cmd', required=True)
     s = sub.add_parser('start'); s.add_argument('row'); s.add_argument('--at'); s.add_argument('--reset', action='store_true')
     s = sub.add_parser('status'); s.add_argument('row', nargs='?')
     s = sub.add_parser('unlock'); s.add_argument('row'); s.add_argument('--force', action='store_true')
-    s = sub.add_parser('land'); s.add_argument('row'); s.add_argument('--expected')
+    s = sub.add_parser('land'); s.add_argument('row'); s.add_argument('--expected'); s.add_argument('--title', help='of the pull request')
     s.add_argument('--no-build', action='store_true'); s.add_argument('--no-verify', action='store_true')
     s.add_argument('--poll-seconds', type=float); s.add_argument('--wait-minutes', type=float)
     s.add_argument('--stale-minutes', type=float); s.add_argument('--heartbeat-seconds', type=float)
