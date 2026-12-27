@@ -816,7 +816,20 @@ aim = "Written last in the course"
 takes = "DD-NS7 to DD-NS11, NS34"
 gives = "Self-test and Carry forward"
 
+[[pack.readings]]
+id = 'read-reference-ns'
+md = 'reference.md'
+course = 'NS'
+title = 'Reference: evidence key, names, places, kings, dates'
+covers = []
+name = 'Reference'
+intro = 'The tables to look up while you read: the evidence key, the rules and forms of names, the gazetteer of twenty-eight places, the date convention, the king lists of Denmark, Norway and Sweden, and the thirty-eight anchor dates.'
+
 # newest first
+[[pack.changelog]]
+date = '2026-12-27 07:30'
+text = 'v6. NS1 to NS4 brought to the length limit of 5,000 reading words (row C-NS-LEN): NS1 5,916 to 4,988, NS2 5,696 to 4,922, NS3 6,200 to 4,994, NS4 5,870 to 4,896. New page Reference (the evidence key, the rules and forms of names, the gazetteer of 28 places, the date convention, the king lists of Denmark, Norway and Sweden, the 38 anchor dates with their timeline). Every cut passage is kept word for word in `courses/norse/notes/records-<code>.md`. Four fresh agents cut, four others checked each change, and one more read the fixes; reports `audits/norse/corrections-2026-12-27-LEN-*.md`. F53, F64 and F66 resolved, F68 to F70 raised. 4 of 67 written.'
+
 [[pack.changelog]]
 date = '2026-12-13 22:50'
 text = "v5. NS4 written (row W-NS4): The Bronze and early Iron Age north, from the rock carvings and the bog finds to Tacitus's Germania, with a boat-length comparison and a timeline figure. Opus 5.5; the fresh check gave fix (1 error, 5 should-fix, 7 minor); 4 of 13 findings and 23 of 25 further fixes applied, the rest held with reasons. Twelve syllabus flags raised (F54 to F65), F55 resolved at filing; F2 and F3 carried; F23 stays open (the Viksø article reached at its abstract only). The same row corrected NS1's Viksø reference (audits/norse/corrections-2026-12-13-NS4-NS1.md): 1 change block passed and 1 applied. 4 of 67 written."
