@@ -11,11 +11,11 @@ One chat writes one unit. The method is `method.md` (§2 anatomy, §3 order, §4
 **The course's entry.** Every course is one entry, `courses/<id>/course.toml`, read by `kit/courses.py` (S-DEC1). For a markdown course (Brand + AI, User Experience, any new one) its entry gives the paths this skill uses: `data` (the course's pack, its `course.toml`, whose `[pack]` table `kit/pack.py` reads (S-DEC2); its `briefs.md` sits in the same folder and its notes files in `courses/<id>/notes/`), `vault` (the folder of filed units) and `sourcing_part` (its own part of `sourcing-standard.md`; without the key, Part 2 for a markdown course and Part 3 for a history course, as `kit/howbuilt.py` has it). Below, `<data>`, `<data folder>` (the folder of `<data>`), `<notes>` (`courses/<id>/notes/`), `<vault>` and `<sourcing part>` mean those values for the unit's course; no step names one course's folders.
 
 ## 0. In a thin main chat (S-BW1)
-A writing row's chat runs on Sonnet 5.5 and never opens the unit: the writer is a fresh Opus 5.5 agent on a packet that `python3 kit/thin.py stage writer --row <row> <folder>` builds, it writes `out/unit.md`, `out/unsure.md` and `out/notes.md`, and it replies to the chat in at most six lines. Everything below is the agent's.
+A writing row's chat never opens the unit; the chat and the writer run on the model of `docs/method.md` §4 (Opus 5.6, effort medium). The writer is a fresh agent on a packet that `python3 kit/thin.py stage writer --row <row> <folder>` builds, it writes `out/unit.md`, `out/unsure.md` and `out/notes.md`, and it replies to the chat in at most six lines. Everything below is the agent's.
 
 ## 1. Check you may start
 - This chat must be new, or an isolated agent context started for this unit alone (method §4, P31). If it already holds another unit's work, stop and say: "One chat per unit: start a new chat for <code>."
-- Check the model you are running as. Units are written with Opus 5.5 unless `courses-index.md` names another model for this unit. If they differ, say so in your first line and stop.
+- Check the model you are running as. Units are written with the model of `docs/method.md` §4 (Opus 5.6, effort medium). If they differ, say so in your first line and stop.
 - Open `courses-index.md`. If an earlier unit has an open REWRITE verdict, stop and say in your first line that the rewrite comes first.
 - Every unit this one points back to must be filed (history: every report its lane note names is registered). If one is not, stop and name it.
 
