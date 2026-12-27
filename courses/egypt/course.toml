@@ -941,7 +941,7 @@ intro = 'The tables to look up while you read: the evidence key, the date conven
 # newest first
 [[pack.changelog]]
 date = '2026-12-26 19:00'
-text = 'v6. EG1 to EG4 brought to the length limit of 5,000 reading words (row C-EG-LEN): EG1 6,429 to 4,990, EG2 8,493 to 4,958, EG3 7,842 to 4,994, EG4 6,577 to 4,997. New page Reference (the evidence key, the date convention, the 31 anchor dates with their timeline, the gazetteer of 49 places). Every cut passage is kept word for word in `courses/egypt/notes/records-<code>.md`. Four fresh Opus 5.6 agents cut, four others checked each change, and two more read the fixes; reports `audits/egypt/corrections-2026-12-26-LEN-*.md`. F30, F57 and F66 resolved, F68 to F71 raised. 4 of 78 written.'
+text = 'v6. EG1 to EG4 brought to the length limit of 5,000 reading words (row C-EG-LEN): EG1 6,429 to 4,990, EG2 8,493 to 4,958, EG3 7,842 to 4,994, EG4 6,577 to 4,997. New page Reference (the evidence key, the date convention, the 31 anchor dates with their timeline, the gazetteer of 49 places). Every cut passage is kept word for word in `courses/egypt/notes/records-&lt;code&gt;.md`. Four fresh Opus 5.6 agents cut, four others checked each change, and two more read the fixes; reports `audits/egypt/corrections-2026-12-26-LEN-*.md`. F30, F57 and F66 resolved, F68 to F71 raised. 4 of 78 written.'
 
 [[pack.changelog]]
 date = '2026-12-13 23:35'

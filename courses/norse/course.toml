@@ -828,7 +828,7 @@ intro = 'The tables to look up while you read: the evidence key, the rules and f
 # newest first
 [[pack.changelog]]
 date = '2026-12-27 07:30'
-text = 'v6. NS1 to NS4 brought to the length limit of 5,000 reading words (row C-NS-LEN): NS1 5,916 to 4,988, NS2 5,696 to 4,922, NS3 6,200 to 4,994, NS4 5,870 to 4,896. New page Reference (the evidence key, the rules and forms of names, the gazetteer of 28 places, the date convention, the king lists of Denmark, Norway and Sweden, the 38 anchor dates with their timeline). Every cut passage is kept word for word in `courses/norse/notes/records-<code>.md`. Four fresh agents cut, four others checked each change, and one more read the fixes; reports `audits/norse/corrections-2026-12-27-LEN-*.md`. F53, F64 and F66 resolved, F68 to F70 raised. 4 of 67 written.'
+text = 'v6. NS1 to NS4 brought to the length limit of 5,000 reading words (row C-NS-LEN): NS1 5,916 to 4,988, NS2 5,696 to 4,922, NS3 6,200 to 4,994, NS4 5,870 to 4,896. New page Reference (the evidence key, the rules and forms of names, the gazetteer of 28 places, the date convention, the king lists of Denmark, Norway and Sweden, the 38 anchor dates with their timeline). Every cut passage is kept word for word in `courses/norse/notes/records-&lt;code&gt;.md`. Four fresh agents cut, four others checked each change, and one more read the fixes; reports `audits/norse/corrections-2026-12-27-LEN-*.md`. F53, F64 and F66 resolved, F68 to F70 raised. 4 of 67 written.'
 
 [[pack.changelog]]
 date = '2026-12-13 22:50'

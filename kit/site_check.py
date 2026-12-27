@@ -5,9 +5,10 @@ verify.py imports it and runs the same functions before and after its browser ch
 
 The split on disk and the size table (check_files), figure keys (P52), opening notes (P73), figure rules (P58, P63, P79,
 P50, P84), the outline library and the relief mapping (P95, P96, S-NAV1 step G), the blocks that must stop the build
-(P55), the plain words of the Backlog and Changelog pages (S-PAGES), the page ids (LE-4), index_check, private terms and the rot check.
+(P55), the plain words of the Backlog and Changelog pages (S-PAGES), the page ids (LE-4), the open elements (LE-dates), index_check, private terms and the rot check.
 It reads the built site and the sources; it builds nothing."""
 import sys, json, pathlib, re, html as H
+from html.parser import HTMLParser
 import index_check, pack, private_terms, rot_check
 from courses import COURSES, THEMES, EDITIONS, DEFAULT_EDITION, LOG_AREAS, brand, sub_pages as _sub_pages
 
@@ -499,6 +500,29 @@ def check_page_ids(fails):
     print(f'page ids: {len(ids)} pages read, {len(bad)} faults')
 
 
+class _Open(HTMLParser):
+    """The elements of one file that are never closed, as (tag, line)."""
+    VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+    def __init__(self):
+        super().__init__(); self.stack, self.left = [], []
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.VOID: self.stack.append((tag, self.getpos()[0]))
+    def handle_endtag(self, tag):
+        at = next((i for i in range(len(self.stack) - 1, -1, -1) if self.stack[i][0] == tag), None)
+        if at is not None: self.left += self.stack[at + 1:]; del self.stack[at:]
+
+def check_open_elements(fails):
+    """LE-dates: every element of the shell and of each fetched file is closed. The browser carries an open <code> into
+    all that follows, so one placeholder written raw in a changelog line (records-<code>.md) set every later page of the
+    shell in the code font and let its table words break at any letter."""
+    n, bad = 0, []
+    for f in sorted(SITE.rglob('*.html')):
+        p = _Open(); p.feed(f.read_text(encoding='utf-8')); p.close(); n += 1
+        bad += [f'{f.relative_to(SITE)} line {ln}: <{tag}> is never closed (a placeholder in a text is written &lt;{tag}&gt;)' for tag, ln in p.left + p.stack]
+    fails += ['open elements: ' + b for b in bad]
+    print(f'open elements: {n} files read, {len(bad)} faults')
+
+
 def check_repo(fails):
     """index_check, the private terms of the edition and the rot check (standalone modules)."""
     ix = index_check.check()   # A5: docs/courses-index.md against the sources it summarises
@@ -543,6 +567,7 @@ def check_built(fails):
     check_unit_homes(fails)
     check_evidence_key(fails)
     check_page_ids(fails)
+    check_open_elements(fails)
 
 def main():
     fails = []

@@ -770,7 +770,7 @@ intro = 'The tables to look up while you read: the evidence key, the rules for n
 # newest first
 [[pack.changelog]]
 date = '2026-12-27 08:20'
-text = 'v6. CE1 to CE4 brought to the length limit of 5,000 reading words (row C-CE-LEN): CE1 7,451 to 4,987, CE2 6,445 to 4,980, CE3 6,666 to 4,987, CE4 5,832 to 4,981. New page Reference (the evidence key, the rules for names, the gazetteer of 22 places, the table of the languages, the 40 name forms, the date convention, the 33 anchor dates with their timeline). Every cut passage is kept word for word in `courses/celts/notes/records-<code>.md`. Four fresh agents cut, four others checked each change, and one more read the fixes; reports `audits/celts/corrections-2026-12-27-LEN-*.md`. F9, F11, F13, F42, F49, F71 and F85 resolved, F87 to F89 raised. 4 of 61 written.'
+text = 'v6. CE1 to CE4 brought to the length limit of 5,000 reading words (row C-CE-LEN): CE1 7,451 to 4,987, CE2 6,445 to 4,980, CE3 6,666 to 4,987, CE4 5,832 to 4,981. New page Reference (the evidence key, the rules for names, the gazetteer of 22 places, the table of the languages, the 40 name forms, the date convention, the 33 anchor dates with their timeline). Every cut passage is kept word for word in `courses/celts/notes/records-&lt;code&gt;.md`. Four fresh agents cut, four others checked each change, and one more read the fixes; reports `audits/celts/corrections-2026-12-27-LEN-*.md`. F9, F11, F13, F42, F49, F71 and F85 resolved, F87 to F89 raised. 4 of 61 written.'
 
 [[pack.changelog]]
 date = '2026-12-17 20:35'
