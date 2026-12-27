@@ -23,8 +23,10 @@ half-done change.
                 of docs/courses-index.md, a template of records.json, filer-rules.txt, the day's corrections reports of the course
                 (corrections/, --date, default today) and the stats files given with --stats (C4)
   python3 kit/thin.py fixes REPORT.md FIXES.json
-        Parses the findings of a fresh-check report (`[sev] [kind] where; Current: "..."; Problem: ...; Fix: "..."; Basis: ...`)
-        into fixes.json: [{id, severity, kind, where, current, fix}].
+        Parses the findings of a fresh-check report (`[sev] [kind] where; Current: "..."; Problem: ...; Fix: "..."; Basis: ...`, or
+        `[sev | kind] where; ...`) into fixes.json: [{id, severity, kind, where, current, fix}]. A finding in another form, or none
+        read where the report does not say that there is none, is an error (exit 1, nothing written); so in save-report, stats and
+        stage applier (LE-9).
   python3 kit/thin.py apply UNIT.md FIXES.json APPLY.json
         APPLY.json (the applier agent's decisions): [{id, decision: "apply"|"hold", reason}]. Each applied Current must occur once in
         the unit as it stands when that fix is applied; if one does not, the unit is left unchanged and the failures are listed
@@ -75,7 +77,20 @@ def die(msg, code=1):
 
 # ---------------------------------------------------------------------------------------------- fixes / apply
 
-HEAD = re.compile(r'^\[?(error|should-fix|minor)\]?\s+\[([\w-]+)\]\s*(.*?);\s*Current:\s*', re.S)
+# The two forms of a finding's head (LE-9, 27 Dec 2026): `[error] [accuracy] §1; Current: ...` and `[error | accuracy] §1; Current: ...`
+# (also with `\|`), alone on the line or as an item of a list (`- `, `1. `, `F1 `). Each line below knows the first form; plain() gives it.
+SEV = r'(?:error|should-fix|minor)'
+ITEM = re.compile(r'^(?:[-*]\s+|(?:\d+[a-z]?[.)]|[Ff]\d+[a-z]?)\s+)(?=\[?' + SEV + r'\b)')
+ONE_BRACKET = re.compile(r'^\[(' + SEV + r')\s*\\?\|\s*(?=[^\[\]|\\]+\])')
+TITLE = re.compile(r'^\[?(' + SEV + r')\]?\s+\[([^\[\]|]+)\]')
+HEAD = re.compile(TITLE.pattern + r'\s*(.*?)[;.]\s*Current:\s*', re.S)
+# What looks like a finding in another form: a severity that opens a line (after marks, a number or `f1`) and is set apart from what
+# follows, unless that is a count or "none". CURRENT: a line with a `Current:` label, which `fixes` must be able to read.
+LOOKS = re.compile(r'(?i)^[\W_]*(?:f?\d+[\W_]+)?(?:\[\s*' + SEV + r'\b|(?:error|should[- ]fix|minor)\b(?!\W*(?:\d+\s*(?:[,;.|·]|$)|none\b))'
+                   r'(?=\s*(?:[\]|\[:(/·*]|[-–—]\s|$)))')
+CURRENT = re.compile(r'(?i)(?:^[\W_]*|[;.]\s*)\bCurrent\b[*_]{0,2}:')
+COUNTS = re.compile(r'(?i)(\d+)\s+errors?\b[^\n]*?(\d+)\s+should-fix\b[^\n]*?(\d+)\s+minor\b')
+NONE = re.compile(r'(?im)^[\W_]*(?:findings?\W+none|no findings?)\W*$')
 LABEL = re.compile(r'[;.]\s*(Problem|Fix|Basis):\s*')
 
 
@@ -87,10 +102,43 @@ def unquote(s):
     return s
 
 
+def plain(ln):
+    """A report's line with the head of its finding, if it has one, in the first form."""
+    return ONE_BRACKET.sub(r'[\1] [', ITEM.sub('', ln.strip(), count=1), count=1)
+
+
+def severities(text, path, whole=False):
+    """The severity of each finding of a report, in order. Stops with an error, and never answers "no findings", when the report
+    holds one that cannot be read: a line in another form, fewer findings than its verdict line counts, or no finding at all and
+    no line that says so. whole: each finding must also have the labels that `fixes` reads (Current, Problem) on its line, and no `Current:` may stand elsewhere."""
+    body = re.sub(r'\A---\n.*?\n---\n', '', text, flags=re.S)   # a saved report's front matter: its counts are this function's own
+    sevs, unread = [], []
+    for n, ln in enumerate(body.splitlines(), text.count('\n') - body.count('\n') + 1):
+        m = TITLE.match(plain(ln))
+        if m and not (whole and parse_finding(ln) is None):
+            sevs.append(m.group(1))
+        elif m or LOOKS.search(ln) or (whole and CURRENT.search(ln)):
+            unread.append(f'  line {n}: {ln.strip()[:160]}')
+    if unread:
+        die(f'{path}: {len(unread)} line(s) that look like a finding and cannot be read; nothing was written. The form is '
+            '`[severity] [kind] where; Current: "..."; Problem: ...; Fix: "..."; Basis: ...` or `[severity | kind] where; ...`, one finding on a line:\n'
+            + '\n'.join(unread))
+    said = [tuple(map(int, m.groups())) for ln in body.splitlines() if re.search(r'(?i)verdict', ln) for m in COUNTS.finditer(ln)]
+    read = tuple(sevs.count(s) for s in ('error', 'should-fix', 'minor'))
+    if said and any(a < b for a, b in zip(read, said[-1])):
+        die(f'{path}: its verdict line counts {said[-1]} (error, should-fix, minor), and {read} were read; nothing was written. '
+            'The others are in a form this script does not know')
+    if not sevs and not NONE.search(body) and (0, 0, 0) not in said:
+        die(f'{path}: no finding was read, and the report does not say that there is none ("Findings: none", or a verdict line with '
+            '0 errors, 0 should-fix, 0 minor); nothing was written')
+    return sevs
+
+
 def parse_finding(ln):
     """One finding line -> (sev, kind, where, current, fix). Current runs up to the first `; Problem:`, Fix from the first
     `Fix:` after Problem up to the last `; Basis:` (or the end), so nested quotes never cut a field (C2, 15 Nov 2026: W-BW4's
     f1 and f3 were truncated and f4 to f6 lost). fix is None when there is no Fix label, '' when the Fix is empty (a deletion)."""
+    ln = plain(ln)
     m = HEAD.match(ln)
     if not m:
         return None
@@ -114,8 +162,10 @@ def parse_finding(ln):
 
 def cmd_fixes(report, out):
     items = []
-    for ln in pathlib.Path(report).read_text(encoding='utf-8').splitlines():
-        got = parse_finding(ln.strip())
+    text = pathlib.Path(report).read_text(encoding='utf-8')
+    severities(text, report, whole=True)
+    for ln in text.splitlines():
+        got = parse_finding(ln)
         if not got:
             continue
         sev, kind, where, cur, fix = got
@@ -324,7 +374,7 @@ def cmd_save_report(argv):
     if r is None:
         die(f"no row {opt['row']}")
     body = pathlib.Path(opt['report']).read_text(encoding='utf-8')
-    sev = re.findall(r'^\[?(error|should-fix|minor)\]?\s+\[[\w-]+\]', body, flags=re.M)
+    sev = severities(body, opt['report'])
     v = re.search(r'verdict[^\n]*?\b(keep|fix|rewrite)\b', body, flags=re.I)
     if not v:
         die('no verdict line in the report')
@@ -389,7 +439,7 @@ def cmd_stats(d):
             s['notes'][key] = len([x for x in body.splitlines() if re.match(r'(\d+[.)]|[-*])\s', x)])   # top-level items only
     rp = rd('report.md')
     if rp is not None:
-        sev = re.findall(r'^\[?(error|should-fix|minor)\]?\s+\[[\w-]+\]', rp, flags=re.M)
+        sev = severities(rp, d / 'report.md')
         v = re.search(r'verdict[^\n]*?\b(keep|fix|rewrite)\b', rp, flags=re.I)
         s['report'] = dict(error=sev.count('error'), should_fix=sev.count('should-fix'), minor=sev.count('minor'), verdict=v.group(1).lower() if v else None,
                            model=(re.search(r'claude-[a-z0-9.-]+', rp) or [None])[0])
@@ -452,6 +502,8 @@ def cmd_stage(argv):
     out = pathlib.Path(pos[0])
     if out.exists() and any(out.iterdir()):
         die(f'{out} is not empty')
+    if kind == 'applier' and 'report' in opt:                 # LE-9: before the folder is made, so that a second try finds none
+        severities(pathlib.Path(opt['report']).read_text(encoding='utf-8'), opt['report'], whole=True)
     out.mkdir(parents=True, exist_ok=True)
     import next_prompt as np
     import mdcourse
