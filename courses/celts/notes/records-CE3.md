@@ -247,7 +247,7 @@ CE1 has the plateau; here stay the spans, the remedies and what the plateau does
 
 ### C40 · How a find is dated: tree rings, radiocarbon and coins, line 165
 
-A long tag shortened and a remark of the module removed. Not in the module any more: the module's note that a coin date that leans on Caesar's war joins two kinds of evidence, on Hobbs's authority.
+A long tag shortened and a remark of the module removed. Not in the module any more: the wording of the module's note that a coin date that leans on Caesar's war joins two kinds of evidence, on Hobbs's authority (the sentence now says that Hobbs joins them).
 
 > **Coins.** A coin dates a deposit only from its own date of striking onward: the deposit cannot be older [conjecture: the module's statement of the logic]. Iron Age coins are themselves hard to date. Richard Hobbs, publishing the Late Iron Age coins from Elms Farm, Heybridge, says "only a tiny fraction" can be tied to known historical figures such as Cunobelin, dates his phases to "the nearest ±10 years", and builds them from changes of style, copies of dated Roman prototypes, imported Gallic types and stratified finds at Colchester; he puts the uninscribed bronzes soon after the Gallic War (about 50 to 20 BC) and most inscribed coins in about AD 10 to 45 (Hobbs 2015, *Internet Archaeology* 40) [consensus: his phasing]. The historical anchor in that chain is Caesar's war, a date from the second kind of evidence; a coin date that leans on it joins two kinds, on Hobbs's authority [the module's note on the join]. CE9 and CE16 treat the coins.
 

@@ -96,3 +96,5 @@ New here; the points in the four first reports are not repeated.
 ## What was done with it (row C-CE-LEN, 27 Dec 2026)
 
 The three fixes (RC-1 to RC-3) were put in by script.
+
+The last review of the whole diff, by another fresh agent, found 0 errors, 1 should-fix and 3 minor points, all put right: the coins paragraph of CE3 says again that Hobbs joins two kinds of evidence; the 1998 work at Navan "reportedly" solved the dating (CE3); "whose study" became "that study" (CE4, Rathlin); flags F9, F11 and F13 are closed.
