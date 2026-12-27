@@ -1,6 +1,6 @@
 # Records: NS3 · The timeline spine and how the dates are made
 
-Row C-NS-LEN, 27 Dec 2026: the module came from 6,200 to 4,990 reading words (limit 5,000; `docs/syllabus-review-HIST-1.md` §3.4). Below is every passage that was cut or shortened, word for word as it stood before the cut, with its section and its old line numbers, the reason, and what the module no longer says. The check of the cuts: `audits/norse/corrections-2026-12-27-LEN-NS3.md`.
+Row C-NS-LEN, 27 Dec 2026: the module came from 6,200 to 4,994 reading words (limit 5,000; `docs/syllabus-review-HIST-1.md` §3.4). Below is every passage that was cut or shortened, word for word as it stood before the cut, with its section and its old line numbers, the reason, and what the module no longer says. The check of the cuts: `audits/norse/corrections-2026-12-27-LEN-NS3.md`.
 
 ## Cut text
 
