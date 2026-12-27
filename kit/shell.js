@@ -168,7 +168,7 @@
     if(!p.innerHTML||p.hasAttribute('data-failed'))p.innerHTML='<p class="hnote">Loading…</p>';
     p.removeAttribute('data-failed');
     loading[id]=fetch(src).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){
-      p.innerHTML=t;p.setAttribute('data-loaded','');p.removeAttribute('data-failed');delete loading[id];bring(p);watchTopo(p);return true;
+      p.innerHTML=t.replace(/^<meta name="tdm-reservation"[^>]*>\s*/,'');p.setAttribute('data-loaded','');p.removeAttribute('data-failed');delete loading[id];bring(p);watchTopo(p);return true;
     },function(err){
       delete loading[id];p.setAttribute('data-failed','');
       var m=meta[id]||{},esc=function(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};

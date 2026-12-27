@@ -19,7 +19,8 @@ const stripped = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 function sheets(shell: string): { base: string; now: string; ref: string } {
   const want = process.env.PHONE_BASE || 'origin/main';
   const base = git('merge-base', 'HEAD', want).trim();
-  const raw = fs.readFileSync(path.join(KIT, 'shell.css'), 'utf-8'), old = git('show', `${base}:kit/shell.css`);
+  const raw = fs.readFileSync(path.join(KIT, 'shell.css'), 'utf-8'), old = git('show', `${base}:kit/shell.css`)
+    .replace(/^@import url\("https:\/\/fonts\.googleapis\.com[^\n]*\n/m, '');   // PV-9: a base before it asked Google for the faces that the shell links; no box depends on it
   for (const as of [stripped, (c: string) => c]) if (shell.includes(as(raw))) return { base, now: as(raw), ref: as(old) };
   throw new Error('the built shell does not inline kit/shell.css as build.py does (rebuild first)');
 }

@@ -24,7 +24,7 @@ A published claude.ai artifact cannot load an external stylesheet. So the genera
 
 | Section | Holds |
 |---|---|
-| 0 Fonts | DM Sans (text), Space Mono (labels, codes), Gentium Book Plus (Greek and Latin display words), from Google Fonts |
+| 0 Fonts | DM Sans (text), Space Mono (labels, codes), Gentium Book Plus (Greek and Latin display words). The stylesheet imports nothing: the page links `fonts/fonts.css`, which the build puts in the site from `kit/fonts/` (PV-9) |
 | 1 Tokens | Dark (default) and the light palette (e-ink paper since 6.3), which is defined twice (system setting and toggle) and must stay identical in both places |
 | 2 Base and type | Body, links, inline `code` |
 | 3 Layout | Fixed frosted top bar (`.top`, `.ib`, `.cur`), slide-out drawer (`.drawer`, `.dlist` holding `nav.main-nav` and `nav.sub-nav` since S-NAV1, `.ditem`, `.dunit`, `.dsec`), 700 px reading column, panel rhythm (`.panel.root/.home/.syl/.log/.stack`) |

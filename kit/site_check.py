@@ -5,11 +5,12 @@ verify.py imports it and runs the same functions before and after its browser ch
 
 The split on disk and the size table (check_files), figure keys (P52), opening notes (P73), figure rules (P58, P63, P79,
 P50, P84), the outline library and the relief mapping (P95, P96, S-NAV1 step G), the blocks that must stop the build
-(P55), the plain words of the Backlog and Changelog pages (S-PAGES), the page ids (LE-4), the open elements (LE-dates), index_check, private terms and the rot check.
+(P55), the plain words of the Backlog and Changelog pages (S-PAGES), the page ids (LE-4), the open elements (LE-dates), the privacy
+page and what it says of the site (PV-9), index_check, private terms and the rot check.
 It reads the built site and the sources; it builds nothing."""
 import sys, json, pathlib, re, html as H
 from html.parser import HTMLParser
-import index_check, pack, private_terms, rot_check
+import index_check, pack, privacy, private_terms, rot_check
 from courses import COURSES, THEMES, EDITIONS, DEFAULT_EDITION, LOG_AREAS, brand, sub_pages as _sub_pages
 
 ALL_COURSES = list(COURSES)   # S-DEC4: every course of the repo, before the edition's filter below (the relief library serves them all)
@@ -111,10 +112,11 @@ def check_files(fails):
     full = [h for h, body in stubs if body.strip()]
     if full: fails.append(f'split: {len(full)} stubs still hold content: {full[0][:80]}')
     on_disk = sorted(str(f.relative_to(SITE)) for f in SITE.rglob('*.html') if f.name != 'index.html')
-    missing = sorted(set(srcs) - set(on_disk)); orphans = sorted(set(on_disk) - set(srcs))
+    fetched = [x for x in on_disk if x != privacy.FILE]   # PV-9: the privacy page is a document of its own (check_privacy), no part of the shell
+    missing = sorted(set(srcs) - set(fetched)); orphans = sorted(set(fetched) - set(srcs))
     if missing: fails.append(f'split: {len(missing)} fetched files missing: {missing[:3]}')
     if orphans: fails.append(f'split: {len(orphans)} files in academy/ no stub fetches: {orphans[:3]}')
-    if any(re.search(r'<(style|script|html|body)\b', (SITE / x).read_text(), re.I) for x in on_disk): fails.append('split: a fetched file carries a style, script or document tag')
+    if any(re.search(r'<(style|script|html|body)\b', (SITE / x).read_text(), re.I) for x in fetched): fails.append('split: a fetched file carries a style, script or document tag')
     size = len(shell.encode())
     if size >= SHELL_MAX: fails.append(f'split: shell is {size:,} bytes, over the 1 MB limit')
     by = {}
@@ -523,6 +525,52 @@ def check_open_elements(fails):
     print(f'open elements: {n} files read, {len(bad)} faults')
 
 
+# what makes a browser ask for something by itself: an element with an address, a stylesheet, a request of a script
+_LOADS = re.compile(r'<(?:img|script|iframe|video|audio|source|track|embed|object|input|image|use|link)\b[^>]*?\s(?:src|srcset|href|xlink:href|data|poster)\s*=\s*["\']?\s*((?:https?:)?//[^"\'\s>]+)'
+                    r'|@import\s+(?:url\()?["\']?((?:https?:)?//[^"\')\s]+)|url\(\s*["\']?((?:https?:)?//[^"\')\s]+)', re.I)
+_ASKS = re.compile(r'\b(?:XMLHttpRequest|sendBeacon|WebSocket|EventSource|RTCPeerConnection|importScripts|serviceWorker|document\.cookie|indexedDB)\b|\bnew Image\b|\bimport\(')
+_TAKES = re.compile(r'<(?:form|input|textarea|select|iframe)\b|\sping\s*=', re.I)
+
+def privacy_faults(files, words=True):
+    """What is not as the privacy page says, in {name: text} of a site's HTML and CSS files. words: the page is part of the site."""
+    bad = []
+    for name, t in sorted(files.items()):
+        bad += [f'{name} asks another server: {next(filter(None, m.groups()))}' for m in _LOADS.finditer(t)]
+        if not name.endswith('.html'): continue
+        n, head = t.count(privacy.MARK), re.split(r'<(?:header|body|section|div|nav|main)\b', t, maxsplit=1)[0]
+        if n != 1 or privacy.MARK not in head: bad.append(f'{name}: the mark tdm-reservation is there {n} times, or not in the head')
+        bad += [f'{name} has {m.group(0).strip()!r}' for m in _TAKES.finditer(re.sub(r'<script\b.*?</script>', '', t, flags=re.S))]
+        for s in re.findall(r'<script\b[^>]*>(.*?)</script>', t, re.S):
+            bad += [f'{name}: its script uses {m.group(0)}' for m in _ASKS.finditer(s)]
+            bad += [f'{name}: its script fetches {a!r}, not a file of the site (data-src)' for a in re.findall(r'\bfetch\(([^)]*)\)', s) if a != 'src']
+    if words:
+        page = files.get(privacy.FILE, '')
+        body = page[page.find('<main>'):]
+        got = [H.unescape(re.sub(r'<[^>]+>', '', x)) for x in re.findall(r'<(?:h1|h2|p)\b[^>]*>(.*?)</(?:h1|h2|p)>', body, re.S)]
+        want = [privacy.TITLE, privacy.DATE, *(x for pair in privacy.WORDS for x in pair)]
+        if got != want: bad.append(f'{privacy.FILE}: its words are not the approved ones of kit/privacy.py')
+        main = files.get('index.html', '').rsplit('</main>', 1)[0]
+        if not re.search(r'</section>\s*<footer class="foot"><a href="' + re.escape(privacy.FILE) + r'">[^<]+</a></footer>\s*$', main):
+            bad.append(f'index.html: the foot of the pages, last in main, has no link to {privacy.FILE}')
+    return bad
+
+def check_privacy(fails):
+    """PV-9 (27 Dec 2026): what privacy.html says is true of the built site. No file asks another server for anything, no form and no
+    way to send, the mark that reserves the text and data mining rights in each HTML file, the approved words, a link from every page."""
+    if '//' in brand(EDITION)['fonts_href']:
+        print(f'privacy: the brand of edition {EDITION} takes its fonts from another server; not checked, and it has no privacy page')
+        if (SITE / privacy.FILE).exists(): fails.append(f'privacy: {privacy.FILE} is built, and the page asks another server for its fonts')
+        return
+    files = {str(f.relative_to(SITE)): f.read_text(encoding='utf-8') for f in SITE.rglob('*') if f.suffix in ('.html', '.css')}
+    bad = privacy_faults(files, privacy.has(ED))
+    css = SITE / brand(EDITION)['fonts_href']
+    faces = re.findall(r'url\(([^)]+)\)', css.read_text(encoding='utf-8')) if css.exists() else []
+    if not faces: bad.append(f'no font named in {brand(EDITION)["fonts_href"]}')
+    bad += [f'the font {x} is not in the site' for x in [*faces, 'OFL.txt'] if not (css.parent / x).is_file()]
+    fails += ['privacy: ' + b for b in bad[:20]]
+    print(f'privacy: {len(files)} files read, {len(faces)} fonts in the site, {len(bad)} faults')
+
+
 def check_repo(fails):
     """index_check, the private terms of the edition and the rot check (standalone modules)."""
     ix = index_check.check()   # A5: docs/courses-index.md against the sources it summarises
@@ -568,6 +616,7 @@ def check_built(fails):
     check_evidence_key(fails)
     check_page_ids(fails)
     check_open_elements(fails)
+    check_privacy(fails)
 
 def main():
     fails = []

@@ -43,6 +43,7 @@ import howbuilt
 import viz
 import viz_examples
 import library
+import privacy
 import theme_css
 viz.set_metrics(B)   # P-DEC5: figure text is sized with the brand's --sans and --mono faces (DM Sans, Space Mono by default)
 mdcourse.SITE_NAME = howbuilt.SITE_NAME = viz_examples.SITE_NAME = SITE_NAME   # S-DEC3
@@ -1545,7 +1546,7 @@ def split(p):
     assert head.endswith(' hidden>') and s.endswith('</section>'), pid
     src = f'{ctx}/{m.group(1)}.html'
     assert src not in REPORTS, src
-    body = s[len(head):-len('</section>')].strip() + '\n'
+    body = privacy.MARK + '\n' + s[len(head):-len('</section>')].strip() + '\n'   # PV-9: the mark, on every file that has an address
     REPORTS[src] = body
     head = head.replace(m.group(0), '')
     ids_in = re.findall(r' id="([^"]+)"', body)
@@ -1564,7 +1565,7 @@ if 'figures' not in OMIT:
 # P91 · What's new, a page beside the shell like the Figure kinds page (academy/new.html, fetched on navigation), so its
 # rows (every unit and course) never weigh on the shell; second in the panel order, after the home
 _wn_head = whatsnew.strip()[:whatsnew.strip().index('>') + 1]
-_wn_body = whatsnew.strip()[len(_wn_head):-len('</section>')].strip() + '\n'
+_wn_body = privacy.MARK + '\n' + whatsnew.strip()[len(_wn_head):-len('</section>')].strip() + '\n'
 (SITE / 'new.html').write_text(_wn_body)
 panels.insert(1, '\n' + _wn_head[:-len(' hidden>')] + f' data-src="new.html" data-anchors="{" ".join(re.findall(r' id="([^"]+)"', _wn_body))}" hidden></section>')
 # G-0 (12 Nov 2026) · the changelog leaves the shell too (academy/changelog.html, fetched on navigation, like What's new):
@@ -1574,7 +1575,7 @@ if 'changelog' not in OMIT:
     _k = next(i for i, p in enumerate(panels) if re.match(r'\s*<section class="panel[^"]*" id="changelog"', p))
     _cl = panels[_k].strip()
     _cl_head = _cl[:_cl.index('>') + 1]
-    _cl_body = _cl[len(_cl_head):-len('</section>')].strip() + '\n'
+    _cl_body = privacy.MARK + '\n' + _cl[len(_cl_head):-len('</section>')].strip() + '\n'
     (SITE / 'changelog.html').write_text(_cl_body)
     panels[_k] = '\n' + _cl_head[:-len(' hidden>')] + f' data-src="changelog.html" data-anchors="{" ".join(re.findall(r' id="([^"]+)"', _cl_body))}" hidden></section>'
 
@@ -1585,7 +1586,7 @@ if 'backlog' not in OMIT:
     _k = next(i for i, p in enumerate(panels) if re.match(r'\s*<section class="panel[^"]*" id="backlog"', p))
     _bl = panels[_k].strip()
     _bl_head = _bl[:_bl.index('>') + 1]
-    _bl_body = _bl[len(_bl_head):-len('</section>')].strip() + '\n'
+    _bl_body = privacy.MARK + '\n' + _bl[len(_bl_head):-len('</section>')].strip() + '\n'
     (SITE / 'backlog.html').write_text(_bl_body)
     panels[_k] = '\n' + _bl_head[:-len(' hidden>')] + f' data-src="backlog.html" data-anchors="{" ".join(re.findall(r' id="([^"]+)"', _bl_body))}" hidden></section>'
 
@@ -1649,13 +1650,33 @@ if B.get('strip_comments', True):
     CSS = re.sub(r'/\*.*?\*/', '', CSS, flags=re.S)
     JS = re.sub(r'^[ \t]*//[^\n]*\n', '', JS, flags=re.M)   # whole-line comments only: a // inside a line may be a string
 
+# PV-9 (27 Dec 2026): the fonts come from the site itself. A brand whose fonts_href is a file of kit/fonts/ gets that stylesheet,
+# the font files that it names and their licence in its site; the page then asks no other server for anything
+FONT_FILES = []
+if '//' not in B['fonts_href']:
+    _dir = SITE / pathlib.PurePosixPath(B['fonts_href']).parent
+    _dir.mkdir(parents=True, exist_ok=True)
+    _fc = re.sub(r'/\*.*?\*/\n?', '', (R / B['fonts_href']).read_text(encoding='utf-8'), flags=re.S)
+    _fc = re.sub(r'url\(https://fonts\.gstatic\.com/learning-vendored/([^)]+)\)', r'url(\1)', _fc)
+    (_dir / pathlib.PurePosixPath(B['fonts_href']).name).write_text(_fc, encoding='utf-8')
+    for _f in [*re.findall(r'url\(([^)]+)\)', _fc), 'OFL.txt']:
+        shutil.copyfile(R / 'fonts' / _f, _dir / _f)
+    FONT_FILES = sorted((f.stat().st_size, f.name) for f in _dir.iterdir())
+THEME_SCRIPT = f"<script>try{{var t=localStorage.getItem('{STORE['theme']}');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}</script>"
+# PV-9: the privacy page stands beside the shell, and the foot of every page links to it
+FOOT = ''
+if privacy.has(ED):
+    (SITE / privacy.FILE).write_text(privacy.page(SITE_NAME, CSS, B['fonts_href'], THEME_SCRIPT), encoding='utf-8')
+    FOOT = f'<footer class="foot"><a href="{privacy.FILE}">{privacy.TITLE}</a></footer>\n'
+
 page = f'''<meta charset="utf-8">
 <title>{ED['title']}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
+{privacy.MARK}
 <link rel="stylesheet" href="{B['fonts_href']}">
 <style>{CSS}</style>
-<script>try{{var t=localStorage.getItem('{STORE['theme']}');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}</script>
+{THEME_SCRIPT}
 <header class="top">
   <div class="top-in">
     <button class="ib" id="menuB" type="button" data-drawer="drawer" aria-label="Open contents" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1675,7 +1696,7 @@ page = f'''<meta charset="utf-8">
 </aside>
 <main>
 {''.join(panels)}
-</main>
+{FOOT}</main>
 <script>{JS}</script>
 '''
 # P70: in an edition, a link to a page it lacks is not a link: a navigation button or row to it is dropped, any other
@@ -1710,6 +1731,8 @@ for ctx, name in [(c['id'], c['short']) for c in HISTORY] + [(m['id'], m['short'
 _root = sorted((len(f.read_bytes()), f.name) for f in SITE.glob('*.html') if f.name != 'index.html')   # V1: pages beside the shell
 if _root:
     rows.append(('Root pages (`./`)', len(_root), sum(n for n, _ in _root), _root[-1][0], f'largest `{_root[-1][1]}`'))
+if FONT_FILES:
+    rows.append(('Fonts (`fonts/`)', len(FONT_FILES), sum(n for n, _ in FONT_FILES), FONT_FILES[-1][0], f'largest `{FONT_FILES[-1][1]}`'))
 allb = sum(r[2] for r in rows)
 SIZE_TABLE = ('| Part | Files | Total | Largest file | Note |\n|---|---|---|---|---|\n'
               + ''.join(f'| {a} | {n} | {kb(t)} | {kb(l)} | {note} |\n' for a, n, t, l, note in rows)

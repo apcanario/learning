@@ -1,12 +1,13 @@
 // The one fixture of every Playwright test of the built site (restructure C5, S0). It solves these once:
-//  1. fonts: the two Google hosts are answered from kit/fonts/, as verify.py does
+//  1. fonts and other servers: a request to a server that is not the site's fails the test (PV-9: privacy.html says that there is none).
+//     Only for a brand that takes its fonts from Google the two hosts are answered from kit/fonts/
 //  2. waiting: go() sets the hash and waits for READY_JS (ready.js, shared with verify.py); never a fixed wait
 //  3. themes: a colour scheme is always set (dark, the site's default); setTheme() does what the toggle does
 //  4. editions: the site folder, the theme key and the fonts come from .verify-routes.json (EDITION must agree)
 //  5. state: a fetched panel stays in the DOM, so start every selector at #<panel>; every open() is a fresh context
 //  6. phones and tablets: isMobile, hasTouch, deviceScaleFactor 3
 //  7. motion: reduced, unless the test asks for it
-//  8. errors: a console error or page error fails the test (but for one naming fonts.g, or the text a test allows)
+//  8. errors: a console error or page error fails the test (but for one naming fonts.g where the brand takes its fonts there, or the text a test allows)
 import { test as base, expect, type BrowserContext, type Frame, type Page } from '@playwright/test';
 import * as fs from 'fs';
 import * as http from 'http';
@@ -90,7 +91,8 @@ export const test = base.extend<{ open: (size: Size) => Promise<Page> }, { siteU
 
   open: async ({ browser, siteUrl }, use) => {
     const contexts: BrowserContext[] = [];
-    const errors: string[] = [], allowed: string[] = ['fonts.g'];
+    const fontsElsewhere = routes.fontsHref.includes('//'), own = new URL(siteUrl).origin + '/';
+    const errors: string[] = [], allowed: string[] = fontsElsewhere ? ['fonts.g'] : [], asked = new Set<string>();
     await use(async ({ width, height, mobile, motion, allow, scheme, scale, before, start }: Size) => {
       if (allow) allowed.push(allow);
       const ctx = await browser.newContext({
@@ -98,8 +100,9 @@ export const test = base.extend<{ open: (size: Size) => Promise<Page> }, { siteU
         colorScheme: scheme ?? 'dark', reducedMotion: motion ? 'no-preference' : 'reduce',
       });
       contexts.push(ctx);
-      await ctx.route('**/fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: routes.fontCss }));
-      await ctx.route('**/fonts.gstatic.com/**', r => {
+      ctx.on('request', r => { if (/^(https?|wss?):/.test(r.url()) && !r.url().startsWith(own)) asked.add(new URL(r.url()).origin); });
+      if (fontsElsewhere) await ctx.route('**/fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: routes.fontCss }));
+      if (fontsElsewhere) await ctx.route('**/fonts.gstatic.com/**', r => {
         const url = r.request().url(), file = path.join(KIT, 'fonts', url.slice(url.lastIndexOf('/') + 1));
         if (url.includes('/learning-vendored/') && file.endsWith('.woff2') && fs.existsSync(file))
           return r.fulfill({ status: 200, contentType: 'font/woff2', body: fs.readFileSync(file), headers: { 'Access-Control-Allow-Origin': '*' } });
@@ -117,6 +120,7 @@ export const test = base.extend<{ open: (size: Size) => Promise<Page> }, { siteU
       return page;
     });
     for (const c of contexts) await c.close();
+    if (!fontsElsewhere) expect([...asked], 'servers asked that are not the site').toEqual([]);
     expect(errors.filter(e => !allowed.some(a => e.includes(a))), 'console errors').toEqual([]);
   },
 });

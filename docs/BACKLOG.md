@@ -1312,6 +1312,8 @@ No change of the kit has run since, so its time is not measured.
 
 *From LEARN-3 (25 Dec 2026).* As item 69: after the merge the list `meant` has done its work. The new way to name a change that is on many pages (`back`) stays in kit/front/front.mjs.
 
+*PV-9 (27 Dec 2026).* Rows after LEARN-3 changed pages too, and PV-9 every file (the mark, the foot link, the fonts). The base is best the merge of PV-9.
+
 ### 71-warehouse-automation-and-robotics-the-next-bundl · Warehouse Automation and Robotics · the next bundle, WA1 to WA4 (M)
 
 Row W-WA1 of the Queue (backlog/README.md, section 4n). Its first step is the check of the 49 seed references against their Crossref records: the design session could not open any page. Needs a place whose network allows api.crossref.org and doi.org.
@@ -1411,6 +1413,12 @@ Place: After W-DD-CE12; Opus 5.6, effort medium
 ### 72-last-mile-and-omni-channel-fulfilment-the-design · Last Mile and Omni-channel Fulfilment · the design (M)
 
 The one course of the Supply Chain track that is still listed as coming soon (P-SCE10, syllabus decision D12). Pedro chose Warehouse Automation first (25 Dec 2026). It is designed with the skill new-course, then queued.
+
+### 75-the-privacy-page-on-the-copies-that-github-does · The privacy page on the copies that GitHub does not serve (S)
+
+*From PV-9 (27 Dec 2026).* `privacy.html` says "The site is on GitHub". That is true of Academy on GitHub Pages. The same build also goes to the Academy artifact on claude.ai, where Anthropic is the host and not GitHub, and a link from an artifact to a file beside it was not tried there. The Greece edition is only an artifact, so it has the mark and its own fonts but no privacy page. Other words for these copies are Pedro's text.
+
+Also: the brand `workbench` (a proof, not published) still takes its fonts from Google, so its edition has no foot link and `check_privacy` leaves it out. Before it is published: one of its three faces (Source Serif 4) is not in `kit/fonts/`.
 
 ## Done
 
