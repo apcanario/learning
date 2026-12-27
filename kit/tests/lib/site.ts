@@ -7,7 +7,7 @@
 //  5. state: a fetched panel stays in the DOM, so start every selector at #<panel>; every open() is a fresh context
 //  6. phones and tablets: isMobile, hasTouch, deviceScaleFactor 3
 //  7. motion: reduced, unless the test asks for it
-//  8. errors: a console error or page error fails the test (but for one naming fonts.g, or the text a test allows)
+//  8. errors: a console error or page error fails the test (but for one naming fonts.g where the brand takes its fonts there, or the text a test allows)
 import { test as base, expect, type BrowserContext, type Frame, type Page } from '@playwright/test';
 import * as fs from 'fs';
 import * as http from 'http';
@@ -91,8 +91,8 @@ export const test = base.extend<{ open: (size: Size) => Promise<Page> }, { siteU
 
   open: async ({ browser, siteUrl }, use) => {
     const contexts: BrowserContext[] = [];
-    const errors: string[] = [], allowed: string[] = ['fonts.g'], asked = new Set<string>();
     const fontsElsewhere = routes.fontsHref.includes('//'), own = new URL(siteUrl).origin + '/';
+    const errors: string[] = [], allowed: string[] = fontsElsewhere ? ['fonts.g'] : [], asked = new Set<string>();
     await use(async ({ width, height, mobile, motion, allow, scheme, scale, before, start }: Size) => {
       if (allow) allowed.push(allow);
       const ctx = await browser.newContext({
