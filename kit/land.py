@@ -1661,7 +1661,7 @@ def land_by_pull(a, start, src, orig, branch, expected, drops, why):
     if there == orig and is_ancestor(upstream(), orig) and out('log', '-1', '--format=%s', orig) == reported:
         say(f'nothing new since the last landing of row {a.row}: its checks are not run again')
         last = (rowdir(a.row) / 'landing-report.md').read_text(encoding='utf-8').rpartition('## land ')
-        return open_pull(target, title, last[1] + last[2])
+        return open_pull(a.row, target, title, last[1] + last[2])
     rep = {'merged': {}, 'regen': False}
     ctx = Ctx(a.row)
     try:
@@ -1698,7 +1698,7 @@ def land_by_pull(a, start, src, orig, branch, expected, drops, why):
         git('checkout', '-q', '-B', target)
         git('branch', '-q', '-f', 'main', 'refs/remotes/origin/main')
         say(f'your commits are on the branch {target} now, and main is origin/main')
-    return open_pull(target, title, '\n'.join(lines))
+    return open_pull(a.row, target, title, '\n'.join(lines))
 
 
 def remote_tip(name):
@@ -1709,10 +1709,14 @@ def remote_tip(name):
     return out('rev-parse', f'refs/remotes/origin/{name}')
 
 
-def open_pull(target, title, body):
+def open_pull(row, target, title, body):
     """Open the pull request target -> main, or find the open one. The branch is pushed already: a failure here stops with the
     address where a person opens it, and the next `land` tries only this step again."""
-    owner, name = re.search(r'([^/:]+)/([^/]+?)(?:\.git)?/*$', out('remote', 'get-url', 'origin')).groups()
+    m = re.search(r'([^/:]+)/([^/]+?)(?:\.git)?/*$', out('remote', 'get-url', 'origin'))
+    owner, name = m.groups() if m else ('<owner>', '<repo>')
+    title = title[:250]                                # GitHub takes 256 characters, and 65,536 of text
+    if len(body) > 60000:
+        body = body[:60000] + f'\n\n(cut here; the whole report is in out/{row}/landing-report.md)'
 
     def gh(*args, inp=None):
         r = subprocess.run(['gh', 'api', *args], cwd=ROOT, input=inp, capture_output=True, text=True, timeout=120)

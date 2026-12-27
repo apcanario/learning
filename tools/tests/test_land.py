@@ -27,6 +27,17 @@ else:
     print(json.dumps([json.loads(f.read_text())] if f.exists() else []))
 ''' % sys.executable
 OK = "print('OK')\n"
+# a small kit/next_prompt.py: the prompt of the one row W-P1 is what kit/source.txt holds
+PROMPTS = '''
+import pathlib, re, subprocess, sys
+text = 'the prompt from ' + pathlib.Path('kit/source.txt').read_text().strip()
+if '--list' in sys.argv: sys.exit(print('W-P1 P1'))
+if '--save' in sys.argv:
+    p = pathlib.Path('backlog/README.md')
+    p.write_text(re.sub(r'(?m)^(\\| W-P1 \\| a \\| b \\| ).*', lambda m: m[1] + text + ' |', p.read_text()))
+    subprocess.run([sys.executable, '.agent/board.py', 'view'], check=True, capture_output=True)
+print(text)
+'''
 LOG = '# Changelog\n\n| Date | Row |\n|---|---|\n| 1 Jan 2026 | the first row of the log |\n'
 ITEM = '---\nid: %s\ntype: code\nsize: S\nstate: ready\nblocked_by: []\ndone_when: it is done\n---\n\n# %s\n'
 
@@ -55,7 +66,10 @@ class Land(unittest.TestCase):
         self.write('kit/rot_check.py', OK)
         self.write('kit/private_terms.py', OK)
         self.write('docs/CHANGELOG.md', LOG)
-        self.write('backlog/README.md', '| Row | Spec |\n|---|---|\n| W-A1 | the first unit |\n| W-A2 | the second unit |\n')
+        self.write('backlog/README.md', '| Row | Spec |\n|---|---|\n| W-A1 | the first unit |\n| W-A2 | the second unit |\n\n'
+                   '| Row | Spec | Model | Prompt |\n|---|---|---|---|\n| W-P1 | a | b | the prompt from one |\n')
+        self.write('kit/next_prompt.py', PROMPTS)
+        self.write('kit/source.txt', 'one\n')
         self.write('backlog/01-one.md', ITEM % ('01-one', 'One'))
         self.view()
         self.commit('the first commit')
@@ -200,6 +214,37 @@ class MainRefuses(Land):
         for sha in (mine, up):   # no commit that was pushed is written again
             self.git('merge-base', '--is-ancestor', sha, 'HEAD')
         self.both_are_in('sprint/R-1')
+
+    def test_a_prompt_that_both_sides_saved_is_made_again(self):
+        def save(d, text):
+            f = d / 'backlog' / 'README.md'
+            f.write_text(f.read_text().replace('the prompt from one', text))
+            self.view(d)
+        save(self.repo, 'my prompt')
+        self.commit('R-1: the work')
+
+        def theirs(d):
+            self.write('kit/source.txt', 'two\n', d)
+            save(d, 'the prompt from two')
+        self.upstream(theirs)
+        code, out = self.do_land()
+        self.assertEqual(code, 4, out)
+        self.assertIn('| W-P1 | a | b | the prompt from two |', self.at('sprint/R-1', 'backlog/README.md'))
+        self.assertIn('regenerated W-P1', out)
+        self.assertIn('my prompt', self.at('sprint/R-1', 'out/R-1/land-notes.md'))
+        self.assertEqual(self.sh(sys.executable, '.agent/board.py', 'check', check=False).returncode, 0)
+        self.clean()
+
+    def test_a_title_and_a_text_that_github_takes(self):
+        self.log_row('the work of R-1')
+        self.commit('R-1: ' + 'a long subject ' * 30)
+        self.upstream(lambda d: [self.git('commit', '-q', '--allow-empty', '-m', f'{n} ' + 'y' * 900, cwd=d) for n in range(80)]
+                      + [self.log_row('the work of another chat', d)])
+        code, out = self.do_land()
+        self.assertEqual(code, 4, out)
+        self.assertLessEqual(len(self.pull()['title']), 256)
+        self.assertLessEqual(len(self.pull()['body']), 65536)
+        self.assertIn('out/R-1/landing-report.md', self.pull()['body'])
 
     def test_a_conflict_it_may_not_resolve_pushes_nothing(self):
         self.write('kit/x.py', 'a = 1\n')

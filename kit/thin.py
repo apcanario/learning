@@ -89,8 +89,21 @@ HEAD = re.compile(TITLE.pattern + r'\s*(.*?)[;.]\s*Current:\s*', re.S)
 LOOKS = re.compile(r'(?i)^[\W_]*(?:f?\d+[\W_]+)?(?:\[\s*' + SEV + r'\b|(?:error|should[- ]fix|minor)\b(?!\W*(?:\d+\s*(?:[,;.|·]|$)|none\b))'
                    r'(?=\s*(?:[\]|\[:(/·*]|[-–—]\s|$)))')
 CURRENT = re.compile(r'(?i)(?:^[\W_]*|[;.]\s*)\bCurrent\b[*_]{0,2}:')
-COUNTS = re.compile(r'(?i)(\d+)\s+errors?\b[^\n]*?(\d+)\s+should-fix\b[^\n]*?(\d+)\s+minor\b')
-NONE = re.compile(r'(?im)^[\W_]*(?:findings?\W+none|no findings?)\W*$')
+# a severity in brackets with a kind, wherever it stands (prose may say "see the [error] below")
+INSIDE = re.compile(r'(?i)\[' + SEV + r'\b(?:\]\s*\[|[^\[\]]*[|/,][^\[\]]*\])')
+KINDS = r'(?:accuracy|attribution|figure|label|coverage|deliverable|style)'   # the kinds of audit-units; a line that opens with one
+OTHER = re.compile(r'(?i)^[\W_]*(?:f?\d+[\W_]+)?\[[^\[\]]*(?:\]\s*\[|[|/])\s*' + KINDS + r'\b')   # and with a severity of another name
+
+
+def counted(ln):
+    """(errors, should-fix, minor) as a line counts them, `2 errors, 1 should-fix, 0 minor` or `errors: 2, ...`; None: no such line."""
+    for form in (r'(\d+)\s+{}', r'\b{}\s*[:=]\s*(\d+)'):
+        got = [re.search('(?i)' + form.format(s), ln) for s in (r'errors?\b', r'should-fix\b', r'minors?\b')]
+        if all(got):
+            return tuple(int(m.group(1)) for m in got)
+    return None
+
+
 LABEL = re.compile(r'[;.]\s*(Problem|Fix|Basis):\s*')
 
 
@@ -109,28 +122,33 @@ def plain(ln):
 
 def severities(text, path, whole=False):
     """The severity of each finding of a report, in order. Stops with an error, and never answers "no findings", when the report
-    holds one that cannot be read: a line in another form, fewer findings than its verdict line counts, or no finding at all and
-    no line that says so. whole: each finding must also have the labels that `fixes` reads (Current, Problem) on its line, and no `Current:` may stand elsewhere."""
+    holds one that cannot be read: a line in another form, fewer findings than it counts, or no finding at all and no
+    verdict line that says so. whole: each finding must also have the labels that `fixes` reads (Current, Problem) on its line, and no `Current:` may stand elsewhere."""
     body = re.sub(r'\A---\n.*?\n---\n', '', text, flags=re.S)   # a saved report's front matter: its counts are this function's own
     sevs, unread = [], []
     for n, ln in enumerate(body.splitlines(), text.count('\n') - body.count('\n') + 1):
         m = TITLE.match(plain(ln))
         if m and not (whole and parse_finding(ln) is None):
             sevs.append(m.group(1))
-        elif m or LOOKS.search(ln) or (whole and CURRENT.search(ln)):
+        elif m or LOOKS.search(ln) or INSIDE.search(ln) or OTHER.search(ln) or (whole and CURRENT.search(ln)):
             unread.append(f'  line {n}: {ln.strip()[:160]}')
     if unread:
         die(f'{path}: {len(unread)} line(s) that look like a finding and cannot be read; nothing was written. The form is '
             '`[severity] [kind] where; Current: "..."; Problem: ...; Fix: "..."; Basis: ...` or `[severity | kind] where; ...`, one finding on a line:\n'
             + '\n'.join(unread))
-    said = [tuple(map(int, m.groups())) for ln in body.splitlines() if re.search(r'(?i)verdict', ln) for m in COUNTS.finditer(ln)]
+    lines = [ln for ln in body.splitlines() if not TITLE.match(plain(ln))]
+    verdicts = [ln for ln in lines if re.search(r'(?i)\bverdict\b', ln)]
+    # the count of the verdict line; else the last count of the report (one of a figure or of a quoted unit can stand before it)
+    said = ([c for c in map(counted, verdicts) if c] or [c for c in map(counted, lines) if c] or [None])[-1]
     read = tuple(sevs.count(s) for s in ('error', 'should-fix', 'minor'))
-    if said and any(a < b for a, b in zip(read, said[-1])):
-        die(f'{path}: its verdict line counts {said[-1]} (error, should-fix, minor), and {read} were read; nothing was written. '
+    if said and any(a < b for a, b in zip(read, said)):
+        die(f'{path}: it counts {said} (error, should-fix, minor), and {read} were read; nothing was written. '
             'The others are in a form this script does not know')
-    if not sevs and not NONE.search(body) and (0, 0, 0) not in said:
-        die(f'{path}: no finding was read, and the report does not say that there is none ("Findings: none", or a verdict line with '
-            '0 errors, 0 should-fix, 0 minor); nothing was written')
+    if not sevs and not (said == (0, 0, 0) and not any(re.search(r'(?i)\b(?:fix|rewrite)\b', re.sub(r'(?i)should-fix', '', ln)) for ln in verdicts)):
+        die(f'{path}: no finding was read, and the report does not say that there is none (its verdict line: '
+            '`verdict keep · 0 errors, 0 should-fix, 0 minor`); nothing was written')
+    if not said:
+        print(f'WARNING: {path}: {len(sevs)} findings read, and the report has no count (errors, should-fix, minor) to hold them against', file=sys.stderr)
     return sevs
 
 

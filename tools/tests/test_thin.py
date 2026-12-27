@@ -2,6 +2,9 @@
 import json, pathlib, re, subprocess, sys, tempfile, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'kit'))
+import thin
+
 THIN = ROOT / 'kit' / 'thin.py'
 
 TWO = '''[error] [accuracy] §1, first line; Current: "In 410 BC"; Problem: the source says 401; Fix: "In 401 BC"; Basis: https://a.example
@@ -49,6 +52,10 @@ class Fixes(unittest.TestCase):
                 self.assertEqual(r.returncode, 0, r.stderr)
                 self.assertEqual(got, two)
 
+    def test_prose_that_names_a_severity_is_no_finding(self):
+        r, got = self.fixes(TWO + '3. compare, §6: the [error] text fix makes the figure trace (one error, no minor point).\n' + TALLY)
+        self.assertEqual((r.returncode, len(got or [])), (0, 3), r.stderr)
+
     def test_both_forms_count_the_same_in_stats(self):
         want = dict(error=1, should_fix=1, minor=1, verdict='fix', model=None)
         for text in (TWO, ONE):
@@ -65,6 +72,9 @@ class Fixes(unittest.TestCase):
         'no label at all': 'The date in §1 is wrong: it is 401 BC, not 410 BC.\n',
         'nothing': '',
         'none in one part, prose in the next': 'No findings on the figures.\n\nThe date in §1 is wrong.\n',
+        'none, and a verdict that says other': 'Findings: none\n\n- §1 gives the wrong date.\n\nVerdict: XX1 · rewrite\n',
+        'none under one heading': '## Errors\n\nNo findings.\n\n## Should-fix\n\n- The date in §1 is 410 BC.\n\nVerdict: XX1 · keep\n',
+        'counts of none, and a verdict that says other': '- The date in §1 is 410 BC.\n\nVerdict: XX1 · fix · 0 errors, 0 should-fix, 0 minor\n',
         'no Problem label': '[error] [accuracy] §1; Current: "a"; Fix: "b"\n',
     }
 
@@ -78,18 +88,30 @@ class Fixes(unittest.TestCase):
                     self.assertNotIn('0 findings', r.stdout)
 
     def test_one_unknown_line_among_known_ones_is_an_error(self):
-        r, got = self.fixes(TWO + '[error / accuracy] §9; Current: "a"; Problem: p; Fix: "b"\n')
-        self.assertNotEqual(r.returncode, 0)
-        self.assertIsNone(got)
-        self.assertIn('§9', r.stderr)
+        for line in ('[error / accuracy] §9; Current: "a"; Problem: p; Fix: "b"', '2. §9 [should-fix | figure] the total is wrong; it is 13.',
+                     '[major] [accuracy] §9: wrong date', '- [major | accuracy] §9: wrong date'):
+            with self.subTest(line):
+                r, got = self.fixes(TWO + line + '\n')
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIsNone(got)
+                self.assertIn('§9', r.stderr)
 
     def test_fewer_findings_than_the_report_counts_is_an_error(self):
-        r, got = self.fixes(TWO + 'And §9 says 12, the source 13.\n' + TALLY.replace('1 error', '2 errors'))
-        self.assertNotEqual(r.returncode, 0)
-        self.assertIsNone(got)
+        for count in (TALLY.replace('1 error', '2 errors'), 'Verdict: fix (errors: 2, should-fix: 1, minor: 1)\n', '2 errors, 1 should-fix, 1 minor\n',
+                      'Verdict: fix\n\nCounts: 1 error, 1 should-fix and 2 minor\n'):
+            with self.subTest(count):
+                r, got = self.fixes(TWO + 'And §9 says 12, the source 13.\n' + count)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIsNone(got)
+
+    def test_findings_with_no_count_beside_them_give_a_warning(self):
+        r, got = self.fixes(TWO)
+        self.assertEqual((r.returncode, len(got)), (0, 3), r.stderr)
+        self.assertIn('WARNING', r.stderr)
+        self.assertNotIn('WARNING', self.fixes(TWO + TALLY)[0].stderr)
 
     def test_a_report_that_says_none_is_no_error(self):
-        for text in ('Findings: none\n\nVerdict: XX1 · keep · 0 errors, 0 should-fix, 0 minor\n', 'No findings.\n\nVerdict: keep\n'):
+        for text in ('Findings: none\n\nVerdict: XX1 · keep · 0 errors, 0 should-fix, 0 minor\n', 'No findings.\n\nVerdict: keep (errors: 0, should-fix: 0, minor: 0)\n'):
             r, got = self.fixes(text)
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertEqual(got, [])
@@ -102,12 +124,16 @@ class Fixes(unittest.TestCase):
     def test_save_report_of_an_unknown_form_writes_nothing(self):
         report = self.dir / 'report.md'
         report.write_text(self.UNKNOWN['a table'] + TALLY, encoding='utf-8')
-        saved = ROOT / 'audits' / 'egypt' / 'fresh-check-EG5.md'
-        self.assertFalse(saved.exists(), 'EG5 is filed: take a unit that is not')
-        self.addCleanup(saved.unlink, missing_ok=True)
-        r = self.run_thin('save-report', '--row', 'W-EG5', '--report', report, '--model', 'm', '--chat', 'c', '--date', 'd')
-        self.assertNotEqual(r.returncode, 0, r.stdout)
+        self.addCleanup(setattr, thin, 'ROOT', thin.ROOT)
+        thin.ROOT = self.dir                              # audits/ of the temporary folder, never the real one
+        saved = self.dir / 'audits' / 'egypt' / 'fresh-check-EG1.md'
+        args = ['--row', 'W-EG1', '--report', str(report), '--model', 'm', '--chat', 'c', '--date', 'd']
+        with self.assertRaises(SystemExit):
+            thin.cmd_save_report(args)
         self.assertFalse(saved.exists())
+        report.write_text(ONE + TALLY, encoding='utf-8')
+        thin.cmd_save_report(args)
+        self.assertIn('verdict: fix · 1 errors, 1 should-fix, 1 minor', saved.read_text(encoding='utf-8'))
 
     def test_an_unknown_form_stages_no_packet(self):
         report, unit, packet = self.dir / 'report.md', self.dir / 'unit.md', self.dir / 'packet'
