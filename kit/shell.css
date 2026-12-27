@@ -7,7 +7,7 @@
    Change a rule here, a token value in design/tokens.json; rebuild, republish: see design/README.md.
 
    Contents
-   0  Fonts
+   0  Fonts (linked by the page, not imported here)
    1  Tokens: dark (default), light (designed palette, not an inversion)
    2  Base and type
    3  Layout: top bar, drawer, reading column, panels
@@ -129,7 +129,8 @@
    ========================================================================== */
 
 /* 0 · Fonts ---------------------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Gentium+Book+Plus&display=swap");
+/* No @import: the page links the stylesheet of its brand (`fonts_href` in brands/<brand>.toml). Academy's is fonts/fonts.css, in the site
+   itself, so the page asks no other server (PV-9, 27 Dec 2026). */
 
 /* 1 · Tokens --------------------------------------------------------------- */
 /* Dark is the default. Accents are the house palette; no grey as a dominant accent.
@@ -1277,7 +1278,7 @@ details.acc[open]>summary::after{content:"–"}
 @media (hover:hover){.seclist a:hover,.secx a:hover{color:var(--fg)}.secnav a:hover{border-color:var(--muted);background:var(--hover)}.secnav a.snext:not(.send):hover{filter:brightness(1.1);background:var(--cc,var(--red))}.stepbar .whole:hover{border-color:var(--muted);color:var(--fg)}details.acc>summary:hover{background:var(--hover)}}
 .secnav a:active,.stepbar .whole:active{transform:translateY(1px)}
 .secmenu>summary:focus-visible,.seclist a:focus-visible,.secx a:focus-visible,.secnav a:focus-visible,.stepbar .whole:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media print{.top,.drawer,.backdrop,.stepbar,.secnav,.pager{display:none!important}.report.steps>.sec{display:block!important}body{padding:0}}
+@media print{.top,.drawer,.backdrop,.stepbar,.secnav,.pager,.foot{display:none!important}.report.steps>.sec{display:block!important}body{padding:0}}
 /* the process accordions and the next-unit cards come after the last section only (or when a link opens them,
    or in "Whole unit"); every section ends on its own next and previous */
 .panel[data-part="reader"]:not([data-end])>.process,
@@ -1308,3 +1309,17 @@ details.acc[open]>summary::after{content:"–"}
 .dbg-b{min-height:44px;min-width:64px;padding:0 12px;background:transparent;color:var(--fg);border:1px solid var(--line-2);font:inherit;cursor:pointer}
 .dbg-log{flex:1 1 auto;min-height:0;margin:0;padding:6px 10px 10px;border-top:1px solid var(--line);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;-webkit-user-select:text;user-select:text}
 .dbg.dbg-min .dbg-log{display:none}
+
+/* 11 · The foot of every page, and the privacy page (PV-9, 27 Dec 2026) ----------------------------------------
+   .foot is the last child of main, under whichever panel is shown. body.solo is a page beside the shell, with no drawer and no
+   script: no sidebar at any width, and a bar with the way home and the name of the page, as wide as the column. */
+.foot{margin-top:40px;border-top:1px solid var(--line)}
+.foot a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none}
+.foot a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (hover:hover){.foot a:hover{color:var(--fg);text-decoration:underline}}
+.solo{padding-left:0}
+.solo .top{left:0;padding-left:max(8px,env(safe-area-inset-left,0px))}
+.solo .top-in{width:100%;margin:0 auto;flex:1 1 auto}
+.solo .cur{display:flex}
+.solo .report h2:first-child{margin-top:0}
+@media (min-width:1100px) and (min-height:860px){.solo .top-in{max-width:860px}}

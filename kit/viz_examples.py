@@ -11,6 +11,7 @@ draws, its fields, and the block itself, so a writer can copy it. verify.py chec
 in the browser, that every label lies inside its box and no drawing exceeds its frame.
 """
 import html, json
+import privacy
 import viz
 from mdcourse import render_md
 
@@ -379,7 +380,7 @@ def fragment(crumbs):
 def write(site, crumbs):
     """Write academy/viz-examples.html and return the panel's stub for the shell."""
     frag = fragment(crumbs)
-    (site / 'viz-examples.html').write_text(frag)
+    (site / 'viz-examples.html').write_text(privacy.MARK + '\n' + frag)   # PV-9
     import re
     anchors = ' '.join(re.findall(r' id="([^"]+)"', frag))
     return (f'\n<section class="panel" id="{PANEL_ID}" data-ctx="root" data-kind="figures" data-t="Figure kinds" data-u="{html.escape(SITE_NAME.upper())}" '

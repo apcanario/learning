@@ -229,7 +229,7 @@ def write_routes(scope, expect, path=ROUTES):
               # the drawer's contexts: all of them in a full run, else the home's, the areas' and each changed page's course
               'drawers': list(dict.fromkeys(['home'] + expect['areas'] + (expect['coursePages'] if scope.full else [
                   scope.ctx[p] for p in scope.changed if scope.ctx.get(p, 'root') != 'root']))),
-              'omit': expect['omit'], 'fontCss': expect['fontCss'],
+              'omit': expect['omit'], 'fontCss': expect['fontCss'], 'fontsHref': expect['fontsHref'],
               'expect': {k: expect[k] for k in ('figures', 'siteLog', 'coming', 'reading', 'phoneFigures', 'nav', 'home')}}
     path.write_text(json.dumps(routes, indent=1) + '\n', encoding='utf-8')
     return routes

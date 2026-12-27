@@ -364,7 +364,7 @@ def phone_figure_pages():
 
 def expected(home=True):
     """The `expect` and `omit` parts of kit/.verify-routes.json: what kit/tests/*.spec.ts hold the pages against."""
-    out = {'edition': EDITION, 'themeKey': THEME_KEY, 'omit': sorted(OMIT), 'fontCss': FONT_CSS,
+    out = {'edition': EDITION, 'themeKey': THEME_KEY, 'omit': sorted(OMIT), 'fontCss': FONT_CSS, 'fontsHref': brand(EDITION)['fonts_href'],
            'figures': {'kinds': VX_KINDS, 'figures': VX_FIGS}, 'siteLog': None, 'coming': {'empty': bool(COMING_EMPTY)},
            'reading': reading_expect(), 'phoneFigures': phone_figure_pages(), 'nav': nav_values(), 'home': home_values() if home else None}
     # the drawer's contexts (the sweep): the area pages, and every course's own (a history course's home, each markdown

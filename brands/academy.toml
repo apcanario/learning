@@ -12,7 +12,8 @@
 #   id_base     the namespace of the EPUB's identifier (never fetched): uuid5 of <id_base>#<edition>
 #   fonts_href  the stylesheet the shell links for the theme's fonts, written into the href as it stands (& not escaped);
 #               design/tokens.json names the families in --sans, --mono, --serif, and a brand that changes them sets
-#               those tokens below
+#               those tokens below. A path (`fonts/fonts.css`) is a file of kit/fonts/: the build puts it, its font files and
+#               their licence in the site, and the page asks no other server for them (PV-9: the privacy page says so)
 #   log_area    the area of docs/site-log.md that is the site itself, and what it holds (the Changelog and Backlog
 #               pages: one section per area); an edition that omits both pages does not read the site log
 #   [storage]   the browser's localStorage keys: theme (light or dark), tab (the last report read), units (the drawer's
@@ -50,7 +51,7 @@ mark = "ACA<span>/</span>DEMY"
 lede = "Every self-study course in one place. Pick up where you left off."
 repo = "https://github.com/apcanario/learning"
 id_base = "https://apcanario.github.io/academy/"
-fonts_href = "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Gentium+Book+Plus&display=swap"
+fonts_href = "fonts/fonts.css"
 log_area = ["Academy", "The site and its method"]
 # S-DEC5 checker: comments stay out of a brand's shell unless it says false; Academy keeps them (byte identity)
 strip_comments = false
