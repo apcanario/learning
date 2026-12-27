@@ -5,7 +5,7 @@ Made by `python3 .agent/board.py view` from `backlog/`: never edit `docs/BACKLOG
 
 **What is work.** The items below (Waiting, Ready, Inbox) are the work, one file each in `backlog/`. `python3 .agent/board.py next --agent` names the next one, `claim` and `done` move it, `add` makes a new one; then run `view`.
 
-**What the Queue is.** The tables of the Queue are the index of the units still to write, with the prompt of each group. `kit/next_prompt.py` reads them here in `docs/BACKLOG.md`: their form (`| W-EG5 | ...`), the heading "Queue" and the headings of the three sections after it stay as they are. A change of a row is made in `backlog/README.md`, then `view`.
+**What the Queue is.** The tables of the Queue are the index of the units still to write, with the prompt of each group. `kit/next_prompt.py` reads them here in `docs/BACKLOG.md`: their form (`| W-EG5 | ...`), the heading "Queue" and the headings of the three sections after it stay as they are. A change of a row is made in `backlog/README.md`, then `view`; `kit/next_prompt.py --save` does both.
 
 **One item for each course: its next bundle.** When a bundle closes, its rows leave the Queue for `docs/CHANGELOG.md`, its item is `done`, and `board.py add "<course> · the next bundle, <first> to <last>" --size M --done-when "python3 kit/next_prompt.py --list shows them as filed"` makes the next. The rows of a length correction (`C-EG-LEN` and the like) leave the Queue in the same way: until then `kit/next_prompt.py` holds the course.
 
@@ -1230,12 +1230,6 @@ Run `python3 kit/next_prompt.py --course norse --bundle 4` and work what it prin
 
 Run `python3 kit/next_prompt.py --course celts --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
 
-### 18-p-hk9 · P-HK9 · thin.py reads both forms of a finding (S)
-
-*Carried (W-NS1, 13 Dec 2026).* The fresh checker returns findings as `[error \| accuracy] ...` and `kit/thin.py fixes` parses only `[error] [accuracy] ...`, so 0 findings parse from a report as returned and `save-report` counts 0. The chat rewrote the headers before saving (`[a \| b]` to `[a] [b]`, nothing else). Proposed: make `HEAD` in `kit/thin.py` accept both forms, or fix the checker prompt in `.claude/skills/audit-units` to one form.
-
-⚠ None (`kit/thin.py`; no output change).
-
 ### 19-p-hk8 · P-HK8 · bound the scan of What's new's interval (S)
 
 *Carried (W-SCE9, kit checker of P-HK5).* `kit/build.py` `new_fit` (What's new's interval, P-HK2) still scans upward one drawing per 100 words from NEW_INTERVAL to a tenth of the largest day: the same unbounded growth P-HK5 removed from the hero. Bound it the same way (a window, a bisection, a window below the fit), stating the trade-off. ⚠ None if the derived interval is unchanged (baseline byte-identical; `kit/build.py` only)
@@ -1330,14 +1324,6 @@ Why: About 45 repeated lines in two places that can drift apart. ⚠ The built f
 
 Place: `kit/viz.py`, with P-LEAN1
 
-### 35-p-rec1 · P-REC1 · next_prompt.py prints the RULE line (S)
-
-*Proposed (6 Dec 2026, S-REC).* Make `kit/next_prompt.py` print the record rule's RULE line right after the clone line of every prompt it writes.
-
-Why: `docs/method.md` §9, The record rule: every session prompt carries the line. ⚠ Touches the prompt generator every course uses.
-
-Place: `kit/next_prompt.py`
-
 ### 41-g-r-sp · G-R-SP · the reliefs of Sport Psychology (M)
 
 Every unit of the course is filed (`python3 kit/next_prompt.py --list`), so its texts can name the outlines.
@@ -1357,14 +1343,6 @@ Every unit of the course is filed (`python3 kit/next_prompt.py --list`), so its 
 Why: Reliefs wait for a later row, as for PB, BW and SP; until then the course's pages show no relief
 
 Place: After W-DD-SCE2; Opus 5.6, effort medium
-
-### 54-next-prompt-saves-into-the-view · next_prompt.py --save writes the generated file (S)
-
-`kit/next_prompt.py` `save()` and `kit/land.py` `resave_prompts()` write `docs/BACKLOG.md`, which `board.py view` makes. Until this is done: make the same change in `backlog/README.md`, then run `view`; the check `gate` fails when the two differ. Not done in step P12, to keep `kit/` as it is. Take it with the next change of `kit/`.
-
-### 55-land-by-pull-request · land.py ends with a pull request (M)
-
-`kit/land.py` pushes its lock and its result to `main`. The GitHub ruleset refuses both. `docs/method.md` section 10 has the steps by hand until this is done.
 
 ### 56-verify-in-the-nightly-run · verify.py in the nightly run (S · blocked by 50-c5-next-slice, 31-p-next2)
 
@@ -1545,6 +1523,14 @@ sh guard/ruleset.sh --apply learning
 You see: the script says that the ruleset, the label and secret scanning are set
 Minutes: 5
 
+### 55-land-by-pull-request · land.py ends with a pull request (M · closed 2026-12-27)
+
+`kit/land.py` pushes its lock and its result to `main`. The GitHub ruleset refuses both. `docs/method.md` section 10 has the steps by hand until this is done.
+
+### 54-next-prompt-saves-into-the-view · next_prompt.py --save writes the generated file (S · closed 2026-12-27)
+
+`kit/next_prompt.py` `save()` and `kit/land.py` `resave_prompts()` write `docs/BACKLOG.md`, which `board.py view` makes. Until this is done: make the same change in `backlog/README.md`, then run `view`; the check `gate` fails when the two differ. Not done in step P12, to keep `kit/` as it is. Take it with the next change of `kit/`.
+
 ### 53-uses-json-alone-checks-no-relief · A change of uses.json alone checks no relief page (S · closed 2026-12-25)
 
 `design/outlines/uses.json` changed alone gives a scoped run with no relief page. The check `gate` runs `reliefs.spec.ts` on every page for that file; the scoped `kit/verify.py` does not. Found in the review of slice S2.
@@ -1603,6 +1589,14 @@ Place: After C-EG-LEN, C-PE-LEN, C-NS-LEN and C-CE-LEN; Fable, then Sonnet 5.5 t
 
 Done 25 Dec 2026 (row LEARN-4) after Pedro's yes to the tidy of five courses: `docs/evidence-key.md` is the one key (order, 100 years, date forms), module 1 of each course prints it, and each changed grade is in `courses/<id>/notes/records-evidence-key.md`. Greece and Rome were found to have no grades; they stay so. It ran before the length corrections (items 01 to 04), which stay open.
 
+### 35-p-rec1 · P-REC1 · next_prompt.py prints the RULE line (S · closed 2026-12-27)
+
+*Proposed (6 Dec 2026, S-REC).* Make `kit/next_prompt.py` print the record rule's RULE line right after the clone line of every prompt it writes.
+
+Why: `docs/method.md` §9, The record rule: every session prompt carries the line. ⚠ Touches the prompt generator every course uses.
+
+Place: `kit/next_prompt.py`
+
 ### 23-p-nav7 · P-NAV7 · the edge swipe leaves the artifact (S · blocked by 22-p-nav11 · closed 2026-12-25)
 
 *Query check done (S-HAND1, 13 Dec 2026, in the desktop app's browser): claude.ai drops the query. The artifact opened at `…/artifact/WwmQpUSqAUJvrcmLczppEH?debug`; the frame's address was `https://f27e8dc3-….frame.claudeusercontent.com/_f/1797151028-6a3d/` with no query, and no readout showed. So the readout cannot run in the artifact until P-NAV11 is built; the swipe on the phone stays with Pedro.* *Carried (Pedro, 22 Nov 2026 10:00; S-NAV2 Fix 2 built the readout).* The left-edge swipe works on Pages but leaves the artifact https://claude.ai/artifact/WwmQpUSqAUJvrcmLczppEH on his phone. S-NAV2 step B put a history readout behind `?debug` in `kit/shell.js` (history length, whether `pushState` threw, which branch `go()` took, each `popstate`, kept across a reload; `out/S-NAV2/step-B.md`). Waiting for Pedro's `?debug` readout from the artifact (Home › Area › Course › Unit, then swipe back), and for a check that claude.ai passes `?debug` from the artifact's address into the frame (the readout turns on from the frame's own `location.search` only; step B could not test it; if the frame drops the query, see P-NAV11). Then choose: `go()` also writes the location hash if `pushState` is refused in the frame; say so if the frame keeps entries but the swipe pops the wrong ones; or accept that the artifact is a preview and Pages is the site. Pages must keep working as now; the shell stays one build for both.
@@ -1620,6 +1614,12 @@ Why: Without it P-NAV7's readout cannot run in the artifact
 Place: After P-NAV7's check
 
 Closed 25 Dec 2026 by a decision of the restructure run (row LEARN-4), not in Pedro's words: the copy on claude.ai is a preview, and the public Academy (https://apcanario.github.io/academy/) is the site that counts. The readout is not needed in the preview; `?debug` works on the public site.
+
+### 18-p-hk9 · P-HK9 · thin.py reads both forms of a finding (S · closed 2026-12-27)
+
+*Carried (W-NS1, 13 Dec 2026).* The fresh checker returns findings as `[error \| accuracy] ...` and `kit/thin.py fixes` parses only `[error] [accuracy] ...`, so 0 findings parse from a report as returned and `save-report` counts 0. The chat rewrote the headers before saving (`[a \| b]` to `[a] [b]`, nothing else). Proposed: make `HEAD` in `kit/thin.py` accept both forms, or fix the checker prompt in `.claude/skills/audit-units` to one form.
+
+⚠ None (`kit/thin.py`; no output change).
 
 ### 17-p-ver1 · P-VER1 · the navigation walk counts written units only (closed 2026-12-13)
 
