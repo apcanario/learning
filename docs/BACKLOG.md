@@ -15,7 +15,7 @@ The ordered queue of chats for the Learning Project. One row is one chat. Take t
 
 Order decided by Pedro, 31 Oct 2026, 08:25: (1) housekeeping, the reading layout first; (2) finish Rome; (3) finish Brand + AI, courses A (the personal brand) and B (AI) interleaved in their build order; (4) finish Information Architecture; (5) the Fable 5.1 stage, withdrawn on 15 Nov 2026 (P113, with S-NOAUDIT). Every row in stages 1 to 4 runs on Opus 5.5, DD-B2 included (its Fable 5.1 exception in the build order is set aside). Fable 5.1 checks and audits were to wait for stage 5; the Fable stage was closed on 15 Nov 2026 (S-NOAUDIT): no four-unit audit and no Fable 5.1 fresh check runs, and the Opus 5.5 fresh check of every unit before filing stands. Pedro fires each row himself in a new session by pasting its prompt; one chat may run several units when each is written by a fresh agent (P31).
 
-Next up: **W-EG5**'s bundle (Egypt; C-EG-LEN, the length correction of EG1 to EG4, closed on 26 Dec 2026). S-HIST1 (17 Dec 2026, `docs/syllabus-review-HIST-1.md`) set a limit of 5,000 reading words a module for Egypt, Persia, Norse and Celts. C-PE-LEN, the length correction of PE1 to PE5, closed on 26 Dec 2026: **W-PE6**'s bundle is free too. C-NS-LEN, the length correction of NS1 to NS4, closed on 27 Dec 2026: **W-NS5**'s bundle is free too. C-CE-LEN, the length correction of CE1 to CE4, closed on 27 Dec 2026: **W-CE5**'s bundle is free too. S-HIST2 closed on 18 Dec 2026: Egypt, Persia, Norse and Celts show their modules under their 15, 12, 13 and 12 units in Academy, in the form Greece and Rome have; the module codes do not change (`docs/archive/2026-12-18-S-HIST2/README.md`; P-HIST2-A proposed). The rows of the other courses stand as before: **C-SCE** (the closing corrections prompt of the Supply Chain Execution course, filed by W-DD-SCE2, 29 Nov 2026), or W-AIE1's bundle, or W-AC1's bundle, or W-EG1's bundle, or W-PE1's bundle after the Egypt rows, or W-NS1's bundle after the Persia rows, or W-CE1's bundle after the Norse rows, or any other non-unit row under Proposed. S-CE0 closed on 13 Dec 2026: Celtic history and mythology set up, 0 of 61 modules, sourcing standard Part 15, rows W-CE1 to W-DD-CE12 queued in sixteen bundles after W-DD-NS12 (section 4m), outlines waived with G-R-CE proposed. S-NS0 closed on 13 Dec 2026: Viking and Norse history and mythology set up, 0 of 67 modules, sourcing standard Part 14, rows W-NS1 to W-DD-NS12 queued in seventeen bundles after W-DD-PE12 (section 4l), outlines waived with G-R-NS proposed. S-PE0 closed on 13 Dec 2026: Persian history and mythology set up, 0 of 65 modules, sourcing standard Part 13, rows W-PE1 to W-DD-PE12 queued in seventeen bundles after W-DD-EG21 (section 4k), outlines waived with G-R-PE proposed. S-EG0 closed on 23 Nov 2026: Egyptian history and mythology set up, 0 of 78 modules, sourcing standard Part 12, rows W-EG1 to W-DD-EG21 queued in twenty bundles after W-DD-AC3, outlines waived with G-R-EG proposed, P-EG2 carried; S-AC0 closed on 23 Nov 2026: Managing an Athlete's Career set up, 0 of 18 units, sourcing standard Part 11, rows W-AC1 to W-DD-AC3 queued after W-DD-AIE1, outlines waived with G-R-AC proposed; S-AIE0 closed on 23 Nov 2026: AI in Supply Chain Execution set up, 0 of 14 units, rows W-AIE1 to W-DD-AIE1 queued after W-DD-SCP2. S-SCP0 closed on 22 Nov 2026 (S-SCP0b on 23 Nov 2026); S-PROMPT1 and S-NAV2 closed on 22 Nov 2026; S-NAV1, HK-1 and HK-2 closed on 21 to 22 Nov 2026.
+**On hold since 27 December 2026, on Pedro's word: no course module runs until he says go.** The order after that: next up: **W-EG5**'s bundle (Egypt; C-EG-LEN, the length correction of EG1 to EG4, closed on 26 Dec 2026). S-HIST1 (17 Dec 2026, `docs/syllabus-review-HIST-1.md`) set a limit of 5,000 reading words a module for Egypt, Persia, Norse and Celts. C-PE-LEN, the length correction of PE1 to PE5, closed on 26 Dec 2026: **W-PE6**'s bundle is free too. C-NS-LEN, the length correction of NS1 to NS4, closed on 27 Dec 2026: **W-NS5**'s bundle is free too. C-CE-LEN, the length correction of CE1 to CE4, closed on 27 Dec 2026: **W-CE5**'s bundle is free too. S-HIST2 closed on 18 Dec 2026: Egypt, Persia, Norse and Celts show their modules under their 15, 12, 13 and 12 units in Academy, in the form Greece and Rome have; the module codes do not change (`docs/archive/2026-12-18-S-HIST2/README.md`; P-HIST2-A proposed). The rows of the other courses stand as before: **C-SCE** (the closing corrections prompt of the Supply Chain Execution course, filed by W-DD-SCE2, 29 Nov 2026), or W-AIE1's bundle, or W-AC1's bundle, or W-EG1's bundle, or W-PE1's bundle after the Egypt rows, or W-NS1's bundle after the Persia rows, or W-CE1's bundle after the Norse rows, or any other non-unit row under Proposed. S-CE0 closed on 13 Dec 2026: Celtic history and mythology set up, 0 of 61 modules, sourcing standard Part 15, rows W-CE1 to W-DD-CE12 queued in sixteen bundles after W-DD-NS12 (section 4m), outlines waived with G-R-CE proposed. S-NS0 closed on 13 Dec 2026: Viking and Norse history and mythology set up, 0 of 67 modules, sourcing standard Part 14, rows W-NS1 to W-DD-NS12 queued in seventeen bundles after W-DD-PE12 (section 4l), outlines waived with G-R-NS proposed. S-PE0 closed on 13 Dec 2026: Persian history and mythology set up, 0 of 65 modules, sourcing standard Part 13, rows W-PE1 to W-DD-PE12 queued in seventeen bundles after W-DD-EG21 (section 4k), outlines waived with G-R-PE proposed. S-EG0 closed on 23 Nov 2026: Egyptian history and mythology set up, 0 of 78 modules, sourcing standard Part 12, rows W-EG1 to W-DD-EG21 queued in twenty bundles after W-DD-AC3, outlines waived with G-R-EG proposed, P-EG2 carried; S-AC0 closed on 23 Nov 2026: Managing an Athlete's Career set up, 0 of 18 units, sourcing standard Part 11, rows W-AC1 to W-DD-AC3 queued after W-DD-AIE1, outlines waived with G-R-AC proposed; S-AIE0 closed on 23 Nov 2026: AI in Supply Chain Execution set up, 0 of 14 units, rows W-AIE1 to W-DD-AIE1 queued after W-DD-SCP2. S-SCP0 closed on 22 Nov 2026 (S-SCP0b on 23 Nov 2026); S-PROMPT1 and S-NAV2 closed on 22 Nov 2026; S-NAV1, HK-1 and HK-2 closed on 21 to 22 Nov 2026.
 
 ### 1 · Housekeeping, in three sessions
 
@@ -1114,67 +1114,13 @@ Paste: nothing
 You see: each page comes back where you left it, and no drawing moves when it is off the screen
 Minutes: 5
 
-### 36-p-rec2 · P-REC2 · the record rule in rstr and groovebox (S · waits for rstr: the record rule in its process file (groovebox: the same))
-
-*Proposed. For Pedro (6 Dec 2026, S-REC).* Add the record rule to apcanario/rstr and apcanario/groovebox once their running sessions end.
-
-Why: They were left alone because sessions were running there.
-
-Place: Their CLAUDE.md or process file, changelog, prompts
-
 ### 59-skills-say-branch-and-pull-request · The skills still say land.py and docs/BACKLOG.md (S · waits for personal-assistant-vault: the two skills name the branch, the pull request and backlog/)
 
 `file-unit` and `new-course` are generated from the vault, so they are not edited here. Until then `docs/method.md` section 10 says how to read them.
 
-### 68-the-reader-of-the-library-with-data-top-and-the · The reader of the library with data-top, and the click listener of the site goes (S · waits for toolkit: changes 1 to 3 of docs/plans/learn-2/README.md in ui/lib/)
-
-*From LEARN-2 (25 Dec 2026).* The exact change for the library and what to do here after it: docs/plans/learn-2/README.md, "The changes for the library".
+1 January 2027: still so. Both skills in the vault name `kit/land.py` and no branch, pull request or `backlog/`.
 
 ## Ready
-
-### 05-c-sce-1 · C-SCE, group 1 · Supply Chain Execution, corrections to filed units (M)
-
-Group (1) of the prompt in row `C-SCE` of the Queue of `docs/BACKLOG.md`. The row holds four groups, too much for one chat, so each is an item. The last one done also moves the row to `docs/CHANGELOG.md`.
-
-### 06-c-sce-2 · C-SCE, group 2 · Supply Chain Execution, bibliography additions (M)
-
-Group (2) of the prompt in row `C-SCE` of the Queue of `docs/BACKLOG.md`. The row holds four groups, too much for one chat, so each is an item. The last one done also moves the row to `docs/CHANGELOG.md`.
-
-### 07-c-sce-3 · C-SCE, group 3 · Supply Chain Execution, twelve quality reviews (M)
-
-Group (3) of the prompt in row `C-SCE` of the Queue of `docs/BACKLOG.md`. The row holds four groups, too much for one chat, so each is an item. The last one done also moves the row to `docs/CHANGELOG.md`.
-
-### 08-c-sce-4 · C-SCE, group 4 · Supply Chain Execution, needs that a live search can close (M)
-
-Group (4) of the prompt in row `C-SCE` of the Queue of `docs/BACKLOG.md`. The row holds four groups, too much for one chat, so each is an item. The last one done also moves the row to `docs/CHANGELOG.md`.
-
-### 09-w-scp-next-bundle · Supply Chain Planning · the next bundle, W-SCP1 to W-SCP4 (M)
-
-Run `python3 kit/next_prompt.py --course supply-chain-planning --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
-
-### 10-w-aie-next-bundle · AI in Supply Chain Execution · the next bundle, W-AIE1 to W-AIE4 (M)
-
-Run `python3 kit/next_prompt.py --course ai-in-supply-chain-execution --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
-
-### 11-w-ac-next-bundle · Managing an Athlete's Career · the next bundle, W-AC1 to W-AC4 (M)
-
-Run `python3 kit/next_prompt.py --course athlete-career --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
-
-### 12-w-eg-next-bundle · Egypt · the next bundle, W-EG5 to W-EG8 (M · blocked by 01-c-eg-len)
-
-Run `python3 kit/next_prompt.py --course egypt --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
-
-### 13-w-pe-next-bundle · Persia · the next bundle, W-PE6 to W-PE8 (M · blocked by 02-c-pe-len)
-
-Run `python3 kit/next_prompt.py --course persia --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
-
-### 14-w-ns-next-bundle · Norse · the next bundle, W-NS5 to W-NS8 (M · blocked by 03-c-ns-len)
-
-Run `python3 kit/next_prompt.py --course norse --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
-
-### 15-w-ce-next-bundle · Celts · the next bundle, W-CE5 to W-CE8 (M · blocked by 04-c-ce-len)
-
-Run `python3 kit/next_prompt.py --course celts --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
 
 ### 19-p-hk8 · P-HK8 · bound the scan of What's new's interval (S)
 
@@ -1308,33 +1254,99 @@ the browser parts as a matrix of two jobs (or a larger runner).
 *23 Dec 2026, later.* Guard v0.28.0 (pull request 17) changed `gate.yml`: the check `gate` can now run on several machines.
 No change of the kit has run since, so its time is not measured.
 
+### 68-the-reader-of-the-library-with-data-top-and-the · The reader of the library with data-top, and the click listener of the site goes (S)
+
+*From LEARN-2 (25 Dec 2026).* The exact change for the library and what to do here after it: docs/plans/learn-2/README.md, "The changes for the library".
+
+1 January 2027: no longer blocked. The toolkit has changes 1 to 3 in `ui/lib/reader.js` and `ui/lib/core.js` (`data-top`, the focus for a key only, `isSeen`). Left: take the new library here, then the own listener goes.
+
 ### 70-move-the-base-of-npm-run-front-to-the-merge-of-l · Move the base of npm run front to the merge of LEARN-3 (S)
 
 *From LEARN-3 (25 Dec 2026).* As item 69: after the merge the list `meant` has done its work. The new way to name a change that is on many pages (`back`) stays in kit/front/front.mjs.
 
 *PV-9 (27 Dec 2026).* Rows after LEARN-3 changed pages too, and PV-9 every file (the mark, the foot link, the fonts). The base is best the merge of PV-9.
 
-### 71-warehouse-automation-and-robotics-the-next-bundl · Warehouse Automation and Robotics · the next bundle, WA1 to WA4 (M)
-
-Row W-WA1 of the Queue (backlog/README.md, section 4n). Its first step is the check of the 49 seed references against their Crossref records: the design session could not open any page. Needs a place whose network allows api.crossref.org and doi.org.
-
 ### 73-open-cases-of-the-one-evidence-key-and-of-the-sp · Open cases of the one evidence key and of the Sport Psychology rules (S)
 
 From LEARN-4 (25 Dec 2026). The cases stand under Open in courses/{egypt,persia,norse,celts}/notes/records-evidence-key.md; most need one source to be opened (the date of the common stock of the Anglo-Saxon Chronicle, the date of the copy of the Nabonidus Chronicle, a laboratory report for HK6). Sport Psychology: flags F235, F74, F76, F153 and F156.
 
+### 76-a-change-of-portfolio-alone-starts-no-build-chec · A change of portfolio/ alone starts no build check (S)
+
+From item 068 of `apcanario/portfolio` (1 January 2027). `portfolio/` is the case for the portfolio site. It is not in `NOBUILD` of `kit/land.py`, so a change of its text starts the build check without need.
+
 ## Inbox
+
+### 05-c-sce-1 · C-SCE, group 1 · Supply Chain Execution, corrections to filed units (M)
+
+Group (1) of the prompt in row `C-SCE` of the Queue of `docs/BACKLOG.md`. The row holds four groups, too much for one chat, so each is an item. The last one done also moves the row to `docs/CHANGELOG.md`.
+
+On hold, 1 January 2027: Pedro put all course modules on hold on 27 December 2026, and Academy comes after the other work. Not ready until he says go.
+
+### 06-c-sce-2 · C-SCE, group 2 · Supply Chain Execution, bibliography additions (M)
+
+Group (2) of the prompt in row `C-SCE` of the Queue of `docs/BACKLOG.md`. The row holds four groups, too much for one chat, so each is an item. The last one done also moves the row to `docs/CHANGELOG.md`.
+
+On hold, 1 January 2027: Pedro put all course modules on hold on 27 December 2026, and Academy comes after the other work. Not ready until he says go.
+
+### 07-c-sce-3 · C-SCE, group 3 · Supply Chain Execution, twelve quality reviews (M)
+
+Group (3) of the prompt in row `C-SCE` of the Queue of `docs/BACKLOG.md`. The row holds four groups, too much for one chat, so each is an item. The last one done also moves the row to `docs/CHANGELOG.md`.
+
+On hold, 1 January 2027: Pedro put all course modules on hold on 27 December 2026, and Academy comes after the other work. Not ready until he says go.
+
+### 08-c-sce-4 · C-SCE, group 4 · Supply Chain Execution, needs that a live search can close (M)
+
+Group (4) of the prompt in row `C-SCE` of the Queue of `docs/BACKLOG.md`. The row holds four groups, too much for one chat, so each is an item. The last one done also moves the row to `docs/CHANGELOG.md`.
+
+On hold, 1 January 2027: Pedro put all course modules on hold on 27 December 2026, and Academy comes after the other work. Not ready until he says go.
+
+### 09-w-scp-next-bundle · Supply Chain Planning · the next bundle, W-SCP1 to W-SCP4 (M)
+
+Run `python3 kit/next_prompt.py --course supply-chain-planning --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
+
+On hold, 1 January 2027: Pedro put all course modules on hold on 27 December 2026, and Academy comes after the other work. Not ready until he says go.
+
+### 10-w-aie-next-bundle · AI in Supply Chain Execution · the next bundle, W-AIE1 to W-AIE4 (M)
+
+Run `python3 kit/next_prompt.py --course ai-in-supply-chain-execution --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
+
+On hold, 1 January 2027: Pedro put all course modules on hold on 27 December 2026, and Academy comes after the other work. Not ready until he says go.
+
+### 11-w-ac-next-bundle · Managing an Athlete's Career · the next bundle, W-AC1 to W-AC4 (M)
+
+Run `python3 kit/next_prompt.py --course athlete-career --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
+
+On hold, 1 January 2027: Pedro put all course modules on hold on 27 December 2026, and Academy comes after the other work. Not ready until he says go.
+
+### 12-w-eg-next-bundle · Egypt · the next bundle, W-EG5 to W-EG8 (M · blocked by 01-c-eg-len)
+
+Run `python3 kit/next_prompt.py --course egypt --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
+
+On hold, 1 January 2027: Pedro put all course modules on hold on 27 December 2026, and Academy comes after the other work. Not ready until he says go.
+
+### 13-w-pe-next-bundle · Persia · the next bundle, W-PE6 to W-PE8 (M · blocked by 02-c-pe-len)
+
+Run `python3 kit/next_prompt.py --course persia --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
+
+On hold, 1 January 2027: Pedro put all course modules on hold on 27 December 2026, and Academy comes after the other work. Not ready until he says go.
+
+### 14-w-ns-next-bundle · Norse · the next bundle, W-NS5 to W-NS8 (M · blocked by 03-c-ns-len)
+
+Run `python3 kit/next_prompt.py --course norse --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
+
+On hold, 1 January 2027: Pedro put all course modules on hold on 27 December 2026, and Academy comes after the other work. Not ready until he says go.
+
+### 15-w-ce-next-bundle · Celts · the next bundle, W-CE5 to W-CE8 (M · blocked by 04-c-ce-len)
+
+Run `python3 kit/next_prompt.py --course celts --bundle 4` and work what it prints. The rows are in the Queue of `docs/BACKLOG.md`. At the close, add the item for the bundle after it (the rule is at the top of the board).
+
+On hold, 1 January 2027: Pedro put all course modules on hold on 27 December 2026, and Academy comes after the other work. Not ready until he says go.
 
 ### 20-p-dec28 · P-DEC28 · a mixed edition and the private-terms check
 
 Not work now: the row waits for the first real mixed edition.
 
 *Carried (W-SCE9, P-DEC24 probe).* A mixed edition built with the academy brand (strip_comments off) fails the private-terms check on the shell's CSS and JS comments that name the owner and on a public course's built.html (repo links by handle; the academy run leaves built.html out). Decide whether a mixed edition must use a brand that strips comments, or the scan skips them, and say it in the run's output. Not needed until the first real mixed edition. ⚠ None (`kit/private_terms.py`, `kit/verify.py`; no output change)
-
-### 21-p-dec27 · P-DEC27 · the Tabler pin
-
-Decided for now (W-SCE9): the pin stays. Nothing waits; it moves only on Pedro's word.
-
-*Carried (HK-2, P-DEC17 agent; W-SCE9 decision: the pin stays at 58f60538, no relief changes, no output change; move it only on Pedro's say).* Tabler's upstream has moved past the recorded commit 58f60538: `kit/p95_library.py` stays pinned there (all SVG and relief files came out byte-identical). Decide whether to move the pin, which would re-measure the Tabler outlines and may change reliefs. ⚠ A moved pin can change a relief on any page that uses a Tabler outline, hence built output and a publish.
 
 ### 43-g-r-scp · G-R-SCP · the reliefs of Supply Chain Planning
 
@@ -1406,19 +1418,25 @@ Why: Reliefs wait for a later row; until then the course's pages show no relief
 
 Place: After W-DD-CE12; Opus 5.6, effort medium
 
-### 58-tokens-and-theme · Nothing compares tokens.json with theme.css
+### 71-warehouse-automation-and-robotics-the-next-bundl · Warehouse Automation and Robotics · the next bundle, WA1 to WA4 (M)
 
-`design/tokens.json` was read from `design/theme.css` (step G2). `tools/tokens.mjs` compares a token file with a CSS that it built itself, so it cannot check a hand-written theme. The tool that can is `tokens/extract.py --check` of the toolkit.
+Row W-WA1 of the Queue (backlog/README.md, section 4n). Its first step is the check of the 49 seed references against their Crossref records: the design session could not open any page. Needs a place whose network allows api.crossref.org and doi.org.
+
+On hold, 1 January 2027: Pedro put all course modules on hold on 27 December 2026, and Academy comes after the other work. Not ready until he says go.
 
 ### 72-last-mile-and-omni-channel-fulfilment-the-design · Last Mile and Omni-channel Fulfilment · the design (M)
 
 The one course of the Supply Chain track that is still listed as coming soon (P-SCE10, syllabus decision D12). Pedro chose Warehouse Automation first (25 Dec 2026). It is designed with the skill new-course, then queued.
+
+On hold, 1 January 2027: Pedro put all course modules on hold on 27 December 2026, and Academy comes after the other work. Not ready until he says go.
 
 ### 75-the-privacy-page-on-the-copies-that-github-does · The privacy page on the copies that GitHub does not serve (S)
 
 *From PV-9 (27 Dec 2026).* `privacy.html` says "The site is on GitHub". That is true of Academy on GitHub Pages. The same build also goes to the Academy artifact on claude.ai, where Anthropic is the host and not GitHub, and a link from an artifact to a file beside it was not tried there. The Greece edition is only an artifact, so it has the mark and its own fonts but no privacy page. Other words for these copies are Pedro's text.
 
 Also: the brand `workbench` (a proof, not published) still takes its fonts from Google, so its edition has no foot link and `check_privacy` leaves it out. Before it is published: one of its three faces (Source Serif 4) is not in `kit/fonts/`.
+
+1 January 2027: the build of 27 December is on GitHub Pages only, so the copy on claude.ai is older. Open for Pedro: do the claude.ai copies stay? Recommendation: retire them; then this item closes.
 
 ## Done
 
@@ -1476,6 +1494,12 @@ sh guard/ruleset.sh --apply learning
 ```
 You see: the script says that the ruleset, the label and secret scanning are set
 Minutes: 5
+
+### 58-tokens-and-theme · Nothing compares tokens.json with theme.css (closed 2027-01-01)
+
+`design/tokens.json` was read from `design/theme.css` (step G2). `tools/tokens.mjs` compares a token file with a CSS that it built itself, so it cannot check a hand-written theme. The tool that can is `tokens/extract.py --check` of the toolkit.
+
+Closed 1 January 2027: `design/theme.css` has no values of its own any more. The build puts `design/tokens.css` into it (`@tokens`), which is made from `design/tokens.json`, and `tools/gate_part.py` checks the one against the other.
 
 ### 55-land-by-pull-request · land.py ends with a pull request (M · closed 2026-12-27)
 
@@ -1543,6 +1567,16 @@ Place: After C-EG-LEN, C-PE-LEN, C-NS-LEN and C-CE-LEN; Fable, then Sonnet 5.5 t
 
 Done 25 Dec 2026 (row LEARN-4) after Pedro's yes to the tidy of five courses: `docs/evidence-key.md` is the one key (order, 100 years, date forms), module 1 of each course prints it, and each changed grade is in `courses/<id>/notes/records-evidence-key.md`. Greece and Rome were found to have no grades; they stay so. It ran before the length corrections (items 01 to 04), which stay open.
 
+### 36-p-rec2 · P-REC2 · the record rule in rstr and groovebox (S · closed 2027-01-01)
+
+*Proposed. For Pedro (6 Dec 2026, S-REC).* Add the record rule to apcanario/rstr and apcanario/groovebox once their running sessions end.
+
+Why: They were left alone because sessions were running there.
+
+Place: Their CLAUDE.md or process file, changelog, prompts
+
+Closed 1 January 2027: the rule stands in `AGENTS.md` and `docs/PROCESS.md` of rstr and in `AGENTS.md` of groovebox ("Every pull request that changes the app also updates `backlog/` and `docs/CHANGELOG.md`").
+
 ### 35-p-rec1 · P-REC1 · next_prompt.py prints the RULE line (S · closed 2026-12-27)
 
 *Proposed (6 Dec 2026, S-REC).* Make `kit/next_prompt.py` print the record rule's RULE line right after the clone line of every prompt it writes.
@@ -1602,3 +1636,13 @@ The row and its prompt: `C-PE-LEN` in the Queue of `docs/BACKLOG.md`. No module 
 ### 01-c-eg-len · C-EG-LEN · Egypt, the length correction (M · closed 2026-12-26)
 
 The row and its prompt: `C-EG-LEN` in the Queue of `docs/BACKLOG.md`. No module of the course is written before it lands (`HOLDS` in `kit/next_prompt.py`).
+
+## Dropped
+
+### 21-p-dec27 · P-DEC27 · the Tabler pin (closed 2027-01-01)
+
+Decided for now (W-SCE9): the pin stays. Nothing waits; it moves only on Pedro's word.
+
+*Carried (HK-2, P-DEC17 agent; W-SCE9 decision: the pin stays at 58f60538, no relief changes, no output change; move it only on Pedro's say).* Tabler's upstream has moved past the recorded commit 58f60538: `kit/p95_library.py` stays pinned there (all SVG and relief files came out byte-identical). Decide whether to move the pin, which would re-measure the Tabler outlines and may change reliefs. ⚠ A moved pin can change a relief on any page that uses a Tabler outline, hence built output and a publish.
+
+Closed 1 January 2027: the decision above stands, the pin stays, and nothing waits for it.
