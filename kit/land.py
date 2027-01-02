@@ -55,10 +55,12 @@ GENERATED = re.compile(r'^(kit/academy/|kit/bibliography/|kit/README\.md$|kit/ve
 # S-LAND1 (13 Dec 2026): docs/project-instructions.md, docs/pm-status-2026-10-28.md, docs/p30-b4-fixes.md and
 # docs/archive/ joined the list: no build script, catalog, edition, brand or course.toml names them (grep, 13 Dec 2026);
 # LE-7 (27 Dec 2026): backlog/, the source of docs/BACKLOG.md, which was on the list (grep: no build script reads either).
+# Item 76 (2 Jan 2027): portfolio/, the case for the portfolio site (no script of kit/, no catalog, edition, brand or
+# course.toml names it; a build without the folder gives the same site, byte for byte).
 # rot_check.py reads project-instructions.md, and the light checks below run it. Add a path here only with that proof.
 NOBUILD = re.compile(r'^(out/|docs/landing\.lock$|docs/BACKLOG\.md$|docs/CHANGELOG\.md$|kit/CHANGELOG\.md$|'
                      r'backlog/|kit/baseline\.json$|kit/verify-hashes\.json$|docs/parallel-landing\.md$|'
-                     r'docs/project-instructions\.md$|docs/pm-status-2026-10-28\.md$|docs/p30-b4-fixes\.md$|docs/archive/)')
+                     r'docs/project-instructions\.md$|docs/pm-status-2026-10-28\.md$|docs/p30-b4-fixes\.md$|docs/archive/|portfolio/)')
 OURS_FIRST = {'docs/CHANGELOG.md'}   # newest first: the landing chat's row goes on top
 KEYED = {'backlog/README.md'}
 VIEW = 'docs/BACKLOG.md'             # made from backlog/ by .agent/board.py view: never merged, made again

@@ -2429,12 +2429,6 @@ def _ticks(lo, hi, n=5):
     return [round(a + i * step, 9) for i in range(k + 1)]
 
 
-def _box(cx, cy, lines, role):
-    """The rect a plate of these lines centred on (cx, cy) occupies."""
-    w, h = _width(lines, role) + 8, len(lines) * role[4] + 4
-    return (cx - w / 2, cy - h / 2, w, h)
-
-
 def _clash(r, rects, pad=2):
     return any(x < r[0] + r[2] + pad and r[0] < x + w + pad and y < r[1] + r[3] + pad and r[1] < y + h + pad for x, y, w, h in rects)
 
@@ -2649,10 +2643,9 @@ def line(d):
     return _svg(w, h, body, 'linechart', d.get('title'), d.get('caption'), alt=(pw, ph, pb))
 
 
-def _bars_wide(d):
-    """Grouped or stacked horizontal bars across categories: one bar per series in each row (grouped) or one bar of
-    segments (stacked); values at the bar ends (a stacked bar's total at its end, a segment's value inside it when it
-    fits); a legend names the series."""
+def _bars_read(d):
+    """The checks of a bars block, the same for both drawings: (series with their tones, rows, mode, unit, decimals, the
+    total of each row, the value at the end of the scale)."""
     K = 'bars'
     series, rows = d.get('series'), d.get('rows')
     mode = d.get('mode', 'grouped')
@@ -2675,6 +2668,45 @@ def _bars_wide(d):
     tot = [sum(v or 0 for v in r['values']) for r in rows]
     big = max(tot) if mode == 'stacked' else max(v or 0 for r in rows for v in r['values'])
     mx = d.get('max') or _ticks(0, big or 1)[-1]
+    return series, rows, mode, unit, dec, tot, mx
+
+
+def _bars_row(series, r, t, mode, unit, dec, mx, bx, bw, by, BH, BG):
+    """The bars of one row with their values, from x bx and y by, bw units at the end of the scale; the same for both
+    drawings. t: the row's total, at the end of a stacked bar."""
+    marks = ''
+    if mode == 'grouped':
+        for k, (s, v) in enumerate(zip(series, r['values'])):
+            yy = by + k * (BH + BG)
+            if v is None:
+                continue
+            wv = bw * v / mx
+            if wv > 0:
+                marks += f'<rect class="viz-bar viz-t{s["_t"]}" x="{bx:.1f}" y="{yy:.1f}" width="{wv:.1f}" height="{BH}"/>'
+            marks += f'<text class="viz-value" x="{bx + wv + 6:.1f}" y="{_my(yy + BH / 2 + 3.8, 10.5):.1f}">{esc(_fmt(v, dec) + unit)}</text>'
+    else:
+        xx = bx
+        for s, v in zip(series, r['values']):
+            if not v:
+                continue
+            wv = bw * v / mx
+            vt = _fmt(v, dec) + unit
+            rect = f'<rect class="viz-bar viz-t{s["_t"]}" x="{xx:.1f}" y="{by:.1f}" width="{wv:.1f}" height="{BH}"/>'
+            if _tw(vt, 10.5, 'mono') + 10 <= wv:
+                marks += _g(rect + _text([vt], T_ONV, xx + wv / 2, by + (BH - 13) / 2, 'middle'))
+            else:
+                marks += rect
+            xx += wv
+        marks += f'<text class="viz-value" x="{xx + 6:.1f}" y="{_my(by + BH / 2 + 3.8, 10.5):.1f}">{esc(_fmt(t, dec) + unit)}</text>'
+    return marks
+
+
+def _bars_wide(d):
+    """Grouped or stacked horizontal bars across categories: one bar per series in each row (grouped) or one bar of
+    segments (stacked); values at the bar ends (a stacked bar's total at its end, a segment's value inside it when it
+    fits); a legend names the series."""
+    K = 'bars'
+    series, rows, mode, unit, dec, tot, mx = _bars_read(d)
     labs, LW = _row_labels(rows, K)
     vals = [_fmt(v, dec) + unit for r, t in zip(rows, tot) for v in (r['values'] + [t])]
     VW = max(_tw(v, 10.5, 'mono') for v in vals) + 12
@@ -2687,33 +2719,11 @@ def _bars_wide(d):
     y, marks = top, ''
     BH, BG = (12, 3) if mode == 'grouped' else (20, 0)
     for r, lab, t in zip(rows, labs, tot):
-        block = ns * BH + (ns - 1) * BG if mode == 'grouped' else BH
+        block = len(series) * BH + (len(series) - 1) * BG if mode == 'grouped' else BH
         rh = max(block, len(lab) * 14)
         by = y + (rh - block) / 2
         marks += _text(lab, T_LABEL, bx - 10, y + (rh - len(lab) * 14) / 2, 'end')
-        if mode == 'grouped':
-            for k, (s, v) in enumerate(zip(series, r['values'])):
-                yy = by + k * (BH + BG)
-                if v is None:
-                    continue
-                wv = bw * v / mx
-                if wv > 0:
-                    marks += f'<rect class="viz-bar viz-t{s["_t"]}" x="{bx:.1f}" y="{yy:.1f}" width="{wv:.1f}" height="{BH}"/>'
-                marks += f'<text class="viz-value" x="{bx + wv + 6:.1f}" y="{_my(yy + BH / 2 + 3.8, 10.5):.1f}">{esc(_fmt(v, dec) + unit)}</text>'
-        else:
-            xx = bx
-            for s, v in zip(series, r['values']):
-                if not v:
-                    continue
-                wv = bw * v / mx
-                vt = _fmt(v, dec) + unit
-                rect = f'<rect class="viz-bar viz-t{s["_t"]}" x="{xx:.1f}" y="{by:.1f}" width="{wv:.1f}" height="{BH}"/>'
-                if _tw(vt, 10.5, 'mono') + 10 <= wv:
-                    marks += _g(rect + _text([vt], T_ONV, xx + wv / 2, by + (BH - 13) / 2, 'middle'))
-                else:
-                    marks += rect
-                xx += wv
-            marks += f'<text class="viz-value" x="{xx + 6:.1f}" y="{_my(by + BH / 2 + 3.8, 10.5):.1f}">{esc(_fmt(t, dec) + unit)}</text>'
+        marks += _bars_row(series, r, t, mode, unit, dec, mx, bx, bw, by, BH, BG)
         y += rh + 14
     base = _line([(bx, top - 4), (bx, y - 10)], 'viz-base')
     return body + base + marks, W, _r(y - 14 + 8)
@@ -2728,27 +2738,7 @@ def _bars_phone(d):
     a phone's figure frame (PHONE_NARROW since P98, 12 Nov 2026: a 320 px phone's frame; PHONE_FRAME before), so on a phone a bar, its value and its label are always in view together; on a
     wider screen the drawing keeps that size (viz-fit) instead of stretching to the column."""
     K = 'bars'
-    series, rows = d.get('series'), d.get('rows')
-    mode = d.get('mode', 'grouped')
-    if mode not in ('grouped', 'stacked'):
-        _fail(K, 'mode is "grouped" or "stacked"')
-    if not series or not rows:
-        _fail(K, 'bars need series and rows')
-    ns = len(series)
-    unit, dec = _unit(d.get('unit', '')), d.get('decimals')
-    for k, s in enumerate(series):
-        if not s.get('name'):
-            _fail(K, 'every series needs a name')
-        s['_t'] = _tone(s, k % TONES + 1, K)
-    for r in rows:
-        if len(r.get('values', [])) != ns:
-            _fail(K, f'row {r.get("label")!r} has {len(r.get("values", []))} values for {ns} series')
-        for v in r['values']:
-            if v is not None and _num(v, K, 'a value') < 0:
-                _fail(K, 'bars draw values of 0 or more')
-    tot = [sum(v or 0 for v in r['values']) for r in rows]
-    big = max(tot) if mode == 'stacked' else max(v or 0 for r in rows for v in r['values'])
-    mx = d.get('max') or _ticks(0, big or 1)[-1]
+    series, rows, mode, unit, dec, tot, mx = _bars_read(d)
     Wd = PHONE_NARROW   # P98 (12 Nov 2026): was PHONE_FRAME (328), which scrolled on a 320 px phone
     labs = [_lines(r['label'], T_LABEL, Wd - 16) for r in rows]
     vals = [_fmt(v, dec) + unit for r, t in zip(rows, tot) for v in (r['values'] + [t]) if v is not None]
@@ -2764,31 +2754,8 @@ def _bars_phone(d):
     for r, lab, t in zip(rows, labs, tot):
         marks += _text(lab, T_LABEL, bx, y)
         by = y + len(lab) * 14 + 4
-        if mode == 'grouped':
-            for k, (s, v) in enumerate(zip(series, r['values'])):
-                yy = by + k * (BH + BG)
-                if v is None:
-                    continue
-                wv = bw * v / mx
-                if wv > 0:
-                    marks += f'<rect class="viz-bar viz-t{s["_t"]}" x="{bx:.1f}" y="{yy:.1f}" width="{wv:.1f}" height="{BH}"/>'
-                marks += f'<text class="viz-value" x="{bx + wv + 6:.1f}" y="{_my(yy + BH / 2 + 3.8, 10.5):.1f}">{esc(_fmt(v, dec) + unit)}</text>'
-            block = ns * BH + (ns - 1) * BG
-        else:
-            xx = bx
-            for s, v in zip(series, r['values']):
-                if not v:
-                    continue
-                wv = bw * v / mx
-                vt = _fmt(v, dec) + unit
-                rect = f'<rect class="viz-bar viz-t{s["_t"]}" x="{xx:.1f}" y="{by:.1f}" width="{wv:.1f}" height="{BH}"/>'
-                if _tw(vt, 10.5, 'mono') + 10 <= wv:
-                    marks += _g(rect + _text([vt], T_ONV, xx + wv / 2, by + (BH - 13) / 2, 'middle'))
-                else:
-                    marks += rect
-                xx += wv
-            marks += f'<text class="viz-value" x="{xx + 6:.1f}" y="{_my(by + BH / 2 + 3.8, 10.5):.1f}">{esc(_fmt(t, dec) + unit)}</text>'
-            block = BH
+        marks += _bars_row(series, r, t, mode, unit, dec, mx, bx, bw, by, BH, BG)
+        block = len(series) * BH + (len(series) - 1) * BG if mode == 'grouped' else BH
         y = by + block + 14
     base = _line([(bx, top - 2), (bx, y - 12)], 'viz-base')
     return body + base + marks, Wd, _r(y - 14 + 8)

@@ -193,6 +193,17 @@ class MainRefuses(Land):
         self.assertIn('## land R-1', self.at('sprint/R-1', 'out/R-1/landing-report.md'))
         self.clean()
 
+    def test_the_portfolio_case_starts_no_build_check(self):
+        self.write('portfolio/case.md', 'a new line of the case\n')
+        self.commit('R-1: the case')
+        code, out = self.do_land()
+        self.assertEqual(code, 4, out)
+        self.assertNotIn('build check:', out)
+        self.write('kit/source.txt', 'two\n')   # the same run with a path that the build reads
+        self.commit('R-1: the kit')
+        code, out = self.do_land()
+        self.assertIn('build check:', out)
+
     def test_a_second_run_opens_no_second_one(self):
         self.log_row('the work of R-1')
         self.commit('R-1: the work')
