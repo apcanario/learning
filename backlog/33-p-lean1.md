@@ -2,7 +2,7 @@
 id: 33-p-lean1
 type: code
 size: S
-state: ready
+state: done
 blocked_by: []
 touches:
 needs_pedro:
@@ -10,6 +10,7 @@ place:
 model:
 done_when: grep -n "def _box" kit/viz.py prints nothing, and the built site is the same
 claim:
+closed: 2027-01-02
 ---
 
 # P-LEAN1 · delete _box in viz.py
