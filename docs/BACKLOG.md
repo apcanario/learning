@@ -1200,22 +1200,6 @@ Place: Any kit chat
 
 *Proposed (S-NEXT1 checker, should-fix 1).* The omit-kinds comment in `editions/academy.toml`, `editions/greece.toml` and `editions/marketing-ai.toml` ("by panel kind ('changelog', 'backlog', 'build', 'figures')") does not name 'coming' or 'planned'. S-NEXT1 left an edition without a Coming next page by code (no non-complete course and no planned row), so no omit list needed a change. Add 'coming' to the comment. ⚠ None: comment lines only, no build output changes.
 
-### 33-p-lean1 · P-LEAN1 · delete _box in viz.py (S)
-
-*Proposed (lean report, 22 Dec 2026).* Delete `_box` in `kit/viz.py`.
-
-Why: No caller in the repo (`docs/lean-report.md`). ⚠ A change to `kit/viz.py` makes the next `verify.py` a full run.
-
-Place: `kit/viz.py`, with any other kit row
-
-### 34-p-lean2 · P-LEAN2 · one function for the shared checks of the bars (S)
-
-*Proposed (lean report, 22 Dec 2026).* Put the shared checks of `_bars_wide` and `_bars_phone` in one function.
-
-Why: About 45 repeated lines in two places that can drift apart. ⚠ The built figures must stay byte for byte; a full `verify.py` run.
-
-Place: `kit/viz.py`, with P-LEAN1
-
 ### 41-g-r-sp · G-R-SP · the reliefs of Sport Psychology (M)
 
 Every unit of the course is filed (`python3 kit/next_prompt.py --list`), so its texts can name the outlines.
@@ -1269,10 +1253,6 @@ No change of the kit has run since, so its time is not measured.
 ### 73-open-cases-of-the-one-evidence-key-and-of-the-sp · Open cases of the one evidence key and of the Sport Psychology rules (S)
 
 From LEARN-4 (25 Dec 2026). The cases stand under Open in courses/{egypt,persia,norse,celts}/notes/records-evidence-key.md; most need one source to be opened (the date of the common stock of the Anglo-Saxon Chronicle, the date of the copy of the Nabonidus Chronicle, a laboratory report for HK6). Sport Psychology: flags F235, F74, F76, F153 and F156.
-
-### 76-a-change-of-portfolio-alone-starts-no-build-chec · A change of portfolio/ alone starts no build check (S)
-
-From item 068 of `apcanario/portfolio` (1 January 2027). `portfolio/` is the case for the portfolio site. It is not in `NOBUILD` of `kit/land.py`, so a change of its text starts the build check without need.
 
 ## Inbox
 
@@ -1440,6 +1420,10 @@ Also: the brand `workbench` (a proof, not published) still takes its fonts from 
 
 ## Done
 
+### 76-a-change-of-portfolio-alone-starts-no-build-chec · A change of portfolio/ alone starts no build check (S · closed 2027-01-02)
+
+From item 068 of `apcanario/portfolio` (1 January 2027). `portfolio/` is the case for the portfolio site. It is not in `NOBUILD` of `kit/land.py`, so a change of its text starts the build check without need.
+
 ### 74-le-2-one-model-for-the-writing-method-opus-5-6-e · LE-2: one model for the writing method: Opus 5.6, effort medium (S · closed 2026-12-26)
 
 
@@ -1584,6 +1568,22 @@ Closed 1 January 2027: the rule stands in `AGENTS.md` and `docs/PROCESS.md` of r
 Why: `docs/method.md` §9, The record rule: every session prompt carries the line. ⚠ Touches the prompt generator every course uses.
 
 Place: `kit/next_prompt.py`
+
+### 34-p-lean2 · P-LEAN2 · one function for the shared checks of the bars (S · closed 2027-01-02)
+
+*Proposed (lean report, 22 Dec 2026).* Put the shared checks of `_bars_wide` and `_bars_phone` in one function.
+
+Why: About 45 repeated lines in two places that can drift apart. ⚠ The built figures must stay byte for byte; a full `verify.py` run.
+
+Place: `kit/viz.py`, with P-LEAN1
+
+### 33-p-lean1 · P-LEAN1 · delete _box in viz.py (S · closed 2027-01-02)
+
+*Proposed (lean report, 22 Dec 2026).* Delete `_box` in `kit/viz.py`.
+
+Why: No caller in the repo (`docs/lean-report.md`). ⚠ A change to `kit/viz.py` makes the next `verify.py` a full run.
+
+Place: `kit/viz.py`, with any other kit row
 
 ### 23-p-nav7 · P-NAV7 · the edge swipe leaves the artifact (S · blocked by 22-p-nav11 · closed 2026-12-25)
 

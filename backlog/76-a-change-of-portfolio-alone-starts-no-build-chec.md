@@ -2,7 +2,7 @@
 id: 76-a-change-of-portfolio-alone-starts-no-build-chec
 type: code
 size: S
-state: ready
+state: done
 blocked_by: []
 touches:
 needs_pedro:
@@ -10,6 +10,7 @@ place:
 model:
 done_when: portfolio/ is in NOBUILD of kit/land.py, with the proof that no build script reads it, and docs/method.md says so
 claim:
+closed: 2027-01-02
 ---
 
 # A change of portfolio/ alone starts no build check
