@@ -1419,29 +1419,43 @@ def _day_tone(xs):
 NEW_TONES = [_day_tone(xs) for d, xs in reversed(_days)]
 # P-HK2 (24 Nov 2026): the layer grows by a rise per filing day, so the interval is derived from a budget as the home
 # hero's is (hero_interval): the floor is new_interval (NEW_INTERVAL where the largest day reaches 10 levels at it), and
-# where the layer there is over NEW_BUDGET bytes the smallest whole hundred of words above it at which it fits, no
+# where the layer there is over NEW_BUDGET bytes the smallest whole hundred of words above it at which it fits (P-HK8: by a bounded scan), no
 # higher than a tenth of the largest day (so the largest day keeps 10 levels, verify.py's 10 to 25). An edition drawn
 # at its own scale (largest day under 10 x NEW_INTERVAL) keeps new_interval, unchanged. At the first fitting interval
 # the layer is 19 KB at most; growth: one rise a day, about 0.35 KB at the floor, the interval rising with it.
 NEW_BUDGET = 19 * 1024   # bytes of What's new's layer as verify.py measures it (outerHTML), 1.4 KB under its 20 KB
+NEW_SCAN_WINDOW = 6000    # P-HK8: words scanned step by step above the floor, and below the bisection's fit past it (new_fit). Pedro, 2 Jan 2027: wider than the hero's 2,000, which would draw the largest day with 10 levels in place of 14
 def new_fit(days, tones):
     top = max(w for _, w in days)
     iv = new_interval(top)
     if top < 10 * NEW_INTERVAL:   # an edition drawn at its own scale: verify.py holds it to new_interval exactly
         return iv, hero_layer(days, tones, iv, NEW_TOPO)
-    try:   # P-HK7: at the floor too, an interval at which ct_fit finds no spread is not a fit; scan upward as for bytes
-        layer = hero_layer(days, tones, iv, NEW_TOPO)
-        if sep_bytes(layer) <= NEW_BUDGET:
-            return iv, layer
-    except SystemExit:
-        layer = ''
-    for iv in range(NEW_INTERVAL + 100, int(top) // 10 + 1, 100):
-        try:
-            layer = hero_layer(days, tones, iv, NEW_TOPO)
-        except SystemExit:   # ct_fit finds no spread at this interval (some rise cannot close its rings): not a fit
-            continue
-        if sep_bytes(layer) <= NEW_BUDGET:
-            return iv, layer
+    # P-HK7: an interval at which ct_fit finds no spread (some rise cannot close its rings) is not a fit, as one over the
+    # bytes is not. P-HK8 (item 19): the scan is bounded as hero_interval's is (P-HK5). Size is not strictly falling as the
+    # interval grows, so the NEW_SCAN_WINDOW words above the floor are scanned upward in steps of 100: wherever the
+    # smallest fit lies in them, the interval is exactly the full scan's. Past them, a bisection between the window's top
+    # (no fit) and the largest interval (a fit) finds a fitting `hi`, and the window below `hi` is scanned upward. Where the
+    # largest interval is no fit, the window below it is scanned too before the build stops. The trade-off: past the first
+    # window, a fit more than NEW_SCAN_WINDOW words below `hi` is not found, and the layer is drawn that much coarser.
+    drawn, layer = {}, ''
+    def fits(k):
+        nonlocal layer
+        if k not in drawn:
+            try:
+                drawn[k] = layer = hero_layer(days, tones, iv + k * 100, NEW_TOPO)
+            except SystemExit:
+                drawn[k] = None
+        return drawn[k] is not None and sep_bytes(drawn[k]) <= NEW_BUDGET
+    w, top_k = NEW_SCAN_WINDOW // 100, (int(top) // 10 - iv) // 100
+    k = next((k for k in range(min(w, top_k) + 1) if fits(k)), None)
+    if k is None and top_k > w:
+        a, b = w, top_k
+        while fits(top_k) and b - a > 1:   # fits(a) is False, fits(b) True
+            m = (a + b) // 2
+            a, b = (a, m) if fits(m) else (m, b)
+        k = next((k for k in range(max(w + 1, b - w), b + 1) if fits(k)), None)
+    if k is not None:
+        return iv + k * 100, drawn[k]
     raise SystemExit(f"What's new's layer: no interval from {NEW_INTERVAL:,} to {int(top) // 10:,} words a level lets ct_fit close every rise's rings and keeps it within NEW_BUDGET ({NEW_BUDGET:,})" + (f" (last fitted: {sep_bytes(layer):,} bytes)" if layer else ''))
 NEW_IV, new_layer = new_fit(NEW_DAYS, NEW_TONES) if NEW_DAYS else (NEW_INTERVAL, '')
 whatsnew = f"""

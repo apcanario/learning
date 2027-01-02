@@ -1122,10 +1122,6 @@ Minutes: 5
 
 ## Ready
 
-### 19-p-hk8 · P-HK8 · bound the scan of What's new's interval (S)
-
-*Carried (W-SCE9, kit checker of P-HK5).* `kit/build.py` `new_fit` (What's new's interval, P-HK2) still scans upward one drawing per 100 words from NEW_INTERVAL to a tenth of the largest day: the same unbounded growth P-HK5 removed from the hero. Bound it the same way (a window, a bisection, a window below the fit), stating the trade-off. ⚠ None if the derived interval is unchanged (baseline byte-identical; `kit/build.py` only)
-
 ### 25-p-nav8 · P-NAV8 · the layout chat: a sidebar from 900 px (M)
 
 *Proposed (S-NAV2 step C, NEEDS PEDRO 1; checker note 8).* A sidebar at 900 to 1099 px, as the spec's tablet landscape asks: `kit/shell.js` makes the drawer a sidebar only at `matchMedia('(min-width:1100px)')` (`wide`, `syncWide`, `closeDrawer` set `aria-hidden` from it), so a CSS-only sidebar there would be visible but hidden from a screen reader. Change that query to 900 px and move the theme's sidebar rules to 900 px; `verify.py`'s `layout_of` and `side_px` move with it. ⚠ A `kit/shell.js` change moves the drawer's behaviour on every tablet from 900 to 1099 px in both artifacts and the editions (an expected-differences proof and a republish)
@@ -1253,6 +1249,23 @@ No change of the kit has run since, so its time is not measured.
 ### 73-open-cases-of-the-one-evidence-key-and-of-the-sp · Open cases of the one evidence key and of the Sport Psychology rules (S)
 
 From LEARN-4 (25 Dec 2026). The cases stand under Open in courses/{egypt,persia,norse,celts}/notes/records-evidence-key.md; most need one source to be opened (the date of the common stock of the Anglo-Saxon Chronicle, the date of the copy of the Nabonidus Chronicle, a laboratory report for HK6). Sport Psychology: flags F235, F74, F76, F153 and F156.
+
+### 77-the-frame-test-of-verify-py-is-red-by-chance-on · The frame test of verify.py is red by chance on a busy machine (S)
+
+`kit/tests/frames.spec.ts` measures the machine: the median frame of four pages at 1280 x 800, with the processor slowed 4 times, for 5 seconds each. `kit/verify.py` runs it alone after the other tests, in a full run only, and one red stops the whole record (`kit/verify-hashes.json`).
+
+Seen on 2 January 2027, on a cloud machine with 4 cores, the built site the same byte for byte in all four runs. Median frame of `#greece`, limit 22 ms:
+
+| Run | Result | `#greece` |
+|---|---|---|
+| full `verify.py`, item 34 | green | 17.1 ms |
+| full `verify.py`, item 19 | **red** | **38.8 ms** |
+| the frame test alone, right after it | green | 16.7 ms |
+| the frame test alone, again | green | 17.0 ms |
+
+A way to look at first: measure a page that is over its limit again, and call it red only when it is over each time. Do not make the limits wider.
+
+Until a full run passes, `kit/verify-hashes.json` holds the record of item 34, so the next `verify.py` is a full run.
 
 ## Inbox
 
@@ -1602,6 +1615,10 @@ Why: Without it P-NAV7's readout cannot run in the artifact
 Place: After P-NAV7's check
 
 Closed 25 Dec 2026 by a decision of the restructure run (row LEARN-4), not in Pedro's words: the copy on claude.ai is a preview, and the public Academy (https://apcanario.github.io/academy/) is the site that counts. The readout is not needed in the preview; `?debug` works on the public site.
+
+### 19-p-hk8 · P-HK8 · bound the scan of What's new's interval (S · closed 2027-01-02)
+
+*Carried (W-SCE9, kit checker of P-HK5).* `kit/build.py` `new_fit` (What's new's interval, P-HK2) still scans upward one drawing per 100 words from NEW_INTERVAL to a tenth of the largest day: the same unbounded growth P-HK5 removed from the hero. Bound it the same way (a window, a bisection, a window below the fit), stating the trade-off. ⚠ None if the derived interval is unchanged (baseline byte-identical; `kit/build.py` only)
 
 ### 18-p-hk9 · P-HK9 · thin.py reads both forms of a finding (S · closed 2026-12-27)
 
