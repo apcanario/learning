@@ -1,4 +1,4 @@
-Records brought up to the truth, 1 January 2027. Academy waits: the course modules are on hold on Pedro's word (27 December 2026), and Academy comes after the other work
+Backlog 33, 34 and 76 are closed: the kit is tidied, and the built site is the same, byte for byte (2 January 2027). Academy waits: the course modules are on hold on Pedro's word (27 December 2026), and Academy comes after the other work
 State: 269 units filed. 17 courses: 9 finished (252 units), 4 begun (Egypt 4, Persia 5, Norse 4, Celts 4), 4 not begun. After his go: W-EG5, W-PE6, W-NS5 and W-CE5 are free. PV-9 (the privacy page) is merged and on GitHub Pages since 27 December 2026.
 Not verified: the privacy link and the fonts inside the claude.ai artifact (backlog 75). No writing row has run on the five skill lines of LE-2b. The facts of the Celts modules CE1 to CE4 against their sources. Safari on an iPhone.
 For Pedro: do the claude.ai copies of Academy stay (backlog 75)? His go for the course modules, when he wants them.
